@@ -12,6 +12,7 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1201c】🐸わたしの池とつないだ：カエルは池に来る（自動でラビにならない）・どの池にも金魚（1回に10ぴきまで）→すくうと池へ・ママおたまも池へ（係【新1201c】・ike.html といっしょに入れてね）
    ★【新1201b】💕ママおたまは30回に1回（係のスクリプト プロパティ SUKUI_MAMA_RATE で変えられる）
    ★【新1201a】🍀ラッキー池は1日3回まで（来店日は5回）・🌙夜の池は3倍・ステージの説明とはじめるボタンが重ならないように・あそびかたボタンは池の中だけにして目立たせた（係【新1201a】といっしょに入れてね）
    ★【新1128a】ランキング（🏆・本番ですくった数・毎月）・わたしの記録に「ポイ活で貯めたラビ」（係【新1128a】といっしょに入れてね）
@@ -89,6 +90,7 @@ body{touch-action:manipulation}
 .lvls button{min-width:76px;padding:0 10px;white-space:nowrap;height:44px;border-radius:12px;border:2px solid var(--pink);background:#fff;color:var(--pink);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
 .lvls button.on{background:var(--pink);color:#fff}
 .btn{border:0;border-radius:999px;padding:11px 28px;font:inherit;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1A8BA3,#3FBFA6);box-shadow:0 4px 0 #11697C;cursor:pointer;margin-top:8px;min-height:44px}
+.btn.ikebtn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,#4FAE4A,#8CCB72);box-shadow:0 4px 0 #2F7A2B;font-size:15px;padding:8px 20px;margin:6px 0}
 .btn:focus-visible,.lvls button:focus-visible{outline:3px solid #22A8E0;outline-offset:2px}
 .res{font-size:14px;background:#fff;border:2px solid #9FD8D0;border-radius:14px;padding:6px 12px;margin:6px 0;min-width:250px;text-align:left}
 .res div{display:flex;justify-content:space-between;gap:12px}
@@ -102,6 +104,7 @@ body{touch-action:manipulation}
 .gama{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;border:2px solid #E8C64A;border-radius:14px;padding:5px 12px;margin-bottom:6px;font-weight:800;color:#7A5A00}
 .gama .v{font-size:18px;color:#8A5A00}
 .pondbar{background:#E3F4FF;border:2px solid #8FCBF0;border-radius:14px;padding:5px 10px;margin-bottom:6px;font-size:13px;color:#1C5D8C}
+.ikelink{display:flex;align-items:center;justify-content:center;gap:6px;margin:5px 0 2px;background:linear-gradient(135deg,#4FAE4A,#8CCB72);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:5px 10px;text-decoration:none;box-shadow:0 3px 0 #2F7A2B}.ikelink small{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:0 8px}
 .pondbar .r{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pondbar .bar{height:10px;background:#fff;border-radius:5px;overflow:hidden;margin:3px 0}.pondbar .bar i{display:block;height:10px;background:linear-gradient(90deg,#5BB8E8,#2E8FC4);transition:width 1s ease}
 .gate .tadsvg.g{width:54px;display:inline-block;animation:wig 1.4s ease-in-out infinite}
@@ -165,7 +168,8 @@ body.busy .busymark{display:block}
         🀄 背中の牌は<b>おわん</b>へ。同じ3枚で<b>ポン</b>、つづき3枚で<b>チー</b><br>
         🎉 面子4つ＋同じ牌2枚で<b>アガリ！</b> 役がつくとボーナス<br>
         🥣 おわんの牌は<b>次の回に持ちこせる</b>よ。何回か遊んでアガろう<br>
-        💕 どの池にも、たまに<b>ママおたま</b>（ピンク・メガネ）があらわれるよ。7秒でいなくなるから、そーっとすくってね（＋20）。夜の池ではママが光って、まわりが明るくなるよ<br>
+        💕 どの池にも、たまに<b>ママおたま</b>（ピンク・メガネ）があらわれるよ。7秒でいなくなるから、そーっとすくってね（＋20）。本番ですくうと、🐸わたしの池に来てくれるよ。夜の池ではママが光って、まわりが明るくなるよ<br>
+        🐟 どの池にも、おたまにそっくりな<b>金魚</b>がまぎれているよ。すくうと1ぴき へっちゃうし、本番では🐸わたしの池に入っちゃう（金魚がいると、カエルになれないよ）<br>
         ✨ 光って「ほしい！」の札がついた子は、いまの手に<b>ほしい牌</b>。すくうとポン・チー・アガリに近づいて、ボーナスがもらえるよ<br>
         🧡 足のある子は速いけど2ひき分<br>
         ⏰ 時計を背負った子をすくうと<b>＋5秒</b>（1回で＋30秒まで）<br>
@@ -174,7 +178,7 @@ body.busy .busymark{display:block}
     <div class="rcard"><b>コース</b>：🌱 練習（池には入らない・ステージは全部ためせる）／🔥 本番（牌と役・いつもカエル・もぐる子・池に入る）<br>
     <b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじ色の子は＋5）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🐠大群の池🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×2）<br>
     <b>役のボーナス（ひき）</b>：ポン＋3／チー＋2／アガリ＋10／役牌（白發中）＋3／三暗刻・一気通貫＋8／混一色＋6／清一色＋12／小三元＋8／対々和＋8／四暗刻・大三元（役満）＋30<br>
-    ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×3）。池が<b>1,000ぴき</b>になるたびに、カエルになってがま口に<b>1ラビ</b>入るよ<br>
+    ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×3）。池が<b>1,000ぴき</b>になるたびに、カエルになって🐸<b>わたしの池</b>に遊びに来るよ（カエルは わたしの池で ラビにできるよ）<br>
     ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🐠大群・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
     ・📊 <b>わたしの記録</b>：これまでにすくった数と、ステージごとの合計・平均・ベスト。平均がいちばん多いステージに🏅（本番だけ・3回以上遊んだステージ）<br>
     ・ステージは、1回で<b>20ぴき</b>以上すくうと、次のステージがあくよ（ラッキーの池はとばして、つぎの池まであく）<br>
@@ -199,6 +203,7 @@ body.busy .busymark{display:block}
   <div class="gama"><span id="gamaL">👛 がま口</span><span class="v" id="gamaV"></span></div>
   <div class="pondbar"><div class="r"><b>🌿 おたまじゃくし池</b><span id="pondN"></span></div><div class="bar"><i id="pondBar" style="width:0%"></i></div>
     <div class="r" style="font-size:12px"><span id="pondRate"></span><span id="todayV"></span></div>
+    <a class="ikelink" href="ike.html">🐸 わたしの池へ <small id="ikeInfo"></small></a>
     <div class="r" style="font-size:12px"><span id="lifeV"></span><span><button type="button" class="mystat" id="openRank">🏆 ランキング</button> <button type="button" class="mystat" id="openStat">📊 わたしの記録</button></span></div></div>
   <div class="hud">
     <div><small>コース</small><b id="lv" style="font-size:15px">本番 1</b></div>
@@ -362,6 +367,7 @@ var MAMA_RATE = 1 / 30, MAMA_LIFE = 7;   // ★1201b 係が SUKUI_MAMA_RATE を�
 var CLOCK_ADD = 5, CLOCK_MAX = 30;   // ★1126h 時計の子：＋5秒、1回で＋30秒まで
 function newClock(){ var t = newTad(true); t.sc = undefined; t.clock = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.sp *= 1.15; return t; }
 function newFish(edge){
+  if (G) G.fishSpawned = (G.fishSpawned || 0) + 1;   // ★1201c 1回に出る金魚の数（金魚まぎれの池いがいは10ぴきまで）
   var t = newTad(edge); t.sc = undefined; t.fish = true; t.tile = -1; t.big = false; t.small = false; t.sp = rnd(24, 34) * P.sp;   // ★1126g 上級は金魚ももぐる
   // ★1126h 黄色の金魚（足のある子にそっくり）：中級から。すくうと 中級−2・上級−3
   if (level >= 1 && Math.random() < [0, .3, .4][level]){ t.ofish = true; t.sp = rnd(46, 58) * P.sp; }
@@ -371,7 +377,7 @@ function newFrog(){ return { x: rnd(.2, .8) * W, y: rnd(.2, .8) * H, tx: 0, ty: 
 function reset(){
   P = LV[level]; bag = [];
   var SK = STG[stg].k;
-  G = { k: SK, frogs: P.frogs + (SK === "frog" ? 2 : 0), fish: SK === "fish" ? [4, 5, 7][level] : 0, flow: SK === "flow" ? [52, 60, 72][level] : 0, night: SK === "night", stick: SK === "stick", t: 0, nextClock: SK === "clock" ? 1.5 : rnd(3, 6), ext: 0,
+  G = { k: SK, frogs: P.frogs + (SK === "frog" ? 2 : 0), fish: SK === "fish" ? [4, 5, 7][level] : 3, fishCap: SK === "fish" ? 999 : 10, fishSpawned: 0, fishGot: 0, flow: SK === "flow" ? [52, 60, 72][level] : 0, night: SK === "night", stick: SK === "stick", t: 0, nextClock: SK === "clock" ? 1.5 : rnd(3, 6), ext: 0,
     clockMax: CLOCK_MAX /* ★1127c 時計の池も＋30秒まで */, slide: SK === "slide", bubble: SK === "bubble" ? (level ? .55 : .4) : 0, soroi: SK === "soroi", pop: P.pop + (SK === "school" ? 5 : 0),
     spin: SK === "spin" ? (level ? .34 : .22) : 0, snack: SK === "snack" ? 3 : 0, lure: null, nextKing: .5, nextRb: 2.5, nextFire: 2.5, nextDrop: 1, nextDuck: 1.2,
     fd: 1, dir: 1, nextRev: rnd(6, 9), rev: SK === "flow" && level >= 1, whirl: SK === "flow" && level >= 2 ? { x: W / 2, y: H * .5, r: Math.min(W, H) * .24, a: 0 } : null,
@@ -499,7 +505,7 @@ function lift(){
   var caught = [];
   tads.forEach(function(t){ if (!t.caught && t.in <= 0 && visible(t) && !t.bub && Math.hypot(t.x - poi.x, t.y - poi.y) < R * (t.king ? 1 : t.small ? .7 : .82)) caught.push(t); });
   if (G.mama && !(G.mama.in > 0) && Math.hypot(G.mama.x - poi.x, G.mama.y - poi.y) < R * .85){   // 💕 ママをすくった
-    G.mama = null; G.mamaGot = 1; got += 20; poi.hp -= 30; fx.push({ k: "f", t: 0 }); pop(W / 2, H * .3, "💕 ママをすくった！ ＋20", "#FF5FA0"); pop(W / 2, H * .4, "また会おうね〜💕", "#FFD84A");
+    G.mama = null; G.mamaGot = 1; got += 20; poi.hp -= 30; fx.push({ k: "f", t: 0 }); pop(W / 2, H * .3, "💕 ママをすくった！ ＋20", "#FF5FA0"); pop(W / 2, H * .4, level ? "わたしの池に 来てくれるよ💕" : "また会おうね〜💕", "#FFD84A");
     [784, 988, 1175, 1568, 1976].forEach(function(f, i){ tone(f, .2, "triangle", .14, i * .08); }); SND.got(5);
     if (poi.hp <= 0) tear(); hud(); return; }
   var kg = caught.filter(function(t){ return t.king && !t.kh; });   // ★キング：1回目はにげる
@@ -520,6 +526,7 @@ function lift(){
     if (t.rain){ pop(t.x, t.y - 40, "🌈 にじいろ！ ＋5", "#FF5FA0"); [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f, .14, "sine", .12, i * .05); }); } });
   got += n;
   if (clk){ var addT = Math.min(G.clockMax - G.ext, clk * CLOCK_ADD); if (addT > 0){ G.ext += addT; timeLeft += addT; pop(W / 2, H * .18, "⏰ ＋" + addT + "秒！", "#FFD000"); [1047, 1319].forEach(function(f, i){ tone(f, .12, "square", .08, i * .08); }); } }
+  if (fishN) G.fishGot = (G.fishGot || 0) + fishN;   // ★1201c すくった金魚は わたしの池へ
   if (fishN){ var lost = Math.min(got, pen); got -= lost; pop(poi.x, poi.y + 24, (ofN ? "🐟 黄色の金魚だった！ −" : "🐟 金魚だった！ −") + pen, "#FF5A3C"); SND.miss(); }
   if (n) pop(poi.x, poi.y, (caught.length - fishN > 1 ? (caught.length - fishN) + "ひき いっぺんに！ " : "すくった！ ") + "+" + n + (bonusX() > 1 ? " 🌟×" + bonusX() : ""), bonusX() > 1 ? "#FFD84A" : "#fff");
   if (n) SND.got(n);
@@ -606,7 +613,7 @@ function step(dt){
   while (playing && tads.filter(function(t){ return !t.caught && !t.fish && !t.clock && !t.king && !t.rain; }).length < G.pop) tads.push(newTad(true));
   if (playing){ G.nextClock -= dt;
     if (G.nextClock <= 0){ G.nextClock = G.k === "clock" ? rnd(1.2, 2.2) : rnd(5, 8); if (G.ext < G.clockMax && tads.filter(function(t){ return t.clock && !t.caught; }).length < (G.k === "clock" ? 3 : 1)) tads.push(newClock()); } }
-  while (playing && tads.filter(function(t){ return !t.caught && t.fish; }).length < G.fish) tads.push(newFish(true));
+  while (playing && G.fishSpawned < G.fishCap && tads.filter(function(t){ return !t.caught && t.fish; }).length < G.fish) tads.push(newFish(true));
   // カエル：ときどきジャンプ。ポイが水に入っていると、そっちへ跳んでくる
   frogs.forEach(function(f){
     if (f.hop){
@@ -1265,10 +1272,10 @@ function finish(){
   lockScroll(false);
   if (level === 0){ showPractice(); return; }
   box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; box.hidden = false;
-  var bw = P.tiles ? { hand: hand.slice(), melds: melds.map(function(m){ return { k: m.k, t: m.t.slice() }; }) } : null, g0 = got, b0 = bonus, m0 = G.mamaGot ? 1 : 0;
+  var bw = P.tiles ? { hand: hand.slice(), melds: melds.map(function(m){ return { k: m.k, t: m.t.slice() }; }) } : null, g0 = got, b0 = bonus, m0 = G.mamaGot ? 1 : 0, f0 = G.fishGot || 0;
   var send = function(){ return (startP || Promise.resolve(false)).then(function(ok){
     if (!ok || !roundId) throw new Error("はじめの通信がうまくいかなかったので、この回は池に入らなかったよ💦");
-    return api("end", { id: roundId, got: g0, bonus: b0, bowl: bw, mama: m0 }); }); };
+    return api("end", { id: roundId, got: g0, bonus: b0, bowl: bw, mama: m0, fish: f0 }); }); };
   send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); })
     .catch(function(e){ box.innerHTML = '<div class="big">おしまい！</div><p>' + esc(e.message) + '</p><button class="btn" id="retryEnd">もう一度送る</button><button class="btn" id="tolv" style="background:#fff;color:#1A8BA3;box-shadow:0 0 0 2px #1A8BA3;font-size:14px;padding:8px 18px">コース・ステージをえらぶ</button>';
       document.getElementById("retryEnd").addEventListener("click", finishSend);
@@ -1304,7 +1311,12 @@ function showResult(){
     (visit ? '<div><span>🏪 お店に来た日</span><b>×2</b></div>' : '') +
     '<div class="t"><span>池に入った</span><span>' + sum + 'ひき</span></div></div>' +
     (d.cut ? '<div style="font-size:12px;color:#B00">（1回で入れられる数をこえたので、切ったよ）</div>' : '') +
-    (d.frogs ? '<div class="frogbig">🐸</div><div style="font-weight:800;color:#3B6D11">池が' + V.need + 'ぴき！ カエル' + d.frogs + 'ひき → ' + (V.trial ? 'お試しラビ' : 'がま口') + 'に ' + d.rabi + 'ラビ👛</div>' : '<div style="font-size:13px;color:#1C5D8C">池は ' + V.pond + ' / ' + V.need + 'ひき。あと ' + (V.need - V.pond) + 'ひきでカエルに！</div>') +
+    (d.frogs ? '<div class="frogbig">🐸</div><div style="font-weight:800;color:#3B6D11">おたまが' + V.need + 'ぴき！<br>カエルが ' + d.frogs + 'ひき 生まれたよ</div>'
+       : d.fishNow && V.pond >= V.need ? '<div style="font-size:13px;color:#B23A0A;font-weight:800">🐟 池に金魚がいるから、カエルになれないよ！<br>わたしの池で 金魚を出してあげてね</div>'
+       : '<div style="font-size:13px;color:#1C5D8C">池は ' + V.pond + ' / ' + V.need + 'ひき。<br>あと ' + Math.max(0, V.need - V.pond) + 'ひきでカエルに！</div>') +
+    (d.fishIn ? '<div style="font-size:13px;color:#B23A0A">🐟 金魚を ' + d.fishIn + 'ひき すくっちゃった…<br>わたしの池に入ったよ</div>' : '') +
+    (d.mamaIn ? '<div style="font-size:13px;color:#E8436F;font-weight:800">💕 ママおたまが わたしの池に来たよ！</div>' : '') +
+    (d.frogs || d.fishIn || d.mamaIn ? '<a class="btn ikebtn" href="ike.html">🐸 わたしの池を見る</a>' : '') +
     (bestNow(r.got) ? '<div class="up" style="color:#B05A00">🏆 このステージのベスト更新！ ' + r.got + 'ひき</div>' : '') +
     (d.unlocked ? '<div class="up">🔓 ステージ' + d.unlocked + '「' + STG[d.unlocked - 1].name + '」があいたよ！</div>' : '') +
     (P.tiles && (hand.length || melds.length) ? '<div style="font-size:12.5px;color:#8A5A00">🥣 おわんの牌は、次の回に持ちこすよ</div>' : '') +
@@ -1353,7 +1365,8 @@ function apply(j){
   document.getElementById("gamaV").textContent = (V.gama === undefined || V.gama === null ? "…" : Number(V.gama).toLocaleString()) + " ラビ";
   document.getElementById("pondN").textContent = V.pond + " / " + V.need + " ひき";
   document.getElementById("pondBar").style.width = Math.min(100, V.pond / V.need * 100) + "%";
-  document.getElementById("pondRate").textContent = V.need + "ぴきで " + V.rate + "ラビ" + (V.visited ? "　🏪 きょうは来店で2倍！" : "");
+  document.getElementById("pondRate").textContent = V.need + "ぴきで カエルに🐸" + (V.visited ? "　🏪 きょうは来店で2倍！" : "");
+  var IK = V.ike || {}; document.getElementById("ikeInfo").textContent = (IK.frogs ? "カエル " + (IK.frogs.length + (IK.house || []).length) + "ひき" : "") + (IK.fish ? "・🐟" + IK.fish : "") + (IK.mamas && IK.mamas.length ? "・💕" + IK.mamas.length : "");
   document.getElementById("todayV").textContent = "きょう " + V.today.plays + "回・" + V.today.got + "ひき";
   if (V.tickets === undefined && old && old.tickets) V.tickets = old.tickets;
   document.getElementById("lifeV").textContent = "🐟 これまでに " + Number((V.stat && V.stat.got) || 0).toLocaleString() + "ひき すくったよ";

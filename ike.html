@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>わたしの池</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+/* ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
+   URL：liff.line.me/2012536500-bI5c4W5M/ike.html */
+:root{color-scheme:light;--pink:#1A8BA3;--ink:#1D3A40;--soft:#4B6B6F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:auto-phrase;line-break:strict;background:#E9F7F4;color:var(--ink);font:15px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 8px 30px}
+header{background:linear-gradient(170deg,#1C7F9C 0%,#2AA5B5 55%,#4CC3A4 100%);color:#fff;text-align:center;padding:10px 10px 14px;margin:0 -8px 8px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:22px;font-weight:800;text-shadow:0 2px 0 rgba(0,60,70,.25)}
+header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px}
+.gate{text-align:center;padding:40px 16px;color:var(--soft);font-weight:800;line-height:1.8}.gate[hidden]{display:none}#app[hidden]{display:none}
+.busymark{display:none;position:fixed;top:10px;right:10px;background:rgba(26,139,163,.92);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;z-index:3100}body.busy .busymark{display:block}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.tabs button{border:2px solid #9FD8D0;background:#fff;border-radius:999px;font:inherit;font-weight:800;font-size:13.5px;color:var(--pink);padding:6px 2px;cursor:pointer}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.box{background:#fff;border:2px solid #9FD8D0;border-radius:16px;padding:8px 10px;margin-bottom:8px}
+.stat{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:#1C5D8C}
+.stat b{font-size:17px;color:var(--pink)}
+.bar{height:9px;background:#E3F1EF;border-radius:5px;overflow:hidden;margin-top:4px}.bar i{display:block;height:9px;background:linear-gradient(90deg,#7BD389,#2E9B48);transition:width .6s}
+/* ---- 池 ---- */
+.pondwrap{position:relative;margin:2px -4px 6px}
+.hbtn{position:absolute;left:2%;top:-2%;z-index:400;border:2px solid #fff;background:linear-gradient(160deg,#C8935A,#9A6532);color:#fff;border-radius:14px 14px 10px 10px;font:inherit;font-weight:800;font-size:13px;padding:4px 10px;box-shadow:0 3px 0 #6E4A26,0 4px 10px rgba(0,0,0,.2);cursor:pointer}
+.fbtn{left:auto;right:2%;background:linear-gradient(160deg,#FF8FB5,#E8436F);box-shadow:0 3px 0 #B8204D,0 4px 10px rgba(0,0,0,.2)}.fbtn b{color:#E8436F!important}
+.ftab{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0}.ftab th,.ftab td{border-bottom:1px solid #EEE;padding:3px 2px;text-align:center}.ftab th{color:#fff;font-size:10.5px}.ftab td:first-child{text-align:left;white-space:nowrap}.ftab tr.on td{background:#FFF0F6;font-weight:800}
+.flist{display:flex;flex-direction:column;gap:5px;margin:6px 0}.flist button{display:flex;align-items:center;gap:8px;border:2px solid #F3C9D7;background:#fff;border-radius:14px;padding:6px 10px;font:inherit;color:inherit;cursor:pointer;text-align:left}.flist button:disabled{opacity:.4}.flist button.ch{border-color:#FF5FA0;background:linear-gradient(160deg,#FFF0F6,#FFE0EC)}.flist .ic{font-size:26px}.flist .t{flex:1}.flist .t b{display:block;font-size:14px}.flist .t small{font-size:11px;color:var(--soft)}.flist .c{font-weight:800;color:#E8436F;font-size:14px;white-space:nowrap;background:none;box-shadow:none;padding:0}
+.hbtn b{background:#fff;color:#9A6532;border-radius:999px;padding:0 6px;margin-left:2px;font-size:12px}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0;max-height:46vh;overflow:auto;padding:2px}
+.hg button{position:relative;border:2px solid #E3D2BC;background:#FFF9F0;border-radius:14px;padding:4px 2px 2px;font:inherit;cursor:pointer;color:inherit}
+.hg button svg{width:100%;height:auto;display:block}
+.hg button small{display:block;font-size:9.5px;line-height:1.2;color:#6E4A26;font-weight:800}
+.hg button.sel{border-color:#FF5FA0;background:#FFF0F6;box-shadow:0 0 0 2px #FF9CC0}
+.hg button.sel::after{content:"✓";position:absolute;top:2px;right:4px;background:#FF5FA0;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;line-height:18px;font-weight:800}
+.htabs{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.htabs button{border:2px solid #C8935A;background:#fff;color:#9A6532;border-radius:999px;font:inherit;font-weight:800;font-size:11.5px;padding:3px 7px;cursor:pointer;white-space:nowrap}.htabs button.on{background:#9A6532;border-color:#9A6532;color:#fff}
+.setinfo{background:#FFF8DC;border-radius:12px;padding:6px 8px;font-size:12px;color:#7A5200;margin:6px 0;line-height:1.6}
+.setlist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:6px 0}.setrow{display:flex;align-items:center;gap:6px;border:2px solid #E3D2BC;background:#FFF9F0;border-radius:14px;padding:4px 6px;text-align:left}.setrow .ic{width:44px;flex:none}.setrow .ic svg{width:100%;height:auto;display:block}.setrow .t{flex:1}.setrow .t b{display:block;font-size:13.5px}.setrow .t small{font-size:10.5px;color:#6E4A26}.setrow .bs{display:flex;gap:4px}.setrow .bs button{border:0;border-radius:12px;background:linear-gradient(135deg,#E0A21A,#F2C14E);color:#fff;font:inherit;font-size:10.5px;font-weight:800;padding:4px 7px;cursor:pointer;line-height:1.3;position:relative}.setrow .bs button b{font-size:13px}.setrow .bs button i{display:block;font-style:normal;font-size:9.5px;background:#fff;color:#C07800;border-radius:999px;padding:0 4px;margin-top:1px}
+.kchips{margin:4px 0;text-align:center}.kchips small{display:block;font-size:11px;color:#6E4A26;margin-bottom:2px}.kchips button{border:1.5px solid #C8935A;background:#fff;color:#6E4A26;border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;margin:2px;cursor:pointer}.kchips button.b1{background:#FFF3C4;border-color:#E8B92E}.kchips button.b2{background:#FFD84A;border-color:#E0A21A}
+.blines{font-size:11.5px;color:#7A5200;background:#FFF8DC;border-radius:10px;padding:4px 8px;margin:6px 0;text-align:left;line-height:1.6}
+.hact{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.hact button{border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;padding:8px 12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1A8BA3,#3FBFA6)}.hact button.r{background:linear-gradient(135deg,#E0A21A,#F2C14E)}.hact button:disabled{opacity:.4}
+.pond{position:relative;width:100%;aspect-ratio:4/3;overflow:visible}
+.pond .wcv{position:absolute;inset:0;width:100%;height:100%;z-index:350;pointer-events:none}
+.wtint{position:absolute;inset:0;z-index:349;pointer-events:none;transition:background 1s}.wt-cloud{background:rgba(90,100,120,.16)}.wt-rain{background:rgba(40,60,100,.22)}.wt-snow{background:rgba(220,235,255,.18)}
+.wxbar{display:flex;align-items:center;gap:6px;justify-content:space-between;text-align:right;border-radius:12px;padding:4px 10px;font-size:12.5px;font-weight:800;margin-top:6px}.wxbar.rain{background:#E4F0FF;color:#1C6FC4;border:2px solid #8FC0F0}.wxbar.sun{background:#FFF8DC;color:#A06A00;border:2px solid #F2D27A}.wxbar.cloud{background:#F1F3F6;color:#5A6B80;border:2px solid #CCD3DC}.wxbar.snow{background:#F4F9FF;color:#4A6A90;border:2px solid #C9DCF2}
+.pond .pbg,.pond .pfg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pond .pfg{z-index:300}
+.pond .deco{position:absolute;pointer-events:none;z-index:2}
+.pond canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.bar i.stop{background:linear-gradient(90deg,#F7A27A,#F05A22)!important}
+.fishmsg{background:#FFF1E8;border:2px solid #F7A27A;border-radius:12px;padding:5px 8px;font-size:12.5px;color:#B23A0A;font-weight:800;margin-top:6px;line-height:1.5}.fishmsg[hidden]{display:none}
+.tkbar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(160deg,#FFF8DC,#FFE9A8);border:2px solid #E8B92E;border-radius:12px;padding:4px 10px;font-size:12.5px;color:#7A5200;font-weight:800;margin-top:6px;cursor:pointer}.tkbar[hidden]{display:none}
+.ticket{position:relative;margin:8px auto;max-width:280px;border-radius:16px;padding:10px 12px;background:linear-gradient(150deg,#FFE3EE,#FFF6D8);border:3px dashed #FF5FA0;text-align:center}.ticket.dead{opacity:.45;filter:grayscale(.7)}
+.ticket .tt1{font-size:16px;font-weight:800;color:#C2185B}.ticket .tno{font-size:12px;color:#7A5A00;letter-spacing:1px}.ticket .tl{font-size:22px;font-weight:800;color:#E8436F}.ticket .tu{font-size:12px;color:var(--soft)}.ticket .tn{font-size:11px;color:var(--soft);margin-top:2px}.ticket .btn:disabled{opacity:.4}
+.btn.tk{background:linear-gradient(135deg,#FF5FA0,#FFB86B);box-shadow:0 4px 0 #C2185B}
+.usedok{margin:6px auto;max-width:280px;border-radius:18px;padding:14px;background:radial-gradient(circle at 50% 30%,#FFF6D8,#FFD3E6);border:3px solid #FF5FA0}
+.ticket.today{border-style:solid;box-shadow:0 0 0 3px #FFD84A}
+.usedok .stamp{display:inline-block;font-size:24px;font-weight:800;color:#fff;background:#E8436F;border-radius:14px;padding:4px 16px;transform:rotate(-6deg);animation:stamp 1.2s ease-in-out infinite}
+@keyframes stamp{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+.usedok .tno{font-size:13px;color:#7A5A00;margin-top:8px}.usedok .ut{font-size:20px;font-weight:800;color:#1B2B4A}.usedok .tl{font-size:16px;font-weight:800;color:#E8436F}
+.mamabar{display:flex;justify-content:space-between;align-items:center;gap:6px;background:linear-gradient(160deg,#FFF0F6,#FFE0EC);border:2px solid #FF9CC0;border-radius:12px;padding:4px 10px;font-size:12.5px;color:#B8204D;font-weight:800;margin-top:6px;cursor:pointer}.mamabar[hidden]{display:none}
+.mrow{border:2px solid #FFC2D8;background:#FFF7FA;border-radius:14px;padding:6px 8px;margin:6px 0;text-align:left}.mrow.away{background:#F4F1EC;border-color:#D8CBB8}.mrow .mt span{display:block;font-size:11.5px;color:#7A5A00}.mrow .note{font-size:11px;color:#8A6A40;margin:2px 0}.mrow .h{font-size:15px;letter-spacing:1px}.mrow .mg{font-size:12.5px;color:#7A5A00}.mrow .gb{height:8px;background:#FBE3EC;border-radius:4px;overflow:hidden;margin:3px 0}.mrow .gb i{display:block;height:8px;background:linear-gradient(90deg,#FF9CC0,#FF5FA0)}.mrow .bt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:4px}.mrow .bt button{border:0;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;padding:6px 12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#FF5FA0,#FF8FB5)}.mrow .bt button.meat{background:linear-gradient(135deg,#B8642C,#D98A4A)}.mrow .bt button:disabled{opacity:.4}
+.feedmsg{background:#FFF0F6;border:2px solid #FF9CC0;border-radius:12px;padding:4px 8px;font-size:12.5px;color:#B8204D;font-weight:800;margin-top:6px}.feedmsg[hidden]{display:none}
+.pad{width:9%;aspect-ratio:1.3/1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8FD47F,#4E9E4B);clip-path:polygon(0 0,100% 0,100% 100%,56% 100%,50% 50%,44% 100%,0 100%);opacity:.85}
+.lotus{font-size:16px}
+.ripple{position:absolute;border:2px solid rgba(255,255,255,.7);border-radius:50%;width:10px;height:6px;transform:translate(-50%,-50%);animation:rip 1.6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{width:90px;height:40px;opacity:0}}
+.amb{animation:rip 3.2s ease-out infinite}
+.frog{position:absolute;transform:translate(-50%,-92%);cursor:grab;transition:left .8s ease-in-out,top .8s ease-in-out;touch-action:none}
+.frog.drag{transition:none;z-index:500!important;cursor:grabbing}.frog.drag .in{animation:none;transform:scale(1.35) translateY(-12%);filter:drop-shadow(0 8px 6px rgba(0,40,80,.35))}
+.frog .in{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.frog svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 2px rgba(20,70,110,.25))}
+.frog.hop .in{animation:hop .6s ease-out}
+.frog.come .in{animation:come 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2%) scale(1.01,.99)}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-28%) scale(.95,1.06)}60%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+@keyframes come{0%{transform:translateY(-160%) scale(.6);opacity:0}60%{opacity:1}100%{transform:none}}
+.bub{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:800;color:#1C5D8C;white-space:nowrap;box-shadow:0 3px 8px rgba(0,60,90,.2);pointer-events:none;z-index:999;animation:fade 2.4s forwards}
+.bub small{display:block;font-weight:500;color:var(--soft);font-size:11px}
+@keyframes fade{0%{opacity:0;margin-top:6px}10%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
+.kero{position:absolute;transform:translate(-50%,-100%);z-index:360;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,40,90,.6);pointer-events:none;animation:fade 1.4s forwards}
+.empty{position:absolute;inset:22% 8% 10%;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:#fff;font-weight:800;text-shadow:0 1px 3px rgba(0,60,100,.5);font-size:14px}
+.more{font-size:12px;color:var(--soft);text-align:center;margin-top:-2px}
+/* ---- 図鑑 ---- */
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.c{background:#fff;border-radius:16px;padding:6px 4px 6px;text-align:center;box-shadow:0 3px 0 rgba(0,60,100,.15);position:relative;cursor:pointer;border:0;font:inherit;color:inherit}
+.c svg{width:82%;height:auto;display:block;margin:14px auto 0}
+.c .b{position:absolute;top:5px;left:5px;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;z-index:2}
+.c .n{font-size:10px;color:#888;line-height:1.3}.c .n b{display:block;font-size:12.5px;color:#1B2B4A}
+.c .x{position:absolute;top:5px;right:6px;font-size:11px;font-weight:800;color:#2E9B48}
+.c.no{background:#EEF3F6}.c.no .n b{color:#8A98A8}
+.c.no .q{position:absolute;left:0;right:0;top:38%;font-size:28px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(60,80,100,.35)}
+.c.new::after{content:"NEW";position:absolute;top:5px;right:5px;background:#FF5FA0;color:#fff;font-size:9.5px;font-weight:800;border-radius:999px;padding:0 6px}
+.c.new .x{display:none}
+.r8{background:#FFF8DC}.r10{background:radial-gradient(circle at 50% 42%,#FFF3B0 0%,#E9DCFF 45%,#F4EEFF 75%);box-shadow:0 0 0 2px #C9B4F2,0 3px 0 rgba(0,60,100,.15)}
+.r11{background:radial-gradient(circle at 50% 42%,#FFF6C2 0%,#FFD3E6 40%,#FFEAF3 72%);outline:3px solid #FF5FA0;box-shadow:0 0 14px 3px rgba(255,95,160,.55),0 3px 0 rgba(0,60,100,.15)}
+.rate{font-size:12px;line-height:1.75;color:#1C5D8C}
+.rate span{display:inline-block;border-radius:999px;color:#fff;font-size:10.5px;font-weight:800;padding:0 7px;margin-right:4px}
+.medal{text-align:center;font-weight:800;color:#B07A00;font-size:14px}
+/* ---- 見せっこ ---- */
+.card{border-radius:20px;padding:12px;background:linear-gradient(160deg,#E4F7FF,#D6F2E4);border:3px solid #fff;box-shadow:0 0 0 2px #9FD8D0,0 6px 14px rgba(20,110,120,.2);text-align:center;position:relative}
+.card .nm{font-size:20px;font-weight:800;color:var(--pink)}
+.card .sub{font-size:12px;color:var(--soft)}
+.card .star{width:44%;margin:4px auto 0}.card .star svg{width:100%;height:auto;display:block}
+.card .mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:8px;background:rgba(255,255,255,.7);border-radius:12px;padding:6px}
+.card .mini svg{width:100%;height:auto;display:block}
+.mpond{position:relative;width:100%;aspect-ratio:4/3;margin-top:2px}.mpond .pbg,.mpond .pfg{position:absolute;inset:0;width:100%;height:100%}.mpond .pfg{z-index:300}.mpond .mf{position:absolute;transform:translate(-50%,-92%)}.mpond .mf svg{width:100%;height:auto;display:block}
+.card .md{position:absolute;top:8px;right:10px;font-size:26px}
+.plist{display:flex;flex-direction:column;gap:5px}
+.plist button{display:flex;align-items:center;gap:8px;border:2px solid #CFE9E5;background:#fff;border-radius:14px;padding:5px 10px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.plist button.me{border-color:#FF9CC0;background:#FFF2F7}
+.plist .ic{width:40px;flex:none}.plist .ic svg{width:100%;height:auto;display:block}
+.plist .t{flex:1}.plist .t b{display:block;font-size:14px}.plist .t small{color:var(--soft);font-size:11.5px}
+.plist .v{font-weight:800;color:var(--pink);font-size:15px}
+.btn{border:0;border-radius:999px;padding:10px 24px;font:inherit;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1A8BA3,#3FBFA6);box-shadow:0 4px 0 #11697C;cursor:pointer;margin-top:10px}
+.btnw{border:2px solid var(--pink);background:#fff;color:var(--pink);border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;margin:4px 2px}
+h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
+/* ---- 見本だけのボタン ---- */
+.test{background:#FFF9E6;border:2px dashed #E8C64A;border-radius:14px;padding:8px;margin-top:12px}
+.test .tt{font-size:12px;font-weight:800;color:#7A5A00;margin-bottom:4px}
+.test button{border:1.5px solid #E8C64A;background:#fff;color:#7A5A00;border-radius:999px;font:inherit;font-size:12.5px;font-weight:800;padding:4px 10px;margin:2px;cursor:pointer}
+.test button.on{background:#E8C64A;color:#fff}
+.test .info{font-size:11.5px;color:#7A5A00;margin-top:4px}
+/* ---- おしらせ ---- */
+.modal{position:fixed;inset:0;background:rgba(10,40,50,.45);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px}
+.modal[hidden]{display:none}
+.modal .in{background:#fff;border-radius:22px;max-width:340px;width:100%;padding:14px;text-align:center;max-height:90vh;overflow:auto;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.modal .big svg{width:62%;height:auto}
+.modal .tag{display:inline-block;border-radius:999px;color:#fff;font-size:12px;font-weight:800;padding:1px 10px}
+.modal h2{margin:4px 0;font-size:20px;color:#1B2B4A}
+.modal p{margin:4px 0;font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,60,70,.92);color:#fff;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:800;z-index:3000;max-width:90%;text-align:center}
+.toast[hidden]{display:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="s"><a href="sukui.html" class="back">← ポイ活おたまへ</a></div><h1>🐸 わたしの池</h1></header>
+  <div class="gate" id="gate">🐸 よみこみ中…</div>
+  <div id="app" hidden>
+  <div class="tabs" id="tabs"><button data-t="ike" class="on">🐸 池</button><button data-t="zukan">📖 図鑑</button><button data-t="mise">👀 みんなの池</button></div>
+
+  <!-- 池 -->
+  <section id="ike">
+    <div class="box"><div class="stat"><span>🌿 池のおたま <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="fishmsg" id="fishMsg" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
+      <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
+    <div class="pondwrap"><div class="pond" id="pond"></div><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
+    <div class="more" id="more"></div>
+    <div class="more">🐸 カエルはタップで ようすを見る<br>ドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！</div>
+  </section>
+
+  <!-- 図鑑 -->
+  <section id="zukan" class="hide">
+    <div class="box"><div class="stat"><span>📖 カエル図鑑 第1弾</span><span>見つけた <b id="zN">0</b> / 12</span></div><div class="bar"><i id="zBar" style="width:0"></i></div><div class="medal" id="medal"></div></div>
+    <div class="g" id="zg"></div>
+  </section>
+
+  <!-- 見せっこ -->
+  <section id="mise" class="hide">
+    <h3>🐸 わたしの池のカード</h3>
+    <div id="myCard"></div>
+    <h3 style="margin-top:14px">👀 みんなの池</h3>
+    <div class="more" style="text-align:left;margin-bottom:6px">タップすると、その人のカードが見られるよ</div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <div class="test" id="testbox" hidden>
+    <div class="tt">🧪 ためしボタン（お試しの人だけに出るよ）</div>
+    <button data-x="ttad">🌿 おたまを＋100ぴき</button><button data-x="tfish">🐟 金魚を1ぴき入れる</button><button data-x="tfrog">🐸 カエルを1ぴき入れる</button><br>
+    <button data-x="tmama">💕 ママおたまを入れる</button><button data-x="tday">⏩ 1日すすめる</button><button data-x="tgrow">🌱 ママおたまを あと1回まで育てる</button><br>
+    <button data-x="tking">👑 キングガエルを入れる</button><button data-x="tmk">💕 ママカエルを入れる</button><button data-x="tvisit" id="visitB">🏪 お店に来た日にする</button>
+    <div class="info">☔ 天気は、係のスクリプト プロパティ IKE_WEATHER（sun / cloud / rain / snow）で ためせるよ。消すと松山の天気にもどるよ</div>
+  </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="in" id="mIn"></div></div>
+<div class="toast" id="toast" hidden></div>
+<div class="busymark">🐸 通信中…</div>
+
+<script>
+var SVG = ["<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#8CC63F\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#8CC63F\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#8CC63F\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#8CC63F\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#8CC63F\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#8CC63F\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#8CC63F\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#8CC63F\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#8CC63F\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#8CC63F\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#8CC63F\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F5F5EE\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F5F5EE\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F5F5EE\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F5F5EE\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F6C83B\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F6C83B\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F6C83B\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F6C83B\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F6C83B\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF8DC\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F6C83B\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F6C83B\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F6C83B\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F6C83B\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F6C83B\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F6C83B\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#62B6E8\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#62B6E8\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#62B6E8\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#62B6E8\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#62B6E8\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#62B6E8\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#62B6E8\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#62B6E8\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#62B6E8\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#62B6E8\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#62B6E8\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#B9824F\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#B9824F\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#B9824F\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#B9824F\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#B9824F\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF3E2\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#B9824F\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#B9824F\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#B9824F\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#B9824F\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#B9824F\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#B9824F\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#E8524A\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#E8524A\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E8524A\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E8524A\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#E8524A\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E8524A\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E8524A\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E8524A\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E8524A\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#E8524A\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#E8524A\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFB8A0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFB8A0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"60\" y=\"100\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"900\" fill=\"#E8524A\" font-family=\"serif\">中</text></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F58BB4\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F58BB4\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F58BB4\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F58BB4\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F58BB4\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F58BB4\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F58BB4\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F58BB4\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F58BB4\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F58BB4\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F58BB4\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFD3B0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFD3B0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><circle cx=\"67.0\" cy=\"93.0\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"62.16311896062463\" cy=\"99.65739561406608\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"54.33688103937537\" cy=\"97.11449676604731\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"54.33688103937537\" cy=\"88.88550323395269\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"62.16311896062463\" cy=\"86.34260438593392\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"60\" cy=\"93\" r=\"4.6\" fill=\"#FFD84A\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#3B4A9E\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#3B4A9E\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#3B4A9E\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#3B4A9E\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#3B4A9E\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#E8ECFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#3B4A9E\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#3B4A9E\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#3B4A9E\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#3B4A9E\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#3B4A9E\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#3B4A9E\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F7B8D0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F7B8D0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M58 82 a10 10 0 1 0 10 13 a8 8 0 1 1 -10 -13z\" fill=\"#FFD84A\"/><path d=\"M66 84 l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z\" fill=\"#FFD84A\"/><path d=\"M14 9 L15.4 12.6 L19 14 L15.4 15.4 L14 19 L12.6 15.4 L9 14 L12.6 12.6Z\" fill=\"#FFE27A\"/><path d=\"M108 26 L109.12 28.88 L112 30 L109.12 31.12 L108 34 L106.88 31.12 L104 30 L106.88 28.88Z\" fill=\"#FFE27A\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#E9B526\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#E9B526\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E9B526\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E9B526\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#E9B526\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF6C8\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E9B526\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E9B526\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E9B526\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E9B526\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#E9B526\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#E9B526\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M12 5 L14.52 11.48 L21 14 L14.52 16.52 L12 23 L9.48 16.52 L3 14 L9.48 11.48Z\" fill=\"#FFE66B\"/><path d=\"M108 13 L109.96 18.04 L115 20 L109.96 21.96 L108 27 L106.04 21.96 L101 20 L106.04 18.04Z\" fill=\"#FFE66B\"/><path d=\"M104 0 L105.12 2.88 L108 4 L105.12 5.12 L104 8 L102.88 5.12 L100 4 L102.88 2.88Z\" fill=\"#FFE66B\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF7A9A\"/><stop offset=\".22\" stop-color=\"#FFB054\"/><stop offset=\".42\" stop-color=\"#FFE55C\"/><stop offset=\".62\" stop-color=\"#7AD98E\"/><stop offset=\".82\" stop-color=\"#62B6F2\"/><stop offset=\"1\" stop-color=\"#AE86F0\"/></linearGradient></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"url(#rb)\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"url(#rb)\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"url(#rb)\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"url(#rb)\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"url(#rb)\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"url(#rb)\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"url(#rb)\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"url(#rb)\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"url(#rb)\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"url(#rb)\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"url(#rb)\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M10 6 L11.68 10.32 L16 12 L11.68 13.68 L10 18 L8.32 13.68 L4 12 L8.32 10.32Z\" fill=\"#FFE35A\"/><path d=\"M110 8 L111.68 12.32 L116 14 L111.68 15.68 L110 20 L108.32 15.68 L104 14 L108.32 12.32Z\" fill=\"#9BE39F\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#7B5BC8\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#7B5BC8\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#7B5BC8\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#7B5BC8\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#7B5BC8\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#7B5BC8\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#7B5BC8\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#7B5BC8\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#7B5BC8\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#7B5BC8\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#7B5BC8\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9B8D0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9B8D0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><g transform=\"translate(24,14.5) scale(.6)\"><path d=\"M42 16 L46 2 L53 11 L60 0 L67 11 L74 2 L78 16 Z\" fill=\"#FFD84A\" stroke=\"#D9A21A\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"10\" r=\"2.6\" fill=\"#FF5FA0\"/></g><circle cx=\"60\" cy=\"93\" r=\"9\" fill=\"#FFD84A\" stroke=\"#E0A21A\" stroke-width=\"2\"/><text x=\"60\" y=\"97.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#B07A00\" font-family=\"serif\">王</text><path d=\"M50 80 L60 86 L70 80\" fill=\"none\" stroke=\"#FFD84A\" stroke-width=\"2.4\"/><path d=\"M12 8 L14.24 13.76 L20 16 L14.24 18.240000000000002 L12 24 L9.76 18.240000000000002 L4 16 L9.76 13.76Z\" fill=\"#FFE66B\"/><path d=\"M108 15 L109.96 20.04 L115 22 L109.96 23.96 L108 29 L106.04 23.96 L101 22 L106.04 20.04Z\" fill=\"#FFE66B\"/><path d=\"M104 2 L105.12 4.88 L108 6 L105.12 7.12 L104 10 L102.88 7.12 L100 6 L102.88 4.88Z\" fill=\"#fff\"/><path d=\"M18 36 L19.12 38.88 L22 40 L19.12 41.12 L18 44 L16.88 41.12 L14 40 L16.88 38.88Z\" fill=\"#fff\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F0558A\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F0558A\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F0558A\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F0558A\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F0558A\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F0558A\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F0558A\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F0558A\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F0558A\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F0558A\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F0558A\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><rect x=\"19\" y=\"20\" width=\"32\" height=\"17\" rx=\"3.5\" fill=\"rgba(255,235,210,.18)\" stroke=\"#7A4A26\" stroke-width=\"3.2\"/><rect x=\"69\" y=\"20\" width=\"32\" height=\"17\" rx=\"3.5\" fill=\"rgba(255,235,210,.18)\" stroke=\"#7A4A26\" stroke-width=\"3.2\"/><path d=\"M51 27 Q60 24 69 27\" fill=\"none\" stroke=\"#7A4A26\" stroke-width=\"3\"/><text x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#F0558A\" font-family=\"Noto Sans CJK JP,sans-serif\">ママ</text><path transform=\"translate(9,20) scale(0.8)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(111,28) scale(0.7)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(104,5) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(58,5) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(13,48) scale(0.55)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path transform=\"translate(110,58) scale(0.6)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(6,80) scale(0.55)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(114,84) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(16,116) scale(0.45)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path transform=\"translate(104,117) scale(0.45)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path d=\"M20 2 L21.68 6.32 L26 8 L21.68 9.68 L20 14 L18.32 9.68 L14 8 L18.32 6.32Z\" fill=\"#FFE66B\"/><path d=\"M100 43 L101.4 46.6 L105 48 L101.4 49.4 L100 53 L98.6 49.4 L95 48 L98.6 46.6Z\" fill=\"#fff\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#8A98A8\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#5A6B80\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#5A6B80\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#5A6B80\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#5A6B80\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#5A6B80\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#5A6B80\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#5A6B80\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#5A6B80\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#5A6B80\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#5A6B80\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#5A6B80\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#5A6B80\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#5A6B80\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#5A6B80\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#5A6B80\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>"];
+var SIL = SVG[12];
+// にじガエルの色（id）が重ならないように、出すたびに名前をかえる
+var UID = 0; function FS(k){ return k === 9 ? SVG[9].replace(/(id="|url\(#)rb/g, "$1rb" + (++UID)) : SVG[k]; }
+// 図鑑 第1弾 12種（ランク・出やすさ）
+var RK = {
+  f: { n: "ふつう",     c: "#8FA3C4" },
+  m: { n: "めずらしい", c: "#2E9B48" },
+  r: { n: "レア",       c: "#E0A21A" },
+  k: { n: "めちゃレア", c: "#8A5CD6" },
+  l: { n: "伝説",       c: "#FF5FA0" }
+};
+var FROGS = [
+  { name: "みどりガエル", r: "f" }, { name: "白ガエル", r: "f" }, { name: "ひよこガエル", r: "f" }, { name: "そらガエル", r: "f" }, { name: "くりガエル", r: "f" },
+  { name: "中ガエル", r: "m" }, { name: "花ガエル", r: "m" }, { name: "よぞらガエル", r: "m" },
+  { name: "金ガエル", r: "r" }, { name: "にじガエル", r: "r" },
+  { name: "キングガエル", r: "k" }, { name: "ママカエル", r: "l" }
+];
+// 出やすさ（％）：ふつう75.5・めずらしい18・レア5・めちゃレア1.5。ママはママおたまから（20回に1回）
+var RATE = { f: 75.5, m: 18, r: 5, k: 1.5 };
+// ★ 💕ママカエルは、ママおたまからだけ。💗ハート7つ（1日1つへる）・🍒さくらんぼ8回（来店日に1日1回）でママカエルに。ハート0で ごっちゃんのところへカエッタ🐸 → 🍖お肉で呼びもどす
+var MAMA_HP = 7, MAMA_NEED = 8, MEAT = 30;
+// ★ ラビにすると もらえる数（キングとママは、うさパイとつなぐまで池で飼っておく）
+var RABI = { f: 1, m: 3, r: 5 }, POND_MAX = 99, PLAY_MAX = 25;   // ★ 池で遊べるのは25ひき・おうちとあわせて99ひきまで
+
+// ---- 係（GAS）とつながる ----
+var LIFF_ID = "2012536500-bI5c4W5M";
+var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
+var V = null, D = null, token = "", Q = Promise.resolve(), NEED = 1000, OTHERS = null;
+var SEEN = (function(){ try { return JSON.parse(localStorage.getItem("ike-seen") || "{}") || {}; } catch (e) { return {}; } })();   // 図鑑の NEW（この スマホだけ）
+function save(){ try { localStorage.setItem("ike-seen", JSON.stringify(SEEN)); } catch (e) {} }
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+// お願いは1つずつ順番に送る。答えが来なかったときは、同じお願いの番号でもう1回だけ送る（2回動くことはないよ）
+function api(op, extra){
+  var body = { a: "sukui", t: token, op: op, r: rid() };
+  if (extra) for (var k in extra) body[k] = extra[k];
+  var payload = JSON.stringify(body);
+  function once(){ return fetch(GAS_URL, { method: "POST", body: payload }).then(function(r){ return r.json(); }); }
+  var p = Q.then(function(){
+    document.body.classList.add("busy");
+    return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); });
+  }).then(function(j){
+    document.body.classList.remove("busy");
+    if (j && j.login){ relogin(); throw new Error("LINEのログインをやりなおすね🐰"); }
+    if (!j || !j.ok) throw new Error((j && j.error) || "うまくつながらなかったよ🐰");
+    return j;
+  }, function(e){ document.body.classList.remove("busy"); throw e; });
+  Q = p.catch(function(){});
+  return p;
+}
+function apply(j){
+  if (!j || !j.ike) return; V = j; var I = j.ike;
+  D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fish: I.fish, feed: I.feed, tad: j.pond, gama: j.gama, rabi: I.rabi, rabiN: I.rabiN,
+        mamas: I.mamas, tickets: I.tickets, wx: I.wx, visit: !!j.visited, cherryDay: I.cherry, trial: !!j.trial };
+  NEED = I.need || 1000; PLAY_MAX = I.play || 25; POND_MAX = I.max || 99; MAMA_HP = I.mamaHp || 7; MAMA_NEED = I.mamaNeed || 8; MEAT = I.meat || 30;
+}
+// 係にお願いして、画面をかきなおす（quiet：かきなおさない）
+function act(op, extra, quiet){ return api(op, extra).then(function(j){ apply(j); if (!quiet) drawAll(); return j; }, function(e){ toast(e.message); throw e; }); }
+function relogin(){ try { liff.logout(); } catch (e) {} liff.login({ redirectUri: location.href }); }
+function gate(html){ document.getElementById("app").hidden = true; var g = document.getElementById("gate"); g.hidden = false; g.innerHTML = html; }
+function addFrog(k){ var isNew = !cnt(k); D.frogs.push({ k: k, at: Date.now() }); D.hist[k] = (D.hist[k] || 0) + 1; if (isNew) D.seen[k] = 0; tidy(); return isNew; }
+function owned(){ return D.frogs.length + D.house.length; }
+// 池で遊べるのは25ひき。こえたら、いちばん前から池にいる子（自分で置いていない子から）がおうちへ
+function tidy(){ while (D.frogs.length > PLAY_MAX){ var j = D.frogs.findIndex(function(f){ return !f.mv; }); if (j < 0) j = 0; var f = D.frogs.splice(j, 1)[0]; delete f.x; delete f.y; delete f.mv; D.house.push(f); } }
+function total(){ var n = 0; for (var k in D.hist) n += D.hist[k]; return n; }
+
+// ★ エサ：池のおたまにあげると、次に生まれるカエル1ぴきが めずらしい子になりやすい（キングとママも）
+var FOODS = [
+  { k: "none",   icon: "",   name: "エサなし",       cost: 0,  rate: { f: 75.5, m: 18, r: 5,  k: 1.5, l: 0 } },
+  { k: "plain",  icon: "🌿", name: "ふつうのエサ",   cost: 0,  rate: null, note: "おたまが あつまってくるよ<br>（ききめはないよ）" },
+  { k: "tasty",  icon: "🍓", name: "おいしいエサ",   cost: 5,  rate: { f: 63.5, m: 30, r: 5,  k: 1.5, l: 0 }, note: "めずらしい子が出やすくなる<br>⭐" },
+  { k: "feast",  icon: "🍰", name: "ごちそう",       cost: 20, rate: { f: 57, m: 25, r: 15, k: 3, l: 0 }, note: "レア・👑キングが出やすくなる<br>⭐⭐" },
+  { k: "dinner", icon: "👑", name: "ごうかディナー", cost: 50, rate: { f: 47, m: 25, r: 20, k: 8, l: 0 }, note: "👑キングが もっと出やすくなる<br>⭐⭐⭐" }
+];
+function food(k){ for (var i = 0; i < FOODS.length; i++) if (FOODS[i].k === k) return FOODS[i]; return FOODS[0]; }
+function pick(rate){
+  rate = rate || FOODS[0].rate;
+  var x = Math.random() * 100, a = 0, keys = ["f", "m", "r", "k", "l"];
+  for (var i = 0; i < keys.length; i++){ a += rate[keys[i]] || 0; if (x < a){ var list = []; FROGS.forEach(function(f, j){ if (f.r === keys[i]) list.push(j); }); return list[Math.floor(Math.random() * list.length)]; } }
+  return 0;
+}
+function cnt(k){ return D.hist[k] || 0; }   // これまでに来た数（図鑑）
+function inPondN(k){ return D.frogs.filter(function(f){ return f.k === k; }).length; }   // いま池にいる数
+function kinds(){ var n = 0; for (var i = 0; i < 12; i++) if (cnt(i)) n++; return n; }
+function md(t){ var d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); }
+
+// ---- 池 ----
+// ★ 池の形（イラストふう）：茶色いふち・水・草・石。400×300 の中で描く
+var WATER = "M 18 150 C 18 105, 60 84, 110 80 C 150 76, 170 68, 210 70 C 260 72, 290 64, 330 78 C 372 92, 392 120, 390 158 C 388 200, 360 236, 318 252 C 280 268, 250 276, 205 276 C 160 276, 120 270, 80 252 C 40 234, 18 196, 18 150 Z";
+function prand(seed){ var s = seed; return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+// 草むら：細い葉を重ねる。根もとは濃い緑・先は明るい緑（グラデーション）で、地面になじませる
+function tuft(x, b, h, n, seed, g){
+  var r = prand(seed), p = "";
+  for (var i = 0; i < n; i++){
+    var bx = x + (r() - .5) * h * .9, hh = h * (.5 + .5 * r()), lean = (bx - x) / h * 1.2 + (r() - .5) * .5, w = 1 + r() * 1.6;
+    var tx = bx + lean * hh * .6, ty = b - hh, mx = bx + lean * hh * .15;
+    p += '<path d="M' + (bx - w).toFixed(1) + ' ' + b + ' C' + (mx - w * .6).toFixed(1) + ' ' + (b - hh * .5).toFixed(1) + ' ' + (tx - w * .2).toFixed(1) + ' ' + (ty + hh * .25).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) +
+      ' C' + (tx + w * .2).toFixed(1) + ' ' + (ty + hh * .25).toFixed(1) + ' ' + (mx + w * .6).toFixed(1) + ' ' + (b - hh * .5).toFixed(1) + ' ' + (bx + w).toFixed(1) + ' ' + b + 'Z" fill="url(#' + g + ')"/>';
+  }
+  return '<ellipse cx="' + x + '" cy="' + (b + 1) + '" rx="' + (h * .55) + '" ry="' + (h * .12 + 2) + '" fill="#3F8F45" opacity=".55"/>' + p;
+}
+function rock(x, y, w){ return '<ellipse cx="' + x + '" cy="' + (y + w * .3) + '" rx="' + w * 1.05 + '" ry="' + w * .25 + '" fill="#555" opacity=".25"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + w + '" ry="' + w * .5 + '" fill="#8A8C8F"/><ellipse cx="' + (x - w * .25) + '" cy="' + (y - w * .18) + '" rx="' + w * .5 + '" ry="' + w * .2 + '" fill="#B5B7BA"/>'; }
+var POND_BG = '<svg class="pbg" viewBox="0 0 400 300" preserveAspectRatio="none"><defs>' +
+  '<linearGradient id="wg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5AAEFF"/><stop offset="1" stop-color="#2481FF"/></linearGradient>' +
+  '<radialGradient id="lawn" cx=".5" cy=".55" r=".55"><stop offset=".6" stop-color="#9FD68A"/><stop offset=".85" stop-color="#BFE5A8" stop-opacity=".7"/><stop offset="1" stop-color="#E9F7F4" stop-opacity="0"/></radialGradient>' +
+  '<linearGradient id="gb" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#2D7A36"/><stop offset=".6" stop-color="#4E9E4B"/><stop offset="1" stop-color="#8CCB72"/></linearGradient>' +
+  '<clipPath id="wc"><path d="' + WATER + '"/></clipPath></defs>' +
+  '<path d="' + WATER + '" fill="#5A3A1C" stroke="#5A3A1C" stroke-width="20" stroke-linejoin="round" transform="translate(0,-4)"/>' +
+  '<path d="' + WATER + '" fill="#6E4A26" stroke="#7A5230" stroke-width="11" stroke-linejoin="round"/>' +
+  rock(40, 112, 10) + rock(56, 100, 6) + rock(100, 74, 8) + rock(122, 66, 13) + rock(142, 64, 7) + rock(196, 58, 6) + rock(244, 60, 11) + rock(262, 62, 6) + rock(306, 62, 9) + rock(346, 70, 7) + rock(378, 94, 11) + rock(392, 110, 6) +
+  '<path d="' + WATER + '" fill="#62C8FF"/>' +
+  '<g clip-path="url(#wc)"><path d="' + WATER + '" fill="url(#wg)" transform="translate(0,10)"/></g></svg>';
+var POND_FG = '<svg class="pfg" viewBox="0 0 400 300" preserveAspectRatio="none">' + rock(10, 168, 9) + rock(16, 206, 11) + rock(34, 228, 6) + rock(62, 258, 13) + rock(84, 270, 7) + rock(150, 288, 9) + rock(170, 292, 5) + rock(236, 290, 7) + rock(300, 276, 12) + rock(320, 270, 6) + rock(360, 244, 10) + rock(388, 206, 8) + '</svg>';
+// 池の中？（x・y は％。カエルの足もと）
+function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
+function freeSpot(others, near){
+  var best = null, bd = -1;
+  for (var t = 0; t < 40; t++){
+    var x = near ? near.x + (Math.random() - .5) * 36 : 10 + Math.random() * 82, y = near ? near.y + (Math.random() - .5) * 30 : 30 + Math.random() * 62;
+    if (!inPond(x, y)) continue;
+    var m = 1e9; others.forEach(function(o){ var d = Math.pow(o.x - x, 2) + Math.pow((o.y - y) * 1.3, 2); if (d < m) m = d; });
+    if (m > bd){ bd = m; best = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }; }
+  }
+  return best || { x: 51, y: 62 };
+}
+var pondEl = document.getElementById("pond");
+function deco(){
+  var h = "";
+  [[16, 46, 0], [84, 40, 1], [70, 84, 1], [34, 34, 0]].forEach(function(p, i){ h += '<div class="deco pad" style="left:' + p[0] + '%;top:' + p[1] + '%;transform:translate(-50%,-50%) rotate(' + (i * 80) + 'deg)"></div>'; });
+  h += '<div class="deco lotus" style="left:86%;top:33%">🪷</div>';
+  [[40, 55], [66, 66]].forEach(function(p, i){ h += '<div class="deco ripple amb" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * 1.4) + 's"></div>'; });
+  return h;
+}
+var lastCome = -1;
+function visibleIdx(){ return D.frogs.map(function(f, i){ return i; }); }   // ★ 池にいる子はぜんぶ見せる（99ひきまで）
+var FROG_SIZE = 7.5, TAD_SIZE = 1150;   // ★ 12/1 ママが決めた大きさ
+function frogW(y){ return FROG_SIZE * (.8 + .2 * (y / 100)); }   // ★ 小さめ（おくは少し小さく）
+var PBN = 0; function pondBg(){ var n = ++PBN; return POND_BG.replace(/id="(wg|wc|lawn|gb)"/g, 'id="$1' + n + '"').replace(/url\(#(wg|wc|lawn|gb)\)/g, "url(#$1" + n + ")"); }
+function drawPond(){
+  var all = D.frogs, vis = visibleIdx(), h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
+  vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || !inPond(f.x, f.y)){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; } placed.push(f); });
+  if (!all.length) h += '<div class="empty">まだカエルがいないよ🐸<br>ポイ活おたまで おたまを<br>' + NEED.toLocaleString() + 'ぴきにすると、カエルになるよ</div>';
+  vis.forEach(function(i){ var f = all[i];
+    h += '<div class="frog' + (i === lastCome ? " come" : "") + '" data-i="' + i + '" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>';
+  });
+  h += POND_FG + '<canvas id="wcv" class="wcv"></canvas><div class="wtint wt-' + D.wx + '"></div>';
+  pondEl.innerHTML = h; lastCome = -1; save(); tadInit();
+  document.getElementById("nAll").textContent = total();
+  document.getElementById("hN").textContent = D.house.length + "ひき";
+  document.getElementById("gV").textContent = D.gama;
+  var inP = D.mamas.filter(function(m){ return !m.away; }).length, aw = D.mamas.length - inP, mb = document.getElementById("mamaBar");
+  var tkLive = D.tickets.filter(function(t){ var st = tkState(t); return st === "new" || st === "today"; }), tb = document.getElementById("tkBar");
+  tb.hidden = !D.tickets.length; tb.innerHTML = "<span>🎫 わたしの券：" + tkLive.length + "まい</span><u>見る ›</u>";
+  mb.hidden = !D.mamas.length; mb.innerHTML = "<span>💕 ママおたま：池に " + inP + "ひき" + (aw ? "<br>🐸 ごっちゃんのところに " + aw + "ひき" : "") + "</span><u>ようすを見る ›</u>";
+  var wb = document.getElementById("wxBar"), w0 = WX[D.wx]; wb.className = "wxbar " + D.wx;
+  wb.innerHTML = '<span>' + w0.icon + ' 松山はいま「' + w0.name + '」</span><span>' + (D.wx === "rain" ? "カエルが元気！<br>ラビにすると＋50%" : D.wx === "sun" ? "カエルがひなたぼっこ中" : D.wx === "snow" ? "カエルはさむそう…" : "") + '</span>';
+  wxInit();
+  document.getElementById("visitB").classList.toggle("on", !!D.visit);
+  var fdn = D.feed ? food(D.feed) : null; document.getElementById("fN").textContent = fdn ? fdn.icon : "なし";
+  var fmm = document.getElementById("feedMsg"); fmm.hidden = !fdn; if (fdn) fmm.innerHTML = "🍽 いまのエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに きくよ</small>";
+  document.getElementById("nRabi").textContent = D.rabiN; document.getElementById("vRabi").textContent = D.rabi;
+  document.getElementById("more").innerHTML = "池で遊んでいるカエル " + all.length + " / " + PLAY_MAX + "ひき" + (D.house.length ? "<br>🏠 おうちで待っている " + D.house.length + "ひき" : "");
+  document.getElementById("nKind").textContent = kinds();
+  document.getElementById("kBar").style.width = kinds() / 12 * 100 + "%";
+  document.getElementById("nTad").textContent = D.tad.toLocaleString(); document.getElementById("nNeed").textContent = NEED.toLocaleString();
+  document.getElementById("tBar").style.width = Math.min(100, D.tad / NEED * 100) + "%";
+  document.getElementById("tBar").classList.toggle("stop", D.fish > 0 && D.tad >= NEED);
+  var fm = document.getElementById("fishMsg");
+  fm.innerHTML = D.fish > 0 ? (D.tad >= NEED ? '🐟 金魚が <b>' + D.fish + 'ひき</b> いるから、<br>こわくてカエルになれないよ！<br><small>金魚をタップして、池から出してあげてね</small>' : '🐟 池に金魚が <b>' + D.fish + 'ひき</b> まぎれこんでるよ<br><small>金魚がいると、カエルになれないよ（タップで出せるよ）</small>') : "";
+  if (!D.fish && D.tad >= NEED && owned() >= POND_MAX) fm.innerHTML = '🐸 池とおうちがカエルでいっぱい（99ひき）！<br><small>カエルを「ラビにする」と、あたらしいカエルが生まれるよ</small>';
+  fm.hidden = !fm.innerHTML;
+}
+// ---- 池のおたま（すくってためたおたまが泳ぐ）：50ぴきで1ぴき見える・いちばん多くて20ぴき ----
+// ---- おじゃま金魚：ポイ活でまちがえてすくうと、池に入る（池では正体がばれてオレンジ色） ----
+var TADS = [], FISH = [], MTADS = [], tcv = null, tcx = null, TW = 0, TH = 0, WPATH = null;
+function swimmer(fish){ var x, y; do { x = 12 + Math.random() * 78; y = 32 + Math.random() * 56; } while (!inPond(x, y)); return { x: x / 100 * TW, y: y / 100 * TH, a: Math.random() * 6.28, ph: Math.random() * 6, sp: fish ? 34 + Math.random() * 12 : 10 + Math.random() * 10, flee: 0, turn: 0, fish: fish }; }
+function tadInit(){
+  tcv = document.getElementById("tcv"); if (!tcv) return; var r = pondEl.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (!r.width){ tcx = null; return; }   // 池が見えていないときは、あとで
+  TW = r.width; TH = r.height; tcv.width = TW * dpr; tcv.height = TH * dpr; tcx = tcv.getContext("2d"); tcx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  WPATH = new Path2D(); WPATH.addPath(new Path2D(WATER), new DOMMatrix().scale(TW / 400, TH / 300));
+  var want = D.tad > 0 ? Math.min(20, Math.max(1, Math.round(Math.min(D.tad, NEED) / NEED * 20))) : 0;
+  while (TADS.length < want) TADS.push(swimmer(false)); TADS.length = want;
+  var mw = D.mamas.filter(function(m){ return !m.away; }).length; while (MTADS.length < mw) MTADS.push(swimmer(false)); MTADS.length = mw;
+  var live = FISH.filter(function(f){ return !f.out; }).length;
+  while (live < D.fish){ FISH.push(swimmer(true)); live++; }
+  while (live > D.fish){ for (var i = FISH.length - 1; i >= 0; i--) if (!FISH[i].out){ FISH.splice(i, 1); break; } live--; }
+}
+function move(t, dt){
+  t.turn -= dt; if (t.turn <= 0){ t.ta = t.a + (Math.random() - .5) * 2.2; t.turn = 1 + Math.random() * 2.5; }
+  var cx0 = (t.x / TW * 100 - 51) / 44, cy0 = (t.y / TH * 100 - 58) / 32;
+  if (cx0 * cx0 + cy0 * cy0 > .85) t.ta = Math.atan2(TH * .6 - t.y, TW * .51 - t.x);   // ふちに来たら、まんなかへ
+  var d = Math.atan2(Math.sin(t.ta - t.a), Math.cos(t.ta - t.a)); t.a += d * Math.min(1, dt * 2.5);
+  var sp = t.sp * (t.flee > 0 ? 5 : 1); t.flee -= dt;
+  t.x += Math.cos(t.a) * sp * dt; t.y += Math.sin(t.a) * sp * dt; t.ph += dt * (t.flee > 0 ? 22 : t.fish ? 14 : 9);
+}
+function tadStep(dt, now){
+  if (!tcx) return; tcx.clearRect(0, 0, TW, TH);
+  tcx.save(); tcx.clip(WPATH);
+  TADS.forEach(function(t){
+    FISH.forEach(function(f){ if (f.out) return; var dx = t.x - f.x, dy = t.y - f.y; if (dx * dx + dy * dy < Math.pow(TW * .09, 2) && t.flee <= 0){ t.ta = t.a = Math.atan2(dy, dx); t.flee = .5; } });   // 金魚がこわくて にげる
+    if (t.food && now < t.food.until && t.flee <= 0){ t.ta = Math.atan2(t.food.y - t.y + Math.sin(t.ph) * 8, t.food.x - t.x + Math.cos(t.ph) * 8); t.turn = .3; }
+    move(t, dt); drawTad(t);
+  });
+  MTADS.forEach(function(t){ t.sp = 9; move(t, dt); drawMamaTad(t, now); });
+  FISH.forEach(function(f){
+    if (f.out){ f.out += dt; return; }
+    if (f.chase === undefined || (f.chase -= dt) < 0){ f.chase = 2 + Math.random() * 2; var tg = TADS[Math.floor(Math.random() * TADS.length)]; if (tg) f.ta = Math.atan2(tg.y - f.y, tg.x - f.x); }   // おたまを追いかける
+    move(f, dt); drawFish(f);
+  });
+  tcx.restore();
+  // ポイで すくい出すところ（池のそとまで描く）
+  FISH.forEach(function(f){ if (f.out) drawScoop(f); });
+  FISH = FISH.filter(function(f){ return !f.out || f.out < 1.1; });
+}
+function drawTad(t){
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / TAD_SIZE;   // ★ おたまは前の半分の大きさ
+  c.save(); c.translate(t.x, t.y); c.rotate(t.a + Math.PI); c.scale(s, s); c.globalAlpha = .92;
+  c.beginPath(); c.moveTo(6, -5); c.quadraticCurveTo(18, -6 + w, 30, w * 1.6); c.quadraticCurveTo(18, 6 + w, 6, 5); c.closePath(); c.fillStyle = "#8FA3C4"; c.fill();
+  c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -2 + w, 27, w * 1.5); c.quadraticCurveTo(17, 2 + w, 6, 2.5); c.fillStyle = "#1B2B4A"; c.fill();
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  [[-8, -5], [-8, 5]].forEach(function(e){
+    c.beginPath(); c.arc(e[0], e[1], 3.6, 0, 6.29); c.fillStyle = "#fff"; c.fill();
+    c.beginPath(); c.arc(e[0] - .8, e[1], 2, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill();
+    c.beginPath(); c.arc(e[0] + 4, e[1] * 1.6, 1.8, 0, 6.29); c.fillStyle = "#F7A8C8"; c.fill();
+  });
+  c.restore();
+}
+// 💕 ママおたま（ピンク・茶色の細いスクエアメガネ・ほっぺなし・ふんわり光る）
+function drawMamaTad(t, now){
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / (TAD_SIZE * .8);
+  c.save(); c.translate(t.x, t.y);
+  var g = c.createRadialGradient(0, 0, 2, 0, 0, 24 * s * 1.4); g.addColorStop(0, "rgba(255,170,210,.55)"); g.addColorStop(1, "rgba(255,170,210,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 24 * s * 1.4 * (1 + Math.sin(now / 400) * .08), 0, 6.29); c.fill();
+  c.rotate(t.a + Math.PI); c.scale(s, s);
+  c.beginPath(); c.moveTo(6, -5); c.quadraticCurveTo(18, -6 + w, 30, w * 1.6); c.quadraticCurveTo(18, 6 + w, 6, 5); c.closePath(); c.fillStyle = "#FFB3CF"; c.fill();
+  c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -2 + w, 27, w * 1.5); c.quadraticCurveTo(17, 2 + w, 6, 2.5); c.fillStyle = "#FF5FA0"; c.fill();
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#FF5FA0"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  [[-8, -5], [-8, 5]].forEach(function(e){ c.beginPath(); c.arc(e[0], e[1], 3.4, 0, 6.29); c.fillStyle = "#fff"; c.fill(); c.beginPath(); c.arc(e[0] - .8, e[1], 1.9, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill(); });
+  c.strokeStyle = "#7A4A22"; c.lineWidth = 1.4; c.strokeRect(-12.5, -9, 8, 7.5); c.strokeRect(-12.5, 1.5, 8, 7.5); c.beginPath(); c.moveTo(-8.5, -1.5); c.lineTo(-8.5, 1.5); c.stroke();   // メガネ
+  c.restore();
+}
+// 金魚（ポイ活の「にせものおたま」と同じ形。しっぽが2つに分かれて、横にひれ。池ではオレンジ色）
+function drawFish(t, lift){
+  var c = tcx, w = Math.sin(t.ph) * 6, s = TW / (TAD_SIZE * .76), fw = Math.sin(t.ph * .8) * 2;
+  c.save(); c.translate(t.x, t.y - (lift || 0)); c.rotate(t.a + Math.PI); c.scale(s, s);
+  c.beginPath(); c.moveTo(6, -4); c.quadraticCurveTo(18, -5 + w, 30, -9 + w * 1.5); c.quadraticCurveTo(22, w, 30, 9 + w * 1.5); c.quadraticCurveTo(18, 5 + w, 6, 4); c.closePath(); c.fillStyle = "#FFB27A"; c.fill();
+  c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -3 + w, 26, -6 + w * 1.4); c.lineTo(19, w); c.lineTo(26, 6 + w * 1.4); c.quadraticCurveTo(17, 3 + w, 6, 2.5); c.fillStyle = "#F05A22"; c.fill();
+  c.beginPath(); c.ellipse(2, -10, 4, 2.2, -.6 + fw * .05, 0, 6.29); c.ellipse(2, 10, 4, 2.2, .6 - fw * .05, 0, 6.29); c.fillStyle = "#FFB27A"; c.fill();
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#F05A22"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  [[-8, -5], [-8, 5]].forEach(function(e){
+    c.beginPath(); c.arc(e[0], e[1], 3.4, 0, 6.29); c.fillStyle = "#fff"; c.fill();
+    c.beginPath(); c.arc(e[0] - .8, e[1], 2, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill();
+  });
+  c.restore();
+}
+function drawScoop(f){
+  var k = Math.min(1, f.out / 1.1), lift = Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * TH * .28, c = tcx, R = TW * .065;
+  c.save(); c.globalAlpha = 1 - Math.max(0, (k - .7) / .3);
+  drawFish(f, lift);
+  var px = f.x, py = f.y - lift;
+  c.strokeStyle = "#E8436F"; c.lineWidth = TW * .012; c.lineCap = "round";
+  c.beginPath(); c.moveTo(px + R * .7, py + R * .7); c.lineTo(px + R * 2.1, py + R * 2.1); c.stroke();
+  c.beginPath(); c.arc(px, py, R, 0, 6.29); c.fillStyle = "rgba(255,255,255,.55)"; c.fill(); c.lineWidth = TW * .01; c.stroke();
+  c.restore();
+}
+// ---- 天気（☔雨・⛄雪・☀️キラキラ）：池の上に描く ----
+var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
+function wxInit(){ var c = document.getElementById("wcv"); if (!c) return; var r = pondEl.getBoundingClientRect(); if (!r.width){ wcx = null; return; }
+  var dpr = window.devicePixelRatio || 1; WWW = r.width; WHH = r.height; c.width = WWW * dpr; c.height = WHH * dpr; wcx = c.getContext("2d"); wcx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var want = D.wx === "rain" ? 70 : D.wx === "snow" ? 45 : D.wx === "sun" ? 14 : 0; WP = []; for (var i = 0; i < want; i++) WP.push(newP(true)); }
+function newP(any){ return { x: Math.random() * WWW, y: any ? Math.random() * WHH : -10, v: D.wx === "rain" ? 260 + Math.random() * 120 : 20 + Math.random() * 20, ph: Math.random() * 6, life: Math.random() * 3 }; }
+function wxStep(dt){
+  if (!wcx) return; wcx.clearRect(0, 0, WWW, WHH);
+  if (D.wx === "rain"){
+    wcx.strokeStyle = "rgba(255,255,255,.55)"; wcx.lineWidth = 1.2;
+    WP.forEach(function(p, i){ p.y += p.v * dt; p.x -= p.v * dt * .12; wcx.beginPath(); wcx.moveTo(p.x, p.y); wcx.lineTo(p.x + 2, p.y - 10); wcx.stroke();
+      if (p.y > WHH * (.3 + Math.random() * .6) && WPATH_HIT(p.x, p.y)){ wRip.push({ x: p.x, y: p.y, t: 0 }); WP[i] = newP(false); } else if (p.y > WHH) WP[i] = newP(false); });
+    wRip = wRip.filter(function(r){ r.t += dt; if (r.t > .7) return false; wcx.strokeStyle = "rgba(255,255,255," + (.7 - r.t) + ")"; wcx.beginPath(); wcx.ellipse(r.x, r.y, 2 + r.t * 16, 1 + r.t * 6, 0, 0, 6.29); wcx.stroke(); return true; });
+  } else if (D.wx === "snow"){
+    wcx.fillStyle = "rgba(255,255,255,.9)";
+    WP.forEach(function(p, i){ p.y += p.v * dt; p.ph += dt; p.x += Math.sin(p.ph) * .4; wcx.beginPath(); wcx.arc(p.x, p.y, 1.6 + (i % 3) * .6, 0, 6.29); wcx.fill(); if (p.y > WHH) WP[i] = newP(false); });
+  } else if (D.wx === "sun"){
+    WP.forEach(function(p, i){ p.life -= dt; if (p.life < 0){ var q; do { q = { x: Math.random() * WWW, y: Math.random() * WHH }; } while (!WPATH_HIT(q.x, q.y)); p.x = q.x; p.y = q.y; p.life = 1.5 + Math.random() * 2; p.ph = 0; }
+      p.ph += dt; var a = Math.sin(Math.min(1, p.ph / 1.2) * Math.PI); wcx.save(); wcx.globalAlpha = a * .9; wcx.fillStyle = "#fff"; wcx.translate(p.x, p.y); wcx.rotate(.785);
+      wcx.fillRect(-.8, -6, 1.6, 12); wcx.fillRect(-6, -.8, 12, 1.6); wcx.restore(); });
+  }
+}
+function WPATH_HIT(x, y){ return WPATH && tcx ? tcx.isPointInPath(WPATH, x * (window.devicePixelRatio || 1), y * (window.devicePixelRatio || 1)) : true; }
+var lastT = 0; (function loop(now){ var dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now; if (!document.getElementById("ike").classList.contains("hide")){ tadStep(dt, now); wxStep(dt); } requestAnimationFrame(loop); })(0);
+window.addEventListener("resize", function(){ var o = TADS.concat(FISH).map(function(t){ return [t.x / TW, t.y / TH]; }); var ot = TADS.length; tadInit(); TADS.concat(FISH).forEach(function(t, i){ if (o[i]){ t.x = o[i][0] * TW; t.y = o[i][1] * TH; } }); });
+function scoopFish(f){
+  f.out = .001;
+  pop(f.x, f.y - TH * .12, D.fish > 1 ? "ポイっ！ あと" + (D.fish - 1) + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
+  act("scoop", null, true).then(function(j){ setTimeout(function(){ drawAll(); bornShow(j.did && j.did.born); }, 1150); });
+}
+function pop(x, y, m){ var b = document.createElement("div"); b.className = "bub"; b.textContent = m; b.style.left = x + "px"; b.style.top = y + "px"; pondEl.appendChild(b); setTimeout(function(){ b.remove(); }, 2500); }
+pondEl.addEventListener("click", function(e){
+  var r = pondEl.getBoundingClientRect(), fr = e.target.closest(".frog"), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (fr) return;   // カエルは pointerup で（タップ・ドラッグ）
+  var hit = null, hd = Math.pow(TW * .08, 2);
+  FISH.forEach(function(f){ if (f.out) return; var d = Math.pow(f.x - px, 2) + Math.pow(f.y - py, 2); if (d < hd){ hd = d; hit = f; } });
+  if (hit){ scoopFish(hit); return; }   // 金魚をすくい出す（カエルより先）
+  var mh = -1; MTADS.forEach(function(t, i){ if (Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2) < Math.pow(TW * .08, 2)) mh = i; }); if (mh >= 0){ mamaHeart(mh); setTimeout(openMama, 350); return; }
+  var rp = document.createElement("div"); rp.className = "ripple"; rp.style.left = px + "px"; rp.style.top = py + "px"; pondEl.appendChild(rp); setTimeout(function(){ rp.remove(); }, 1700);
+  { TADS.forEach(function(t){ var dx = t.x - px, dy = t.y - py; if (dx * dx + dy * dy < Math.pow(TW * .15, 2)){ t.a = t.ta = Math.atan2(dy, dx); t.flee = .7; t.turn = 1; } }); return; }
+});
+// ★ カエル：タップ＝ぴょん＋くわしく（ラビにする）／ドラッグ＝すきな場所へ
+var drag = null;
+pondEl.addEventListener("pointerdown", function(e){ var fr = e.target.closest(".frog"); if (!fr) return; e.preventDefault(); drag = { el: fr, i: +fr.dataset.i, sx: e.clientX, sy: e.clientY, moved: false }; try { fr.setPointerCapture(e.pointerId); } catch (er) {} });
+pondEl.addEventListener("pointermove", function(e){ if (!drag) return; var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (!drag.moved && dx * dx + dy * dy < 49) return; drag.moved = true; drag.el.classList.add("drag");
+  var r = pondEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100 + 3;
+  drag.el.style.left = x + "%"; drag.el.style.top = y + "%"; drag.x = x; drag.y = y; });
+function endDrag(){ if (!drag) return; var d = drag; drag = null; d.el.classList.remove("drag");
+  if (!d.moved){ frogTap(d.el); return; }
+  var x = d.x, y = d.y, n = 0; while (!inPond(x, y) && n++ < 40){ x += (51 - x) * .08; y += (61 - y) * .08; }   // 池の外なら、池の中へもどす
+  var f = D.frogs[d.i]; f.x = Math.round(x * 10) / 10; f.y = Math.round(y * 10) / 10; f.mv = 1;
+  d.el.style.left = f.x + "%"; d.el.style.top = f.y + "%"; d.el.style.width = frogW(f.y) + "%"; d.el.style.zIndex = 10 + Math.round(f.y);
+  d.el.classList.remove("hop"); void d.el.offsetWidth; d.el.classList.add("hop");
+  act("place", { id: f.id, x: f.x, y: f.y }, true).catch(function(){}); }
+pondEl.addEventListener("pointerup", endDrag); pondEl.addEventListener("pointercancel", endDrag);
+function frogTap(fr){
+  fr.classList.remove("hop"); void fr.offsetWidth; fr.classList.add("hop");
+  var i = +fr.dataset.i, f = D.frogs[i], fk = FROGS[f.k], rk = RK[fk.r], rb = RABI[fk.r];
+  showModal('<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big" style="width:60%;margin:0 auto">' + FS(f.k) + '</div><h2>' + fk.name + '</h2><p>' + md(f.at) + ' にカエルになったよ</p>' +
+    (rb ? '<button class="btn" onclick="toRabi(' + i + ')">🐸 → ' + fmtR(calcRabi([f]).v) + 'にする</button>' + (rainPct() ? '<p style="font-size:12px;color:#1C6FC4;font-weight:800">☔ 雨の日だから＋50%！</p>' : '') + '<p style="font-size:12px">ラビにすると、このカエルは旅に出るよ👋<br>（図鑑には のこるよ）</p>'
+        : f.k === 11 ? '<button class="btn tk" onclick="toTicket(' + i + ')">🎫 5ゲーム無料券にする</button><p style="font-size:12px">券にすると、ママカエルは お店にカエるよ💕<br>（図鑑には のこるよ）</p>'
+        : '<p style="color:' + rk.c + ';font-weight:800">✨ とってもめずらしいカエル！<br>池で大切に飼っておいてね💕</p>') +
+    '<button class="btnw" onclick="hideModal()">池にのこす</button><button class="btnw" onclick="goHome(' + i + ')">🏠 おうちに入れる</button>');
+}
+// ---- 🍽 エサ ----
+function rateTable(cur){
+  var cols = [["m", "めずらしい"], ["r", "レア"], ["k", "キング"], ["l", "ママ"]];
+  return '<table class="ftab"><tr><th style="background:#8A98A8">エサ</th>' + cols.map(function(c){ return '<th style="background:' + RK[c[0]].c + '">' + c[1] + '</th>'; }).join("") + '</tr>' +
+    FOODS.filter(function(f){ return f.rate && f.k !== "cherry"; }).map(function(f){ return '<tr class="' + (f.k === (cur || "none") ? "on" : "") + '"><td>' + (f.icon ? f.icon + " " : "") + f.name + (f.cost ? "<br><small>" + f.cost + "ラビ</small>" : "") + '</td>' +
+      cols.map(function(c){ return '<td>' + (c[0] === "l" && !f.rate.l ? "—" : f.rate[c[0]] + "%") + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' +
+    '<div style="font-size:11px;color:var(--soft);text-align:left">🍙 ドラパンごはん＝おいしいエサと同じ。💕ママは、ママおたまをすくったときにも ときどき育つよ</div>';
+}
+function openFeed(){
+  var cur = D.feed ? food(D.feed) : null;
+  var h = '<h2>🍽 おたまにエサをあげる</h2><p style="font-size:12px">エサをあげると、<br><b>次に生まれるカエル1ぴき</b>が<br>めずらしい子になりやすいよ</p>' +
+    (cur ? '<div class="feedmsg">いまのエサ：' + cur.icon + ' ' + cur.name + '<br><small>次のカエルが生まれるまで、<br>ほかのエサはあげられないよ</small></div>' : '') + '<div class="flist">' +
+    FOODS.slice(1).map(function(f){ var off = (f.rate && cur) || (f.visit && (!D.visit || D.cherryDay)) || (f.cost > D.gama);
+      return '<button type="button" class="' + (f.visit ? "ch" : "") + '" ' + (off ? "disabled" : "") + ' onclick="giveFood(\'' + f.k + '\')"><span class="ic">' + f.icon + '</span><span class="t"><b>' + f.name + '</b><small>' + (f.note || "") + '</small></span><span class="c">' + (f.visit ? (!D.visit ? "来店日だけ" : D.cherryDay ? "今日はあげたよ" : "今日は無料") : f.cost ? f.cost + "ラビ" : "無料") + '</span></button>'; }).join("") +
+    '</div><p style="font-size:11px;color:var(--soft)">💕ママカエルは、ママおたまからしか育たないよ<br>（ママおたまをタップしてね）</p><button class="btnw" onclick="hideModal()">とじる</button>';
+  showModal(h);
+}
+function giveFood(k){
+  var f = food(k); if (f.cost > D.gama) return;
+  act("feed", { k: k }).then(function(){ hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をあげたよ！" + (f.rate ? "次に生まれるカエルにきくよ✨" : "おたまがあつまってきたよ")); });
+}
+// エサをまくと、おたまが あつまってくる
+function sprinkle(icon){
+  var x = TW * (.35 + Math.random() * .3), y = TH * (.45 + Math.random() * .2);
+  for (var i = 0; i < 7; i++){ (function(i){ var e = document.createElement("div"); e.className = "deco"; e.textContent = icon; e.style.cssText = "position:absolute;z-index:6;font-size:16px;left:" + (x + (Math.random() - .5) * 50) + "px;top:" + (y + (Math.random() - .5) * 30) + "px;transition:opacity 3s,transform 3s;transform:translate(-50%,-140%)";
+    pondEl.appendChild(e); requestAnimationFrame(function(){ e.style.transform = "translate(-50%,-50%)"; setTimeout(function(){ e.style.opacity = 0; }, 1600); }); setTimeout(function(){ e.remove(); }, 4800); })(i); }
+  TADS.forEach(function(t){ t.food = { x: x, y: y, until: performance.now() + 4500 }; });
+}
+document.getElementById("fbtn").addEventListener("click", openFeed);
+// ---- 💕 ママおたま ----
+function hearts(m){ var h = ""; for (var i = 0; i < MAMA_HP; i++) h += i < m.hp ? "💗" : "🤍"; return h; }
+function openMama(){
+  var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">💕ママカエルになれる<br>スペシャルなおたまだよ。<br>お店に来た日に🍒さくらんぼをあげてね。<br>毎週あげると、すくすく育つよ🌱</p>';
+  if (!D.mamas.length) h += '<p style="margin:20px 0">池にママおたまがいないよ。<br>ポイ活おたまで、<br>ピンクのママおたまをすくってね💕</p>';
+  D.mamas.forEach(function(m, i){
+    var full = m.wait > 0;
+    h += '<div class="mrow' + (m.away ? " away" : "") + '"><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div>' +
+      '<div class="h">' + hearts(m) + '</div>' +
+      '<div class="mg">🌱 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + '回</b></div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
+      (full && !m.away ? '<div class="note">いまは おなかいっぱい😋 つぎに大きくなるのは ' + m.wait + '日後<br>🍒をあげると、おたまの友だちを つれてきてくれるよ</div>' : '') +
+      '<div class="bt">' + (m.away ? '<button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat(' + i + ')">🍖 お肉を買って呼びもどす（' + MEAT + 'ラビ）</button>'
+              : '<button ' + (!D.visit || D.cherryDay ? "disabled" : "") + ' onclick="cherry(' + i + ')">🍒 さくらんぼをあげる</button><div class="note">' + (!D.visit ? "お店に来た日だけ あげられるよ" : D.cherryDay ? "今日は もうあげたよ" : "今日は1回 あげられるよ") + '</div>') + '</div></div>';
+  });
+  h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸<br>ときどき会いに来てね💕</p><button class="btnw" onclick="hideModal()">とじる</button>';
+  showModal(h);
+}
+function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
+  act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
+    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "回で大きくなって…"); return; }
+    openMama(); var k = D.mamas.findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
+    if (c === "friend"){ toast("🍒 もぐもぐ… 💗元気いっぱい！ ママおたまが「ありがとう💕」って、おたまの友だちを100ぴき つれてきたよ"); setTimeout(function(){ bornShow(j.did.born); }, 900); }
+    else toast("🍒 さくらんぼをあげたよ！ 💗満タン・🌱 ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "回"); }); }
+function meat(i){ var m = D.mamas[i]; if (!m || !m.away || D.gama < MEAT) return; act("meat", { id: m.id }).then(function(){ openMama(); toast("🍖 お肉で、ママおたまが池にもどってきたよ💕"); }); }
+function mamaHeart(i){ var mt = MTADS[i]; if (!mt) return; for (var k = 0; k < 6; k++) pop(mt.x + (Math.random() - .5) * 30, mt.y - 10 - Math.random() * 20, "💗"); }
+function nextDay(){ act("tday").then(function(){ toast("⏩ 1日すすめたよ"); }); }
+document.getElementById("mamaBar").addEventListener("click", openMama);
+document.getElementById("tkBar").addEventListener("click", openTickets);
+// ---- 🎫 ママカエル → 5ゲーム無料券（期限1か月）。使うのは1日だけ：使った日に5ゲームまで無料。その日がおわったら券はおしまい ----
+var TK_GAMES = 5, TK_DAYS = 30;
+function dstr(x){ return x; }
+function tkState(t){ return t.state; }
+function tkHtml(t){ var st = tkState(t), j = "'" + t.no + "'";
+  return '<div class="ticket' + (st === "done" || st === "dead" ? " dead" : st === "today" ? " today" : "") + '"><div class="tt1">🎫 5ゲーム無料券</div><div class="tno">' + t.no + '</div>' +
+    (st === "today" ? '<div class="tl">今日 5ゲームまで無料！</div><div class="tu">' + t.usedAt + ' に使ったよ</div><button class="btn" onclick="showUsed(' + j + ')">ママに見せる画面</button>'
+     : st === "done" ? '<div class="tl">使ったよ</div><div class="tu">' + t.usedAt + '</div>'
+     : st === "dead" ? '<div class="tl">期限がすぎちゃった</div><div class="tu">' + dstr(t.until) + ' まで</div>'
+     : '<div class="tl">1日 5ゲームまで無料</div><div class="tu">' + dstr(t.until) + ' までの好きな日に使えるよ</div><button class="btn" ' + (!D.visit ? "disabled" : "") + ' onclick="useAsk(' + j + ')">🀄 今日この券を使う</button><div class="tn">' + (D.visit ? "ママに声をかけてから押してね" : "お店に来た日だけ使えるよ") + '</div>') + '</div>'; }
+function toTicket(i){
+  var f = D.frogs[i]; if (!f || f.k !== 11) return;
+  act("ticket", { id: f.id }).then(function(j){ var t = D.tickets.filter(function(x){ return x.no === j.did.ticket; })[0]; if (!t) return;
+    showModal('<p>💕 ママカエルが お店にカエッタ！</p>' + tkHtml(t).replace(/<button[\s\S]*?<\/div><\/div>$/, '</div>') + '<p style="font-size:12px">5ゲーム遊べる日に、お店で使ってね🀄</p><button class="btnw" onclick="openTickets()">🎫 わたしの券を見る</button>'); });
+}
+function openTickets(){
+  var h = '<h2>🎫 わたしの券</h2>';
+  if (!D.tickets.length) h += '<p style="margin:20px 0">まだ券がないよ。<br>💕ママカエルを育てると もらえるよ</p>';
+  D.tickets.slice().reverse().forEach(function(t){ h += tkHtml(t); });
+  h += '<button class="btnw" onclick="hideModal()">とじる</button>'; showModal(h);
+}
+function tkBy(no){ return D.tickets.filter(function(x){ return x.no === no; })[0]; }
+function useAsk(no){ var t = tkBy(no);
+  showModal('<h2>🀄 今日この券を使う？</h2><div class="ticket"><div class="tt1">🎫 5ゲーム無料券</div><div class="tno">' + t.no + '</div><div class="tl">今日 5ゲームまで無料</div></div><p style="font-size:12px">使うのは今日だけ。<br>5ゲームより少なくても、今日でおしまいだよ。<br>ママに声をかけてから押してね</p><button class="btn" onclick="useTk(\'' + t.no + '\')">今日使う！</button><br><button class="btnw" onclick="openTickets()">やめる</button>'); }
+function useTk(no){ act("usetk", { no: no }).then(function(){ showUsed(no); }); }
+function showUsed(no){ var t = tkBy(no);
+  showModal('<div class="usedok"><div class="stamp">今日 5ゲーム無料！</div><div class="tno">' + t.no + '</div><div class="ut">' + t.usedAt + '</div><div class="tl">今日だけ有効</div></div><p style="font-size:12px">この画面をママに見せてね💕</p><button class="btnw" onclick="openTickets()">とじる</button>'); }
+function goHome(i){ var f = D.frogs[i]; act("home", { ids: [f.id] }).then(function(){ hideModal(); toast("🏠 " + FROGS[f.k].name + "は おうちで休んでいるよ"); }); }
+// ---- 🏠 おうち：池（25ひき）に出ていない子が待っているところ。えらんで池に出す・ラビにする ----
+var H = { tab: "house", sel: [] };
+function openHouse(t){ H.tab = t || H.tab; H.sel = []; drawHouse(); document.getElementById("modal").hidden = false; }
+function drawHouse(){
+  if (H.tab === "set") return drawSet();
+  var list = H.tab === "house" ? D.house : D.frogs, free = PLAY_MAX - D.frogs.length;
+  var h = '<h2>🏠 カエルのおうち</h2><div class="htabs"><button class="' + (H.tab === "house" ? "on" : "") + '" onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + 'ひき</button><button class="' + (H.tab === "pond" ? "on" : "") + '" onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="' + (H.tab === "set" ? "on" : "") + '" onclick="H.tab=\'set\';H.sel=[];drawHouse()">🪙 まとめてラビ</button></div>';
+  h += '<p style="font-size:12px">' + (H.tab === "house" ? "池に出したい子をえらんでね<br>（池には あと" + free + "ひき入れるよ）<br><small>同じ子をまとめてラビにするなら、<br>「🪙 まとめてラビ」がお得だよ</small>" : "おうちに入れたい子・<br>ラビにしたい子をえらんでね") + '</p>';
+  if (!list.length) h += '<p style="margin:24px 0">' + (H.tab === "house" ? "おうちには、だれもいないよ🐸" : "池には、だれもいないよ🐸") + '</p>';
+  else h += '<div class="hg">' + list.map(function(f, i){ return '<button type="button" class="' + (H.sel.indexOf(i) >= 0 ? "sel" : "") + '" onclick="hSel(' + i + ')">' + FS(f.k) + '<small>' + FROGS[f.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div>';
+  var n = H.sel.length, ng = 0; H.sel.forEach(function(i){ if (!RABI[FROGS[list[i].k].r]) ng++; });
+  var cr = calcRabi(H.sel.map(function(i){ return list[i]; })), rb = cr.v;
+  h += '<div class="hact">' + (H.tab === "house" ? '<button ' + (!n ? "disabled" : "") + ' onclick="hOut()">🌿 池に出す（' + n + 'ひき）</button>' : '<button ' + (!n ? "disabled" : "") + ' onclick="hIn()">🏠 おうちに入れる（' + n + 'ひき）</button>') +
+    '<button class="r" ' + (!rb ? "disabled" : "") + ' onclick="hRabi()">🪙 ラビにする（' + fmtR(rb) + '）</button></div>' +
+    (cr.lines.length ? '<div class="blines">' + cr.lines.join("<br>") + '</div>' : '') +
+    (ng ? '<p style="font-size:11.5px">✨ キングガエルとママカエルは<br>ラビにならないよ（池で大切に飼ってね）</p>' : '') + '<button class="btnw" onclick="hideModal()">とじる</button>';
+  document.getElementById("mIn").innerHTML = h;
+}
+// 🪙 まとめてラビ：おうちの子を、種類ごとにまとめてラビにする（5ひき＋20%・10ぴき＋50%・☔雨の日＋50%。いちばん多くて2倍）
+function htabs(){ return '<h2>🏠 カエルのおうち</h2><div class="htabs"><button onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + 'ひき</button><button onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="on">🪙 まとめてラビ</button></div>'; }
+function drawSet(){
+  var by = {}; D.house.forEach(function(f){ if (RABI[FROGS[f.k].r]) by[f.k] = (by[f.k] || 0) + 1; });
+  var h = htabs() + '<div class="setinfo">おうちにいる同じカエルを<br>まとめてラビにするとお得！<br><b>5ひき ＋20%</b>・<b>10ぴき ＋50%</b>' + (rainPct() ? '・<b style="color:#1C6FC4">☔ 今日は雨で ＋50%</b>' : '・☔雨の日は さらに＋50%') + '<br><small>（いちばん多くて2倍）</small></div>';
+  var ks = Object.keys(by);
+  if (!ks.length) h += '<p style="margin:20px 0">おうちに、ラビにできるカエルがいないよ🐸<br><small>池の子は「🌿 池」でえらんで、おうちに入れてね</small></p>';
+  else h += '<div class="setlist">' + ks.map(function(k){ var n = by[k], opts = [];
+      if (n >= 10) opts.push(10); if (n >= 5 && n !== 10) opts.push(5); if (opts.indexOf(n) < 0) opts.push(n);
+      return '<div class="setrow"><div class="ic">' + FS(+k) + '</div><div class="t"><b>' + FROGS[k].name + '</b><small>おうちに ' + n + 'ひき' + (n < 5 ? "<br>あと" + (5 - n) + "ひきで＋20%" : n < 10 ? "<br>あと" + (10 - n) + "ひきで＋50%" : "") + '</small></div><div class="bs">' +
+        opts.sort(function(a, b){ return b - a; }).map(function(m){ var c = calcRabi(fill(+k, m)); return '<button type="button" onclick="setGo(' + k + ',' + m + ')">' + m + 'ひきで<br><b>' + fmtR(c.v) + '</b>' + (setPct(m) + rainPct() ? '<i>＋' + Math.min(100, setPct(m) + rainPct()) + '%</i>' : '') + '</button>'; }).join("") + '</div></div>'; }).join("") + '</div>';
+  h += '<button class="btnw" onclick="hideModal()">とじる</button>';
+  document.getElementById("mIn").innerHTML = h;
+}
+function fill(k, m){ var a = []; for (var i = 0; i < m; i++) a.push({ k: k }); return a; }
+function setGo(k, m){
+  var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
+  act("rabi", { ids: ids }).then(function(j){ drawSet(); toast("🪙 " + FROGS[k].name + " " + j.did.n + "ひきで " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
+}
+function hSel(i){ var j = H.sel.indexOf(i); if (j >= 0) H.sel.splice(j, 1); else H.sel.push(i); drawHouse(); }
+function hTake(list){ var out = []; H.sel.slice().sort(function(a, b){ return b - a; }).forEach(function(i){ out.unshift(list.splice(i, 1)[0]); }); H.sel = []; return out; }
+function hOut(){
+  var n = H.sel.length, over = Math.max(0, D.frogs.length + n - PLAY_MAX), ids = H.sel.map(function(i){ return D.house[i].id; });
+  H.sel = []; act("out", { ids: ids }).then(function(){ drawHouse(); toast("🌿 " + n + "ひき 池に出たよ！" + (over ? "（池がいっぱいだから " + over + "ひき おうちで休むよ）" : "")); });
+}
+function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; act("home", { ids: ids }).then(function(){ drawHouse(); toast("🏠 " + ids.length + "ひき おうちに入ったよ"); }); }
+function hRabi(){
+  var list = H.tab === "house" ? D.house : D.frogs, ids = H.sel.filter(function(i){ return RABI[FROGS[list[i].k].r]; }).map(function(i){ return list[i].id; });
+  H.sel = []; act("rabi", { ids: ids }).then(function(j){ drawHouse(); toast("🪙 " + j.did.n + "ひきで " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
+}
+document.getElementById("hbtn").addEventListener("click", function(){ openHouse("house"); });
+// ★ ラビにするときのボーナス（足し算）：☔雨の日＋50%／同じ種類を5ひき＋20%・10ぴき＋50%。いちばん多くて2倍
+var WX = { sun: { icon: "☀️", name: "晴れ" }, cloud: { icon: "☁️", name: "くもり" }, rain: { icon: "☔", name: "雨" }, snow: { icon: "⛄", name: "雪" } };
+function rainPct(){ return D.wx === "rain" ? 50 : 0; }
+function setPct(n){ return n >= 10 ? 50 : n >= 5 ? 20 : 0; }
+function calcRabi(frogs){   // frogs：ラビにする子たち → { v: ラビ（小数あり）, lines: [説明] }
+  var by = {}, v = 0, lines = [], rp = rainPct();
+  frogs.forEach(function(f){ if (RABI[FROGS[f.k].r]) by[f.k] = (by[f.k] || 0) + 1; });
+  Object.keys(by).forEach(function(k){ var n = by[k], base = RABI[FROGS[k].r] * n, p = Math.min(100, setPct(n) + rp), x = base * (1 + p / 100); v += x;
+    lines.push(FROGS[k].name.replace(/ガエル$|カエル$/, "") + "×" + n + " " + base + "ラビ" + (p ? "（" + (setPct(n) ? "まとめて＋" + setPct(n) + "%" : "") + (setPct(n) && rp ? "・" : "") + (rp ? "☔＋" + rp + "%" : "") + "）→ " + fmtR(x) : "")); });
+  return { v: Math.round(v * 100) / 100, lines: lines };
+}
+function fmtR(x){ return (Math.round(x * 100) / 100) + "ラビ"; }
+function payRabi(){}
+function toRabi(i){
+  var f = D.frogs[i], fk = FROGS[f.k]; if (!RABI[fk.r]) return;
+  act("rabi", { ids: [f.id] }).then(function(j){ hideModal(); toast("🪙 " + fmtR(j.did.rabi) + "もらったよ！" + (j.did.rain ? "（☔雨の日＋50%）" : "") + " " + fk.name + "は 旅に出たよ👋"); bornShow(j.did.born); });
+}
+// おたまが1,000ぴき以上で、金魚がいなければ、カエルが生まれる
+function birth(){ return false; }   // カエルが生まれるのは係（GAS）が決める
+// ときどき、だれかがぴょん
+setInterval(function(){ var fs = pondEl.querySelectorAll(".frog"); if (!fs.length || document.getElementById("ike").classList.contains("hide")) return;
+  var el = fs[Math.floor(Math.random() * fs.length)], f = D.frogs[+el.dataset.i]; if (drag) return;
+  if (!f.mv && Math.random() < .55){   // ときどき、ぴょんぴょんと場所をかえる（自分で置いた子は、その場でぴょんだけ）
+    var others = visibleIdx().filter(function(i){ return i !== +el.dataset.i; }).map(function(i){ return D.frogs[i]; }), p = freeSpot(others, f);
+    f.x = p.x; f.y = p.y; save(); el.style.left = p.x + "%"; el.style.top = p.y + "%"; el.style.width = frogW(p.y) + "%"; el.style.zIndex = 10 + Math.round(p.y);
+  }
+  el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }, 2200);
+// ☔ 雨の日は、カエルが元気にぴょんぴょん（ケロケロ）
+setInterval(function(){ if (D.wx !== "rain" || drag || document.getElementById("ike").classList.contains("hide")) return; var fs = pondEl.querySelectorAll(".frog"); if (!fs.length) return;
+  var el = fs[Math.floor(Math.random() * fs.length)]; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+  if (Math.random() < .35){ var b = document.createElement("div"); b.className = "kero"; b.textContent = "ケロ♪"; b.style.left = el.style.left; b.style.top = "calc(" + el.style.top + " - " + (el.offsetHeight * .9) + "px)"; pondEl.appendChild(b); setTimeout(function(){ b.remove(); }, 1400); } }, 450);
+
+// ---- 図鑑 ----
+function zCard(k, opt){
+  var f = FROGS[k], c = cnt(k), got = c > 0, rk = RK[f.r];
+  return '<button type="button" class="c ' + (got ? "r" + k : "no") + (got && !D.seen[k] ? " new" : "") + '" data-k="' + k + '"><div class="b" style="background:' + rk.c + '">' + rk.n + '</div>' + (got ? '<div class="x">×' + c + '</div>' : '') +
+    (got ? FS(k) : SIL + '<div class="q">？</div>') + '<div class="n">No.' + String(k + 1).padStart(2, "0") + '<b>' + (got ? f.name : "？？？") + '</b></div></button>';
+}
+function drawZukan(){
+  var n = kinds();
+  document.getElementById("zg").innerHTML = FROGS.map(function(f, k){ return zCard(k); }).join("");
+  document.getElementById("zN").textContent = n; document.getElementById("zBar").style.width = n / 12 * 100 + "%";
+  document.getElementById("medal").innerHTML = n === 12 ? "🏅 コンプリート！ 図鑑ぜんぶ見つけたよ" : "";
+}
+document.getElementById("zg").addEventListener("click", function(e){
+  var b = e.target.closest(".c"); if (!b) return; var k = +b.dataset.k, f = FROGS[k], c = cnt(k), rk = RK[f.r];
+  if (!c){ toast("まだ見つけていないカエルだよ🐸 ポイ活おたまで さがしてね"); return; }
+  var first = D.frogs.filter(function(x){ return x.k === k; })[0];
+  showModal('<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big">' + FS(k) + '</div><h2>No.' + String(k + 1).padStart(2, "0") + ' ' + f.name + '</h2>' +
+    '<p>これまでに <b>' + c + 'ひき</b> カエルになったよ<br>（いま池に ' + inPondN(k) + 'ひき・おうちに ' + D.house.filter(function(f){ return f.k === k; }).length + 'ひき）</p><p>はじめてカエルになった日：' + md(first.at) + '</p><button class="btnw" onclick="hideModal()">とじる</button>');
+  if (!SEEN[k]){ SEEN[k] = 1; save(); drawZukan(); }
+});
+
+// ---- 見せっこ ----
+
+function rarest(have){ var o = ["l", "k", "r", "m", "f"], b = -1; o.some(function(r){ for (var k = 11; k >= 0; k--) if (FROGS[k].r === r && have.indexOf(k) >= 0){ b = k; return true; } return false; }); return b; }
+function myHave(){ var h = []; for (var k = 0; k < 12; k++) if (cnt(k)) h.push(k); return h; }
+// 見せっこのカード用：その人の池の絵（池に出しているカエル）
+function miniPond(frogs){
+  return '<div class="mpond">' + pondBg() + frogs.map(function(f){ return '<div class="mf" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '">' + FS(f.k) + '</div>'; }).join("") + POND_FG + '</div>';
+}
+function fakePond(have, seed){ var r = prand(seed), out = [], n = Math.min(25, 6 + have.length * 2);
+  for (var i = 0; i < n; i++){ var x, y, t = 0; do { x = 10 + r() * 82; y = 30 + r() * 62; } while (!inPond(x, y) && t++ < 50); out.push({ k: have[Math.floor(r() * have.length)], x: Math.round(x), y: Math.round(y) }); }
+  return out; }
+function cardHtml(nm, have, all, frogs){
+  var best = rarest(have), comp = have.length === 12;
+  return '<div class="card">' + (comp ? '<div class="md">🏅</div>' : '') + '<div class="nm">' + nm + ' の池</div><div class="sub">図鑑 ' + have.length + ' / 12 ・ カエルになった ' + all + 'ひき</div>' +
+    (best >= 0 ? '<div class="star">' + FS(best) + '</div><div class="sub">いちばんのじまん：<b style="color:' + RK[FROGS[best].r].c + '">' + FROGS[best].name + '</b></div>' : '<div class="sub" style="margin:20px 0">まだカエルがいないよ🐸</div>') +
+    (frogs && frogs.length ? '<div class="sub" style="margin-top:8px">🌿 池のようす</div>' + miniPond(frogs) : '') +
+    '<div class="mini">' + FROGS.map(function(f, k){ return have.indexOf(k) >= 0 ? FS(k) : SIL; }).join("") + '</div></div>';
+}
+function drawMise(){
+  var my = myHave();
+  document.getElementById("myCard").innerHTML = cardHtml(V && V.nickname || "わたし", my, total(), D.frogs.filter(function(f){ return f.x !== undefined; }));
+  var pl = document.getElementById("plist");
+  if (!OTHERS){ pl.innerHTML = '<div class="more">よみこみ中…</div>'; return; }
+  var L = OTHERS;
+  if (!L.length){ pl.innerHTML = '<div class="more">まだ だれもカエルがいないよ🐸</div>'; return; }
+  pl.innerHTML = L.map(function(p, i){ var b = rarest(p.have);
+    return '<button type="button" class="' + (p.me ? "me" : "") + '" data-i="' + i + '"><div class="ic">' + (b >= 0 ? FS(b) : SIL) + '</div><div class="t"><b>' + esc(p.nm) + (p.have.length === 12 ? " 🏅" : "") + '</b><small>カエルになった ' + p.all + 'ひき</small></div><div class="v">' + p.have.length + ' / 12</div></button>'; }).join("");
+  pl.onclick = function(e){ var b = e.target.closest("button"); if (!b) return; var p = L[+b.dataset.i];
+    showModal(cardHtml(esc(p.nm), p.have, p.all, p.pond) + '<button class="btnw" onclick="hideModal()">とじる</button>'); };
+}
+function loadOthers(){ api("others").then(function(j){ apply(j); OTHERS = (j.did && j.did.others) || []; drawMise(); }).catch(function(e){ OTHERS = []; drawMise(); }); }
+// ---- カエルが来る ----
+function arrive(k, why){
+  var isNew = !SEEN[k] && cnt(k) <= 1, f = FROGS[k], rk = RK[f.r]; lastCome = -1;
+  for (var i = D.frogs.length - 1; i >= 0; i--) if (D.frogs[i].k === k){ lastCome = i; break; }
+  drawPond();
+  showModal((why ? '<p>' + why + '</p>' : '') + '<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big">' + FS(k) + '</div><h2>' + (k === 11 ? "ママおたまが" : "おたまが") + '<br>' + f.name + 'に なったよ！</h2>' +
+    (isNew ? '<p style="color:#FF5FA0;font-weight:800">🆕 図鑑にのったよ！</p>' : '<p>' + cnt(k) + 'ひきめ</p>') + (RABI[f.r] ? '<p style="font-size:12px">池で遊んでいるよ。<br>タップすると「ラビにする」もできるよ</p>' : '<p style="font-size:12px;color:' + rk.c + ';font-weight:800">✨ とってもめずらしいカエル！<br>池で大切に飼っておいてね💕</p>') + '<button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
+}
+// 係から「カエルが生まれたよ」が来たら見せる
+function bornShow(born, why){
+  if (!born || !born.length) return;
+  if (born.length === 1){ var b = born[0], fd = b.food ? food(b.food) : null; arrive(b.k, why || ("🐸 おたまが" + NEED.toLocaleString() + "ぴきになったよ" + (fd ? "<br><b>" + fd.icon + " " + fd.name + "</b>のききめ！" : ""))); return; }
+  showModal('<p>🐸 おたまが ' + born.length + 'ひき カエルになったよ！</p><div class="hg">' + born.map(function(b){ return '<button type="button">' + FS(b.k) + '<small>' + FROGS[b.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
+}
+document.querySelector(".test").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return; var x = b.dataset.x, ex = null;
+  if (x === "tfrog") ex = { k: pick() }; if (x === "tking"){ x = "tfrog"; ex = { k: 10 }; } if (x === "tmk"){ x = "tfrog"; ex = { k: 11 }; }
+  act(x, ex).then(function(j){ if (j.did && j.did.born) bornShow(j.did.born); if (x === "tvisit") toast(D.visit ? "🏪 今日はお店に来た日にしたよ" : "🏪 ふつうの日にもどしたよ"); });
+});
+
+
+// ---- しくみ ----
+function tab(t){ document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); }); ["ike", "zukan", "mise"].forEach(function(s){ document.getElementById(s).classList.toggle("hide", s !== t); }); window.scrollTo(0, 0); if (t === "ike"){ tadInit(); wxInit(); } if (t === "mise") loadOthers(); }
+document.getElementById("tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) tab(b.dataset.t); });
+function showModal(h){ document.getElementById("mIn").innerHTML = h; document.getElementById("modal").hidden = false; }
+function hideModal(){ document.getElementById("modal").hidden = true; }
+document.getElementById("modal").addEventListener("click", function(e){ if (e.target.id === "modal") hideModal(); });
+var tt; function toast(m){ var t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 3000); }
+function drawAll(){
+  if (!D) return;
+  drawPond(); drawZukan(); drawMise();
+  document.getElementById("testbox").hidden = !D.trial;
+  document.getElementById("visitB").classList.toggle("on", !!D.visit);
+}
+// ---- はじまり ----
+function boot(){
+  if (!window.liff){ gate("LINEのアプリから開いてね🐰"); return; }
+  liff.init({ liffId: LIFF_ID }).then(function(){
+    if (!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
+    token = liff.getIDToken();
+    return api("ike").then(function(j){
+      if (!j.member){ gate("<b>わたしの池</b>は、ドラパンの公式LINEに登録している人が遊べるよ🐰<br>公式LINEで「<b>登録</b>」と送ってね。"); return; }
+      if (j.closed){ gate("🐸<br><b>わたしの池</b>は、もうすぐはじまるよ！<br>じゅんび中なので、もう少し待っててね🐰"); return; }
+      apply(j);
+      document.getElementById("gate").hidden = true; document.getElementById("app").hidden = false;
+      drawAll(); tadInit(); wxInit();
+      // 前に開いたときから、新しく生まれたカエル
+      var last = 0; try { last = +localStorage.getItem("ike-lastid") || 0; } catch (e) {}
+      var nw = D.frogs.concat(D.house).filter(function(f){ return f.id > last; }), mx = Math.max.apply(null, [last].concat(D.frogs.concat(D.house).map(function(f){ return f.id; })));
+      try { localStorage.setItem("ike-lastid", mx); } catch (e) {}
+      if (last && nw.length) bornShow(nw.map(function(f){ return { k: f.k }; }), nw.length === 1 ? "🐸 ポイ活おたまで、おたまがカエルになったよ" : null);
+    });
+  }).catch(function(e){ gate("うまく開けなかったよ…もう一度開いてみてね🐰<br><small>" + esc(e.message) + "</small>"); });
+}
+boot();
+</script>
+</body>
+</html>
