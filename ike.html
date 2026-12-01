@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
+/* ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
+   ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
    URL：liff.line.me/2012536500-bI5c4W5M/ike.html */
 :root{color-scheme:light;--pink:#1A8BA3;--ink:#1D3A40;--soft:#4B6B6F}
 *{box-sizing:border-box;min-width:0}
@@ -239,6 +240,7 @@ function api(op, extra){
 }
 function apply(j){
   if (!j || !j.ike) return; V = j; var I = j.ike;
+  try { var c = Object.assign({}, j); delete c.did; delete c.stages; delete c.courses; localStorage.setItem("ike-cache", JSON.stringify(c)); } catch (e) {}   // つぎに開いたとき、すぐ出せるように
   D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: I.fishes || [], fish: (I.fishes || []).length, feed: "", tad: j.pond, gama: Math.round(((j.gama || 0) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
         rabi: I.rabi, rabiN: I.rabiN, otama: I.otama || [], stock: I.stock || {}, mamas: I.mamas, tickets: I.tickets, wx: I.wx, visit: !!j.visited, cherryDay: I.cherry, trial: !!j.trial };
   NEED = I.need || 1000; OTAMA_MAX = I.otamaMax || 30; GROW_DAYS = I.grow || 5; PLAY_MAX = I.play || 25; POND_MAX = I.max || 99; MAMA_HP = I.mamaHp || 7; MAMA_NEED = I.mamaNeed || 8; MEAT = I.meat || 30;
@@ -937,13 +939,16 @@ function birth(){ return false; }
 function giveFood(k){ var f = food(k); hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をまいたよ！ おたまがあつまってきたよ"); }   // 🌿ふつうのエサ（無料・見るだけ）
 function feedGo(id, fk){
   var f = food(fk); if (!(D.stock[fk] > 0) && f.cost > D.gama) return;
+  var t = TADS.filter(function(x){ return x.oid === id; })[0]; if (t) for (var k = 0; k < 5; k++) pop(t.x + (Math.random() - .5) * 30, t.y - 10 - Math.random() * 16, f.icon);   // すぐに エサをまく
+  toast(f.icon + " " + f.name + "を あげているよ…");
   act("ofeed", { id: id, k: fk }).then(function(j){ var d = j.did || {}; if (otamaOf(id)) openOtama(id);
     if (d.stolen){ toast(stealMsg(d)); return; }
-    var t = TADS.filter(function(x){ return x.oid === id; })[0]; if (t) for (var k = 0; k < 5; k++) pop(t.x + (Math.random() - .5) * 30, t.y - 10 - Math.random() * 16, f.icon);
     toast(f.icon + " " + f.name + "をあげたよ！" + (d.changed ? " おや…？ 色がかわったみたい✨" : " もぐもぐ😋")); });
 }
 function growGo(id, gk){
   var g = GROWF.filter(function(x){ return x.k === gk; })[0]; if (!g || (!(D.stock[gk] > 0) && g.cost > D.gama)) return;
+  var t = TADS.filter(function(x){ return x.oid === id; })[0]; if (t) for (var k = 0; k < 4; k++) pop(t.x + (Math.random() - .5) * 30, t.y - 10 - Math.random() * 16, g.icon);
+  toast(g.icon + " " + g.name + "を あげているよ…");
   act("ogrow", { id: id, k: gk }).then(function(j){ var d = j.did || {};
     if (d.stolen){ openOtama(id); toast(stealMsg(d)); return; }
     if (d.born && d.born.length){ hideModal(); bornShowL(d.born); return; }
@@ -1009,6 +1014,8 @@ function setGo(k, m){
 }
 // ---- はじまり ----
 function boot(){
+  // ★1201f 前に開いたときの池を、すぐに出しておく（係の答えが来たら入れかえる）
+  try { var c = JSON.parse(localStorage.getItem("ike-cache") || "null"); if (c && c.ike){ apply(c); document.getElementById("gate").hidden = true; document.getElementById("app").hidden = false; drawAll(); tadInit(); wxInit(); document.body.classList.add("busy"); } } catch (e) {}
   if (!window.liff){ gate("LINEのアプリから開いてね🐰"); return; }
   liff.init({ liffId: LIFF_ID }).then(function(){
     if (!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
