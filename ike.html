@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
+/* ★【新1201d】ボタンを押したら、画面はすぐにかわる（係へは うしろで送る）
+   ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
    URL：liff.line.me/2012536500-bI5c4W5M/ike.html */
 :root{color-scheme:light;--pink:#1A8BA3;--ink:#1D3A40;--soft:#4B6B6F}
 *{box-sizing:border-box;min-width:0}
@@ -768,6 +769,52 @@ function drawAll(){
   document.getElementById("testbox").hidden = !D.trial;
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
 }
+// ---- ★ すぐ動かす：画面を先にかえて、係へはうしろで送る（答えが来たら そっと合わせる） ----
+function bg(op, extra, after){
+  return api(op, extra).then(function(j){
+    var pos = {}; (D ? D.frogs : []).forEach(function(f){ pos[f.id] = f; });
+    apply(j); D.frogs.forEach(function(f){ var o = pos[f.id]; if (o && !f.mv && o.x !== undefined){ f.x = o.x; f.y = o.y; } });   // 泳いでいた場所はそのまま
+    drawAll(); if (H && !document.getElementById("modal").hidden && document.querySelector("#mIn .htabs")) drawHouse();
+    if (after) after(j); if (j.did && j.did.born) bornShow(j.did.born);
+  }).catch(function(e){ toast(e.message); api("ike").then(function(j){ apply(j); drawAll(); }); });
+}
+function localMove(ids, from, to){ ids.forEach(function(id){ var i = from.findIndex(function(f){ return f.id === id; }); if (i < 0) return; var f = from.splice(i, 1)[0]; if (to){ if (to === D.house){ delete f.x; delete f.y; delete f.mv; } else if (f.x === undefined){ var p = freeSpot(D.frogs); f.x = p.x; f.y = p.y; } to.push(f); } }); }
+function localTidy(){ var back = 0; while (D.frogs.length > PLAY_MAX){ var j = D.frogs.findIndex(function(f){ return !f.mv; }); if (j < 0) j = 0; var f = D.frogs.splice(j, 1)[0]; delete f.x; delete f.y; delete f.mv; D.house.push(f); back++; } return back; }
+function localRabi(ids){
+  var go = []; ids.forEach(function(id){ [D.frogs, D.house].forEach(function(list){ var i = list.findIndex(function(f){ return f.id === id; }); if (i >= 0 && RABI[FROGS[list[i].k].r]) go.push(list.splice(i, 1)[0]); }); });
+  var v = calcRabi(go).v; D.rabi = Math.round((D.rabi + v) * 100) / 100; D.rabiN += go.length; D.gama = Math.floor((D.gama || 0) + v); return { n: go.length, v: v };
+}
+function toRabi(i){
+  var f = D.frogs[i], fk = FROGS[f.k]; if (!RABI[fk.r]) return;
+  var r = localRabi([f.id]); hideModal(); drawAll(); toast("🪙 " + fmtR(r.v) + "もらったよ！" + (rainPct() ? "（☔雨の日＋50%）" : "") + " " + fk.name + "は 旅に出たよ👋");
+  bg("rabi", { ids: [f.id] });
+}
+function goHome(i){ var f = D.frogs[i]; localMove([f.id], D.frogs, D.house); hideModal(); drawAll(); toast("🏠 " + FROGS[f.k].name + "は おうちで休んでいるよ"); bg("home", { ids: [f.id] }); }
+function hOut(){
+  var ids = H.sel.map(function(i){ return D.house[i].id; }); H.sel = [];
+  localMove(ids, D.house, D.frogs); var back = localTidy(); drawAll(); drawHouse();
+  toast("🌿 " + ids.length + "ひき 池に出たよ！" + (back ? "（池がいっぱいだから " + back + "ひき おうちで休むよ）" : "")); bg("out", { ids: ids });
+}
+function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; localMove(ids, D.frogs, D.house); drawAll(); drawHouse(); toast("🏠 " + ids.length + "ひき おうちに入ったよ"); bg("home", { ids: ids }); }
+function hRabi(){
+  var list = H.tab === "house" ? D.house : D.frogs, ids = H.sel.filter(function(i){ return RABI[FROGS[list[i].k].r]; }).map(function(i){ return list[i].id; });
+  H.sel = []; var r = localRabi(ids); drawAll(); drawHouse(); toast("🪙 " + r.n + "ひきで " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
+}
+function setGo(k, m){
+  var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
+  var r = localRabi(ids); drawAll(); drawSet(); toast("🪙 " + FROGS[k].name + " " + r.n + "ひきで " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
+}
+function scoopFish(f){
+  f.out = .001; D.fish = Math.max(0, D.fish - 1);
+  pop(f.x, f.y - TH * .12, D.fish ? "ポイっ！ あと" + D.fish + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
+  setTimeout(function(){ bg("scoop"); }, 600);
+}
+function giveFood(k){
+  var f = food(k); if (f.cost > D.gama) return;
+  D.gama -= f.cost; if (f.rate) D.feed = k; hideModal(); drawAll(); sprinkle(f.icon);
+  toast(f.icon + " " + f.name + "をあげたよ！" + (f.rate ? "次に生まれるカエルにきくよ✨" : "おたまがあつまってきたよ")); bg("feed", { k: k });
+}
+
 // ---- はじまり ----
 function boot(){
   if (!window.liff){ gate("LINEのアプリから開いてね🐰"); return; }
