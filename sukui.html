@@ -12,6 +12,8 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1201b】💕ママおたまは30回に1回（係のスクリプト プロパティ SUKUI_MAMA_RATE で変えられる）
+   ★【新1201a】🍀ラッキー池は1日3回まで（来店日は5回）・🌙夜の池は3倍・ステージの説明とはじめるボタンが重ならないように・あそびかたボタンは池の中だけにして目立たせた（係【新1201a】といっしょに入れてね）
    ★【新1128a】ランキング（🏆・本番ですくった数・毎月）・わたしの記録に「ポイ活で貯めたラビ」（係【新1128a】といっしょに入れてね）
    ★【新1127e】ママおたまは、どの池にもランダム（8回に1回・7秒・すくうと＋20・夜の池だけ光る）・わたしの記録に「ママをすくった回数」
    ★【新1127d】21ステージ（🦞ザリガニ・🧲じしゃく）・ラッキー池は曜日・夜の池に光るママおたま
@@ -51,6 +53,8 @@ header .s{font-size:12px}
 .bowl .emp{font-size:12px;color:#8FB8B2}
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:14px;background:rgba(233,247,244,.95);z-index:3;overflow:auto}
 .cover[hidden]{display:none}
+.cover>*{flex-shrink:0}
+.btn2r.rulesbig{background:#FFF3C4;border-color:#E8B92E;color:#7A5200;font-size:15.5px;padding:8px 24px;box-shadow:0 3px 0 #E8B92E;margin:6px 0 8px}   /* ★1201a あそびかたボタンを目立たせる */   /* ★1201a 中身がちぢんで、説明とボタンが重ならないように */
 .psize{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:4px;justify-content:center;margin:2px 0}
 .psize button{border:2px solid #9FD8D0;background:#fff;color:#11697C;border-radius:10px;font:inherit;font-weight:800;font-size:13px;min-width:40px;min-height:34px;cursor:pointer}
 .psize button.on{background:#1A8BA3;border-color:#1A8BA3;color:#fff}
@@ -156,7 +160,7 @@ body.busy .busymark{display:block}
         🌱 <b>練習</b>はラビなしで、ゆっくり・牌なし。<b>🔥 本番</b>は🐸と🀄が出てきて、すくった数が池に入るよ<br>
         💨 速く動かすと、にげる＆ポイが破れやすい。入れっぱなしでも弱る<br>
         🐸 <b>カエル</b>がじゃまするよ！ポイに乗られたり、すくうと破れる<br>
-        🗺️ ステージは<b>21こ</b>。こまる仕掛けと🍀ラッキーの池がこうたいで出てくるよ。ラストは<b>🌙夜の池（ボーナス・2倍）</b><br>
+        🗺️ ステージは<b>21こ</b>。こまる仕掛けと🍀ラッキーの池がこうたいで出てくるよ。ラストは<b>🌙夜の池（ボーナス・3倍）</b><br>
 
         🀄 背中の牌は<b>おわん</b>へ。同じ3枚で<b>ポン</b>、つづき3枚で<b>チー</b><br>
         🎉 面子4つ＋同じ牌2枚で<b>アガリ！</b> 役がつくとボーナス<br>
@@ -170,8 +174,8 @@ body.busy .busymark{display:block}
     <div class="rcard"><b>コース</b>：🌱 練習（池には入らない・ステージは全部ためせる）／🔥 本番（牌と役・いつもカエル・もぐる子・池に入る）<br>
     <b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじ色の子は＋5）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🐠大群の池🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×2）<br>
     <b>役のボーナス（ひき）</b>：ポン＋3／チー＋2／アガリ＋10／役牌（白發中）＋3／三暗刻・一気通貫＋8／混一色＋6／清一色＋12／小三元＋8／対々和＋8／四暗刻・大三元（役満）＋30<br>
-    ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×2）。池が<b>1,000ぴき</b>になるたびに、カエルになってがま口に<b>1ラビ</b>入るよ<br>
-    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🐠大群・金🀄そろい牌・土⏰時計・日🧲じしゃく）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
+    ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×3）。池が<b>1,000ぴき</b>になるたびに、カエルになってがま口に<b>1ラビ</b>入るよ<br>
+    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🐠大群・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
     ・📊 <b>わたしの記録</b>：これまでにすくった数と、ステージごとの合計・平均・ベスト。平均がいちばん多いステージに🏅（本番だけ・3回以上遊んだステージ）<br>
     ・ステージは、1回で<b>20ぴき</b>以上すくうと、次のステージがあくよ（ラッキーの池はとばして、つぎの池まであく）<br>
     ・ポイは指の少し上に出るよ。池の下のほうの子は、指を池の外（下）までずらすとすくえるよ<br>
@@ -212,7 +216,7 @@ body.busy .busymark{display:block}
     <div class="cd" id="cd" hidden></div>
     <div class="cover" id="intro">
       <div class="big" style="font-size:22px">コースとステージをえらんでね</div>
-      <button class="btn2r" id="openRules" type="button">📖 あそびかた・ルール</button>
+      <button class="btn2r rulesbig" id="openRules" type="button">📖 あそびかた・ルール</button>
       <div class="psize" id="psize"></div>
       <div id="ldesc" style="font-size:12.5px;color:var(--pink);font-weight:800"></div>
       <div class="lvls" id="lvls"></div>
@@ -222,7 +226,6 @@ body.busy .busymark{display:block}
     </div>
     <div class="cover" id="result" hidden></div>
   </div>
-  <div style="text-align:center;margin-top:8px"><button class="btn2r" id="openRules2" type="button">📖 あそびかた・ルール</button></div>
   <div class="testbox" id="testbox" hidden><div class="tt">🧪 ためしボタン（お試しモードの人だけに出るよ）</div>
     <button data-t="tvisit" id="tVisit">お店に来た日にする</button><button data-t="topen">ステージをぜんぶあける</button><button data-t="tpond">池をあと5ひきでカエルにする</button><button data-t="treset">お試しの記録をぜんぶ消す</button>
   </div>
@@ -271,7 +274,7 @@ var STG = [
   { k: "hide",    name: "かくれんぼ池", icon: "🍃", desc: "大きなはっぱの下に子がかくれるよ。ポイでつつくと、はっぱがぺろんとめくれる" },
   { k: "crab",    name: "ザリガニの池", icon: "🦞", desc: "ザリガニがのそのそ歩いているよ。ポイに近づくと「ちょきん！」とはさみで破るから、よけてね" },
   { k: "magnet",  name: "じしゃくポイの池", icon: "🧲", lucky: 1, day: 0, desc: "ときどき「じしゃくタイム！」。ポイを入れておくと、子がポイに吸いよせられてくるよ" },
-  { k: "night",   name: "夜の池",       icon: "🌙", bonus: 2, desc: "🌟 ラストのボーナスステージ！まっくらだけど、池に入る数が2倍！ポイのまわりだけ明るいよ" }
+  { k: "night",   name: "夜の池",       icon: "🌙", bonus: 3, desc: "🌟 ラストのボーナスステージ！まっくらだけど、池に入る数が3倍！ポイのまわりだけ明るいよ" }
 ];
 var stg = 0, G = {};   // G：いまのステージの仕掛け
 var bowls = [null, { hand: [], melds: [] }, { hand: [], melds: [] }];   // おわんは、コースごとに次の回へ持ちこす
@@ -354,7 +357,8 @@ function newTad(edge){
   if (edge){ var s = Math.floor(Math.random() * 4); if (s === 0){ t.x = -20; t.a = 0; } else if (s === 1){ t.x = W + 20; t.a = Math.PI; } else if (s === 2){ t.y = -20; t.a = Math.PI / 2; } else { t.y = H + 20; t.a = -Math.PI / 2; } }
   return t;
 }
-var MAMA_RATE = 1 / 8, MAMA_LIFE = 7;   // ★1127e ママおたまが出る割合（1回の中で1度だけ）・いる時間（秒）
+var MAMA_RATE = 1 / 30, MAMA_LIFE = 7;   // ★1201b 係が SUKUI_MAMA_RATE を教えてくれたら、そちらにする
+   // ★1127e ママおたまが出る割合（1回の中で1度だけ）・いる時間（秒）
 var CLOCK_ADD = 5, CLOCK_MAX = 30;   // ★1126h 時計の子：＋5秒、1回で＋30秒まで
 function newClock(){ var t = newTad(true); t.sc = undefined; t.clock = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.sp *= 1.15; return t; }
 function newFish(edge){
@@ -1120,7 +1124,8 @@ function hudTime(){
 // ★1127c このステージは今あそべる？（練習はぜんぶ。本番はあいていて、ラッキー池は今日の1つだけ）
 var DAYN = ["日", "月", "火", "水", "木", "金", "土"];
 function luckyToday(){ return V && V.lucky !== undefined ? V.lucky : -1; }
-function canPlay(i){ if (level === 0) return true; var op = (V && V.open && V.open[level]) || 1; return i < op && (!STG[i].lucky || i === luckyToday()); }
+function luckyLeft(){ return V && V.luckyLeft !== undefined ? V.luckyLeft : 99; }   // ★1201a ラッキー池の今日の残り回数
+function canPlay(i){ if (level === 0) return true; var op = (V && V.open && V.open[level]) || 1; return i < op && (!STG[i].lucky || (i === luckyToday() && luckyLeft() > 0)); }
 function nextPlay(i){ for (var j = i + 1; j < STG.length; j++) if (canPlay(j)) return j; return -1; }
 function lvButtons(){
   var h = ""; [0, 2].forEach(function(i){ h += '<button class="' + (i === level ? "on" : "") + '" data-l="' + i + '">' + (i === 0 ? "🌱 " : "🔥 ") + LV[i].name + '</button>'; });
@@ -1128,12 +1133,13 @@ function lvButtons(){
   var op = level === 0 ? STG.length : (V && V.open && V.open[level]) || 1;   // 練習は、いつも全部あいている
   if (!canPlay(stg)){ var bk = stg; while (bk > 0 && !canPlay(bk)) bk--; stg = bk; }
   var lt = luckyToday();
-  document.getElementById("stgs").innerHTML = STG.map(function(g, i){ var lk = i >= op, off = !lk && level !== 0 && g.lucky && i !== lt; return '<button class="' + (i === stg ? "on" : "") + (lk ? " lock" : "") + (off ? " off" : "") + (g.lucky && i === lt && level !== 0 ? " today" : "") + (g.bonus ? " bon" : "") + (g.lucky ? " lk" : "") + '" data-s="' + i + '"' + (lk ? ' data-lock="1"' : '') + (off ? ' data-off="1"' : '') + '><span>' + (lk ? "🔒" : off ? "💤" : g.icon) + '</span>' + (i + 1) + ' ' + g.name + (g.bonus ? '<em>ボーナス×' + g.bonus + '</em>' : '') + (g.lucky ? '<em class="l">' + (off ? DAYN[g.day] + 'ようび' : level !== 0 && i === lt ? '今日のラッキー🍀' : 'ラッキー🍀 ' + DAYN[g.day]) + '</em>' : '') + '</button>'; }).join("");
+  document.getElementById("stgs").innerHTML = STG.map(function(g, i){ var lk = i >= op, done = !lk && level !== 0 && g.lucky && i === lt && luckyLeft() <= 0, off = !lk && level !== 0 && g.lucky && (i !== lt || done); return '<button class="' + (i === stg ? "on" : "") + (lk ? " lock" : "") + (off ? " off" : "") + (g.lucky && i === lt && level !== 0 && !done ? " today" : "") + (g.bonus ? " bon" : "") + (g.lucky ? " lk" : "") + '" data-s="' + i + '"' + (lk ? ' data-lock="1"' : '') + (off ? ' data-off="1"' : '') + (done ? ' data-done="1"' : '') + '><span>' + (lk ? "🔒" : off ? "💤" : g.icon) + '</span>' + (i + 1) + ' ' + g.name + (g.bonus ? '<em>ボーナス×' + g.bonus + '</em>' : '') + (g.lucky ? '<em class="l">' + (done ? '今日はおしまい' : off ? DAYN[g.day] + 'ようび' : level !== 0 && i === lt ? '今日のラッキー🍀' : 'ラッキー🍀 ' + DAYN[g.day]) + '</em>' : '') + '</button>'; }).join("");
   document.getElementById("sdesc").textContent = STG[stg].desc;
   var lx = document.getElementById("luckyV");
-  if (lx) lx.innerHTML = lt >= 0 ? '🍀 今日（' + DAYN[STG[lt].day] + '）のラッキー池：<b>' + STG[lt].icon + ' ' + STG[lt].name + '</b>' + (V.luckyNext !== undefined ? '<small>（あしたは ' + STG[V.luckyNext].icon + ' ' + STG[V.luckyNext].name + '）</small>' : '') : '';
+  if (lx) lx.innerHTML = lt >= 0 ? '🍀 今日（' + DAYN[STG[lt].day] + '）のラッキー池：<b>' + STG[lt].icon + ' ' + STG[lt].name + '</b>' + (level !== 0 && V.luckyMax ? (luckyLeft() > 0 ? '（今日はあと<b>' + luckyLeft() + '回</b>）' : '（今日はもうおしまい）') : '') + (V.luckyNext !== undefined ? '<small>（あしたは ' + STG[V.luckyNext].icon + ' ' + STG[V.luckyNext].name + '）</small>' : '') : '';
 }
 document.getElementById("stgs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; if (b.dataset.lock){ toast("ひとつ前のステージで、1回に" + ((V && V.clear) || 20) + "ぴき以上すくうと、あくよ🐸"); return; }
+  if (b.dataset.done){ toast("🍀今日のラッキー池は、もう" + V.luckyMax + "回あそんだよ。また明日ね" + (V.visited ? "" : "（お店に来た日は＋2回）") + "！（練習ならいつでも遊べるよ）"); return; }
   if (b.dataset.off){ toast("🍀このラッキー池は " + DAYN[STG[+b.dataset.s].day] + "ようび に遊べるよ。今日のラッキー池は「" + STG[luckyToday()].name + "」！（練習ならいつでも遊べるよ）"); return; } stg = +b.dataset.s; remember(); lvButtons(); reset(); });
 document.getElementById("lvls").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; level = +b.dataset.l; remember(); lvButtons(); reset(); });
 var roundId = "", starting = false;
@@ -1202,7 +1208,7 @@ function rankHtml(R){
   var mine = !rankTab && me.rank ? '<div class="rme">あなたは <b>' + me.rank + '位</b>（' + Number(me.v).toLocaleString() + 'ひき）' + (me.rank > 1 && me.gap ? '<br><small>' + (me.rank - 1) + '位まで あと ' + Number(me.gap).toLocaleString() + 'ひき！</small>' : '') + '</div>' : (!rankTab ? '<div class="rme">今月はまだ本番で遊んでいないよ。遊ぶとランキングにのるよ🐸</div>' : '');
   return tabs + (rankTab ? '' : mine) +
     (rows ? '<table class="rtb">' + rows + '</table>' : '<div class="sttop">まだだれも のっていないよ</div>') +
-    '<div style="font-size:12px;color:#4B6B6F;margin-top:8px">※ 本番で すくった数でくらべるよ（来店日や夜の池の2倍は入らない）。毎月1日にリセット。' + (R.trial ? '<br>🧪 いまは、お試しの人だけのランキングだよ' : '') + (R.at ? '<br>' + esc(R.at) + ' 時点' : '') + '</div>' +
+    '<div style="font-size:12px;color:#4B6B6F;margin-top:8px">※ 本番で すくった数でくらべるよ（来店日の2倍や夜の池の3倍は入らない）。毎月1日にリセット。' + (R.trial ? '<br>🧪 いまは、お試しの人だけのランキングだよ' : '') + (R.at ? '<br>' + esc(R.at) + ' 時点' : '') + '</div>' +
     '<button class="btn" type="button" id="closeRank2" style="display:block;margin:14px auto 0">ゲームにもどる</button>';
 }
 var lastRank = null;
@@ -1228,14 +1234,14 @@ function openStat(on){
     '<div class="stmama">💕 ママをすくった回数 <b>' + (st.mama || 0) + '</b>回</div>' +
     (top >= 0 ? '<div class="sttop">🏅 いちばん得意なのは「' + STG[top].icon + ' ' + STG[top].name + '」！ 1回 平均 ' + topAv.toFixed(1) + 'ひき</div>' : '<div class="sttop">同じステージを3回遊ぶと、得意なステージに🏅がつくよ</div>') +
     '<table class="sttb"><thead><tr><th>ステージ</th><th>回</th><th>合計</th><th>平均</th><th>ベスト</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<div style="font-size:12px;color:#4B6B6F;margin-top:8px">※ 本番でだけ数えるよ。数えるのは「すくった数」（ボーナスや2倍は入らない）。金魚で へった数も入るよ</div>' +
+    '<div style="font-size:12px;color:#4B6B6F;margin-top:8px">※ 本番でだけ数えるよ。数えるのは「すくった数」（ボーナスや倍のぶんは入らない）。金魚で へった数も入るよ</div>' +
     '<button class="btn" id="closeStat2" type="button" style="display:block;margin:14px auto 0">ゲームにもどる</button>';
   document.getElementById("closeStat2").addEventListener("click", function(){ openStat(false); });
 }
 document.getElementById("openStat").addEventListener("click", function(){ openStat(true); });
 document.getElementById("closeStat").addEventListener("click", function(){ openStat(false); });
 function openRules(on){ document.getElementById("rules").hidden = !on; if (on) document.getElementById("rules").scrollTop = 0; }
-["openRules", "openRules2"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ openRules(true); }); });
+["openRules"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ openRules(true); }); });
 ["closeRules", "closeRules2"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ openRules(false); }); });
 document.getElementById("snack").addEventListener("pointerdown", function(e){
   e.stopPropagation(); e.preventDefault();
@@ -1340,6 +1346,7 @@ function api(op, extra){
 function apply(j){
   if (!j || !j.member) return;
   var old = V; V = j;
+  if (typeof j.mamaRate === "number") MAMA_RATE = j.mamaRate > 0 ? 1 / j.mamaRate : 0;   // ★1201b
   if (old && (j.gama === undefined || j.gama === null)) V.gama = old.gama;
   if (!old && j.bowls){ for (var i = 1; i < 3; i++) if (j.bowls[i]) bowls[i] = { hand: (j.bowls[i].hand || []).slice(), melds: (j.bowls[i].melds || []).map(function(m){ return { k: m.k, t: m.t.slice() }; }) }; }
   document.getElementById("gamaL").textContent = V.trial ? "🧪 お試しラビ" : "👛 がま口";
