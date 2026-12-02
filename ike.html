@@ -7,14 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
+/* ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
+   ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
    ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
    URL：liff.line.me/2012536500-bI5c4W5M/ike.html */
 :root{color-scheme:light;--pink:#1A8BA3;--ink:#1D3A40;--soft:#4B6B6F}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;word-break:auto-phrase;line-break:strict;background:#E9F7F4;color:var(--ink);font:15px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .wrap{max-width:520px;margin:0 auto;padding:0 8px 30px}
-header{background:linear-gradient(170deg,#1C7F9C 0%,#2AA5B5 55%,#4CC3A4 100%);color:#fff;text-align:center;padding:10px 10px 14px;margin:0 -8px 8px;border-radius:0 0 22px 22px}
+header{position:relative;background:linear-gradient(170deg,#1C7F9C 0%,#2AA5B5 55%,#4CC3A4 100%);color:#fff;text-align:center;padding:10px 10px 14px;margin:0 -8px 8px;border-radius:0 0 22px 22px}
 header h1{margin:0;font-size:22px;font-weight:800;text-shadow:0 2px 0 rgba(0,60,70,.25)}
 header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px}
 .gate{text-align:center;padding:40px 16px;color:var(--soft);font-weight:800;line-height:1.8}.gate[hidden]{display:none}#app[hidden]{display:none}
@@ -198,6 +199,546 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 <div class="toast" id="toast" hidden></div>
 <div class="busymark">🐸 通信中…</div>
 
+<script>
+/* ★1202 ドラパンの音楽（プログラムで作る音。ファイルなし）。もと：BGM_月ごと見本.html */
+(function(){
+"use strict";
+var AC = null, MASTER = null, MUSIC = null, SFX = null, VOL = .45;
+function ac(){
+  if (AC) return AC;
+  // ★iPhone：マナーモードのときは鳴らさない（「ambient」＝横のスイッチに したがう）
+  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  MASTER = AC.createGain(); MASTER.gain.value = VOL; MASTER.connect(AC.destination);
+  MUSIC = AC.createGain(); MUSIC.gain.value = .55; MUSIC.connect(MASTER);
+  SFX = AC.createGain(); SFX.gain.value = .9; SFX.connect(MASTER);
+  return AC;
+}
+function hz(n){ return 440 * Math.pow(2, (n - 69) / 12); }   // MIDIの番号 → 音の高さ
+// 楽器
+function tone(t, n, d, o){
+  o = o || {}; var c = AC, g = c.createGain(), os = c.createOscillator();
+  os.type = o.type || "sine"; os.frequency.value = hz(n) * (o.mul || 1); if (o.det) os.detune.value = o.det;
+  var v = o.v || .2, a = o.a || .005, r = o.r || d;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + r);
+  os.connect(g); g.connect(o.out || MUSIC); os.start(t); os.stop(t + a + r + .05);
+}
+function marimba(t, n, v){ tone(t, n, .4, { v: v || .22, r: .45 }); tone(t, n, .4, { v: (v || .22) * .25, r: .15, mul: 4 }); }
+function kalimba(t, n, v){ tone(t, n, .9, { v: v || .2, r: 1.1, type: "triangle" }); tone(t, n, .9, { v: (v || .2) * .15, r: .3, mul: 5.4 }); }
+function glock(t, n, v){ tone(t, n, .8, { v: v || .12, r: .9 }); tone(t, n, .8, { v: (v || .12) * .4, r: .5, mul: 2.76 }); }
+function musicbox(t, n, v){ tone(t, n, 1.2, { v: v || .1, r: 1.4 }); tone(t, n, 1.2, { v: (v || .1) * .3, r: .6, mul: 3 }); }
+function bass(t, n, d, v){ tone(t, n, d, { v: v || .16, r: d, type: "triangle", a: .01 }); }
+function pad(t, ns, d, v){ ns.forEach(function(n){ [-6, 6].forEach(function(dt){ tone(t, n, d, { v: v || .035, a: d * .35, r: d * .9, type: "triangle", det: dt }); }); }); }
+function noise(t, d, f, v, out){
+  var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0);
+  for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+  var s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = 1.2;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .4); g.gain.linearRampToValueAtTime(0, t + d);
+  s.connect(fl); fl.connect(g); g.connect(out || MUSIC); s.start(t);
+}
+function plop(t, v, out){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(380 + Math.random() * 300, t); os.frequency.exponentialRampToValueAtTime(900 + Math.random() * 400, t + .09); g.gain.setValueAtTime(v || .12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); os.connect(g); g.connect(out || MUSIC); os.start(t); os.stop(t + .15); }
+function kero(t, v, out){ var c = AC; [0, .13].forEach(function(dt){ var os = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter(); os.type = "sawtooth"; os.frequency.setValueAtTime(260, t + dt); os.frequency.linearRampToValueAtTime(170, t + dt + .09); fl.type = "lowpass"; fl.frequency.value = 1400; g.gain.setValueAtTime(0, t + dt); g.gain.linearRampToValueAtTime(v || .08, t + dt + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dt + .1); os.connect(fl); fl.connect(g); g.connect(out || MUSIC); os.start(t + dt); os.stop(t + dt + .12); }); }
+
+// ドラム
+function kick(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.frequency.setValueAtTime(140, t); os.frequency.exponentialRampToValueAtTime(45, t + .12); g.gain.setValueAtTime(v || .5, t); g.gain.exponentialRampToValueAtTime(.0001, t + .25); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .3); }
+function hit(t, d, f, type, v){ var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; fl.type = type; fl.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(t); }
+function snare(t, v){ hit(t, .16, 1800, "highpass", v || .22); tone(t, 50, .08, { v: (v || .22) * .5, r: .08, type: "triangle", mul: 1 }); }
+function roll(t, v){ hit(t, .06, 2000, "highpass", v || .09); }
+function hat(t, v){ hit(t, .04, 7000, "highpass", v || .05); }
+function crash(t, v){ hit(t, 1.1, 5000, "highpass", v || .07); }
+function brass(t, n, d, v){ var c = AC, os = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); os.type = "sawtooth"; os.frequency.value = hz(n); fl.type = "lowpass"; fl.frequency.setValueAtTime(900, t); fl.frequency.linearRampToValueAtTime(2200, t + .05); fl.frequency.linearRampToValueAtTime(1200, t + d);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .06, t + .03); g.gain.setValueAtTime(v || .06, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d); os.connect(fl); fl.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + d + .05); }
+// ハープ（弦をはじいた音）
+function harp(t, n, v){ var c = AC, g = c.createGain(), fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.setValueAtTime(4000, t); fl.frequency.exponentialRampToValueAtTime(900, t + 1.2);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .12, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); fl.connect(g); g.connect(MUSIC);
+  [["triangle", 1, 1], ["sine", 2, .35], ["sine", 3, .12]].forEach(function(h){ var os = c.createOscillator(), hg = c.createGain(); os.type = h[0]; os.frequency.value = hz(n) * h[1]; hg.gain.value = h[2]; os.connect(hg); hg.connect(fl); os.start(t); os.stop(t + 2.3); }); }
+// 小川の水の音（ずっと流れる）
+function stream(){ var c = AC, len = c.sampleRate * 4, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0), last = 0;
+  for (var i = 0; i < len; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.5; }
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+  sr.buffer = b; sr.loop = true; fl.type = "lowpass"; fl.frequency.value = 900; lfo.frequency.value = .23; lg.gain.value = 450; lfo.connect(lg); lg.connect(fl.frequency);
+  g.gain.value = .16; sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); lfo.start(); BEDS.push(lfo); }
+
+// ★ラッキー池（パチンコ屋さん風）の音
+function lead(t, n, d, v){ var c = AC, os = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); os.type = "square"; os.frequency.value = hz(n); fl.type = "lowpass"; fl.frequency.value = 3200;
+  g.gain.setValueAtTime(v || .045, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); os.connect(fl); fl.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + d + .02); }
+function clap(t, v){ [0, .01, .02].forEach(function(dt){ hit(t + dt, .09, 1500, "bandpass", v || .12); }); }
+function balls(t, n, v){ for (var i = 0; i < n; i++){ var tt = t + i * (.018 + Math.random() * .02); tone(tt, 100 + Math.floor(Math.random() * 8), .03, { v: (v || .03) * (1 - i / n * .5), r: .035, type: "square", out: MUSIC }); } }   // ジャラジャラ
+function siren(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "triangle"; os.frequency.setValueAtTime(900, t); os.frequency.exponentialRampToValueAtTime(2400, t + .35); os.frequency.exponentialRampToValueAtTime(900, t + .7);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .04, t + .05); g.gain.linearRampToValueAtTime(0, t + .7); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .75); }   // キュイーン
+// ★夜の池（宇宙と星）の音：ひろがるこだま
+var ECHO = null;
+function echo(){ if (ECHO) return ECHO; var c = AC, d = c.createDelay(2), fb = c.createGain(), out = c.createGain(); d.delayTime.value = .48; fb.gain.value = .45; out.gain.value = .5; d.connect(fb); fb.connect(d); d.connect(out); out.connect(MASTER); ECHO = d; return d; }
+function space(t, ns, d, v){ var c = AC; ns.forEach(function(n){ [-8, 0, 8].forEach(function(dt){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = hz(n); os.detune.value = dt;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .03, t + d * .45); g.gain.linearRampToValueAtTime(0, t + d); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + d + .05); }); }); }
+function whistle(t, n, d, v){ var c = AC, os = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), g = c.createGain(); os.type = "sine"; os.frequency.value = hz(n); vib.frequency.value = 5; vg.gain.value = hz(n) * .008; vib.connect(vg); vg.connect(os.frequency);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .05, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); os.connect(g); g.connect(MUSIC); g.connect(echo()); os.start(t); vib.start(t); os.stop(t + d + .05); vib.stop(t + d + .05); }
+function shine(t, n, v){ var c = AC, os = c.createOscillator(), tr = c.createOscillator(), tg = c.createGain(), g = c.createGain(); os.type = "sine"; os.frequency.value = hz(n); tr.frequency.value = 6 + Math.random() * 3; tg.gain.value = (v || .015) * .8; tr.connect(tg); tg.connect(g.gain);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .015, t + 1.2); g.gain.linearRampToValueAtTime(0, t + 3); os.connect(g); g.connect(MUSIC); g.connect(echo()); os.start(t); tr.start(t); os.stop(t + 3.1); tr.stop(t + 3.1); }   // 星がゆっくり光る
+
+// ★ワルツ用：アコーディオンみたいな音・ピアノみたいな和音
+function accord(t, n, d, v){ var c = AC, fl = c.createBiquadFilter(), g = c.createGain(), vib = c.createOscillator(), vg = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 2300; vib.frequency.value = 5.5; vg.gain.value = .0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .05, t + .04); g.gain.setValueAtTime(v || .05, t + d * .75); g.gain.linearRampToValueAtTime(0, t + d); fl.connect(g); g.connect(MUSIC);
+  [-7, 7].forEach(function(dt){ var os = c.createOscillator(); os.type = "sawtooth"; os.frequency.value = hz(n); os.detune.value = dt; os.connect(fl); os.start(t); os.stop(t + d + .05); }); }
+function piano(t, ns, v){ ns.forEach(function(n){ tone(t, n, .35, { v: v || .05, r: .4, type: "triangle" }); tone(t, n, .2, { v: (v || .05) * .3, r: .15, mul: 2 }); }); }
+
+// ★タンゴ用：バンドネオンみたいな音・カッ（木の音）
+function bando(t, n, d, v){ var c = AC, fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 1700; fl.Q.value = 2;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .06, t + .025); g.gain.setValueAtTime(v || .06, t + d * .8); g.gain.linearRampToValueAtTime(0, t + d); fl.connect(g); g.connect(MUSIC);
+  [[-9, "sawtooth"], [9, "sawtooth"], [0, "square"]].forEach(function(o){ var os = c.createOscillator(); os.type = o[1]; os.frequency.value = hz(n); os.detune.value = o[0]; var og = c.createGain(); og.gain.value = o[1] === "square" ? .4 : 1; os.connect(og); og.connect(fl); os.start(t); os.stop(t + d + .05); }); }
+function stab(t, ns, v){ ns.forEach(function(n){ tone(t, n, .12, { v: v || .05, r: .13, type: "triangle" }); tone(t, n, .1, { v: (v || .05) * .5, r: .08, type: "sawtooth" }); }); }
+function wood(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(1700, t); g.gain.setValueAtTime(v || .12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .06); }
+
+// ★夏祭り用：太鼓・カッ（ふち）・チャンチキ（かね）・笛
+function taiko(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(95, t); os.frequency.exponentialRampToValueAtTime(48, t + .35);
+  g.gain.setValueAtTime(v || .55, t); g.gain.exponentialRampToValueAtTime(.0001, t + .6); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .65); hit(t, .08, 300, "lowpass", (v || .55) * .5); }
+function kaa(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "triangle"; os.frequency.setValueAtTime(900, t); g.gain.setValueAtTime(v || .14, t); g.gain.exponentialRampToValueAtTime(.0001, t + .06); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .07); hit(t, .04, 2500, "bandpass", (v || .14) * .6); }
+function kane(t, v, long){ var c = AC; [1520, 2290, 3410, 4870].forEach(function(f, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = f; g.gain.setValueAtTime((v || .05) / (j + 1), t); g.gain.exponentialRampToValueAtTime(.0001, t + (long ? .5 : .12)); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + (long ? .55 : .15)); }); }
+function fue(t, n, d, v){ var c = AC, os = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(hz(n) * .96, t); os.frequency.linearRampToValueAtTime(hz(n), t + .04);
+  vib.frequency.value = 6; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(hz(n) * .012, t + Math.min(d, .4)); vib.connect(vg); vg.connect(os.frequency);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .09, t + .03); g.gain.setValueAtTime(v || .09, t + d * .8); g.gain.linearRampToValueAtTime(0, t + d); os.connect(g); g.connect(MUSIC);
+  os.start(t); vib.start(t); os.stop(t + d + .05); vib.stop(t + d + .05); noise(t, Math.min(d, .25), 3000, (v || .09) * .25); }   // 息の音つき
+
+// ★わたしの池の はじまり：「ぴちょん」と水のしずく → ハープが「ポロロロ〜ン」とかけ上がる
+function drop(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(1300, t); os.frequency.exponentialRampToValueAtTime(2600, t + .06);
+  g.gain.setValueAtTime(v || .18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .18); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .2); }
+function ikeIntro(t){
+  drop(t, .16); drop(t + .45, .1);
+  var sc = [53, 55, 57, 60, 62, 65, 67, 69, 72, 74, 77, 79, 81, 84, 86, 89];
+  sc.forEach(function(n, j){ harp(t + .8 + j * .065, n, .07 + j * .002); });
+  return 2.2;   // はじまりの長さ（秒）
+}
+
+// ★冬の鈴・お正月の音
+function bells(t, v){ var c = AC; [5200, 6600, 7900, 9400].forEach(function(f, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "square"; os.frequency.value = f + Math.random() * 120; g.gain.setValueAtTime((v || .04) * (j ? .5 : 1) * .3, t + j * .006); g.gain.exponentialRampToValueAtTime(.0001, t + .14 + j * .01); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .2); }); hit(t, .1, 8000, "highpass", (v || .04) * .8); }
+function koto(t, n, v, d){ var c = AC, g = c.createGain(), fl = c.createBiquadFilter(), len = Math.max(.6, (d || .5) * 1.4); fl.type = "lowpass"; fl.frequency.setValueAtTime(5000, t); fl.frequency.exponentialRampToValueAtTime(1100, t + .5);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .1, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + len); fl.connect(g); g.connect(MUSIC);
+  [["sawtooth", 1, .35], ["triangle", 1, 1], ["sine", 2, .3]].forEach(function(h){ var os = c.createOscillator(), hg = c.createGain(); os.type = h[0]; os.frequency.setValueAtTime(hz(n) * h[1] * 1.012, t); os.frequency.exponentialRampToValueAtTime(hz(n) * h[1], t + .05); hg.gain.value = h[2]; os.connect(hg); hg.connect(fl); os.start(t); os.stop(t + len + .05); }); }
+function tsuzumi(t, v, pon){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(pon ? 420 : 700, t); os.frequency.exponentialRampToValueAtTime(pon ? 260 : 520, t + .12); g.gain.setValueAtTime(v || .2, t); g.gain.exponentialRampToValueAtTime(.0001, t + (pon ? .3 : .08)); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .32); hit(t, .03, 2500, "bandpass", (v || .2) * .4); }
+
+// ★12/2 月ごとの曲（作りなおし・新しい曲）の音
+// やわらかい鈴「シャン…」
+function softBell(t, v){ var c = AC; [3100, 4650, 6200].forEach(function(f, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = f * (1 + (Math.random() - .5) * .01);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((v || .02) / (j + 1), t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .5 + j * .1); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .7); });
+  var len = Math.floor(c.sampleRate * .35), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g2 = c.createGain(); sr.buffer = b; fl.type = "bandpass"; fl.frequency.value = 6500; fl.Q.value = 2.5;
+  g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime((v || .02) * .7, t + .03); g2.gain.exponentialRampToValueAtTime(.0001, t + .35); sr.connect(fl); fl.connect(g2); g2.connect(MUSIC); sr.start(t); }
+// ながくひびく音（ストリングスみたいな、やわらかい和音）
+function strings(t, ns, d, v){ var c = AC, fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 1800; fl.connect(g); g.connect(MUSIC);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .03, t + d * .35); g.gain.setValueAtTime(v || .03, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d);
+  ns.forEach(function(n){ [-7, 7].forEach(function(dt){ var os = c.createOscillator(); os.type = "sawtooth"; os.frequency.value = hz(n); os.detune.value = dt; os.connect(fl); os.start(t); os.stop(t + d + .05); }); }); }
+// 笙（しょう）みたいな、つづく和音
+function sho(t, ns, d, v){ var c = AC, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .025, t + d * .3); g.gain.setValueAtTime(v || .025, t + d * .75); g.gain.linearRampToValueAtTime(0, t + d); g.connect(MUSIC);
+  ns.forEach(function(n){ var os = c.createOscillator(), og = c.createGain(); os.type = "triangle"; os.frequency.value = hz(n); og.gain.value = .6; os.connect(og); og.connect(g); var o2 = c.createOscillator(); o2.type = "sine"; o2.frequency.value = hz(n) * 2; o2.connect(g); os.start(t); o2.start(t); os.stop(t + d + .05); o2.stop(t + d + .05); }); }
+// 尺八みたいな、息まじりの低い笛（なめらかにつながる）
+function shaku(t, n, d, v){ var c = AC, os = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), fl = c.createBiquadFilter(), g = c.createGain(); os.type = "triangle"; os.frequency.setValueAtTime(hz(n) * .97, t); os.frequency.linearRampToValueAtTime(hz(n), t + .12);
+  vib.frequency.value = 4.5; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(hz(n) * .01, t + Math.min(d, .6)); vib.connect(vg); vg.connect(os.frequency); fl.type = "lowpass"; fl.frequency.value = 1600;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .07, t + .12); g.gain.setValueAtTime(v || .07, t + d * .85); g.gain.linearRampToValueAtTime(0, t + d + .1); os.connect(fl); fl.connect(g); g.connect(MUSIC);
+  os.start(t); vib.start(t); os.stop(t + d + .15); vib.stop(t + d + .15); noise(t, Math.min(d, .5), 1800, (v || .07) * .3); }
+// やさしいピアノ（ながくのこる）
+function epiano(t, n, v, d){ var len = d || 1.6; tone(t, n, len, { v: v || .07, r: len, a: .008 }); tone(t, n, len, { v: (v || .07) * .25, r: len * .5, a: .008, mul: 2 }); tone(t, n, .3, { v: (v || .07) * .12, r: .3, mul: 7 }); }
+// 雨の音（ずっと）・雨のしずく
+function rainBed(){ var c = AC, len = c.sampleRate * 3, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * (Math.random() < .02 ? 1 : .35);
+  var sr = c.createBufferSource(), hp = c.createBiquadFilter(), lp = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; sr.loop = true; hp.type = "highpass"; hp.frequency.value = 900; lp.type = "lowpass"; lp.frequency.value = 6000; g.gain.value = .07;
+  sr.connect(hp); hp.connect(lp); lp.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); }
+function drip(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(), f = 1800 + Math.random() * 1600; os.type = "sine"; os.frequency.setValueAtTime(f, t); os.frequency.exponentialRampToValueAtTime(f * 1.5, t + .04);
+  g.gain.setValueAtTime(v || .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .09); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .1); }
+// 風の音（ずっと・ふいたり止んだり）・風鈴
+function windBed(){ var c = AC, len = c.sampleRate * 4, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0), last = 0; for (var i = 0; i < len; i++){ last = (last + .03 * (Math.random() * 2 - 1)) / 1.03; x[i] = last * 4; }
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(), l1 = c.createOscillator(), l1g = c.createGain(), l2 = c.createOscillator(), l2g = c.createGain();
+  sr.buffer = b; sr.loop = true; fl.type = "bandpass"; fl.frequency.value = 700; fl.Q.value = 1.6; l1.frequency.value = .09; l1g.gain.value = 450; l1.connect(l1g); l1g.connect(fl.frequency);
+  g.gain.value = .12; l2.frequency.value = .13; l2g.gain.value = .07; l2.connect(l2g); l2g.connect(g.gain); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); l1.start(); BEDS.push(l1); l2.start(); BEDS.push(l2); }
+function furin(t, v){ var c = AC, base = [2093, 2349, 2637, 3136][Math.floor(Math.random() * 4)]; [1, 2.76, 5.4].forEach(function(m, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = base * m;
+  g.gain.setValueAtTime((v || .04) / (j * 2 + 1), t); g.gain.exponentialRampToValueAtTime(.0001, t + 2.4 - j * .6); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + 2.5); }); }
+// ひらひら（花びらがまう音：高い音が ふわっと落ちてくる）
+function petal(t, n, v){ tone(t, n, 1.2, { v: v || .035, a: .02, r: 1.2 }); tone(t + .09, n - 5, 1, { v: (v || .035) * .6, a: .02, r: 1 }); }
+// 打ち上げ花火：ヒュ〜〜 → ドーン → パチパチ
+function firework(t){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(500, t); os.frequency.exponentialRampToValueAtTime(2200, t + 1.4);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .2); g.gain.linearRampToValueAtTime(.0, t + 1.45); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + 1.5); noise(t, 1.4, 2500, .03);
+  var b = t + 1.5; var o2 = c.createOscillator(), g2 = c.createGain(); o2.type = "sine"; o2.frequency.setValueAtTime(80, b); o2.frequency.exponentialRampToValueAtTime(32, b + 1); g2.gain.setValueAtTime(.7, b); g2.gain.exponentialRampToValueAtTime(.0001, b + 1.3); o2.connect(g2); g2.connect(MUSIC); o2.start(b); o2.stop(b + 1.4);
+  hit(b, .9, 400, "lowpass", .5); for (var i = 0; i < 26; i++) hit(b + .25 + Math.random() * 1.4, .03, 3000 + Math.random() * 4000, "highpass", .05 * Math.random() + .015); }
+// ハロウィン：オルガン・こわい ひくい音・きしむドア・かね
+function organ(t, ns, d, v){ var c = AC, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .03, t + .05); g.gain.setValueAtTime(v || .03, t + d * .85); g.gain.linearRampToValueAtTime(0, t + d); g.connect(MUSIC);
+  ns.forEach(function(n){ [1, 2, 4].forEach(function(m, j){ var os = c.createOscillator(), og = c.createGain(); os.type = "sine"; os.frequency.value = hz(n) * m; og.gain.value = [1, .5, .25][j]; os.connect(og); og.connect(g); os.start(t); os.stop(t + d + .05); }); }); }
+function pizz(t, n, v){ tone(t, n, .25, { v: v || .14, r: .25, type: "triangle" }); tone(t, n, .15, { v: (v || .14) * .3, r: .1, type: "sawtooth" }); }
+function theremin(t, n, d, v){ var c = AC, os = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(hz(n) * .94, t); os.frequency.linearRampToValueAtTime(hz(n), t + .2);
+  vib.frequency.value = 6.5; vg.gain.value = hz(n) * .02; vib.connect(vg); vg.connect(os.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .05, t + .15); g.gain.setValueAtTime(v || .05, t + d * .8); g.gain.linearRampToValueAtTime(0, t + d);
+  os.connect(g); g.connect(MUSIC); g.connect(echo()); os.start(t); vib.start(t); os.stop(t + d + .05); vib.stop(t + d + .05); }
+function creak(t){ var c = AC, os = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(), am = c.createOscillator(), ag = c.createGain(); os.type = "sawtooth"; os.frequency.setValueAtTime(140, t); os.frequency.linearRampToValueAtTime(240, t + 1.2);
+  am.frequency.value = 28; ag.gain.value = .025; am.connect(ag); ag.connect(g.gain); fl.type = "bandpass"; fl.frequency.value = 900; fl.Q.value = 4; g.gain.setValueAtTime(.025, t); g.gain.linearRampToValueAtTime(0, t + 1.3);
+  os.connect(fl); fl.connect(g); g.connect(MUSIC); os.start(t); am.start(t); os.stop(t + 1.35); am.stop(t + 1.35); }
+function toll(t, v){ var c = AC; [1, 2.4, 3.9, 5.3].forEach(function(m, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = 196 * m; g.gain.setValueAtTime((v || .08) / (j + 1), t); g.gain.exponentialRampToValueAtTime(.0001, t + 3 - j * .4); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + 3.1); }); }
+// 家族だんらん：ギター・だんろのパチパチ
+function guitar(t, n, v){ var c = AC, g = c.createGain(), fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.setValueAtTime(2600, t); fl.frequency.exponentialRampToValueAtTime(700, t + .8);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .08, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8); fl.connect(g); g.connect(MUSIC);
+  [["sawtooth", 1, .5], ["triangle", 1, 1], ["sine", 2, .25]].forEach(function(h){ var os = c.createOscillator(), hg = c.createGain(); os.type = h[0]; os.frequency.value = hz(n) * h[1]; hg.gain.value = h[2]; os.connect(hg); hg.connect(fl); os.start(t); os.stop(t + 1.9); }); }
+function fireBed(){ var c = AC, len = c.sampleRate * 3, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0), last = 0; for (var i = 0; i < len; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 2.5 + (Math.random() < .0004 ? (Math.random() * 2 - 1) * .8 : 0); }
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; sr.loop = true; fl.type = "lowpass"; fl.frequency.value = 2500; g.gain.value = .06; sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); }
+function crackle(t, v){ for (var i = 0; i < 3; i++) hit(t + Math.random() * .3, .015, 2500 + Math.random() * 2000, "highpass", (v || .05) * Math.random()); }
+
+var NEW_SONGS = {
+  winter: { id: "winter", name: "🔔 冬の鈴", ds: "冬・クリスマス気分。やわらかい鈴の「シャン…シャン…」と、キラキラの鉄琴、あたたかいストリングス", bpm: 112, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 112 / 4;
+      var mel = [[79,0,0,0,79,0,81,0,83,0,0,0,79,0,0,0],[76,0,0,0,79,0,0,0,74,0,0,0,0,0,0,0],[72,0,0,0,76,0,79,0,84,0,0,0,83,0,81,0],[79,0,0,0,0,0,0,0,78,0,79,0,81,0,0,0],
+                 [83,0,0,0,83,0,84,0,86,0,0,0,83,0,0,0],[81,0,0,0,84,0,0,0,79,0,0,0,0,0,0,0],[76,0,78,0,79,0,81,0,83,0,81,0,79,0,76,0],[79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var roots = [43, 40, 36, 38, 43, 45, 38, 43];
+      var chs = [[67,71,74],[64,67,71],[60,64,67],[62,66,69],[67,71,74],[64,69,72],[62,66,69],[67,71,74]][bar];
+      if (i === 0) strings(t, chs, sx * 16, .022);
+      if (i === 4 || i === 12) softBell(t, .028);                 // シャン…（2・4拍だけ・やわらかく）
+      if (i === 0 || i === 8) bass(t, roots[bar] + (i === 8 ? 7 : 0), sx * 6, .11);
+      if (mel[i]) glock(t, mel[i], .11);
+    } },
+  newyear: { id: "newyear", name: "🎍 お正月", ds: "おめでたい和風。笙（しょう）のつづく和音の上で、尺八みたいな笛がなめらかに歌い、琴が「ポロン」とそえる", bpm: 80, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 80 / 4;
+      var mel = [[76,0,0,0,0,0,77,0,76,0,0,0,71,0,0,0],[72,0,0,0,71,0,69,0,64,0,0,0,0,0,0,0],[69,0,0,0,71,0,0,0,72,0,76,0,77,0,0,0],[76,0,0,0,72,0,71,0,76,0,0,0,0,0,0,0],
+                 [81,0,0,0,0,0,82,0,81,0,0,0,76,0,0,0],[77,0,0,0,76,0,72,0,71,0,0,0,0,0,0,0],[69,0,71,0,72,0,71,0,69,0,65,0,64,0,0,0],[64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var drone = [[64,69,71,76],[65,69,72,77],[69,71,76,81],[64,69,71,76],[69,72,76,81],[65,69,72,77],[64,69,71,76],[64,71,76,83]][bar];
+      if (i === 0) sho(t, drone, sx * 16.5, .02);                          // つづく和音（とぎれない）
+      if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; if (bar === 7) d = 14; shaku(t, mel[i], sx * d * 1.02, .065); koto(t, mel[i] - 12, .05, sx * d); }
+      if (i === 0) tsuzumi(t, .16, true);
+      if (i === 8 && bar % 2 === 1) koto(t, drone[0] - 12, .05, sx * 8);
+    } },
+  sakura: { id: "sakura", name: "🌸 さくら", ds: "桜の花びらが ひらひらまうイメージ。やさしいピアノのメロディに、花びらが落ちてくるような高い音とストリングス", bpm: 76, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 76 / 4;
+      var mel = [[76,0,0,0,74,0,72,0,74,0,0,0,0,0,0,0],[72,0,0,0,69,0,67,0,69,0,0,0,0,0,0,0],[69,0,72,0,74,0,76,0,79,0,0,0,76,0,0,0],[74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                 [76,0,0,0,79,0,81,0,79,0,0,0,76,0,0,0],[74,0,0,0,76,0,74,0,72,0,0,0,69,0,0,0],[72,0,0,0,74,0,72,0,69,0,0,0,67,0,0,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var chs = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67],[60,64,67,71],[57,60,64,67],[53,57,60,65],[55,60,64,67]][bar];
+      if (i === 0){ strings(t, chs, sx * 16, .02); bass(t, chs[0] - 12, sx * 14, .09); }
+      if (i % 4 === 2) epiano(t, chs[(i / 4 | 0) % 4] + 12, .03, .9);      // ころん…と和音
+      if (mel[i]) epiano(t, mel[i], .075, 1.8);
+      if (Math.random() < .22) petal(t + Math.random() * sx * 2, [84, 86, 88, 91, 93, 96][Math.floor(Math.random() * 6)], .025);   // ひらひら
+    } },
+  rain: { id: "rain", name: "☔ 梅雨", ds: "しとしと雨の音が中心。ぽつぽつ落ちるしずくと、しっとりしたピアノ", bpm: 66, res: 4, start: rainBed,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 4, sx = 60 / 66 / 4;
+      var chs = [[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]][bar];
+      var mel = [[76,0,0,0,0,0,74,0,72,0,0,0,0,0,0,0],[72,0,0,0,0,0,71,0,69,0,0,0,0,0,0,0],[69,0,0,0,72,0,0,0,74,0,0,0,0,0,0,0],[71,0,0,0,0,0,0,0,68,0,0,0,0,0,0,0]][bar];
+      if (i === 0){ epiano(t, chs[0] - 12, .06, sx * 16); chs.forEach(function(n){ epiano(t + .02, n, .022, sx * 14); }); }
+      if (mel[i]) epiano(t, mel[i], .05, 2.2);
+      if (Math.random() < .3) drip(t + Math.random() * sx, .035);               // ぽつ…
+    } },
+  wind: { id: "wind", name: "🎐 すずかぜ", ds: "残暑の中の すずしい風。ふいたり止んだりする風の音、ときどき「チリーン」と風鈴、やさしい笛", bpm: 70, res: 4, start: windBed,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 4, sx = 60 / 70 / 4;
+      var chs = [[62,66,69,74],[59,62,66,71],[55,59,62,67],[57,61,64,69]][bar];
+      var mel = [[78,0,0,0,0,0,76,0,74,0,0,0,0,0,0,0],[71,0,0,0,74,0,0,0,76,0,0,0,0,0,0,0],[79,0,0,0,0,0,78,0,76,0,0,0,74,0,0,0],[76,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      if (i === 0) strings(t, chs, sx * 16, .016);
+      if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; shaku(t, mel[i] + 12, sx * d, .035); }
+      if (i % 8 === 0 && Math.random() < .55) furin(t + Math.random() * sx * 4, .035);   // チリーン
+    } },
+  halloween: { id: "halloween", name: "🎃 ハロウィン", ds: "おどろおどろしい夜。ひくい足音みたいなピチカート、ゆれるオルガン、ふしぎな笛、きしむドアと遠くのかね", bpm: 96, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 96 / 4;
+      var walk = [[45,0,48,0,49,0,48,0,45,0,44,0,45,0,0,0],[45,0,48,0,49,0,51,0,52,0,51,0,49,0,48,0]][bar % 2];
+      var chs = [[57,60,63],[57,60,63],[56,59,62,65],[57,60,64],[53,57,60],[56,59,62,65],[57,60,63],[56,59,62,65]][bar];
+      var mel = [[0,0,0,0,0,0,0,0,76,0,0,0,75,0,0,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,77,0,0,0,76,0,0,0],[74,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0],
+                 [0,0,0,0,0,0,0,0,81,0,0,0,80,0,0,0],[77,0,0,0,0,0,0,0,74,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,72,0,0,0,71,0,0,0],[69,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      if (walk[i]) pizz(t, walk[i], .15);                                     // そろり…そろり…
+      if (i === 0) organ(t, chs, sx * 15, .022);
+      if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; theremin(t, mel[i], sx * d, .045); }
+      if (i === 8) tsuzumi(t, .06, false);
+      if (bar === 0 && i === 0) toll(t, .07);                                 // ゴーン…
+      if (bar === 4 && i === 4) creak(t);                                     // ギィ〜
+    } },
+  home: { id: "home", name: "🏠 だんらん", ds: "寒くなってきた夜、あったかい家で家族だんらん。やさしいギター、ぬくもりのあるピアノ、だんろのパチパチ", bpm: 74, res: 4, start: fireBed,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 74 / 4;
+      var chs = [[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62],[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,62],[43,50,55,60,64]][bar];
+      var mel = [[76,0,0,0,77,0,76,0,74,0,0,0,72,0,0,0],[72,0,0,0,71,0,69,0,72,0,0,0,0,0,0,0],[69,0,0,0,72,0,77,0,76,0,0,0,74,0,72,0],[71,0,0,0,0,0,0,0,74,0,0,0,0,0,0,0],
+                 [76,0,0,0,79,0,77,0,76,0,0,0,74,0,0,0],[72,0,0,0,76,0,74,0,72,0,0,0,0,0,0,0],[69,0,0,0,71,0,72,0,74,0,0,0,71,0,0,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var pat = [0, 2, 3, 4, 2, 3, 1, 2, 0, 2, 3, 4, 2, 3, 1, 3];
+      if (i % 2 === 0) guitar(t, chs[pat[i]], .06);                          // ポロン…ポロン…
+      if (mel[i]) epiano(t, mel[i], .06, 1.6);
+      if (Math.random() < .2) crackle(t, .06);                                 // パチッ
+    } }
+};
+// 8月：夏祭りに 打ち上げ花火を足す
+function fireworksOf(base){ return { id: "fireworks", name: "🎆 花火大会", ds: "夏祭りの音に、とちゅうで「ヒュ〜〜…ドーン！パチパチ」と打ち上げ花火", bpm: base.bpm, res: base.res,
+  custom: function(t, k){ base.custom(t, k); var bar = Math.floor(k / 16) % 8, i = k % 16; if ((bar === 2 || bar === 6) && i === 0) firework(t + .1); } }; }
+
+// ★12月：サンタが遠くから来る（鈴だけ）／7月：海
+function waveBed(){ var c = AC, len = c.sampleRate * 4, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0), last = 0; for (var i = 0; i < len; i++){ last = (last + .04 * (Math.random() * 2 - 1)) / 1.04; x[i] = last * 3 + (Math.random() * 2 - 1) * .08; }
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(), lf = c.createGain();
+  sr.buffer = b; sr.loop = true; fl.type = "lowpass"; fl.frequency.value = 900; g.gain.value = .09; l.frequency.value = 1 / 7; lg.gain.value = .085; lf.gain.value = 700;
+  l.connect(lg); lg.connect(g.gain); l.connect(lf); lf.connect(fl.frequency); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); l.start(); BEDS.push(l); }   // ザザー…ザザー…
+function gull(t, v){ var c = AC; [0, .35].forEach(function(dt){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(1500, t + dt); os.frequency.linearRampToValueAtTime(2100, t + dt + .06); os.frequency.exponentialRampToValueAtTime(1100, t + dt + .3);
+  g.gain.setValueAtTime(0, t + dt); g.gain.linearRampToValueAtTime(v || .025, t + dt + .04); g.gain.linearRampToValueAtTime(0, t + dt + .3); os.connect(g); g.connect(MUSIC); os.start(t + dt); os.stop(t + dt + .32); }); }   // ミャー
+function steel(t, n, v){ var c = AC, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .09, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .9); g.connect(MUSIC);
+  [[1, 1], [2, .35], [3, .18], [4.2, .06]].forEach(function(h){ var os = c.createOscillator(), hg = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(hz(n) * h[0] * 1.01, t); os.frequency.exponentialRampToValueAtTime(hz(n) * h[0], t + .04); hg.gain.value = h[1]; os.connect(hg); hg.connect(g); os.start(t); os.stop(t + .95); }); }
+function snowBed(){ var c = AC, len = c.sampleRate * 4, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0), last = 0; for (var i = 0; i < len; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3; }
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; sr.loop = true; fl.type = "bandpass"; fl.frequency.value = 500; fl.Q.value = .8; g.gain.value = .05; sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(); BEDS.push(sr); }   // しずかな雪の夜の風
+function sleigh(t, v){ var c = AC; for (var j = 0; j < 4; j++) softBell(t + j * .022 + Math.random() * .01, v * (1 - j * .18)); }   // シャララン（鈴のたば）
+function hoof(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.setValueAtTime(520, t); os.frequency.exponentialRampToValueAtTime(380, t + .05); g.gain.setValueAtTime(v || .03, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .08); }   // ぽこ（そりを引く足音）
+var MORE_SONGS = {
+  winter: { id: "winter", name: "🔔 サンタが来る", ds: "雪のしずかな夜。遠くから鈴の「シャン…シャン…」がだんだん近づいて、また遠くへ。鈴と足音と雪の風だけ", bpm: 120, res: 4, start: snowBed,
+    custom: function(t, k){
+      var i = k % 16, p = (k % 256) / 256, near = Math.pow(Math.sin(Math.PI * p), 2);   // 0（遠く）→1（近く）→0（遠く）  ※16小節でひとめぐり
+      var v = .006 + .05 * near;
+      if (i % 4 === 0) sleigh(t, v);                     // シャン（1拍ごと）
+      if (i % 4 === 2) softBell(t, v * .45);              // シャ（うら）
+      if (i % 8 === 0 || i % 8 === 3) hoof(t, .004 + .028 * near);   // ぽこ・ぽこ
+      if (near > .6 && i === 8 && Math.random() < .5) shine(t, [91, 93, 96, 98][Math.floor(Math.random() * 4)], .01);
+    } },
+  sea: { id: "sea", name: "🌊 海", ds: "夏の海。ザザー…とよせる波の音、カモメの「ミャー」、スチールドラムとウクレレの のんびりしたメロディ", bpm: 92, res: 4, start: waveBed,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 92 / 4;
+      var chs = [[65,69,72],[70,74,77],[65,69,72],[60,64,67],[65,69,72],[70,74,77],[67,70,74],[60,64,67,70]][bar];
+      var mel = [[77,0,0,79,81,0,0,0,79,0,77,0,74,0,0,0],[74,0,0,77,79,0,0,0,77,0,74,0,70,0,0,0],[72,0,0,74,77,0,0,0,81,0,79,0,77,0,0,0],[76,0,0,0,0,0,79,0,0,0,0,0,0,0,0,0],
+                 [77,0,0,79,81,0,0,0,84,0,81,0,79,0,0,0],[82,0,0,81,79,0,0,0,77,0,74,0,77,0,0,0],[79,0,0,77,74,0,0,0,70,0,72,0,74,0,0,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      if (i === 0 || i === 8) bass(t, chs[0] - 24 + (i === 8 ? 7 : 0), sx * 6, .12);
+      if (i === 2 || i === 6 || i === 10 || i === 14){ chs.forEach(function(n, j){ guitar(t + j * .012, n + 12, .035); }); }   // ウクレレ（うらで ちゃかちゃ）
+      if (mel[i]) steel(t, mel[i], .085);
+      if (i % 4 === 0) tone(t, 96, .03, { v: .012, r: .04, type: "triangle" });            // シェイカー
+      if (bar % 4 === 1 && i === 4 && Math.random() < .7) gull(t, .022);
+    } }
+};
+
+// ★2月：チャチャチャ
+function cowbell(t, v){ var c = AC, fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "bandpass"; fl.frequency.value = 1000; fl.Q.value = 3; g.gain.setValueAtTime(v || .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); fl.connect(g); g.connect(MUSIC);
+  [540, 800].forEach(function(f){ var os = c.createOscillator(); os.type = "square"; os.frequency.value = f; os.connect(fl); os.start(t); os.stop(t + .13); }); }
+function guiro(t, d, v){ var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * (.5 + .5 * Math.sin(i / c.sampleRate * 2 * Math.PI * 32));
+  var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; fl.type = "bandpass"; fl.frequency.value = 3200; fl.Q.value = 1.5; g.gain.setValueAtTime(v || .06, t); g.gain.linearRampToValueAtTime(.0001, t + d); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(t); }   // ギロ（ギーッ）
+function conga(t, hi, v){ var c = AC, os = c.createOscillator(), g = c.createGain(), f = hi ? 330 : 220; os.type = "sine"; os.frequency.setValueAtTime(f * 1.15, t); os.frequency.exponentialRampToValueAtTime(f, t + .03); g.gain.setValueAtTime(v || .14, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .25); }
+function claves(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = 2500; g.gain.setValueAtTime(v || .07, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .05); }
+var CHACHA = { id: "chacha", name: "💃 チャチャチャ", ds: "バレンタインに、かわいく楽しく。「ワン・ツー・チャチャチャ！」のリズムに、カウベル・ギロ・コンガ、ラッパと木琴のメロディ", bpm: 118, res: 4,
+  custom: function(t, k){
+    var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 118 / 4;
+    var mel = [[83,0,0,0,81,0,79,0,81,0,0,0,83,0,83,0],[83,0,0,0,0,0,0,0,76,0,0,0,79,0,79,0],[79,0,0,0,78,0,76,0,78,0,0,0,79,0,81,0],[83,0,0,0,0,0,0,0,0,0,0,0,74,0,74,0],
+               [74,0,0,0,76,0,78,0,79,0,0,0,81,0,81,0],[81,0,0,0,0,0,0,0,84,0,0,0,83,0,81,0],[79,0,0,0,81,0,83,0,86,0,0,0,84,0,83,0],[79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+    var chs = [[67,71,74],[64,67,71],[69,72,76],[62,66,69,72],[67,71,74],[64,67,72],[62,66,69,72],[67,71,74]][bar];
+    var roots = [43, 40, 45, 38, 43, 36, 38, 43];
+    if (i === 0 || i === 4 || i === 8 || i === 12 || i === 14) cowbell(t, i >= 12 ? .045 : .035);   // カン・カン・カン・カンカン
+    if (i === 4 || i === 12) guiro(t, sx * (i === 4 ? 2 : 1.5), .05);
+    if (i === 6 || i === 10) conga(t, true, .1); if (i === 14) conga(t, false, .13); if (i === 15) conga(t, false, .1);
+    if (i === 0 || i === 8) kick(t, .25);
+    if (i === 6 || i === 12) bass(t, roots[bar] + (i === 12 ? 7 : 0), sx * 4, .14);                 // ベースはうらで（トゥンバオ）
+    if (i === 2 || i === 6 || i === 10 || i === 13) piano(t, chs, .028);                             // ピアノ（モントゥーノ）
+    if (i === 3 || i === 11) claves(t, .05);
+    if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; brass(t, mel[i], Math.min(sx * d, .5) * .9, .045); marimba(t, mel[i] + 12, .06); }
+  } };
+
+// ★ふつうの池は、月ごとに曲がかわる（営業日の月）
+var NORMALS = {
+  march: { id: "march", name: "🥁 行進曲", ds: "元気な行進曲。ドラムが中心（大だいこ・小だいこ・シンバル）に、ラッパの音", bpm: 116, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 4, mel = [[72, 0, 0, 0, 72, 0, 74, 0, 76, 0, 0, 0, 72, 0, 0, 0], [77, 0, 0, 0, 76, 0, 74, 0, 72, 0, 0, 0, 67, 0, 0, 0], [69, 0, 0, 0, 71, 0, 72, 0, 74, 0, 76, 0, 77, 0, 0, 0], [79, 0, 0, 0, 74, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0]][bar];
+      var roots = [48, 53, 45, 43];
+      if (i % 8 === 0) kick(t, .45);
+      if (i % 8 === 4) snare(t, .22);
+      if (i === 14 || i === 15) roll(t, .08);
+      if (bar === 3 && i >= 12) roll(t, .1);
+      if (i % 2 === 0) hat(t, i % 4 === 0 ? .05 : .03);
+      if (bar === 0 && i === 0) crash(t, .06);
+      if (i % 4 === 0) bass(t, roots[bar] + (i % 8 === 4 ? 7 : 0), .18, .14);
+      if (mel[i]) brass(t, mel[i], i % 4 === 0 ? .22 : .12, .05);
+    } },
+  six8: { id: "six8", name: "🌸 6/8拍子", ds: "6/8拍子の、スキップするみたいな曲。「ドン・タ・タ／タン・タ・タ」のはずむリズムに、木琴とアコーディオン", bpm: 104, res: 3,
+    custom: function(t, k){   // 8分音符ごと。1小節＝6（「1・2・3／4・5・6」の2つのまとまり）
+      var i = k % 6, bar = Math.floor(k / 6) % 8, e = 60 / 104 / 3;
+      var mel = [[72, 0, 76, 79, 0, 76], [77, 0, 74, 71, 0, 74], [72, 0, 76, 79, 0, 84], [83, 0, 0, 79, 0, 0], [81, 0, 77, 84, 0, 81], [79, 0, 76, 72, 0, 76], [74, 0, 77, 76, 0, 74], [72, 0, 0, 0, 0, 0]][bar];
+      var roots = [48, 43, 48, 43, 41, 48, 43, 48];
+      var chs = [[60, 64, 67], [59, 62, 67], [60, 64, 67], [59, 62, 67], [60, 65, 69], [60, 64, 67], [59, 62, 65], [60, 64, 67]][bar];
+      if (i === 0){ kick(t, .4); bass(t, roots[bar], e * 2.6, .16); }            // ドン
+      if (i === 3){ snare(t, .16); bass(t, roots[bar] + 7, e * 2.6, .13); }      // タン
+      if (i === 2 || i === 5) piano(t, chs, .035);                              // タ（和音）
+      hat(t, i % 3 === 0 ? .045 : .025);                                       // チチチ
+      if (mel[i]){ var d = (mel[i + 1] === 0 ? (mel[i + 2] === 0 && i % 3 === 0 ? 3 : 2) : 1) * e;
+        marimba(t, mel[i] + 12, .16); accord(t, mel[i], Math.max(d * .95, e * .8), .03); }
+      if (bar === 7 && i >= 3) roll(t, .07 + (i - 3) * .015);
+      if (bar === 0 && i === 0) crash(t, .045);
+    } },
+  festival: { id: "festival", name: "🏮 夏祭り", ds: "日本の夏祭り風。太鼓の「ドン・カッ」、かねの「チキチン」、笛のメロディ", bpm: 112, res: 4,
+    custom: function(t, k){   // 16分音符ごと。1小節＝16
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 112 / 4;
+      var mel = [[81,0,0,0,83,0,81,0,79,0,0,0,76,0,0,0],[79,0,81,0,79,0,76,0,74,0,0,0,0,0,0,0],[74,0,76,0,79,0,0,0,81,0,83,0,86,0,0,0],[83,0,0,0,81,0,79,0,81,0,0,0,0,0,0,0],
+                 [86,0,0,0,88,0,86,0,83,0,0,0,81,0,0,0],[83,0,86,0,83,0,81,0,79,0,0,0,0,0,0,0],[76,0,79,0,81,0,83,0,81,0,79,0,76,0,0,0],[74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      // 太鼓：ドン・・・ドン・カッ・ドン・・ドドン
+      if (i === 0 || i === 8) taiko(t, .55);
+      if (i === 12 || i === 14) taiko(t, .4);
+      if (i === 6 || i === 10) kaa(t, .13);
+      if (bar % 2 === 1 && i === 15) taiko(t, .3);
+      // チャンチキ：チ・キ・チン
+      if (i === 2 || i === 3 || i === 10 || i === 11) kane(t, .025);
+      if (i === 4 || i === 12) kane(t, .045, true);
+      // 笛
+      if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; fue(t, mel[i], sx * d * .95, .085); }
+      if (bar === 7 && i === 8){ taiko(t, .6); kaa(t + sx * 2, .14); taiko(t + sx * 4, .6); }
+    } },
+  winter: { id: "winter", name: "🔔 冬の鈴", ds: "冬・クリスマス気分。シャンシャン鳴る鈴と、キラキラの鉄琴のメロディ、はずむベース", bpm: 132, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 132 / 4;
+      var mel = [[79,0,0,0,79,0,81,0,83,0,0,0,79,0,0,0],[76,0,0,0,79,0,0,0,74,0,0,0,0,0,0,0],[72,0,0,0,76,0,79,0,84,0,0,0,83,0,81,0],[79,0,0,0,0,0,0,0,78,0,79,0,81,0,0,0],
+                 [83,0,0,0,83,0,84,0,86,0,0,0,83,0,0,0],[81,0,0,0,84,0,0,0,79,0,0,0,0,0,0,0],[76,0,78,0,79,0,81,0,83,0,81,0,79,0,76,0],[79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var roots = [43, 40, 36, 38, 43, 45, 38, 43];
+      var chs = [[67,71,74],[64,67,71],[60,64,67],[62,66,69],[67,71,74],[64,69,72],[62,66,69],[67,71,74]][bar];
+      if (i % 2 === 0) bells(t, i % 8 === 4 ? .06 : .03);                     // シャンシャン
+      if (i % 8 === 0) kick(t, .25);
+      if (i % 4 === 0) bass(t, roots[bar] + (i % 8 === 4 ? 7 : 0), sx * 3, .13);
+      if (i === 4 || i === 12) piano(t, chs, .03);
+      if (mel[i]) glock(t, mel[i], .13);
+      if (bar === 7 && i === 0) crash(t, .04);
+    } },
+  newyear: { id: "newyear", name: "🎍 お正月", ds: "おめでたい和風。琴の音のメロディとポロロンという分散和音、つづみの「ポン」", bpm: 88, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 88 / 4;
+      // 都節（みやこぶし）の音のならび：E F A B C（＝ラ シ♭ レ ミ ファ のなかま）
+      var mel = [[76,0,0,0,0,0,77,0,76,0,0,0,71,0,0,0],[72,0,0,0,71,0,69,0,64,0,0,0,0,0,0,0],[69,0,0,0,71,0,0,0,72,0,76,0,77,0,0,0],[76,0,0,0,72,0,71,0,76,0,0,0,0,0,0,0],
+                 [81,0,0,0,0,0,82,0,81,0,0,0,76,0,0,0],[77,0,0,0,76,0,72,0,71,0,0,0,0,0,0,0],[69,0,71,0,72,0,71,0,69,0,65,0,64,0,0,0],[64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+      var arp = [[52,57,59,64],[53,57,60,65],[57,59,64,69],[52,57,59,64],[57,60,64,69],[53,57,60,65],[52,57,59,64],[52,59,64,71]][bar];
+      if (i % 4 === 0) koto(t, arp[(i / 4) % 4], .05);                         // ポロン（ひくい琴）
+      if (mel[i]){ var d = 1; while (i + d < 16 && !mel[i + d]) d++; koto(t, mel[i], .11, d * sx); }
+      if (i === 0) tsuzumi(t, .2, true);                                          // ポン
+      if (i === 10) tsuzumi(t, .12, false);                                       // タッ
+      if (bar === 7 && i === 0){ for (var j = 0; j < 6; j++) koto(t + j * .06, [64, 69, 71, 76, 81, 83][j], .07); }
+    } }
+};
+for (var nk in NEW_SONGS) NORMALS[nk] = NEW_SONGS[nk];
+NORMALS.fireworks = fireworksOf(NORMALS.festival);
+for (var mk in MORE_SONGS) NORMALS[mk] = MORE_SONGS[mk];
+NORMALS.chacha = CHACHA;
+var MONTH_SONG = { 1: "newyear", 2: "chacha", 3: "six8", 4: "sakura", 5: "march", 6: "rain", 7: "sea", 8: "fireworks", 9: "wind", 10: "halloween", 11: "home", 12: "winter" };
+var MONTH_NOTE = { 1: "おめでたい和風", 2: "バレンタインに かわいく楽しく", 3: "春のスキップ", 4: "桜がひらひら", 5: "こどもの日・元気に", 6: "梅雨のしっとり", 7: "夏の海", 8: "夏祭りの花火大会", 9: "残暑のすずしい風", 10: "ハロウィンのおどろおどろしい夜", 11: "あったかい家で家族だんらん", 12: "サンタが遠くから来る夜" };
+function bizMonth(){ var d = new Date(); if (d.getHours() < 5) d = new Date(d.getTime() - 864e5); return d.getMonth() + 1; }
+
+var SONGS = [
+  { id: "normal", name: "🌿 ふつうの池（月ごと）", ds: "", monthly: true },
+  { id: "lucky", name: "🍀 ラッキー池", ds: "パチンコ屋さんみたいに にぎやか！ドンドン鳴るリズム・ピコピコのメロディ・ジャラジャラ・キュイーン", bpm: 140, res: 4,
+    custom: function(t, k){
+      var i = k % 16, bar = Math.floor(k / 16) % 4, roots = [45, 41, 43, 40];
+      var arp = [[69, 72, 76, 81], [65, 69, 72, 77], [67, 71, 74, 79], [64, 68, 71, 76]][bar];
+      var mel = [[81, 0, 81, 0, 84, 0, 81, 0, 79, 0, 76, 0, 79, 0, 81, 0], [77, 0, 77, 0, 81, 0, 77, 0, 76, 0, 72, 0, 74, 0, 76, 0], [79, 0, 79, 0, 83, 0, 79, 0, 81, 0, 83, 0, 86, 0, 0, 0], [83, 0, 80, 0, 76, 0, 80, 0, 83, 0, 88, 0, 0, 0, 0, 0]][bar];
+      if (i % 4 === 0) kick(t, .5);                      // ドン・ドン・ドン・ドン
+      if (i % 8 === 4) clap(t, .13);
+      if (i % 4 === 2) hat(t, .06);
+      if (i % 2 === 0) bass(t, roots[bar] + (i % 4 === 2 ? 12 : 0), .12, .13);
+      lead(t, arp[i % 4] + 12, .07, .02);                // ピロピロ
+      if (mel[i]) lead(t, mel[i], .14, .05);             // メロディ
+      if (i === 0 && bar % 2 === 0) balls(t + .05, 14, .025);   // ジャラジャラ
+      if (bar === 3 && i === 8) siren(t, .045);          // キュイーン（4小節ごと）
+      if (bar === 0 && i === 0) crash(t, .05);
+    } },
+  { id: "night", name: "🌙 夜の池", ds: "宇宙と星のイメージ。ふわ〜っとひろがる音・口笛みたいなメロディ・星がゆっくり光る音（ポンポンの音はなし）", bpm: 52, res: 1,
+    custom: function(t, k){   // 1拍ごと。1小節＝4拍
+      var i = k % 4, bar = Math.floor(k / 4) % 4, spb = 60 / 52;
+      var ch = [[57, 64, 69, 72], [53, 60, 65, 69], [55, 62, 67, 71], [52, 59, 64, 67]][bar];
+      if (i === 0){ space(t, ch, spb * 4.6, .022); bass(t, ch[0] - 12, spb * 4, .07); }
+      var mel = [[76, 0, 74, 0], [72, 0, 0, 0], [74, 0, 71, 0], [76, 0, 0, 0]][bar];
+      if (mel[i]) whistle(t, mel[i], spb * (mel[i + 1] === 0 && mel[i + 2] === 0 ? 2.8 : 1.8), .04);
+      if (Math.random() < .35) shine(t + Math.random() * spb, 91 + [0, 2, 4, 7, 9, 12][Math.floor(Math.random() * 6)], .012);
+    } },
+  { id: "ike", name: "🐸 わたしの池", ds: "水が流れるような曲。はじまりは「ぴちょん」としずくが落ちて、ハープが「ポロロロ〜ン」。そのあと ハープの分散和音と小川のせせらぎ・ときどき「ケロッ」", bpm: 66, res: 4, start: stream, intro: ikeIntro,
+    custom: function(t, k){   // 16分音符ごとに ハープが ころころ上がって下がる
+      var i = k % 16, bar = Math.floor(k / 16) % 4;
+      var ch = [[53, 57, 60, 65, 69, 72, 77, 81], [50, 53, 57, 62, 65, 69, 74, 77], [46, 50, 53, 58, 62, 65, 70, 74], [48, 52, 55, 60, 64, 67, 72, 76]][bar];
+      var up = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 3, 4, 5];
+      harp(t, ch[up[i]], i === 0 ? .13 : .085);
+      if (i === 0) bass(t, ch[0] - 12, 2.6, .1);
+      var mel = [[0, 84, 0, 81], [0, 81, 0, 77], [0, 82, 0, 77], [0, 79, 0, 0]][bar];
+      if (i % 4 === 0 && mel[i / 4]) harp(t + .01, mel[i / 4], .1);
+      if (i === 8 && Math.random() < .25) kero(t + Math.random() * .4, .05);
+    } }
+];
+
+// ===== ここから：本番用のしくみ（1202） =====
+var BEDS = [];   // ずっと鳴る音（雨・風・波・せせらぎ・だんろ・雪）。とめるときに ちゃんと止める
+var CUR = null, WANT = null, TIMER = null;
+var ST = { m: false, s: false };   // はじめは両方とも音なし
+try { var sv = JSON.parse(localStorage.getItem("dp-sound") || "null"); if (sv){ ST.m = !!sv.m; ST.s = !!sv.s; } } catch (e) {}
+function saveST(){ try { localStorage.setItem("dp-sound", JSON.stringify({ m: ST.m ? 1 : 0, s: ST.s ? 1 : 0 })); } catch (e) {} }
+function wake(){ ac(); if (AC.state === "suspended") { try { AC.resume(); } catch (e) {} } }
+var MO = 0;   // 見本だけ：月をえらぶ
+function songOf(id){ if (id === "normal") return NORMALS[MONTH_SONG[MO || bizMonth()]]; for (var i = 0; i < SONGS.length; i++) if (SONGS[i].id === id) return SONGS[i]; return null; }
+function startSong(id){
+  var S = songOf(id); if (!S) return;
+  wake(); stopSong(.15); CUR = id;
+  var step = 60 / S.bpm / (S.res || 2), next = AC.currentTime + .1, k = 0, my = MUSIC;
+  if (S.start) S.start();
+  if (S.intro) next += S.intro(next);
+  function sched(){
+    if (MUSIC !== my) return;
+    if (next < AC.currentTime) next = AC.currentTime + .05;   // スマホが一度ねむったときは、いまから続ける
+    while (next < AC.currentTime + .3){ S.custom(next, k); next += step; k++; }
+  }
+  sched(); TIMER = setInterval(sched, 60);
+}
+// とめる：音の通り道をそっと小さくして消す（先に予約した音も、ずっと鳴る音も止まる）
+function stopSong(fade){
+  clearInterval(TIMER); TIMER = null; CUR = null;
+  if (!AC || !MUSIC) return;
+  var old = MUSIC, beds = BEDS, t = AC.currentTime, f = fade || .15; BEDS = [];
+  old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0, t + f);
+  setTimeout(function(){ beds.forEach(function(b){ try { b.stop(); } catch (e) {} }); try { old.disconnect(); } catch (e) {} }, f * 1000 + 400);
+  MUSIC = AC.createGain(); MUSIC.gain.value = .55; MUSIC.connect(MASTER);
+}
+// 効果音（ボタンをおしたときの「ポイっ」だけ。ゲームの効果音は、それぞれのページの音のまま）
+function seTest(){ wake(); plop(AC.currentTime + .02, .22, SFX); }
+// ボタン
+function draw(){
+  var bs = document.querySelectorAll(".dpsnd button");
+  for (var i = 0; i < bs.length; i++){
+    var b = bs[i], m = b.dataset.k === "m", on = m ? ST.m : ST.s;
+    b.innerHTML = (m ? (on ? "🎵" : "🔇") : (on ? "🔔" : "🔕")) + "<small>" + (m ? "音楽" : "効果音") + "</small>";
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function mount(el, split){
+  if (!document.getElementById("dpsnd-css")){
+    var st = document.createElement("style"); st.id = "dpsnd-css";
+    st.textContent = ".dpsnd{position:absolute;top:6px;right:6px;z-index:5;display:flex;flex-direction:column;gap:4px}" +
+      ".dpsnd button{display:flex;align-items:center;gap:2px;justify-content:center;min-width:56px;height:24px;padding:0 6px;border:1.5px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+      ".dpsnd button small{font-size:10px;font-weight:800}" +
+      ".dpsnd.split{left:6px;flex-direction:row;justify-content:space-between;pointer-events:none}.dpsnd.split button{pointer-events:auto}" +
+      ".dpsnd button.on{background:#fff;color:#1A8BA3}";
+    document.head.appendChild(st);
+  }
+  var d = document.createElement("div"); d.className = "dpsnd" + (split ? " split" : "");   // split：🎵は左上・🔔は右上
+  d.innerHTML = '<button type="button" data-k="m"></button><button type="button" data-k="s"></button>';
+  d.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+    if (b.dataset.k === "m"){
+      ST.m = !ST.m; saveST();
+      if (ST.m){ wake(); if (WANT) startSong(WANT); else harp(AC.currentTime + .03, 72, .08), harp(AC.currentTime + .12, 76, .08), harp(AC.currentTime + .21, 79, .09); }
+      else stopSong(.3);
+    } else { ST.s = !ST.s; saveST(); if (ST.s) seTest(); }
+    draw();
+  });
+  el.appendChild(d); draw();
+}
+// スマホが画面をはなれたら止める・もどったら続ける
+document.addEventListener("visibilitychange", function(){
+  if (!AC) return;
+  if (document.hidden){ try { AC.suspend(); } catch (e) {} }
+  else if (ST.m && CUR) { try { AC.resume(); } catch (e) {} }
+  else if (ST.s) { try { AC.resume(); } catch (e) {} }
+});
+// iPhone：音は、さいしょに画面をさわったときから鳴らせる
+function firstTouch(){ if (AC && AC.state === "suspended" && (ST.m || ST.s)) { try { AC.resume(); } catch (e) {} } }
+document.addEventListener("pointerdown", firstTouch, true); document.addEventListener("touchend", firstTouch, true);
+
+window.DPBGM = {
+  ctx: function(){ return ac(); },
+  want: function(id){ WANT = id; if (ST.m && CUR !== id) startSong(id); },   // この曲を鳴らしたい（音楽が🎵のときだけ鳴る）
+  stop: function(fade){ WANT = null; stopSong(fade || .15); },
+  se: function(){ return ST.s; },
+  music: function(){ return ST.m; },
+  mount: mount,
+  sfx: function(k){   // わたしの池の効果音（🔔のときだけ）
+    if (!ST.s) return; wake(); var t = AC.currentTime + .02;
+    if (k === "poi") plop(t, .22, SFX);
+    if (k === "get") [84, 88, 91].forEach(function(n, i){ tone(t + i * .07, n, .2, { v: .14, r: .25, out: SFX }); });
+    if (k === "kero") kero(t, .14, SFX);
+  },
+  monthSong: function(){ var S = NORMALS[MONTH_SONG[MO || bizMonth()]]; return S ? S.name : ""; },
+  info: function(){ return { cur: CUR, want: WANT, beds: BEDS.length, state: AC ? AC.state : "none", m: ST.m, s: ST.s }; },   // しらべる用
+  setMonth: function(m){ MO = m; if (CUR === "normal") startSong("normal"); }   // 見本だけ
+};
+
+})();
+</script>
 <script>
 var SVG = ["<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#8CC63F\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#8CC63F\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#8CC63F\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#8CC63F\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#8CC63F\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#8CC63F\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#8CC63F\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#8CC63F\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#8CC63F\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#8CC63F\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#8CC63F\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#8CC63F\" stroke=\"#8CC63F\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#8CC63F\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#8CC63F\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.2\"/><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F5F5EE\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F5F5EE\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F5F5EE\" stroke=\"#CFCFC4\" stroke-width=\"1.8\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F5F5EE\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F5F5EE\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F6C83B\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F6C83B\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F6C83B\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F6C83B\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F6C83B\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F6C83B\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF8DC\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F6C83B\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F6C83B\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F6C83B\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F6C83B\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F6C83B\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F6C83B\" stroke=\"#F6C83B\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F6C83B\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F6C83B\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#62B6E8\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#62B6E8\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#62B6E8\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#62B6E8\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#62B6E8\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#62B6E8\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#62B6E8\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#62B6E8\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#62B6E8\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#62B6E8\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#62B6E8\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#62B6E8\" stroke=\"#62B6E8\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#62B6E8\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#62B6E8\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#B9824F\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#B9824F\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#B9824F\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#B9824F\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#B9824F\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#B9824F\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF3E2\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#B9824F\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#B9824F\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#B9824F\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#B9824F\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#B9824F\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#B9824F\" stroke=\"#B9824F\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#B9824F\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#B9824F\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#E8524A\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#E8524A\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#E8524A\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E8524A\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E8524A\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#E8524A\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E8524A\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E8524A\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#E8524A\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E8524A\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E8524A\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#E8524A\" stroke=\"#E8524A\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#E8524A\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#E8524A\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFB8A0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFB8A0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><text x=\"60\" y=\"100\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"900\" fill=\"#E8524A\" font-family=\"serif\">中</text></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F58BB4\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F58BB4\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F58BB4\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F58BB4\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F58BB4\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F58BB4\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F58BB4\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F58BB4\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F58BB4\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F58BB4\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F58BB4\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F58BB4\" stroke=\"#F58BB4\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F58BB4\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F58BB4\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFD3B0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#FFD3B0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><circle cx=\"67.0\" cy=\"93.0\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"62.16311896062463\" cy=\"99.65739561406608\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"54.33688103937537\" cy=\"97.11449676604731\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"54.33688103937537\" cy=\"88.88550323395269\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"62.16311896062463\" cy=\"86.34260438593392\" r=\"5.6\" fill=\"#FFC6DC\"/><circle cx=\"60\" cy=\"93\" r=\"4.6\" fill=\"#FFD84A\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#3B4A9E\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#3B4A9E\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#3B4A9E\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#3B4A9E\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#3B4A9E\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#3B4A9E\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#E8ECFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#3B4A9E\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#3B4A9E\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#3B4A9E\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#3B4A9E\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#3B4A9E\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#3B4A9E\" stroke=\"#3B4A9E\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#3B4A9E\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#3B4A9E\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F7B8D0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F7B8D0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M58 82 a10 10 0 1 0 10 13 a8 8 0 1 1 -10 -13z\" fill=\"#FFD84A\"/><path d=\"M66 84 l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z\" fill=\"#FFD84A\"/><path d=\"M14 9 L15.4 12.6 L19 14 L15.4 15.4 L14 19 L12.6 15.4 L9 14 L12.6 12.6Z\" fill=\"#FFE27A\"/><path d=\"M108 26 L109.12 28.88 L112 30 L109.12 31.12 L108 34 L106.88 31.12 L104 30 L106.88 28.88Z\" fill=\"#FFE27A\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#E9B526\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#E9B526\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#E9B526\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E9B526\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#E9B526\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#E9B526\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFF6C8\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E9B526\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#E9B526\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#E9B526\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E9B526\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#E9B526\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#E9B526\" stroke=\"#E9B526\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#E9B526\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#E9B526\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M12 5 L14.52 11.48 L21 14 L14.52 16.52 L12 23 L9.48 16.52 L3 14 L9.48 11.48Z\" fill=\"#FFE66B\"/><path d=\"M108 13 L109.96 18.04 L115 20 L109.96 21.96 L108 27 L106.04 21.96 L101 20 L106.04 18.04Z\" fill=\"#FFE66B\"/><path d=\"M104 0 L105.12 2.88 L108 4 L105.12 5.12 L104 8 L102.88 5.12 L100 4 L102.88 2.88Z\" fill=\"#FFE66B\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF7A9A\"/><stop offset=\".22\" stop-color=\"#FFB054\"/><stop offset=\".42\" stop-color=\"#FFE55C\"/><stop offset=\".62\" stop-color=\"#7AD98E\"/><stop offset=\".82\" stop-color=\"#62B6F2\"/><stop offset=\"1\" stop-color=\"#AE86F0\"/></linearGradient></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"url(#rb)\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"url(#rb)\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"url(#rb)\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"url(#rb)\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"url(#rb)\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"url(#rb)\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"url(#rb)\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"url(#rb)\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"url(#rb)\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"url(#rb)\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"url(#rb)\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"url(#rb)\" stroke=\"url(#rb)\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"url(#rb)\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"url(#rb)\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9C9A6\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M10 6 L11.68 10.32 L16 12 L11.68 13.68 L10 18 L8.32 13.68 L4 12 L8.32 10.32Z\" fill=\"#FFE35A\"/><path d=\"M110 8 L111.68 12.32 L116 14 L111.68 15.68 L110 20 L108.32 15.68 L104 14 L108.32 12.32Z\" fill=\"#9BE39F\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#7B5BC8\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#7B5BC8\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#7B5BC8\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#7B5BC8\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#7B5BC8\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#7B5BC8\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#7B5BC8\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#7B5BC8\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#7B5BC8\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#7B5BC8\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#7B5BC8\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#7B5BC8\" stroke=\"#7B5BC8\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#7B5BC8\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#7B5BC8\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><ellipse cx=\"21\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9B8D0\"/><ellipse cx=\"99\" cy=\"58\" rx=\"10\" ry=\"8\" fill=\"#F9B8D0\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><g transform=\"translate(24,14.5) scale(.6)\"><path d=\"M42 16 L46 2 L53 11 L60 0 L67 11 L74 2 L78 16 Z\" fill=\"#FFD84A\" stroke=\"#D9A21A\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"10\" r=\"2.6\" fill=\"#FF5FA0\"/></g><circle cx=\"60\" cy=\"93\" r=\"9\" fill=\"#FFD84A\" stroke=\"#E0A21A\" stroke-width=\"2\"/><text x=\"60\" y=\"97.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#B07A00\" font-family=\"serif\">王</text><path d=\"M50 80 L60 86 L70 80\" fill=\"none\" stroke=\"#FFD84A\" stroke-width=\"2.4\"/><path d=\"M12 8 L14.24 13.76 L20 16 L14.24 18.240000000000002 L12 24 L9.76 18.240000000000002 L4 16 L9.76 13.76Z\" fill=\"#FFE66B\"/><path d=\"M108 15 L109.96 20.04 L115 22 L109.96 23.96 L108 29 L106.04 23.96 L101 22 L106.04 20.04Z\" fill=\"#FFE66B\"/><path d=\"M104 2 L105.12 4.88 L108 6 L105.12 7.12 L104 10 L102.88 7.12 L100 6 L102.88 4.88Z\" fill=\"#fff\"/><path d=\"M18 36 L19.12 38.88 L22 40 L19.12 41.12 L18 44 L16.88 41.12 L14 40 L16.88 38.88Z\" fill=\"#fff\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#2E9B48\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#fff\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#F0558A\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#F0558A\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#F0558A\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F0558A\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#F0558A\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#F0558A\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#FFFFFF\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F0558A\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#F0558A\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#F0558A\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F0558A\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#F0558A\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#F0558A\" stroke=\"#F0558A\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#F0558A\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#F0558A\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#fff\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#fff\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#2B2B2B\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><rect x=\"19\" y=\"20\" width=\"32\" height=\"17\" rx=\"3.5\" fill=\"rgba(255,235,210,.18)\" stroke=\"#7A4A26\" stroke-width=\"3.2\"/><rect x=\"69\" y=\"20\" width=\"32\" height=\"17\" rx=\"3.5\" fill=\"rgba(255,235,210,.18)\" stroke=\"#7A4A26\" stroke-width=\"3.2\"/><path d=\"M51 27 Q60 24 69 27\" fill=\"none\" stroke=\"#7A4A26\" stroke-width=\"3\"/><text x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#F0558A\" font-family=\"Noto Sans CJK JP,sans-serif\">ママ</text><path transform=\"translate(9,20) scale(0.8)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(111,28) scale(0.7)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(104,5) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(58,5) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(13,48) scale(0.55)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path transform=\"translate(110,58) scale(0.6)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(6,80) scale(0.55)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF8FBF\"/><path transform=\"translate(114,84) scale(0.5)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FF5FA0\"/><path transform=\"translate(16,116) scale(0.45)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path transform=\"translate(104,117) scale(0.45)\" d=\"M0 6 c-3-3-8-5-8-9 a4 4 0 0 1 8-1 a4 4 0 0 1 8 1 c0 4-5 6-8 9z\" fill=\"#FFB3D1\"/><path d=\"M20 2 L21.68 6.32 L26 8 L21.68 9.68 L20 14 L18.32 9.68 L14 8 L18.32 6.32Z\" fill=\"#FFE66B\"/><path d=\"M100 43 L101.4 46.6 L105 48 L101.4 49.4 L100 53 L98.6 49.4 L95 48 L98.6 46.6Z\" fill=\"#fff\"/></svg>", "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><path d=\"M6 110 Q6 96 60 96 Q114 96 114 110 Q114 123 60 123 Q6 123 6 110 Z\" fill=\"#8A98A8\"/><path d=\"M90 106 L114 102 L112 112 Z\" fill=\"#5A6B80\"/><circle cx=\"30\" cy=\"94\" r=\"16\" fill=\"#5A6B80\" /><circle cx=\"90\" cy=\"94\" r=\"16\" fill=\"#5A6B80\" /><circle cx=\"12\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"18\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"24\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"96\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"102\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"108\" cy=\"111\" r=\"2.6\" fill=\"#5A6B80\" /><ellipse cx=\"20\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#5A6B80\" /><ellipse cx=\"100\" cy=\"109\" rx=\"12\" ry=\"5.5\" fill=\"#5A6B80\" /><circle cx=\"60\" cy=\"88\" r=\"27\" fill=\"#5A6B80\" /><ellipse cx=\"60\" cy=\"93\" rx=\"16\" ry=\"17\" fill=\"#5A6B80\"/><ellipse cx=\"42\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#5A6B80\" /><ellipse cx=\"78\" cy=\"96\" rx=\"6.5\" ry=\"12\" fill=\"#5A6B80\" /><circle cx=\"36\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"42\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"48\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"72\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"78\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><circle cx=\"84\" cy=\"110\" r=\"2.6\" fill=\"#5A6B80\" /><ellipse cx=\"42\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#5A6B80\"/><ellipse cx=\"78\" cy=\"108\" rx=\"7.5\" ry=\"4\" fill=\"#5A6B80\"/><circle cx=\"35\" cy=\"27\" r=\"16\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><circle cx=\"85\" cy=\"27\" r=\"16\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><ellipse cx=\"60\" cy=\"52\" rx=\"46\" ry=\"30\" fill=\"#5A6B80\" stroke=\"#5A6B80\" stroke-width=\"0\"/><circle cx=\"35\" cy=\"27\" r=\"15.1\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"27\" r=\"15.1\" fill=\"#5A6B80\"/><circle cx=\"35\" cy=\"28\" r=\"11\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"28\" r=\"11\" fill=\"#5A6B80\"/><circle cx=\"37\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"83\" cy=\"29\" r=\"6.2\" fill=\"#1B2B4A\"/><circle cx=\"39\" cy=\"26.6\" r=\"2.2\" fill=\"#5A6B80\"/><circle cx=\"85\" cy=\"26.6\" r=\"2.2\" fill=\"#5A6B80\"/><path d=\"M33 55 Q60 80 87 55\" fill=\"none\" stroke=\"#5A6B80\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>"];
 var SIL = SVG[12];
@@ -979,7 +1520,7 @@ function arrive(k, why){
     (isNew ? '<p style="color:#FF5FA0;font-weight:800">🆕 図鑑にのったよ！</p>' : '<p>' + cnt(k) + 'ひきめ</p>') + (RABI[f.r] ? '<p style="font-size:12px">池で遊んでいるよ。<br>タップすると「ラビにする」もできるよ</p>' : '<p style="font-size:12px;color:' + rk.c + ';font-weight:800">✨ とってもめずらしいカエル！<br>池で大切に飼っておいてね💕</p>') + '<button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
 }
 // 係から「カエルが生まれたよ」が来たら見せる
-function bornShow(born, why){
+function bornShow(born, why){ if (born && born.length) DPBGM.sfx("kero");   // ★1202 ケロッ
   if (!born || !born.length) return;
   if (born.length === 1){ var b = born[0], fd = b.food ? food(b.food) : null; arrive(b.k, why || ("🐸 おたまが" + NEED.toLocaleString() + "ぴきになったよ" + (fd ? "<br><b>" + fd.icon + " " + fd.name + "</b>のききめ！" : ""))); return; }
   showModal('<p>🐸 おたまが ' + born.length + 'ひき カエルになったよ！</p><div class="hg">' + born.map(function(b){ return '<button type="button">' + FS(b.k) + '<small>' + FROGS[b.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
@@ -1112,11 +1653,12 @@ function scoopAll(){
   var ids = plainFish().map(function(f){ return f.id; }); if (!ids.length) return;
   FISH.forEach(function(t){ if (!t.out && ids.indexOf(t.fid) >= 0){ t.form = 0; t.out = .001; } });
   D.fishes = D.fishes.filter(function(f){ return ids.indexOf(f.id) < 0; }); D.fish = D.fishes.length;
-  toast("🐟 ポイっ！ 金魚を " + ids.length + "ひき 池から出したよ✨");
+  DPBGM.sfx("poi"); toast("🐟 ポイっ！ 金魚を " + ids.length + "ひき 池から出したよ✨");
   ids.forEach(function(id){ PEND.push(id); }); setTimeout(function(){ drawAll(); flushScoop(); }, 1150);
 }
 function scoopFish(f){   // ふつうの金魚（無料）
   f.form = 0; f.out = .001; D.fishes = D.fishes.filter(function(x){ return x.id !== f.fid; }); D.fish = D.fishes.length;
+  DPBGM.sfx("poi");
   pop(f.x, f.y - TH * .12, D.fish ? "ポイっ！ あと" + D.fish + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
   queueScoop(f.fid);
 }
@@ -1124,7 +1666,7 @@ function buyPoi(form){
   var p = POI[form], t = POI_T; if (!t || p.cost > D.gama) return; hideModal();
   act("scoop", { id: t.fid }, true).then(function(j){
     t.form = form; t.poiCol = p.col; t.out = .001; var d = j.did || {}, back = d.back || [];
-    pop(t.x, t.y - TH * .12, "ポイっ！");
+    DPBGM.sfx("poi"); pop(t.x, t.y - TH * .12, "ポイっ！");
     setTimeout(function(){ drawAll();
       if (back.length){ var by = {}; back.forEach(function(k){ by[k] = (by[k] || 0) + 1; });
         showModal('<h2>🎏 ぺっ！</h2><p>錦鯉が、横取りしていたエサを<br><b>' + back.length + 'こ</b> はき出したよ！</p><p style="font-size:20px">' + Object.keys(by).map(function(k){ return allFood(k).icon + "×" + by[k]; }).join("　") + '</p><p style="font-size:12px">🧺 エサばこに入れたよ。<br>おたまをタップすると、ラビを使わずにあげられるよ</p><button class="btnw" onclick="hideModal()">やったー！</button>'); }
@@ -1194,6 +1736,8 @@ function boot(){
     });
   }).catch(function(e){ gate("うまく開けなかったよ…もう一度開いてみてね🐰<br><small>" + esc(e.message) + "</small>"); });
 }
+DPBGM.mount(document.querySelector("header"));   // ★1202 🎵音楽・🔔効果音のボタン
+DPBGM.want("ike");   // ★1202 わたしの池の曲（🎵のとき。iPhoneは画面をさわったら鳴りはじめる）
 boot();
 </script>
 </body>
