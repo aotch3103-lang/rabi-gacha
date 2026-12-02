@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
+/* ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
+   ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
    ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
    ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
    URL：liff.line.me/2012536500-bI5c4W5M/ike.html */
@@ -643,6 +644,47 @@ var SONGS = [
     } }
 ];
 
+
+// ===== ★1202 季節の曲を日にちで区切る：12/26〜12/31＝年の瀬・1/1〜1/7＝お正月・1/8〜1/31＝冬の夜 =====
+// 除夜の鐘（遠くでゴォォン…と長くひびく）
+function joya(t, v){ var c = AC, g = c.createGain(), fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 1400;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .09, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 7); fl.connect(g); g.connect(MUSIC);
+  [[1, 1], [1.012, .8], [2.0, .45], [2.76, .3], [3.9, .18], [5.4, .08]].forEach(function(h){ var os = c.createOscillator(), hg = c.createGain(); os.type = "sine"; os.frequency.value = 98 * h[0];
+    hg.gain.setValueAtTime(h[1], t); hg.gain.exponentialRampToValueAtTime(.0001, t + 7 - h[0] * .6); os.connect(hg); hg.connect(fl); os.start(t); os.stop(t + 7.1); });
+  hit(t, .08, 300, "lowpass", (v || .09) * 1.4); }   // ゴン（つく音）
+NORMALS.yearend = { id: "yearend", name: "🔔 年の瀬", ds: "師走（しわす）のバタバタ！時計の「チクタク」に追いかけられて、琴がせかせか走り、もちつきの「ぺったん」。おわりに除夜の鐘「ゴォォン…」", bpm: 138, res: 4,
+  custom: function(t, k){
+    var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 138 / 4;
+    var mel = [[74,0,76,0,79,0,81,0,83,0,81,0,79,0,76,0],[79,0,81,0,79,0,76,0,74,0,0,0,71,0,74,0],[76,0,79,0,81,0,83,0,86,0,83,0,81,0,79,0],[81,0,0,0,79,0,0,0,76,0,79,0,81,0,0,0],
+               [83,0,86,0,83,0,81,0,79,0,81,0,83,0,86,0],[88,0,86,0,83,0,81,0,79,0,0,0,76,0,79,0],[81,0,79,0,76,0,74,0,76,0,79,0,76,0,71,0],[74,0,0,0,0,0,0,0,74,0,76,0,79,0,81,0]][bar];
+    var chs = [[50,57,62,64],[43,55,59,62],[40,52,55,59],[45,57,61,64],[50,57,62,64],[43,55,59,62],[45,52,57,59],[50,57,62,69]][bar];
+    var up = [1, 2, 3, 2, 1, 2, 3, 2];
+    if (i % 2 === 0) wood(t, i % 4 === 0 ? .07 : .04);                  // チク・タク（時計）
+    koto(t, chs[up[i % 8]] + 12, i % 4 === 0 ? .04 : .026, .18);                 // せかせか走る琴
+    if (i === 0 || i === 8) taiko(t, .42);                                       // ぺっ・たん（もちつき）
+    if (i === 6 || i === 14) tsuzumi(t, .1, true);                               // （もちを かえす）
+    if (i % 4 === 0) bass(t, chs[0] - 12 + (i % 8 === 4 ? 7 : 0), sx * 3, .12);
+    if (mel[i]){ marimba(t, mel[i], .12); koto(t, mel[i], .05, .3); }
+    if (bar === 7 && i === 0) joya(t + .02, .07);                                 // ゴォォン…（8小節に1回）
+  } };
+NORMALS.wintern = { id: "wintern", name: "❄️ 冬の夜", ds: "しんしんと雪がふる 冬の夜。しずかな雪の風に、あったかいピアノのメロディと、ときどきキラッと光る雪の音（鈴はなし）", bpm: 68, res: 4, start: snowBed,
+  custom: function(t, k){
+    var i = k % 16, bar = Math.floor(k / 16) % 8, sx = 60 / 68 / 4;
+    var mel = [[76,0,0,0,79,0,0,0,77,0,76,0,74,0,0,0],[72,0,0,0,0,0,0,0,74,0,76,0,0,0,0,0],[77,0,0,0,81,0,0,0,79,0,77,0,76,0,0,0],[74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+               [76,0,0,0,79,0,0,0,84,0,83,0,81,0,0,0],[79,0,0,0,77,0,76,0,77,0,0,0,0,0,0,0],[76,0,0,0,74,0,72,0,74,0,0,0,71,0,0,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]][bar];
+    var chs = [[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[48,55,60,64],[40,47,52,59],[38,45,50,53],[43,50,55,60]][bar];
+    if (i === 0){ bass(t, chs[0] - 12, sx * 14, .085); strings(t, chs.slice(1).map(function(n){ return n + 12; }), sx * 16, .012); }
+    if (i % 4 === 2) epiano(t, chs[1 + (i >> 2) % 3] + 12, .022, 1.2);          // ころん…と和音
+    if (mel[i]) epiano(t, mel[i], .07, 1.9);
+    if (Math.random() < .12) shine(t + Math.random() * sx * 2, [91, 93, 96, 98, 100][Math.floor(Math.random() * 5)], .009);   // キラッ（雪）
+  } };
+// その日の曲（朝5時で切りかえ・スマホの時計）
+function bizDay(){ var d = new Date(); if (d.getHours() < 5) d = new Date(d.getTime() - 864e5); return d; }
+function seasonKey(d){ d = d || bizDay(); var m = d.getMonth() + 1, day = d.getDate();
+  if (m === 12 && day >= 26) return "yearend";
+  if (m === 1 && day >= 8) return "wintern";
+  return MONTH_SONG[m]; }
+
 // ===== ここから：本番用のしくみ（1202） =====
 var BEDS = [];   // ずっと鳴る音（雨・風・波・せせらぎ・だんろ・雪）。とめるときに ちゃんと止める
 var CUR = null, WANT = null, TIMER = null;
@@ -650,8 +692,9 @@ var ST = { m: false, s: false };   // はじめは両方とも音なし
 try { var sv = JSON.parse(localStorage.getItem("dp-sound") || "null"); if (sv){ ST.m = !!sv.m; ST.s = !!sv.s; } } catch (e) {}
 function saveST(){ try { localStorage.setItem("dp-sound", JSON.stringify({ m: ST.m ? 1 : 0, s: ST.s ? 1 : 0 })); } catch (e) {} }
 function wake(){ ac(); if (AC.state === "suspended") { try { AC.resume(); } catch (e) {} } }
-var MO = 0;   // 見本だけ：月をえらぶ
-function songOf(id){ if (id === "normal") return NORMALS[MONTH_SONG[MO || bizMonth()]]; for (var i = 0; i < SONGS.length; i++) if (SONGS[i].id === id) return SONGS[i]; return null; }
+var MO = 0;   // 見本だけ：曲をえらぶ（月の数字か、曲の名前）
+function normalKey(){ return MO ? (typeof MO === "string" ? MO : MONTH_SONG[MO]) : seasonKey(); }
+function songOf(id){ if (id === "normal") return NORMALS[normalKey()]; for (var i = 0; i < SONGS.length; i++) if (SONGS[i].id === id) return SONGS[i]; return null; }
 function startSong(id){
   var S = songOf(id); if (!S) return;
   wake(); stopSong(.15); CUR = id;
@@ -732,7 +775,8 @@ window.DPBGM = {
     if (k === "get") [84, 88, 91].forEach(function(n, i){ tone(t + i * .07, n, .2, { v: .14, r: .25, out: SFX }); });
     if (k === "kero") kero(t, .14, SFX);
   },
-  monthSong: function(){ var S = NORMALS[MONTH_SONG[MO || bizMonth()]]; return S ? S.name : ""; },
+  monthSong: function(){ var S = NORMALS[normalKey()]; return S ? S.name : ""; },
+  seasonKey: seasonKey,   // しらべる用
   info: function(){ return { cur: CUR, want: WANT, beds: BEDS.length, state: AC ? AC.state : "none", m: ST.m, s: ST.s }; },   // しらべる用
   setMonth: function(m){ MO = m; if (CUR === "normal") startSong("normal"); }   // 見本だけ
 };
