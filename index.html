@@ -90,6 +90,9 @@ table.set input{width:70px;font:inherit;font-size:15px;padding:6px;border:1.5px 
 .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
 input.pin{font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;width:100%;padding:10px;border:2px solid var(--pinkline);border-radius:12px}
 .fade{animation:pop .3s ease}
+.stop{background:#FFF8FB;border:2px dashed var(--pinkline);border-radius:14px;padding:12px;margin:10px 0 4px;font-size:16px;font-weight:800;color:var(--pink);line-height:1.6}
+.card.tkshine{border-color:var(--pink);animation:tkshine .65s ease 4}
+@keyframes tkshine{50%{box-shadow:0 0 0 6px #FFD0E4}}
 </style>
 </head>
 <body>
@@ -99,9 +102,23 @@ input.pin{font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;widt
 </div>
 
 <script>
+// ★12/2（1201g）ガチャは残高カードから回す：URLの card（カードの番号）を係に送る。to=tk なら「わたしの券」へ
+//   ドラパンゲームの係【新1201g】・公式LINE（1201g）といっしょに入れてね
 var LIFF_ID = "2012536500-bI5c4W5M";
 var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
 var idToken = "", st = null, pin = "", adminData = null, armNo = null, armTimer = null;
+// ★12/2（1201g）ガチャは残高カードから：カードの番号（card）と、券のところへとぶ印（to=tk）
+var CARD = qp("card"), GO_TK = qp("to") === "tk", DRINK_NAME = "ドリンク1杯(200円分)無料券";
+function qp(k){
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get(k)) return q.get(k);
+    var ls = q.get("liff.state") || "";
+    var i = ls.indexOf("?");
+    if (i >= 0) return new URLSearchParams(ls.slice(i + 1)).get(k) || "";
+  } catch(e){}
+  return "";
+}
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -120,8 +137,8 @@ async function boot(){
   if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
   if (!takeToken()) return;
   try { sessionStorage.removeItem("rg-relogin"); } catch(e){}
-  var res = await api("state");
-  if (res) { st = res; render(); if (wantAdmin()) openAdmin(); }
+  var res = await api("state", { card: CARD });
+  if (res) { st = res; render(); if (wantAdmin()) openAdmin(); else if (GO_TK) goTickets(); }
 }
 
 // ママ専用の入口：URLのうしろに ?admin=1 があれば、ガチャをとばして暗証番号の画面へ
@@ -178,15 +195,22 @@ function alertBox(msg, good){
 
 /* ---------- 画面 ---------- */
 function render(){
-  document.body.classList.toggle("gold", !!(st.member && st.gold && !st.played));
-  $("htitle").textContent = (st.member && st.gold && !st.played) ? "金のうさぎガチャ" : "1日1回 ラビガチャ";
+  var goldNow = !!(st.member && st.gold && !st.played && !st.cardNg);
+  document.body.classList.toggle("gold", goldNow);
+  $("htitle").textContent = goldNow ? "金のうさぎガチャ" : "1日1回 ラビガチャ";
   if (!st.member) { renderGuest(); return; }
 
   var h = '<div id="msgbox"></div>';
   h += '<div class="card main center">';
   if (st.played && st.result) {
     h += resultHtml(st.result, st.justPlayed);
-    h += '<p class="note">今日はおしまい🐰<br>朝5時に また引けるよ</p>';
+    if (st.justPlayed) h += '<p class="note">今日はおしまい🐰<br>朝5時に また引けるよ</p>';
+    else h += '<div class="stop">今日はもう回したよ〜🐰<br>また明日ね</div>';
+  } else if (st.cardNg) {
+    // ★1201g 番号のない古いカード・使ったカード・昨日のカード
+    h += '<div class="logo" style="filter:grayscale(.6)"></div>';
+    h += '<div class="who">' + esc(st.nickname) + ' さん</div>';
+    h += '<div class="stop">このカードはもう使えないよ🐰<br><span style="font-size:14px">残高ボタンから<br>新しいカードを開いてね</span></div>';
   } else {
     h += st.gold ? '<div class="goldring"><div class="logo" id="logo"></div></div>' : '<div class="logo" id="logo"></div>';
     h += '<div class="who">' + esc(st.nickname) + ' さん</div>';
@@ -212,16 +236,16 @@ function render(){
   h += '<p class="note center" style="margin:8px 0 0">' + (left > 1 ? 'あと' + left + '回で 金のうさぎガチャ🌟' : (st.played ? '次は金のうさぎガチャ🌟' : '今日は金のうさぎガチャ🌟')) + '</p>';
   h += '<div class="badges">';
   for (var b = 0; b < st.badgeGoal; b++) h += '<div class="badge' + (b < st.badges ? ' on' : '') + '">🏅</div>';
-  h += '</div><p class="note center" style="margin:6px 0 0">カードを1枚うめるとバッジ1個<br>バッジ' + st.badgeGoal + '個で🥤' + esc(st.drink) + ' 無料！</p></div>';
+  h += '</div><p class="note center" style="margin:6px 0 0">カードを1枚うめるとバッジ1個<br>バッジ' + st.badgeGoal + '個で🥤' + DRINK_NAME + '！</p></div>';
 
   if (st.tickets && st.tickets.length) {
-    h += '<div class="card"><div class="ttl"><span>🎫 わたしの券</span></div>';
+    h += '<div class="card" id="tkcard"><div class="ttl"><span>🎫 わたしの券</span></div>';
     st.tickets.forEach(function(t){
       if (t.used) {
-        h += '<div class="tk used"><div class="big">🥤 ドリンク1杯 無料券</div><div class="note" style="color:#999">No.' + t.no + '・' + esc(t.issued.slice(0, 10)) + ' にもらったよ</div>' +
+        h += '<div class="tk used"><div class="big">🥤 ' + DRINK_NAME + '</div><div class="note" style="color:#999">No.' + t.no + '・' + esc(t.issued.slice(0, 10)) + ' にもらったよ</div>' +
              '<div class="hanko">使用済み ' + esc(t.used.slice(5, 10)) + '</div></div>';
       } else {
-        h += '<div class="tk"><div class="note">ドラパン ラビガチャ</div><div class="big">🥤 ドリンク1杯 無料券</div><div class="note">' + esc(t.what) + '</div>' +
+        h += '<div class="tk"><div class="note">ドラパン ラビガチャ</div><div class="big">🥤 ' + DRINK_NAME + '</div>' +
              '<div class="note" style="color:#666;margin-top:4px">' + esc(st.nickname) + ' さん・No.' + t.no + '・' + esc(t.issued.slice(0, 10)) + '</div>' +
              '<p class="note" style="margin:8px 0 0">お店でスタッフに見せてね🐰</p>' +
              '<button class="btn sm ghost' + (armNo === t.no ? ' arm' : '') + '" onclick="useTicket(' + t.no + ')">' + (armNo === t.no ? 'もう一回押すと使用済みになります' : '使用済みにする') + '</button></div>';
@@ -248,7 +272,7 @@ function resultHtml(r, anim){
     h += '<div class="logo" style="filter:grayscale(.6)"></div><div class="lose">ハズレ…</div><p class="note" style="margin:4px 0">また明日ケロ🐸<br>スタンプは1個押したよ</p>';
   }
   if (r.cardDone) h += '<p class="note" style="margin:8px 0 0;font-size:14px">🎉 スタンプカードが1枚うまったよ！<br>バッジ1個ゲット🏅</p>';
-  if (r.ticket) h += '<p style="margin:8px 0 0;font-size:16px;color:#EE1E7B;font-weight:800">🥤 ドリンク1杯無料券をもらったよ！<br><span class="note">下の「わたしの券」を見てね</span></p>';
+  if (r.ticket) h += '<p style="margin:8px 0 0;font-size:16px;color:#EE1E7B;font-weight:800">🥤 ' + DRINK_NAME + 'をもらったよ！<br><span class="note">下の「わたしの券」を見てね</span></p>';
   return h + '</div>';
 }
 
@@ -269,13 +293,23 @@ function renderGuest(){
   $("app").innerHTML = h;
 }
 
+// ★1201g 残高カードの「🎫ドリンク無料券」から来たとき：「わたしの券」までさげて、ピンクに光らせる
+function goTickets(){
+  setTimeout(function(){
+    var c = $("tkcard"); if (!c) return;
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+    c.classList.add("tkshine");
+    setTimeout(function(){ c.classList.remove("tkshine"); }, 2600);
+  }, 300);
+}
+
 /* ---------- ガチャ ---------- */
 async function play(){
   var btn = $("playBtn"); if (!btn || btn.disabled) return;
   btn.disabled = true; btn.textContent = "くるくる…🐰";
   var lg = $("logo"); if (lg) lg.classList.add("spin");
   try {
-    var both = await Promise.all([api("play"), sleep(1700)]);
+    var both = await Promise.all([api("play", { card: CARD }), sleep(1700)]);
     if (both[0]) { st = both[0]; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   } catch(e) {
     btn.disabled = false; btn.textContent = "🎰 もう一回ためす";
