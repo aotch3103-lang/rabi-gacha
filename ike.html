@@ -28,6 +28,16 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 .bar{height:9px;background:#E3F1EF;border-radius:5px;overflow:hidden;margin-top:4px}.bar i{display:block;height:9px;background:linear-gradient(90deg,#7BD389,#2E9B48);transition:width .6s}
 /* ---- 池 ---- */
 .pondwrap{position:relative;margin:2px -4px 6px}
+/* ★1202 🔍大きく：池をわくの中で2倍にして、指1本でなぞって見て回る */
+.pondscroll{position:relative;aspect-ratio:4/3}
+.pondscroll.zoom{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px;box-shadow:inset 0 0 0 3px #9FD8D0;overscroll-behavior:contain}
+.pondscroll.zoom .pond{width:200%}
+.pondscroll.zoom{touch-action:none;cursor:grab}.pondscroll.zoom.pan{cursor:grabbing}
+.cbtn{position:absolute;bottom:2%;z-index:400;border:2px solid #fff;background:linear-gradient(160deg,#3FBFA6,#1A8BA3);color:#fff;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;padding:4px 11px;box-shadow:0 3px 0 #11697C,0 4px 10px rgba(0,0,0,.2);cursor:pointer}
+.zbtn{right:2%}.qbtn{left:2%;background:linear-gradient(160deg,#FF8FB5,#E8436F);box-shadow:0 3px 0 #B8204D,0 4px 10px rgba(0,0,0,.2)}
+.howto{text-align:left;font-size:12.5px;line-height:1.75}.howto h3{font-size:14px;margin:12px 0 2px;color:var(--pink)}.howto h3:first-child{margin-top:4px}
+.howto .hk{background:#F4FBF9;border:2px solid #CDEDE6;border-radius:12px;padding:6px 10px}
+.slide{font-size:13.5px;line-height:1.8}.slide .big1{font-size:52px;line-height:1.2;margin:4px 0}.dots{margin:6px 0 2px;letter-spacing:4px;color:#CDEDE6}.dots b{color:var(--pink)}
 .hbtn{position:absolute;left:2%;top:-2%;z-index:400;border:2px solid #fff;background:linear-gradient(160deg,#C8935A,#9A6532);color:#fff;border-radius:14px 14px 10px 10px;font:inherit;font-weight:800;font-size:13px;padding:4px 10px;box-shadow:0 3px 0 #6E4A26,0 4px 10px rgba(0,0,0,.2);cursor:pointer}
 .fbtn{left:auto;right:2%;background:linear-gradient(160deg,#FF8FB5,#E8436F);box-shadow:0 3px 0 #B8204D,0 4px 10px rgba(0,0,0,.2)}.fbtn b{color:#E8436F!important}
 .ftab{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0}.ftab th,.ftab td{border-bottom:1px solid #EEE;padding:3px 2px;text-align:center}.ftab th{color:#fff;font-size:10.5px}.ftab td:first-child{text-align:left;white-space:nowrap}.ftab tr.on td{background:#FFF0F6;font-weight:800}
@@ -64,6 +74,8 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 @keyframes stamp{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
 .usedok .tno{font-size:13px;color:#7A5A00;margin-top:8px}.usedok .ut{font-size:20px;font-weight:800;color:#1B2B4A}.usedok .tl{font-size:16px;font-weight:800;color:#E8436F}
 .mamabar{display:flex;justify-content:space-between;align-items:center;gap:6px;background:linear-gradient(160deg,#FFF0F6,#FFE0EC);border:2px solid #FF9CC0;border-radius:12px;padding:4px 10px;font-size:12.5px;color:#B8204D;font-weight:800;margin-top:6px;cursor:pointer}.mamabar[hidden]{display:none}
+.cher{font-size:17px;letter-spacing:1px;margin:2px 0}
+.fishall{display:block;margin:6px auto 0;border:2px solid #fff;background:linear-gradient(160deg,#FF9A5C,#E8642A);color:#fff;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;padding:5px 12px;box-shadow:0 3px 0 #A8441A;cursor:pointer}
 .mrow{border:2px solid #FFC2D8;background:#FFF7FA;border-radius:14px;padding:6px 8px;margin:6px 0;text-align:left}.mrow.away{background:#F4F1EC;border-color:#D8CBB8}.mrow .mt span{display:block;font-size:11.5px;color:#7A5A00}.mrow .note{font-size:11px;color:#8A6A40;margin:2px 0}.mrow .h{font-size:15px;letter-spacing:1px}.mrow .mg{font-size:12.5px;color:#7A5A00}.mrow .gb{height:8px;background:#FBE3EC;border-radius:4px;overflow:hidden;margin:3px 0}.mrow .gb i{display:block;height:8px;background:linear-gradient(90deg,#FF9CC0,#FF5FA0)}.mrow .bt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:4px}.mrow .bt button{border:0;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;padding:6px 12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#FF5FA0,#FF8FB5)}.mrow .bt button.meat{background:linear-gradient(135deg,#B8642C,#D98A4A)}.mrow .bt button:disabled{opacity:.4}
 .feedmsg{background:#FFF0F6;border:2px solid #FF9CC0;border-radius:12px;padding:4px 8px;font-size:12.5px;color:#B8204D;font-weight:800;margin-top:6px}.feedmsg[hidden]{display:none}
 .pad{width:9%;aspect-ratio:1.3/1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8FD47F,#4E9E4B);clip-path:polygon(0 0,100% 0,100% 100%,56% 100%,50% 50%,44% 100%,0 100%);opacity:.85}
@@ -151,9 +163,9 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
   <section id="ike">
     <div class="box"><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="fishmsg" id="fishMsg" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
       <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
-    <div class="pondwrap"><div class="pond" id="pond"></div><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
+    <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="cbtn qbtn" id="qbtn">❓ あそびかた</button><button type="button" class="cbtn zbtn" id="zbtn">🔍 大きく</button><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
     <div class="more" id="more"></div>
-    <div class="more">🐸 カエルはタップで ようすを見る<br>ドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！</div>
+    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！</div>
   </section>
 
   <!-- 図鑑 -->
@@ -208,7 +220,7 @@ var FROGS = [
 // 出やすさ（％）：ふつう75.5・めずらしい18・レア5・めちゃレア1.5。ママはママおたまから（20回に1回）
 var RATE = { f: 75.5, m: 18, r: 5, k: 1.5 };
 // ★ 💕ママカエルは、ママおたまからだけ。💗ハート7つ（1日1つへる）・🍒さくらんぼ8回（来店日に1日1回）でママカエルに。ハート0で ごっちゃんのところへカエッタ🐸 → 🍖お肉で呼びもどす
-var MAMA_HP = 7, MAMA_NEED = 8, MEAT = 30;
+var MAMA_HP = 10, MAMA_NEED = 8, MEAT = 30;   // ★1202 💗は10こ
 // ★ ラビにすると もらえる数（キングとママは、うさパイとつなぐまで池で飼っておく）
 var RABI = { f: 1, m: 3, r: 5 }, POND_MAX = 99, PLAY_MAX = 25;   // ★ 池で遊べるのは25ひき・おうちとあわせて99ひきまで
 
@@ -222,26 +234,26 @@ function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&":
 function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 // お願いは1つずつ順番に送る。答えが来なかったときは、同じお願いの番号でもう1回だけ送る（2回動くことはないよ）
 function api(op, extra){
-  var body = { a: "sukui", t: token, op: op, r: rid() };
-  if (extra) for (var k in extra) body[k] = extra[k];
+  var body = { a: "sukui", t: token, op: op, r: rid() }, quiet = !!(extra && extra._q), bt = null;
+  if (extra) for (var k in extra) if (k !== "_q") body[k] = extra[k];
   var payload = JSON.stringify(body);
   function once(){ return fetch(GAS_URL, { method: "POST", body: payload }).then(function(r){ return r.json(); }); }
   var p = Q.then(function(){
-    document.body.classList.add("busy");
+    if (quiet) bt = setTimeout(function(){ document.body.classList.add("busy"); }, 3000); else document.body.classList.add("busy");
     return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); });
   }).then(function(j){
-    document.body.classList.remove("busy");
+    clearTimeout(bt); document.body.classList.remove("busy");
     if (j && j.login){ relogin(); throw new Error("LINEのログインをやりなおすね🐰"); }
     if (!j || !j.ok) throw new Error((j && j.error) || "うまくつながらなかったよ🐰");
     return j;
-  }, function(e){ document.body.classList.remove("busy"); throw e; });
+  }, function(e){ clearTimeout(bt); document.body.classList.remove("busy"); throw e; });
   Q = p.catch(function(){});
   return p;
 }
 function apply(j){
   if (!j || !j.ike) return; V = j; var I = j.ike;
   try { var c = Object.assign({}, j); delete c.did; delete c.stages; delete c.courses; localStorage.setItem("ike-cache", JSON.stringify(c)); } catch (e) {}   // つぎに開いたとき、すぐ出せるように
-  D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: I.fishes || [], fish: (I.fishes || []).length, feed: "", tad: j.pond, gama: Math.round(((j.gama || 0) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
+  D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }), fish: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }).length, feed: "", tad: j.pond, gama: Math.round(((j.gama || 0) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
         rabi: I.rabi, rabiN: I.rabiN, otama: I.otama || [], stock: I.stock || {}, mamas: I.mamas, tickets: I.tickets, wx: I.wx, visit: !!j.visited, cherryDay: I.cherry, trial: !!j.trial };
   NEED = I.need || 1000; OTAMA_MAX = I.otamaMax || 30; GROW_DAYS = I.grow || 5; PLAY_MAX = I.play || 25; POND_MAX = I.max || 99; MAMA_HP = I.mamaHp || 7; MAMA_NEED = I.mamaNeed || 8; MEAT = I.meat || 30;
 }
@@ -365,10 +377,13 @@ function deco(){
 var lastCome = -1;
 function visibleIdx(){ return D.frogs.map(function(f, i){ return i; }); }   // ★ 池にいる子はぜんぶ見せる（99ひきまで）
 var FROG_SIZE = 7.5, TAD_SIZE = 1150;   // ★ 12/1 ママが決めた大きさ
-function frogW(y){ return FROG_SIZE * (.8 + .2 * (y / 100)); }   // ★ 小さめ（おくは少し小さく）
+// ★1202 池にいる子が少ないうちは大きめ（6ぴきまで1.3倍 → 20ぴきでいまの大きさ）
+var SZ = 1;
+function calcSZ(nv){ var n = nv + D.otama.length + D.fishes.length + D.mamas.filter(function(m){ return !m.away; }).length; SZ = n <= 6 ? 1.3 : n >= 20 ? 1 : 1.3 - (n - 6) / 14 * .3; return SZ; }
+function frogW(y){ return FROG_SIZE * SZ * (.8 + .2 * (y / 100)); }   // ★ 小さめ（おくは少し小さく）
 var PBN = 0; function pondBg(){ var n = ++PBN; return POND_BG.replace(/id="(wg|wc|lawn|gb)"/g, 'id="$1' + n + '"').replace(/url\(#(wg|wc|lawn|gb)\)/g, "url(#$1" + n + ")"); }
 function drawPond(){
-  var all = D.frogs, vis = visibleIdx(), h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
+  var all = D.frogs, vis = visibleIdx(); calcSZ(vis.length); var h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
   vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || !inPond(f.x, f.y)){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; } placed.push(f); });
   if (!all.length && !D.otama.length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
   vis.forEach(function(i){ var f = all[i];
@@ -397,7 +412,7 @@ function drawPond(){
   document.getElementById("tBar").style.width = Math.min(100, D.tad / NEED * 100) + "%";
   document.getElementById("tBar").classList.toggle("stop", D.fish > 0 && D.tad >= NEED);
   var fm = document.getElementById("fishMsg");
-  fm.innerHTML = D.fish > 0 ? (true ? '🐟 金魚が <b>' + D.fish + 'ひき</b> いて、<br>おたまのごはんを食べちゃう！ おたまが育たないよ<br><small>金魚をタップして、池から出してあげてね</small>' : '🐟 池に金魚が <b>' + D.fish + 'ひき</b> まぎれこんでるよ<br><small>金魚がいると、カエルになれないよ（タップで出せるよ）</small>') : "";
+  fm.innerHTML = D.fish > 0 ? (true ? '🐟 金魚が <b>' + D.fish + 'ひき</b> いて、<br>おたまのごはんを食べちゃう！ おたまが育たないよ<br><small>金魚をタップして、池から出してあげてね</small>' + (plainFish().length >= 2 ? '<button type="button" class="fishall" onclick="scoopAll()">🐟 ふつうの金魚を まとめてポイっ（' + plainFish().length + 'ひき）</button>' : '') : '🐟 池に金魚が <b>' + D.fish + 'ひき</b> まぎれこんでるよ<br><small>金魚がいると、カエルになれないよ（タップで出せるよ）</small>') : "";
   if (!D.fish && D.otama.length >= OTAMA_MAX) fm.innerHTML = '🌿 池のおたまが いっぱい（30ぴき）！<br><small>おたまがカエルになったら、また来られるよ</small>';
   if (!D.fish && owned() >= POND_MAX) fm.innerHTML = '🐸 池とおうちがカエルでいっぱい（99ひき）！<br><small>カエルを「ラビにする」と、あたらしいカエルが生まれるよ</small>';
   fm.hidden = !fm.innerHTML;
@@ -435,7 +450,7 @@ function tadStep(dt, now){
     if (t.food && now < t.food.until && t.flee <= 0){ t.ta = Math.atan2(t.food.y - t.y + Math.sin(t.ph) * 8, t.food.x - t.x + Math.cos(t.ph) * 8); t.turn = .3; }
     var o = otamaOf(t.oid); if (o){ t.sp = o.age >= 3 ? 16 : 12; move(t, dt); drawOtama(t, o, now); }
   });
-  MTADS.forEach(function(t){ t.sp = 9; move(t, dt); drawMamaTad(t, now); });
+  var MW = D.mamas.filter(function(m){ return !m.away; }); MTADS.forEach(function(t, i){ t.sp = 9; move(t, dt); drawMamaTad(t, now, (MW[i] || {}).grow || 0); });
   FISH.forEach(function(f){
     if (f.out){ f.out += dt; return; }
     if (f.chase === undefined || (f.chase -= dt) < 0){ f.chase = 2 + Math.random() * 2; var tg = TADS[Math.floor(Math.random() * TADS.length)]; if (tg) f.ta = Math.atan2(tg.y - f.y, tg.x - f.x); }   // おたまを追いかける
@@ -449,7 +464,7 @@ function tadStep(dt, now){
 function otamaOf(id){ for (var i = 0; i < D.otama.length; i++) if (D.otama[i].id === id) return D.otama[i]; return null; }
 // 池のおたま：なりそうなカエルの色・育つと足が生える・エサをもらった子は光る
 function drawOtama(t, o, now){
-  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / 760, col = KCOL[o.hint], rb = col === "rainbow";
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / 760 * SZ, col = KCOL[o.hint], rb = col === "rainbow";
   if (rb) col = "hsl(" + ((now / 8 + o.id * 40) % 360) + ",80%,60%)";
   var dark = o.hint === 1 ? "#C9C9BF" : "rgba(0,0,0,.18)";
   c.save(); c.translate(t.x, t.y);
@@ -462,7 +477,7 @@ function drawOtama(t, o, now){
   c.strokeStyle = col; c.lineWidth = 3; c.lineCap = "round";
   if (o.age >= 2){ c.beginPath(); c.moveTo(7, -5); c.lineTo(11, -11 + lg); c.moveTo(7, 5); c.lineTo(11, 11 - lg); c.stroke(); }   // うしろ足
   if (o.age >= 4){ c.beginPath(); c.moveTo(4, -7); c.lineTo(4, -13 - lg); c.moveTo(4, 7); c.lineTo(4, 13 + lg); c.stroke(); }   // まえ足（うしろ足のすぐとなり）
-  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = o.hint === 1 ? "#B8B8AE" : "#fff"; c.stroke();
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = col; c.fill(); c.lineWidth = 1.2; c.strokeStyle = o.hint === 1 ? "rgba(150,150,140,.55)" : "rgba(255,255,255,.5)"; c.stroke();
   [[-8, -5], [-8, 5]].forEach(function(e){
     c.beginPath(); c.arc(e[0], e[1], 3.6, 0, 6.29); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = dark; c.lineWidth = .8; c.stroke();
     c.beginPath(); c.arc(e[0] - .8, e[1], 2, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill();
@@ -472,11 +487,11 @@ function drawOtama(t, o, now){
   if (o.food){ c.save(); c.font = (11 * TW / 360) + "px sans-serif"; c.textAlign = "center"; c.fillText(food(o.food).icon, t.x, t.y - 12 * TW / 360); c.restore(); }
 }
 function drawTad(t){
-  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / TAD_SIZE;   // ★ おたまは前の半分の大きさ
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / TAD_SIZE * SZ;   // ★ おたまは前の半分の大きさ
   c.save(); c.translate(t.x, t.y); c.rotate(t.a + Math.PI); c.scale(s, s); c.globalAlpha = .92;
   c.beginPath(); c.moveTo(6, -5); c.quadraticCurveTo(18, -6 + w, 30, w * 1.6); c.quadraticCurveTo(18, 6 + w, 6, 5); c.closePath(); c.fillStyle = "#8FA3C4"; c.fill();
   c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -2 + w, 27, w * 1.5); c.quadraticCurveTo(17, 2 + w, 6, 2.5); c.fillStyle = "#1B2B4A"; c.fill();
-  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill(); c.lineWidth = 1.2; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
   [[-8, -5], [-8, 5]].forEach(function(e){
     c.beginPath(); c.arc(e[0], e[1], 3.6, 0, 6.29); c.fillStyle = "#fff"; c.fill();
     c.beginPath(); c.arc(e[0] - .8, e[1], 2, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill();
@@ -485,21 +500,75 @@ function drawTad(t){
   c.restore();
 }
 // 💕 ママおたま（ピンク・茶色の細いスクエアメガネ・ほっぺなし・ふんわり光る）
-function drawMamaTad(t, now){
-  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / (TAD_SIZE * .8);
+// ★1202 ママおたま：🍒で育つたびに、かざり・メガネ・足・しっぽが かわる（g＝育った回数 0〜7）
+var MAMA_STAGE = ["", "🎀 ちいさいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花", "🌼 お花のかんむり", "💗 ハートのカチューシャ", "👑 キラキラティアラ", "💎 ハートのティアラ"];
+function mmHeart(c, x, y, k, col){ c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.moveTo(0, 2.5); c.bezierCurveTo(-4.5, -1, -2, -5, 0, -2.2); c.bezierCurveTo(2, -5, 4.5, -1, 0, 2.5); c.lineWidth = .9; c.strokeStyle = "#fff"; c.stroke(); c.fill(); c.restore(); }
+function mmRibbon(c, x, y, k, dots){
+  c.save(); c.translate(x, y); c.scale(k, k);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-6, -6, -7, 0); c.quadraticCurveTo(-6, 5, 0, 0); c.quadraticCurveTo(6, -6, 7, 0); c.quadraticCurveTo(6, 5, 0, 0); c.lineWidth = 1.1; c.strokeStyle = "#fff"; c.stroke(); c.fillStyle = "#E8126A"; c.fill();
+  if (dots){ c.fillStyle = "#fff"; [[-4.5, -.5], [-3, 1.8], [4.5, -.5], [3, 1.8]].forEach(function(d){ c.beginPath(); c.arc(d[0], d[1], .8, 0, 6.29); c.fill(); }); }
+  c.beginPath(); c.arc(0, 0, 1.8, 0, 6.29); c.fillStyle = "#fff"; c.fill(); c.restore();
+}
+function mmFlower(c, x, y, r, col){
+  c.save(); c.translate(x, y); c.fillStyle = col;
+  for (var i = 0; i < 5; i++){ var a = i * 1.2566; c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, r * .8, 0, 6.29); c.fill(); }
+  c.beginPath(); c.arc(0, 0, r * .7, 0, 6.29); c.fillStyle = "#FFD23F"; c.fill(); c.restore();
+}
+function mmTiara(c, gem, now){
+  c.save(); c.fillStyle = "#F2C230"; c.strokeStyle = "#C98A00"; c.lineWidth = .6;
+  c.beginPath(); c.moveTo(-8, 0); c.lineTo(-7, -4); c.lineTo(-4, -1.5); c.lineTo(0, -7); c.lineTo(4, -1.5); c.lineTo(7, -4); c.lineTo(8, 0); c.closePath(); c.fill(); c.stroke();
+  if (gem) mmHeart(c, 0, -3.6, .7, "#FF2E86"); else { c.beginPath(); c.arc(0, -3.5, 1.3, 0, 6.29); c.fillStyle = "#7FD0F0"; c.fill(); }
+  c.fillStyle = "rgba(255,255,255," + (.6 + .4 * Math.sin(now / 180)) + ")"; c.font = "4px sans-serif"; c.fillText("✦", -7.5, -4.5); c.fillText("✦", 5.5, -4.5);
+  c.restore();
+}
+function mmRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
+function mmGlasses(c, g, now){
+  var col = g >= 6 ? "#E0A800" : g >= 4 ? "#FF2E86" : "#7A4A22", lw = g >= 4 ? 1.9 : 1.4, r = g >= 4 ? 2.2 : 0;
+  [[-12.5, -9], [-12.5, 1.5]].forEach(function(p){
+    mmRect(c, p[0], p[1], 8, 7.5, r);
+    if (g >= 2){ c.fillStyle = g >= 6 ? "rgba(255,230,140,.28)" : "rgba(255,150,200,.25)"; c.fill(); }
+    c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+  });
+  c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(-8.5, -1.5); c.lineTo(-8.5, 1.5); c.stroke();
+  if (g >= 7){ mmHeart(c, -8.5, 0, .55, "#FF2E86"); c.fillStyle = "rgba(255,255,255," + (.6 + .4 * Math.sin(now / 170)) + ")"; c.font = "4px sans-serif"; c.fillText("✦", -14.5, -8); c.fillText("✦", -5, 10.5); }
+}
+function mmDeco(c, g, now){   // メガネから少しはなして、メガネとならべる
+  if (!g) return;
+  c.save(); c.translate(.5, 0); c.rotate(Math.PI / 2); c.scale(.78, .78);
+  if (g === 1) mmRibbon(c, 0, -1, .9, false);
+  if (g === 2) mmRibbon(c, 0, -1.5, 1.3, true);
+  if (g === 3){ mmRibbon(c, 0, -1.5, 1.3, true); mmFlower(c, -7.5, -1, 1.7, "#FFFFFF"); mmFlower(c, 7.5, -1, 1.7, "#FFFFFF"); }
+  if (g === 4){ [-8, -4, 0, 4, 8].forEach(function(x, i){ mmFlower(c, x, -1.2, 1.6, i % 2 ? "#FFB3CF" : "#FFFFFF"); }); }
+  if (g === 5){ c.strokeStyle = "#fff"; c.lineWidth = 3.4; c.beginPath(); c.moveTo(-9.5, 0); c.lineTo(9.5, 0); c.stroke(); c.strokeStyle = "#E8126A"; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-9.5, 0); c.lineTo(9.5, 0); c.stroke(); mmHeart(c, 0, -2.6, 1.15, "#FF2E86"); mmHeart(c, -6, -1.6, .7, "#FF8FB5"); mmHeart(c, 6, -1.6, .7, "#FF8FB5"); }
+  if (g === 6) mmTiara(c, false, now);
+  if (g === 7) mmTiara(c, true, now);
+  c.restore();
+}
+function drawMamaTad(t, now, g){
+  g = Math.max(0, Math.min(7, g || 0));
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / (TAD_SIZE * .8) * SZ * (1 + g * .05), tail = g >= 6 ? 1 - (g - 5) * .22 : 1;
   c.save(); c.translate(t.x, t.y);
-  var g = c.createRadialGradient(0, 0, 2, 0, 0, 24 * s * 1.4); g.addColorStop(0, "rgba(255,170,210,.55)"); g.addColorStop(1, "rgba(255,170,210,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 24 * s * 1.4 * (1 + Math.sin(now / 400) * .08), 0, 6.29); c.fill();
+  var R = 24 * s * 1.4 * (1 + Math.sin(now / 400) * .08), gr = c.createRadialGradient(0, 0, 2, 0, 0, R);
+  gr.addColorStop(0, "rgba(255,170,210," + (g >= 4 ? .8 : .55) + ")"); gr.addColorStop(1, "rgba(255,170,210,0)"); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R, 0, 6.29); c.fill();
+  if (g >= 4){ c.font = (6 * s) + "px sans-serif"; for (var k = 0; k < 4; k++){ var a = now / 900 + k * 1.57, rr = 20 * s; c.fillStyle = "rgba(255,255,255," + (.4 + .5 * Math.sin(now / 200 + k)) + ")"; c.fillText("✦", Math.cos(a) * rr - 3 * s, Math.sin(a) * rr + 3 * s); } }
   c.rotate(t.a + Math.PI); c.scale(s, s);
+  c.save(); c.scale(tail, 1);
   c.beginPath(); c.moveTo(6, -5); c.quadraticCurveTo(18, -6 + w, 30, w * 1.6); c.quadraticCurveTo(18, 6 + w, 6, 5); c.closePath(); c.fillStyle = "#FFB3CF"; c.fill();
   c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -2 + w, 27, w * 1.5); c.quadraticCurveTo(17, 2 + w, 6, 2.5); c.fillStyle = "#FF5FA0"; c.fill();
-  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#FF5FA0"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  c.restore();
+  if (g >= 7) mmHeart(c, 30 * tail, w * 1.6 * tail, 1, "#FF5FA0");
+  var lg = Math.sin(t.ph * .7) * 2; c.strokeStyle = "#FF5FA0"; c.lineWidth = 3; c.lineCap = "round";
+  if (g >= 3){ c.beginPath(); c.moveTo(7, -5); c.lineTo(11, -11 + lg); c.moveTo(7, 5); c.lineTo(11, 11 - lg); c.stroke(); }
+  if (g >= 5){ c.beginPath(); c.moveTo(4, -7); c.lineTo(4, -13 - lg); c.moveTo(4, 7); c.lineTo(4, 13 + lg); c.stroke(); }
+  c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#FF5FA0"; c.fill(); c.lineWidth = 1.2; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
   [[-8, -5], [-8, 5]].forEach(function(e){ c.beginPath(); c.arc(e[0], e[1], 3.4, 0, 6.29); c.fillStyle = "#fff"; c.fill(); c.beginPath(); c.arc(e[0] - .8, e[1], 1.9, 0, 6.29); c.fillStyle = "#1B2B4A"; c.fill(); });
-  c.strokeStyle = "#7A4A22"; c.lineWidth = 1.4; c.strokeRect(-12.5, -9, 8, 7.5); c.strokeRect(-12.5, 1.5, 8, 7.5); c.beginPath(); c.moveTo(-8.5, -1.5); c.lineTo(-8.5, 1.5); c.stroke();   // メガネ
+  mmDeco(c, g, now);
+  mmGlasses(c, g, now);
   c.restore();
 }
 // 金魚（ポイ活の「にせものおたま」と同じ形。しっぽが2つに分かれて、横にひれ。池ではオレンジ色）
 function drawFish(t, lift){
-  var fd = fishById(t.fid), form = t.form !== undefined ? t.form : fd ? formOf(fd.eat) : 0, c = tcx, w = Math.sin(t.ph) * 6, s = TW / (TAD_SIZE * .76) * FISH_FORM[form].sz, fw = Math.sin(t.ph * .8) * 2;
+  var fd = fishById(t.fid), form = t.form !== undefined ? t.form : fd ? formOf(fd.eat) : 0, c = tcx, w = Math.sin(t.ph) * 6, s = TW / (TAD_SIZE * .76) * FISH_FORM[form].sz * SZ, fw = Math.sin(t.ph * .8) * 2;
   c.save(); c.translate(t.x, t.y - (lift || 0)); c.rotate(t.a + Math.PI); c.scale(s, s);
   drawFishForm(c, form, w, fw);
   c.restore();
@@ -511,14 +580,14 @@ function drawFishForm(c, form, w, fw){
     c.beginPath(); c.moveTo(6, -4); c.quadraticCurveTo(18, -5 + w, 30, -9 + w * 1.5); c.quadraticCurveTo(22, w, 30, 9 + w * 1.5); c.quadraticCurveTo(18, 5 + w, 6, 4); c.closePath(); c.fillStyle = "#FFB27A"; c.fill();
     c.beginPath(); c.moveTo(6, -2.5); c.quadraticCurveTo(17, -3 + w, 26, -6 + w * 1.4); c.lineTo(19, w); c.lineTo(26, 6 + w * 1.4); c.quadraticCurveTo(17, 3 + w, 6, 2.5); c.fillStyle = "#F05A22"; c.fill();
     c.beginPath(); c.ellipse(2, -10, 4, 2.2, -.6 + fw * .05, 0, 6.29); c.ellipse(2, 10, 4, 2.2, .6 - fw * .05, 0, 6.29); c.fillStyle = "#FFB27A"; c.fill();
-    c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#F05A22"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+    c.beginPath(); c.arc(-3, 0, 11, 0, 6.29); c.fillStyle = "#F05A22"; c.fill(); c.lineWidth = 1.2; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
     eyes(c, [[-8, -5], [-8, 5]], 3.4, 2);
   }
   if (form === 1){   // 出目金：まっくろ・とび出た大きな目・ひらひらの大きなしっぽ
     c.beginPath(); c.moveTo(6, -5); c.bezierCurveTo(18, -16 + w, 30, -18 + w * 1.6, 38, -12 + w * 1.8); c.quadraticCurveTo(28, w, 38, 12 + w * 1.8); c.bezierCurveTo(30, 18 + w * 1.6, 18, 16 + w, 6, 5); c.closePath();
     c.fillStyle = "rgba(40,36,60,.75)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke();
     c.beginPath(); c.ellipse(3, -12, 5, 2.6, -.6 + fw * .05, 0, 6.29); c.ellipse(3, 12, 5, 2.6, .6 - fw * .05, 0, 6.29); c.fillStyle = "rgba(40,36,60,.8)"; c.fill();
-    c.beginPath(); c.ellipse(-2, 0, 13, 11, 0, 0, 6.29); c.fillStyle = "#2B2740"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+    c.beginPath(); c.ellipse(-2, 0, 13, 11, 0, 0, 6.29); c.fillStyle = "#2B2740"; c.fill(); c.lineWidth = 1.2; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
     [-1, 1].forEach(function(sd){   // とび出た目
       c.beginPath(); c.arc(-9, sd * 11, 6, 0, 6.29); c.fillStyle = "#2B2740"; c.fill(); c.lineWidth = 1.6; c.strokeStyle = "#fff"; c.stroke();
       c.beginPath(); c.arc(-9.5, sd * 11.5, 4.2, 0, 6.29); c.fillStyle = "#fff"; c.fill();
@@ -531,7 +600,7 @@ function drawFishForm(c, form, w, fw){
     [[-1, -1], [0, 0], [1, 1]].forEach(function(t){ var y = t[0] * 6; c.beginPath(); c.moveTo(11, y * .4); c.bezierCurveTo(20, y - 10 + w, 32, y * 1.5 - 9 + w * 1.6, 38, y * 1.8 + w * 1.8); c.bezierCurveTo(32, y * 1.5 + 9 + w * 1.6, 20, y + 10 + w, 11, y * .4); c.closePath(); c.fillStyle = t[1] ? "#FFC9B8" : "#FFDCD0"; c.fill(); });
     c.globalAlpha = 1;
     c.beginPath(); c.ellipse(5, -12, 5, 2.4, -.5 + fw * .05, 0, 6.29); c.ellipse(5, 12, 5, 2.4, .5 - fw * .05, 0, 6.29); c.fillStyle = "#FFB8A6"; c.fill();
-    c.beginPath(); c.ellipse(2, 0, 14, 12, 0, 0, 6.29); c.fillStyle = "#E8432B"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+    c.beginPath(); c.ellipse(2, 0, 14, 12, 0, 0, 6.29); c.fillStyle = "#E8432B"; c.fill(); c.lineWidth = 1.2; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke();
     c.save(); c.beginPath(); c.ellipse(2, 0, 14, 12, 0, 0, 6.29); c.clip();
     c.fillStyle = "#FFF6F0"; c.beginPath(); c.ellipse(9, 6, 7, 5, -.4, 0, 6.29); c.fill(); c.beginPath(); c.ellipse(-3, -8, 5, 3.5, .3, 0, 6.29); c.fill();
     c.restore();
@@ -593,12 +662,13 @@ function scoopFish(f){
 }
 function pop(x, y, m){ var b = document.createElement("div"); b.className = "bub"; b.textContent = m; b.style.left = x + "px"; b.style.top = y + "px"; pondEl.appendChild(b); setTimeout(function(){ b.remove(); }, 2500); }
 pondEl.addEventListener("click", function(e){
+  if (Date.now() - PANNED < 350) return;   // ★1202 池を動かしたあとは、タップにしない
   var r = pondEl.getBoundingClientRect(), fr = e.target.closest(".frog"), px = e.clientX - r.left, py = e.clientY - r.top;
   if (fr) return;   // カエルは pointerup で（タップ・ドラッグ）
-  var hit = null, hd = Math.pow(TW * .08, 2);
+  var hit = null, hd = Math.pow(TW * .09 * SZ, 2);
   FISH.forEach(function(f){ if (f.out) return; var d = Math.pow(f.x - px, 2) + Math.pow(f.y - py, 2); if (d < hd){ hd = d; hit = f; } });
   if (hit){ var hf = fishById(hit.fid), fm0 = hf ? formOf(hf.eat) : 0; if (fm0) openPoi(hit, fm0); else scoopFish(hit); return; }   // 金魚をすくい出す（変身した子は、とくべつなポイ）
-  var oh = null, od = Math.pow(TW * .07, 2); TADS.forEach(function(t){ var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2); if (d < od){ od = d; oh = t; } });
+  var oh = null, od = Math.pow(TW * .09 * SZ, 2); TADS.forEach(function(t){ var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2); if (d < od){ od = d; oh = t; } });
   if (oh){ openOtama(oh.oid); return; }
   var mh = -1; MTADS.forEach(function(t, i){ if (Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2) < Math.pow(TW * .08, 2)) mh = i; }); if (mh >= 0){ mamaHeart(mh); setTimeout(openMama, 350); return; }
   var rp = document.createElement("div"); rp.className = "ripple"; rp.style.left = px + "px"; rp.style.top = py + "px"; pondEl.appendChild(rp); setTimeout(function(){ rp.remove(); }, 1700);
@@ -710,14 +780,15 @@ function sprinkle(icon){
 document.getElementById("fbtn").addEventListener("click", openFeed);
 // ---- 💕 ママおたま ----
 function hearts(m){ var h = ""; for (var i = 0; i < MAMA_HP; i++) h += i < m.hp ? "💗" : "🤍"; return h; }
+function cherRow(g){ var h = ""; for (var i = 0; i < MAMA_NEED; i++) h += i < g ? "🍒" : "⚪"; return h; }
 function openMama(){
   var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">💕ママカエルになれる<br>スペシャルなおたまだよ。<br>お店に来た日に🍒さくらんぼをあげてね。<br>毎週あげると、すくすく育つよ🌱</p>';
   if (!D.mamas.length) h += '<p style="margin:20px 0">池にママおたまがいないよ。<br>ポイ活おたまで、<br>ピンクのママおたまをすくってね💕</p>';
   D.mamas.forEach(function(m, i){
     var full = m.wait > 0;
     h += '<div class="mrow' + (m.away ? " away" : "") + '"><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div>' +
-      '<div class="h">' + hearts(m) + '</div>' +
-      '<div class="mg">🌱 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + '回</b></div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
+      '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + 'こにもどるよ）</div>') +
+      '<div class="mg">🍒 ママカエルまで さくらんぼ あと<b>' + (MAMA_NEED - m.grow) + '回</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' + (m.grow ? '<div class="note">いまのおしゃれ：' + MAMA_STAGE[Math.min(m.grow, 7)] + '</div>' : '') +
       (full && !m.away ? '<div class="note">いまは おなかいっぱい😋 つぎに大きくなるのは ' + m.wait + '日後<br>🍒をあげると、おたまの友だちを つれてきてくれるよ</div>' : '') +
       '<div class="bt">' + (m.away ? '<button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat(' + i + ')">🍖 お肉を買って呼びもどす（' + MEAT + 'ラビ）</button>'
               : '<button ' + (!D.visit || D.cherryDay ? "disabled" : "") + ' onclick="cherry(' + i + ')">🍒 さくらんぼをあげる</button><div class="note">' + (!D.visit ? "お店に来た日だけ あげられるよ" : D.cherryDay ? "今日は もうあげたよ" : "今日は1回 あげられるよ") + '</div>') + '</div></div>';
@@ -924,6 +995,78 @@ document.querySelector(".test").addEventListener("click", function(e){
 // ---- しくみ ----
 function tab(t){ document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); }); ["ike", "zukan", "mise"].forEach(function(s){ document.getElementById(s).classList.toggle("hide", s !== t); }); window.scrollTo(0, 0); if (t === "ike"){ tadInit(); wxInit(); } if (t === "mise") loadOthers(); }
 document.getElementById("tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) tab(b.dataset.t); });
+// ★1202 🔍 池を大きく（ふつう ⇄ 2倍）。大きいときは、水のところを指1本でなぞって見て回れるよ
+var ZOOM = false;
+function setZoom(on){
+  var sc = document.getElementById("pscroll"), b = document.getElementById("zbtn"); if (!sc) return;
+  ZOOM = on; sc.classList.toggle("zoom", on); b.textContent = on ? "🔍 もどす" : "🔍 大きく";
+  window.dispatchEvent(new Event("resize")); if (typeof wxInit === "function") wxInit();
+  if (on){ sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; sc.scrollTop = (sc.scrollHeight - sc.clientHeight) / 2; }
+}
+document.getElementById("zbtn").addEventListener("click", function(){ setZoom(!ZOOM); });
+var PAN = null, PANNED = 0;
+(function(){
+  var sc = document.getElementById("pscroll");
+  sc.addEventListener("pointerdown", function(e){
+    if (!ZOOM || e.target.closest(".frog") || e.target.closest("button")) return;
+    PAN = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop, moved: false, id: e.pointerId };
+  });
+  sc.addEventListener("pointermove", function(e){
+    if (!PAN || e.pointerId !== PAN.id) return;
+    var dx = e.clientX - PAN.x, dy = e.clientY - PAN.y;
+    if (!PAN.moved && dx * dx + dy * dy < 64) return;
+    if (!PAN.moved){ PAN.moved = true; sc.classList.add("pan"); try { sc.setPointerCapture(e.pointerId); } catch (er) {} }
+    sc.scrollLeft = PAN.l - dx; sc.scrollTop = PAN.t - dy; e.preventDefault();
+  });
+  function end(){ if (PAN && PAN.moved) PANNED = Date.now(); PAN = null; sc.classList.remove("pan"); }
+  sc.addEventListener("pointerup", end); sc.addEventListener("pointercancel", end);
+})();
+document.getElementById("qbtn").addEventListener("click", function(){ openHowto(); });
+
+// ★1202 ❓ あそびかた（％・ヒントの当たる数・横取りされた数・ラビの使い道は書かない）
+function openHowto(){
+  showModal('<h2>🐸 わたしの池の あそびかた</h2><div class="howto">' +
+    '<h3>🌿 おたまが池に来る</h3>ポイ活おたまの<b>本番</b>ですくった数が<b>1,000ぴき</b>になるたびに、おたまが1ぴき 池に来るよ（30ぴきまで）。<br><b>5日</b>でカエルになるよ（3日目に後ろ足、5日目に前足🐾）。<br>おたまの色はヒント。どのカエルになるかは、なってみないと分からないよ🤔<br>おたまは<b>タップ</b>で、ようすを見たりエサをあげたりできるよ。水をタップすると、びっくりして逃げるよ💦' +
+    '<h3>🍽 エサ</h3>🌿 ふつうのエサ（無料）：おたまが あつまってくるよ<br>🍓 おいしいエサ（2ラビ）・🍰 ごちそう（5ラビ）・👑 ごうかディナー（10ラビ）：めずらしいカエルに なりやすくなるよ<br>🍼 ママミルク（3ラビ・1日ぶん）・🍮 ぐんぐんプリン（5ラビ・2日ぶん）：早く育つよ<br>🧺 エサばこ：錦鯉がはき出したエサ。ラビを使わずに あげられるよ' +
+    '<h3>🐟 金魚に気をつけて</h3>ポイ活で金魚をすくうと、わたしの池に入っちゃう。金魚がいると、おたまが育たないよ。<br>エサを横取りすると変身（金魚 → 出目金 → 琉金 → 錦鯉）！<br>金魚は<b>タップでポイっ</b>。変身した子は、とくべつなポイですくってね（🔵がんじょうポイ1.5・🟡ぶあつポイ3.5・🟢たもあみ10ラビ）。🎏錦鯉は、横取りしたエサを半分はき出してくれるよ' +
+    '<h3>🐸 カエル</h3><b>タップ</b>でようすを見る・ラビにする（ふつう1・めずらしい3・レア5ラビ）。👑キングと💕ママは ラビにしないで池で飼っておけるよ。<br><b>ドラッグ</b>で すきな場所へ。池で遊べるのは25ひき。ふえたら🏠おうちへ（池とおうちで99ひきまで）' +
+    '<h3>🏠 おうち・☔ 雨の日</h3>おうちにいる同じカエルを まとめてラビにすると お得！（5ひき＋20%・10ぴき＋50%）<br>松山が雨の日は、ラビにするとき<b>＋50%</b>☔' +
+    '<h3>💕 ママおたまの 育てかた</h3><div class="hk">' +
+    '① <b>すくう</b>：ポイ活で、ピンクでメガネのママおたまをすくうと、池に来てくれるよ（池にいられるのは1ぴきだけ。2ひき目をすくうと、💗が全部もどって 池に＋100ぴきのおまけ）<br>' +
+    '② <b>💗に気をつける</b>：💗は' + MAMA_HP + 'こ。<b>1日に1つずつへる</b>よ<br>' +
+    '③ <b>🍒さくらんぼ</b>：<b>お店に来た日</b>に、ママおたまをタップして🍒をあげてね（1日1回）。💗が<b>全部もどる</b>よ。🍒は金魚に取られないから安心してね<br>' +
+    '④ <b>育つ</b>：🍒で1回育つよ。育つのは<b>1週間に1回</b>まで。<b>' + MAMA_NEED + '回</b>育つと 💕ママカエルに！ 育つたびに、リボンやティアラがついて かわいくなるよ🎀👑<br>' +
+    '　1週間たつ前の🍒は、💗がもどって、おたまの友だち（池に＋100ぴき）をつれてきてくれるよ<br>' +
+    '💡 <b>週に1回</b> お店に来て🍒をあげれば、ずっと池にいてくれるよ<br>' +
+    '🐸 💗がなくなると、ごっちゃんのところにカエッちゃう。🍖お肉（' + MEAT + 'ラビ）で呼びもどせるよ（育ったぶんは そのまま）</div>' +
+    '<h3>🎫 ママカエル券</h3>💕ママカエルは<b>5ゲーム無料券</b>にできるよ（期限1か月）。使う日を1日決めて、その日に5ゲームまで無料。とちゅうでやめても、その日でおしまいだよ。ママに声をかけてから押してね' +
+    '<h3>📖 図鑑・👀 みんなの池</h3>来たカエルは図鑑にのるよ。まだ会っていない子は「？」。みんなの池で、ほかの人の池も見られるよ' +
+    '<h3>🔍 池を大きく</h3>池の右下の「🔍 大きく」で2倍に。水のところを指でつかんで動かすと、池の中を見て回れるよ' +
+    '<p class="hk" style="margin-top:12px;font-size:11.5px">⚠️ ラビは、ドラパンの中だけで使えるアミューズメントコインです。換金・転売はできません。</p>' +
+    '</div><button class="btn" onclick="hideModal()">池にもどる</button>');
+}
+
+// ★1202 はじめて池を開いたときだけ、かんたんな説明を3枚
+var SLIDES = [
+  ["🌿", "おたまが来たよ！", "ポイ活の本番で1,000ぴきすくうたびに<br>おたまが1ぴき、この池に来るよ。<br><b>5日</b>でカエルになるよ🐸"],
+  ["🍽", "エサをあげよう", "おたまを<b>タップ</b>すると、エサがあげられるよ。<br>🐟金魚がいると育たないから、<br>見つけたら<b>タップでポイっ！</b>"],
+  ["🐸", "カエルと遊ぼう", "カエルは<b>タップ</b>でようすを見たり、ラビにしたり。<br><b>ドラッグ</b>で すきな場所へ。<br>🔍で池を大きく見られるよ"]
+];
+function slide(i){
+  var s = SLIDES[i], dots = SLIDES.map(function(x, j){ return j === i ? "<b>●</b>" : "●"; }).join("");
+  showModal('<div class="slide"><div class="big1">' + s[0] + '</div><h2>' + s[1] + '</h2><p>' + s[2] + '</p><div class="dots">' + dots + '</div>' +
+    (i < SLIDES.length - 1 ? '<button class="btn" onclick="slide(' + (i + 1) + ')">つぎへ</button><br><button class="btnw" onclick="howtoDone()">とばす</button>'
+      : '<button class="btn" onclick="howtoDone()">はじめる！</button><br><button class="btnw" onclick="howtoDone();openHowto()">❓ くわしい あそびかた</button>') + '</div>');
+}
+function howtoDone(){ try { localStorage.setItem("ike-howto1", "1"); } catch (e) {} hideModal(); }
+var HT_TRY = 0;
+function firstHowto(){
+  var seen = "1"; try { seen = localStorage.getItem("ike-howto1"); } catch (e) {}
+  if (seen) return;
+  if (!document.getElementById("modal").hidden){ if (HT_TRY++ < 20) setTimeout(firstHowto, 1500); return; }   // ほかのお知らせが出ているときは、とじてから
+  slide(0);
+}
+var HT_ONCE = false;
 function showModal(h){ document.getElementById("mIn").innerHTML = h; document.getElementById("modal").hidden = false; }
 function hideModal(){ document.getElementById("modal").hidden = true; }
 document.getElementById("modal").addEventListener("click", function(e){ if (e.target.id === "modal") hideModal(); });
@@ -931,6 +1074,7 @@ var tt; function toast(m){ var t = document.getElementById("toast"); t.textConte
 function drawAll(){
   if (!D) return;
   drawPond(); drawZukan(); drawMise();
+  if (!HT_ONCE){ HT_ONCE = true; setTimeout(firstHowto, 700); }
   document.getElementById("testbox").hidden = !D.trial;
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
 }
@@ -959,10 +1103,22 @@ function bornShowL(list){
   if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま" + (o.oid ? " No." + o.oid : "") + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサのききめ！" : "") + (o.hint !== undefined && o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$|カエル$/, "") + "色だったのに…！）" : "")); return; }
   showModal('<p>🌿 おたまが ' + list.length + 'ひき カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
 }
+// ★1202 金魚のポイは、まとめて1回の通信に（通信中は3秒以上かかったときだけ出す）
+var PEND = [], PEND_T = null;
+function queueScoop(id){ PEND.push(id); clearTimeout(PEND_T); PEND_T = setTimeout(flushScoop, 1500); }
+function flushScoop(){ clearTimeout(PEND_T); if (!PEND.length) return; var ids = PEND.slice(); bg("scoops", { ids: ids, _q: 1 }, function(){ PEND = PEND.filter(function(x){ return ids.indexOf(x) < 0; }); }); }
+function plainFish(){ return D.fishes.filter(function(f){ return formOf(f.eat) === 0; }); }
+function scoopAll(){
+  var ids = plainFish().map(function(f){ return f.id; }); if (!ids.length) return;
+  FISH.forEach(function(t){ if (!t.out && ids.indexOf(t.fid) >= 0){ t.form = 0; t.out = .001; } });
+  D.fishes = D.fishes.filter(function(f){ return ids.indexOf(f.id) < 0; }); D.fish = D.fishes.length;
+  toast("🐟 ポイっ！ 金魚を " + ids.length + "ひき 池から出したよ✨");
+  ids.forEach(function(id){ PEND.push(id); }); setTimeout(function(){ drawAll(); flushScoop(); }, 1150);
+}
 function scoopFish(f){   // ふつうの金魚（無料）
   f.form = 0; f.out = .001; D.fishes = D.fishes.filter(function(x){ return x.id !== f.fid; }); D.fish = D.fishes.length;
   pop(f.x, f.y - TH * .12, D.fish ? "ポイっ！ あと" + D.fish + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
-  setTimeout(function(){ bg("scoop", { id: f.fid }); }, 600);
+  queueScoop(f.fid);
 }
 function buyPoi(form){
   var p = POI[form], t = POI_T; if (!t || p.cost > D.gama) return; hideModal();
