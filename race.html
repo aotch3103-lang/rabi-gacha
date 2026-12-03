@@ -77,6 +77,12 @@ td{padding:9px 6px;border-bottom:1px solid var(--line)}tr:last-child td{border-b
 .n{text-align:right;white-space:nowrap}
 .rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pinks);color:var(--pinkd);font-weight:800;font-size:13px}
 .rk.r1{background:var(--gold);color:#fff}.rk.r2{background:#b9b6b8;color:#fff}.rk.r3{background:#d39a6a;color:#fff}
+.bx-who{display:flex;flex-wrap:wrap;gap:4px 12px;font-weight:800;margin-bottom:6px}.bx-who>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.bx-who .ch{font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px}.bx-who .c1{background:var(--gold)}.bx-who .c2{background:#a9a6a8}.bx-who .c3{background:#d39a6a}
+.bx-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed rgba(201,154,30,.35)}
+.bx-row>span{font-size:14px;line-height:1.35}.bx-row b{text-align:right;white-space:nowrap}.bx-row b small{font-size:13px;color:var(--soft);font-weight:700}
+.gd{display:block;font-size:12px;color:var(--soft);font-weight:700;margin-top:2px;white-space:nowrap}
+.pko{text-align:right}.sanr .so.fix{background:var(--pinks);color:var(--pinkd)}.sanr:disabled{opacity:1;cursor:default}
 .buytop{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;width:100%;padding:14px 24px;border:0;border-radius:18px;color:#fff;text-align:left;
   background:linear-gradient(135deg,#E6187E,#FF4FA3 55%,#E6187E);
   -webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 10px,#000 11px) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 10px,#000 11px) right/51% 100% no-repeat;
@@ -248,7 +254,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n || 0).toLocaleString('ja-JP');
 const f1 = v => (Math.floor(v * 10 + 1e-9) / 10).toFixed(1).replace(/\.0$/, '');
-const ot = (v, c = 99) => v >= c ? c + '倍以上' : (v < 10 ? f1(v) : Math.floor(v)) + '倍';
+const ot = (v, c = 99) => v >= c ? fmt(c) + '倍以上' : (v < 10 ? f1(v) : fmt(Math.floor(v))) + '倍';
 const rt = r => r ? (r / 100).toFixed(1) + '倍' : '—';
 const mOf = mk => Number(String(mk).split('-')[1]);
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -326,11 +332,33 @@ function guideSanTop(B, n){
   ids.forEach(a => ids.forEach(b => ids.forEach(c => { if (a !== b && b !== c && a !== c) out.push({ids:[a, b, c], v:guideSan([a, b, c], B)}); })));
   return out.sort((x, y) => x.v - y.v).slice(0, 10);
 }
+// ★1203z いまのオッズ（受付中）：ここまでに集まったラビ券で計算。add は、自分がこれから買う分（当たったらいくらの計算用）
+const RATE = (net, st) => st ? Math.max(100, Math.floor(net * 100 / st / 10) * 10) : 0;
+function liveRate(t, key, add){
+  const P = S.srv.pool && S.srv.pool[t]; if (!P) return 0; add = add || 0;
+  return RATE(Math.floor((P.total + add) * (1 - S.srv.take)) + P.carryIn, (P.stake[key] || 0) + add);
+}
+const lv = (t, key) => '<span class="odds fix">' + rt(liveRate(t, key)) + '</span>';
+function sanPop(live){
+  const s = S.srv, list = live ? Object.keys(s.pool.san.stake).sort((a, b) => s.pool.san.stake[b] - s.pool.san.stake[a]).slice(0, 5).map(k => ({key:k, rate:liveRate('san', k)})) : s.odds.san;
+  return '<h2>3連単の人気' + (live ? '（いま）' : '') + '</h2><div class="card">' + (list.length ? '<div class="sanl">' +
+    list.map((x, i) => '<button class="sanr"' + (live ? ' data-san="' + esc(x.key) + '"' : ' disabled') + '><span class="sn">' + (i + 1) + '</span><span class="who">' +
+      x.key.split('-').map((id, k) => '<span class="ln"><span class="ch c' + (k + 1) + '">' + (k + 1) + '着</span>' + esc(nameOf(id)) + '</span>').join('') + '</span><span class="so fix"><small>' + (live ? 'いま' : 'オッズ') + '</small>' + rt(x.rate) + '</span></button>').join('') +
+    '</div><p class="muted" style="margin:8px 0 0">券がたくさん集まっている順に5つ。' + (live ? '押すと、その3人で券を買えるよ。' : '自分の券のオッズは「わたしの券」で見られるよ。') + '</p>' :
+    '<p class="muted" style="margin:0">' + (live ? 'まだ3連単の券はないよ。1番乗りしてみる？' : '今月の3連単の券はなかったよ。') + '</p>') + '</div>';
+}
+function poolBox(live){
+  const s = S.srv, T = live ? {tan:s.pool.tan.total, san:s.pool.san.total, mk:s.pool.mk.total} : s.totals, ci = live ? {tan:s.pool.tan.carryIn, san:s.pool.san.carryIn, mk:s.pool.mk.carryIn} : s.carryIn;
+  const cs = ['tan', 'san', 'mk'].filter(t => ci[t] > 0).map(t => TN[t] + ' ' + fmt(ci[t]));
+  return '<div class="box">' + (live ? '<b>いまのオッズ</b>（' + esc(s.oddsAt) + ' 現在）は、ここまでに集まったみんなのラビ券で計算した数字。券がふえると変わるよ。<b>締め切りの時点のオッズ</b>で配当が決まるよ。「目安」は、成績から出した当たりやすさの倍率。'
+    : '<b>締め切りのオッズ</b>は、締め切りまでに集まったみんなのラビ券で決まった、ほんとのオッズ。もう変わらないよ。') + '当たった人がいなかった賭け方のラビは、来月にキャリーオーバー🎁' +
+    '<br><span class="muted">集まったラビ：単勝 ' + fmt(T.tan) + '・3連単 ' + fmt(T.san) + '・まんキン単勝 ' + fmt(T.mk) + (cs.length ? '<br>先月からのキャリーオーバー：' + cs.join('・') : '') + '</span></div>';
+}
 function guideOdds(type, B){ const g = guideW(type, B), o = {}; Object.keys(g.w).forEach(id => o[id] = Math.min(99, Math.max(1.1, g.sum / g.w[id]))); return o; }
 function guideSan(picks, B){
   const g = guideW('tan', B); let left = g.sum, pr = 1;
-  for (const id of picks){ const x = g.w[id]; if (!x || left <= 0) return 999; pr *= x / left; left -= x; }
-  return Math.min(999, Math.max(1.1, 1 / pr));
+  for (const id of picks){ const x = g.w[id]; if (!x || left <= 0) return 99999; pr *= x / left; left -= x; }
+  return Math.min(99999, Math.max(1.1, 1 / pr));   // ★1203y 3連単は 9,999倍まで数字で出す
 }
 function shiftMonth(mk, n){ let [y, m] = mk.split('-').map(Number); m += n; while (m < 1){ m += 12; y--; } while (m > 12){ m -= 12; y++; } return y + '-' + ('0' + m).slice(-2); }
 function dayNo(k){ const m = String(k).match(/(\d+)\D*$/); return m ? Number(m[1]) : 0; }
@@ -446,32 +474,26 @@ function home(){
   if (rs) h += resultCard(s.result);
   if (s.prevResult && s.day <= 10 && !rs) h += resultCard(s.prevResult);
   if (s.prevWaiting) h += '<div class="box">' + mOf(shiftMonth(s.month, -1)) + '月のラビ券は、結果発表を待っているよ。もう少し待っててね🐰</div>';
-  const col = o ? '<th class="n">単勝の目安</th>' : cl ? '<th class="n">単勝オッズ</th>' : '';
+  const col = o || cl ? '<th class="n">単勝オッズ</th>' : '';
   const dd = dataDays();
   h += '<h2>' + m + '月のランキング</h2><div class="card"><table><tr><th>順位</th><th>じゃんネーム</th><th class="n">ポイント</th>' + col + '</tr>' +
     more(B.rank, 'rank', (p, i) => '<tr><td>' + (p.g > 0 ? '<span class="rk r' + (i + 1) + '">' + (i + 1) + '</span>' : '<span class="muted">—</span>') + '</td><td>' + esc(p.jan) + '</td><td class="n">' + (p.g > 0 ? p.pt + 'P' : '<span class="muted">まだ</span>') + '</td>' +
-      (o ? '<td class="n"><span class="odds">' + ot(ot1[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.tan[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 4 : 3) +
+      (o ? '<td class="n">' + lv('tan', p.id) + '<small class="gd">目安 ' + ot(ot1[p.id]) + '</small></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.tan[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 4 : 3) +
     '</table><p class="muted">' + (rs ? 'これで' + m + '月のラビ王が決まったよ👑' : 'ランキングに成績が入ると、すぐここに出るよ（' + (dd ? m + '/' + dd + 'までの成績' : 'まだ成績はないよ') + '）。') + '</p></div>';
+  if (o) h += sanPop(true);
   if (o){   // ★1203w 3連単の目安オッズ：単勝の目安の上位10人で、当たりやすい組み合わせ10こ
     const top = guideSanTop(B, 10);
     h += '<h2>3連単の目安</h2><div class="card">' + (top.length ? '<p class="muted" style="margin:0 0 6px">単勝の目安の上位10人の組み合わせ（720通り）から、当たりやすい順に10こ。押すと、その3人で券を買えるよ。</p><div class="sanl">' +
       top.slice(0, S.more.san ? 10 : 5).map((x, i) => '<button class="sanr" data-san="' + esc(x.ids.join('-')) + '" aria-label="' + (i + 1) + '番目：' + esc(x.ids.map((id, k) => (k + 1) + '着 ' + nameOf(id)).join('、')) + '"><span class="sn">' + (i + 1) + '</span><span class="who">' +
-        x.ids.map((id, k) => '<span class="ln"><span class="ch c' + (k + 1) + '">' + (k + 1) + '着</span>' + esc(nameOf(id)) + '</span>').join('') + '</span><span class="so"><small>目安</small>' + ot(x.v, 999) + '</span></button>').join('') +
+        x.ids.map((id, k) => '<span class="ln"><span class="ch c' + (k + 1) + '">' + (k + 1) + '着</span>' + esc(nameOf(id)) + '</span>').join('') + '</span><span class="so"><small>目安</small>' + ot(x.v, 9999) + '</span></button>').join('') +
       '</div>' + (top.length > 5 ? '<button class="more" data-more="san">' + (S.more.san ? '▲ 5番目までにする' : '▼ 6〜10番目も見る') + '</button>' : '') : '<p class="muted" style="margin:0">成績が入ったら出るよ。</p>') + '</div>';
   }
-  h += '<h2>まんキン（役満の回数）</h2><div class="card"><table><tr><th>じゃんネーム</th><th class="n">役満</th>' + (o ? '<th class="n">目安</th>' : cl ? '<th class="n">オッズ</th>' : '') + '</tr>' +
-    more(B.mk, 'mk', p => '<tr><td>' + esc(p.jan) + '</td><td class="n">' + p.yk + '回</td>' + (o ? '<td class="n"><span class="odds">' + ot(om[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.mk[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 3 : 2) +
+  h += '<h2>まんキン（役満の回数）</h2><div class="card"><table><tr><th>じゃんネーム</th><th class="n">役満</th>' + (o || cl ? '<th class="n">オッズ</th>' : '') + '</tr>' +
+    more(B.mk, 'mk', p => '<tr><td>' + esc(p.jan) + '</td><td class="n">' + p.yk + '回</td>' + (o ? '<td class="n">' + lv('mk', p.id) + '<small class="gd">目安 ' + ot(om[p.id]) + '</small></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.mk[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 3 : 2) +
     '</table><p class="muted">まんキンには、ママ・店長・BOYSも入るよ。</p></div>';
-  if (cl){
-    h += '<h2>3連単の人気</h2><div class="card">' + (s.odds.san.length ? '<table><tr><th>人気</th><th>組み合わせ</th><th class="n">オッズ</th></tr>' +
-      s.odds.san.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + x.key.split('-').map(id => '<span style="white-space:nowrap">' + esc(nameOf(id)) + '</span>').join(' → ') + '</td><td class="n"><span class="odds fix">' + rt(x.rate) + '</span></td></tr>').join('') +
-      '</table><p class="muted">組み合わせがたくさんあるので、人気の5つだけ。自分の券のオッズは「わたしの券」で見られるよ。</p>' : '<p class="muted" style="margin:0">今月の3連単の券はなかったよ。</p>') + '</div>';
-    const ci = s.carryIn, cs = ['tan', 'san', 'mk'].filter(t => ci[t] > 0).map(t => TN[t] + ' ' + fmt(ci[t]));
-    h += '<div class="box"><b>締め切りのオッズ</b>は、締め切りまでに集まったみんなのラビ券で決まった、ほんとのオッズ。もう変わらないよ。当たった人がいなかった賭け方のラビは、来月にキャリーオーバー🎁<br><span class="muted">集まったラビ：単勝 ' + fmt(s.totals.tan) + '・3連単 ' + fmt(s.totals.san) + '・まんキン単勝 ' + fmt(s.totals.mk) +
-      (cs.length ? '<br>先月からのキャリーオーバー：' + cs.join('・') : '') + '</span></div>';
-  }
+  if (cl) h += sanPop(false) + poolBox(false);
   if (o){
-    h += '<p class="muted" style="margin:10px 4px">目安のオッズは、いまの成績とのこり日数から出した「だいたい」の倍率。ほんとの配当は、締め切りのあとにみんなのラビ券で決まるよ。</p>';
+    h += poolBox(true);
     h += '<button class="btn main" style="margin-top:8px" data-go="buy">🎫 ラビ券を買う</button>';
   }
   return h;
@@ -490,7 +512,7 @@ function buy(){
   h += '<p class="muted" style="margin:10px 2px 0">' + (t === 'san' ? '1位→2位→3位の順にタップしてね' : t === 'mk' ? '今月いちばん役満を出す人を1人選んでね' : '今月のラビ王（1位）を1人選んでね') + '</p><div class="picks">';
   const list = t === 'mk' ? B.mk : B.rank;
   const row = p => { const i = S.picks.indexOf(p.id);
-    return '<button class="pick' + (i >= 0 ? ' on' : '') + '" data-pk="' + esc(p.id) + '"><span class="slot">' + (i >= 0 ? (need > 1 ? (i + 1) + '着' : '✓') : '') + '</span><span class="nm"><b>' + esc(p.jan) + '</b><small>' + (t === 'mk' ? '役満' + p.yk + '回' : p.g > 0 ? p.pt + 'P' : 'まだ遊んでいない') + '</small></span>' + (o ? '<span class="odds">' + ot(o[p.id]) + '</span>' : '') + '</button>'; };
+    return '<button class="pick' + (i >= 0 ? ' on' : '') + '" data-pk="' + esc(p.id) + '"><span class="slot">' + (i >= 0 ? (need > 1 ? (i + 1) + '着' : '✓') : '') + '</span><span class="nm"><b>' + esc(p.jan) + '</b><small>' + (t === 'mk' ? '役満' + p.yk + '回' : p.g > 0 ? p.pt + 'P' : 'まだ遊んでいない') + '</small></span>' + (o ? '<span class="pko">' + lv(t, p.id) + '<small class="gd">目安 ' + ot(o[p.id]) + '</small></span>' : '') + '</button>'; };
   h += list.slice(0, 10).map(row).join('');
   if (list.length > 10){
     const op = S.more.pick || list.slice(10).some(p => S.picks.indexOf(p.id) >= 0);
@@ -503,8 +525,13 @@ function buy(){
   h += '<p class="muted" style="text-align:center;margin:4px 0 0">1口100ラビ・' + (S.edit ? 'この券は' : '今月あと') + max + '口まで' + (S.edit ? 'にできるよ' : '買えるよ') + '</p>';
   const ready = S.picks.length === need && max >= 1;
   if (S.picks.length === need){
-    const g = t === 'san' ? guideSan(S.picks, B) : o[S.picks[0]], cap = t === 'san' ? 999 : 99;
-    h += '<div class="box">' + esc(S.picks.map(nameOf).join(' → ')) + '<br>当たったら（目安）：<span class="pay">' + (g >= cap ? 'ものすごく大きい！' : '約' + fmt(Math.floor(S.units * 100 * g / 10) * 10) + 'ラビ') + '</span> <span class="odds">目安' + ot(g, cap) + '</span></div>';
+    const g = t === 'san' ? guideSan(S.picks, B) : o[S.picks[0]], cap = t === 'san' ? 9999 : 99;
+    const key = S.picks.join('-'), eb = editBet(), same = eb && eb.type === t && eb.picks === key, now = liveRate(t, key), add = same ? 0 : S.units * s.unit, after = liveRate(t, key, add);
+    h += '<div class="box"><div class="bx-who">' + S.picks.map((id, k) => '<span>' + (need > 1 ? '<span class="ch c' + (k + 1) + '">' + (k + 1) + '着</span>' : '') + esc(nameOf(id)) + '</span>').join('') + '</div>' +
+      '<div class="bx-row"><span>いまのオッズ</span><b><span class="odds fix">' + (now ? rt(now) : 'まだ券なし') + '</span></b></div>' +
+      '<div class="bx-row"><span>この券を入れて<br>いま締め切ったら</span><b><span class="pay">' + fmt(after * S.units) + 'ラビ</span><small>（' + rt(after) + '）</small></b></div>' +
+      '<div class="bx-row"><span>目安</span><b><span class="odds">' + ot(g, cap) + '</span></b></div>' +
+      '<p class="muted" style="margin:6px 0 0">' + (now ? '' : 'まだだれも買っていない組み合わせだよ（1番乗り！）。') + 'みんなの券がふえると、オッズは変わるよ。</p></div>';
   }
   if (max < 1) h += '<div class="box">' + (s.used >= s.cap && !S.edit ? '今月のラビ券は' + fmt(s.cap) + 'ラビまで買ったよ。また来月ね🐰' : s.trial ? 'お試しラビが足りないよ' : 'がま口のラビが足りないよ。お店でがま口にチャージしてね🐸') + '</div>';
   h += '<button class="btn main" style="margin-top:14px" data-a="confirm" ' + (ready ? '' : 'disabled') + '>' + (S.edit ? 'この内容に変える' : (s.trial ? 'お試しラビで買う' : 'がま口から買う')) + '</button>';
@@ -525,7 +552,7 @@ function mine(){
     const hh = bets.map(b => {
       if (phase === 'result'){ got += b.paid; return ticket(b, b.payout > 0 ? 'win' : 'lose'); }
       if (phase === 'open' && (b.pending || S.busy)) return ticket(b, b.pending ? 'pend' : 'open');
-      if (phase === 'open') return ticket(b, 'open', '<div style="grid-column:1/-1;display:flex;gap:6px;margin-top:4px"><button class="btn" style="flex:1;min-height:40px" data-ed="' + b.id + '">変える</button><button class="btn" style="flex:1;min-height:40px" data-cx="' + b.id + '">取り消す</button></div>');
+      if (phase === 'open') return ticket(b, 'open', '<span class="who muted">いまのオッズなら、当たったら <b style="color:var(--pinkd)">' + fmt(liveRate(b.type, b.picks) * b.units) + 'ラビ</b>（' + rt(liveRate(b.type, b.picks)) + '）</span><div style="grid-column:1/-1;display:flex;gap:6px;margin-top:4px"><button class="btn" style="flex:1;min-height:40px" data-ed="' + b.id + '">変える</button><button class="btn" style="flex:1;min-height:40px" data-cx="' + b.id + '">取り消す</button></div>');
       if (phase === 'closed'){ const r = (s.odds.mine || {})[b.id] || 0; return ticket(b, 'wait', '<span class="who muted">当たったら <b style="color:var(--pinkd)">' + fmt(r * b.units) + 'ラビ</b>（オッズ ' + rt(r) + '）</span>'); }
       return ticket(b, 'wait');
     }).join('');
