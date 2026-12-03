@@ -12,6 +12,10 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1203d】12/3 上の帯：「ポイの数 ◯本」「すくったおたま ◯ひき」
+   ★【新1203c】12/3 上の帯の「のこり」に「秒」をつけた
+   ★【新1203b】12/3 ラッキー池の見直し：🐠大群→🚩「おたまの遠足」（🚩先生おたま＋黄色い帽子の行列・何びきすくってもポイの傷みは決まった分まで・5ひき＋3／10ぴき＋10）／🍬おやつ＝集まった子が「もぐもぐ♡」／🎆花火＝集まらない「光る池」（光が当たった子がキラキラ・すくうと＋2）／🧲じしゃく＝ほしい牌を持った子だけ寄ってくる
+   ★【新1203】12/3 🌈にじいろの池を強く：にじの子に7色（すくうと＋5・7色そろうと＋30）／はじめは小雨 → まんなかごろに雨があがって、にじの橋が出る「にじいろタイム」（5秒・にじの子が3〜4ひき）
    ★【新1202b】12/2 ふつうの池の曲：12月・1月は日にちで切りかえ（12/26〜 年の瀬・1/1〜1/7 お正月・1/8〜 冬の夜）
    ★【新1202】12/2 🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、ステージの音楽（ふつう＝月ごと・🍀ラッキー池・🌙夜の池）。結果に「🐸 わたしの池を見る」をいつも出す（ike.html といっしょに入れてね。係はそのまま）
    ★【新1201h】12/2 金魚が池に入るのは1回3びきまで（入れなかった子は「にげていったよ」）・ママおたまの2ひき目はごほうびの表示（係【新1201h】・ike.html といっしょに入れてね）
@@ -43,6 +47,7 @@ header .s{font-size:12px}
 .hud>div{background:#fff;border:2px solid #9FD8D0;border-radius:12px;padding:3px 4px;text-align:center}
 .hud small{display:block;font-size:11px;color:var(--soft)}
 .hud b{font-size:19px;color:var(--pink);font-weight:800}
+.hud .unit{font-size:12px;color:var(--pink);font-weight:800;margin-left:1px}
 .tbar{height:7px;background:#CDEBE6;border-radius:4px;overflow:hidden;margin-top:2px}.tbar i{display:block;height:7px;background:var(--pink)}
 .pois{font-size:15px;letter-spacing:1px;line-height:27px}
 .pond{width:100%;height:calc(100vh - 120px);min-height:320px;margin:0;position:relative;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 3px #6CC4A8,0 0 0 7px rgba(108,196,168,.25),0 8px 20px rgba(20,110,120,.25);background:#7FD0F2;touch-action:none}
@@ -181,10 +186,10 @@ body.busy .busymark{display:block}
         📱 ポイは<b>指の少し上</b>に出るよ。池の下のほうの子は、指を池の外（下）までずらすとすくえる</div>
     <h2>🗺️ コースとステージ</h2>
     <div class="rcard"><b>コース</b>：🌱 練習（池には入らない・ステージは全部ためせる）／🔥 本番（牌と役・いつもカエル・もぐる子・池に入る）<br>
-    <b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじ色の子は＋5）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🐠大群の池🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×2）<br>
+    <b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじの子は＋5・7色そろうと＋30・とちゅうで「にじいろタイム」）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🚩おたまの遠足🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×2）<br>
     <b>役のボーナス（ひき）</b>：ポン＋3／チー＋2／アガリ＋10／役牌（白發中）＋3／三暗刻・一気通貫＋8／混一色＋6／清一色＋12／小三元＋8／対々和＋8／四暗刻・大三元（役満）＋30<br>
     ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×3）。池が<b>1,000ぴき</b>になるたびに、えらばれた<b>おたまが1ぴき</b> 🌿<b>わたしの池</b>に来るよ。5日でカエルになって、わたしの池で ラビにできるよ<br>
-    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🐠大群・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
+    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🚩遠足・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
     ・📊 <b>わたしの記録</b>：これまでにすくった数と、ステージごとの合計・平均・ベスト。平均がいちばん多いステージに🏅（本番だけ・3回以上遊んだステージ）<br>
     ・ステージは、1回で<b>20ぴき</b>以上すくうと、次のステージがあくよ（ラッキーの池はとばして、つぎの池まであく）<br>
     ・ポイは指の少し上に出るよ。池の下のほうの子は、指を池の外（下）までずらすとすくえるよ<br>
@@ -212,9 +217,9 @@ body.busy .busymark{display:block}
     <div class="r" style="font-size:12px"><span id="lifeV"></span><span><button type="button" class="mystat" id="openRank">🏆 ランキング</button> <button type="button" class="mystat" id="openStat">📊 わたしの記録</button></span></div></div>
   <div class="hud">
     <div><small>コース</small><b id="lv" style="font-size:15px">本番 1</b></div>
-    <div><small>のこり</small><b id="time">30</b><div class="tbar"><i id="tbar" style="width:100%"></i></div></div>
-    <div><small>ポイ</small><div class="pois" id="pois"></div></div>
-    <div><small>すくった</small><b id="got">0</b><small id="quota"></small></div>
+    <div><small>のこり</small><b id="time">30</b><span class="unit">秒</span><div class="tbar"><i id="tbar" style="width:100%"></i></div></div>
+    <div><small>ポイの数</small><b id="pois">3</b><span class="unit">本</span></div>
+    <div><small style="white-space:nowrap;font-size:10px;letter-spacing:-.4px">すくったおたま</small><b id="got">0</b><span class="unit">ひき</span><small id="quota"></small></div>
   </div>
   <div class="bowl">
     <div class="row"><span class="l">面子</span><div class="tl" id="melds"></div></div>
@@ -849,16 +854,16 @@ var level = 2, P = LV[2];   // ★1127b コースは「練習（0）」と「本
 var STG = [
   { k: "normal",  name: "ふつうの池",   icon: "🌿", desc: "まずはここから。そーっとすくおう" },
   { k: "frog",    name: "カエルおじゃま", icon: "🐸", desc: "カエルがたくさん！ポイに乗られないように" },
-  { k: "rainbow", name: "にじいろおたま", icon: "🌈", lucky: 1, day: 1, desc: "にじ色の子がときどき出てくるよ。すくうと＋5！すばしっこいから、いそいで" },
+  { k: "rainbow", name: "にじいろおたま", icon: "🌈", lucky: 1, day: 1, desc: "にじの子をすくうと＋5！ 7色ぜんぶそろうと＋30。とちゅうで雨があがると「にじいろタイム」だよ" },
   { k: "fish",    name: "金魚まぎれ",   icon: "🐟", desc: "おたまじゃくしにそっくりな金魚がいるよ。しっぽが2つに分かれていたら金魚！すくうと1ぴき へっちゃう（本番は黄色の金魚も。−3）" },
   { k: "slide",   name: "すべる池",     icon: "❄️", desc: "氷の池！ポイがつるつるすべって、思った所で止まらないよ" },
-  { k: "snack",   name: "おやつタイム", icon: "🍬", lucky: 1, day: 2, desc: "池の右上の「エサをまく」ボタンで、子があつまってくるよ（1回に3つまで）" },
+  { k: "snack",   name: "おやつタイム", icon: "🍬", lucky: 1, day: 2, desc: "池の右上の「エサをまく」ボタンで、子があつまって もぐもぐ♡（1回に3つまで）" },
   { k: "flow",    name: "ながれる池",   icon: "🌊", desc: "水がながれて、ポイも流される（本番は流れが逆になる・うずまきも）" },
   { k: "bubble",  name: "あわあわ池",   icon: "🫧", desc: "泡に入った子はすくえないよ。ポイでつつくと泡がパチン！そのすきにすくおう" },
-  { k: "fire",    name: "花火の池",     icon: "🎆", lucky: 1, day: 3, desc: "ドーンと花火が上がると、子が花火のほうへあつまるよ" },
+  { k: "fire",    name: "花火の池",     icon: "🎆", lucky: 1, day: 3, desc: "ドーンと花火！ 光が当たった子がキラキラに。キラキラの子は＋2だよ" },
   { k: "king",    name: "おたまキング", icon: "👑", desc: "大きな王さまおたま！2回すくわないと取れないけど、取れたら＋10" },
   { k: "rain",    name: "雨の池",       icon: "🌧️", desc: "雨つぶの波で、子がびっくりしてにげるよ" },
-  { k: "school",  name: "大群の池",     icon: "🐠", lucky: 1, day: 4, desc: "おたまの群れがいっせいに泳ぐよ。群れごとすくって「いっぺんに！」" },
+  { k: "school",  name: "おたまの遠足", icon: "🚩", lucky: 1, day: 4, desc: "おたま保育園の遠足！ 先生のうしろに1列でついていくよ。いっぺんにすくってもポイが破れにくい！" },
   { k: "duck",    name: "アヒル親子",   icon: "🦆", desc: "アヒルの親子が一列で泳いできて、ポイを押しのけるよ" },
   { k: "soroi",   name: "そろい牌の池", icon: "🀄", lucky: 1, day: 5, desc: "背中の牌が同じ種類ばかり！ポン・チー・役ができやすいよ（練習でも牌が出るよ）" },
   { k: "stick",   name: "にょっきり棒", icon: "🪵", desc: "ぷくぷく泡が出たら注意！木の棒がにょっきり出てポイを破るよ（本番は太い棒・にせの泡・動く棒・いきなり・2本いっぺん）" },
@@ -947,7 +952,7 @@ function newTad(edge){
     ph: rnd(0, 6.28), big: big, small: small, tile: Math.random() < (G.soroi ? .85 : P.tiles) ? nextTile() : -1, flee: 0, caught: 0, turn: rnd(-1, 1),
     dive: Math.random() < P.dive, dv: rnd(0, 6.28), in: edge ? 1 : 0 };
   if (G.bubble && Math.random() < G.bubble) t.bub = true;
-  if (G.schools){ t.sc = Math.floor(Math.random() * G.schools.length); t.ox = rnd(-36, 36); t.oy = rnd(-30, 30); }
+  if (G.schools){ var sci = 0; G.schools.forEach(function(sc, i){ if (sc.m < G.schools[sci].m) sci = i; }); t.sc = sci; t.rk = G.schools[sci].n++; G.schools[sci].m++; t.ox = 0; t.oy = 0; }   // ★1203b 人数の少ない列のいちばんうしろへ
   if (edge){ var s = Math.floor(Math.random() * 4); if (s === 0){ t.x = -20; t.a = 0; } else if (s === 1){ t.x = W + 20; t.a = Math.PI; } else if (s === 2){ t.y = -20; t.a = Math.PI / 2; } else { t.y = H + 20; t.a = -Math.PI / 2; } }
   return t;
 }
@@ -968,7 +973,7 @@ function reset(){
   var SK = STG[stg].k;
   G = { k: SK, frogs: P.frogs + (SK === "frog" ? 2 : 0), fish: SK === "fish" ? [4, 5, 7][level] : 3, fishCap: SK === "fish" ? 999 : 10, fishSpawned: 0, fishGot: 0, flow: SK === "flow" ? [52, 60, 72][level] : 0, night: SK === "night", stick: SK === "stick", t: 0, nextClock: SK === "clock" ? 1.5 : rnd(3, 6), ext: 0,
     clockMax: CLOCK_MAX /* ★1127c 時計の池も＋30秒まで */, slide: SK === "slide", bubble: SK === "bubble" ? (level ? .55 : .4) : 0, soroi: SK === "soroi", pop: P.pop + (SK === "school" ? 5 : 0),
-    spin: SK === "spin" ? (level ? .34 : .22) : 0, snack: SK === "snack" ? 3 : 0, lure: null, nextKing: .5, nextRb: 2.5, nextFire: 2.5, nextDrop: 1, nextDuck: 1.2,
+    spin: SK === "spin" ? (level ? .34 : .22) : 0, snack: SK === "snack" ? 3 : 0, lure: null, nextKing: .5, nextRb: 2.5, rb: SK === "rainbow" ? { col: [0, 0, 0, 0, 0, 0, 0], at: rnd(18, 22), t: -1, done: 0, fade: 0 } : null, nextFire: 2.5, nextDrop: 1, nextDuck: 1.2,
     fd: 1, dir: 1, nextRev: rnd(6, 9), rev: SK === "flow" && level >= 1, whirl: SK === "flow" && level >= 2 ? { x: W / 2, y: H * .5, r: Math.min(W, H) * .24, a: 0 } : null,
     poiPull: [.6, .65, .75][level], leaves: [] };
   if (G.flow) for (var lv0 = 0; lv0 < 7; lv0++) G.leaves.push({ x: rnd(0, 1) * W, y: rnd(.05, .95) * H, a: rnd(0, 6.28), r: rnd(.7, 1.2) });
@@ -1103,6 +1108,7 @@ function lift(){
     if (!caught.length){ if (poi.hp <= 0) tear(); hud(); return; } }
   if (!caught.length){ SND.miss(); ripple(poi.x, poi.y); return; }
   var w = 0; caught.forEach(function(t){ w += t.king ? 40 : t.big ? 22 : 12; });
+  if (G.schools) w = Math.min(w, 36);   // ★1203b 遠足の池：何びきいっぺんでも、ポイの傷みは決まった分まで
   if (poi.hp - w * .5 <= 0 && caught.length > 1){
     caught.sort(function(a, b){ return (b.big ? 1 : 0) - (a.big ? 1 : 0); });
     caught = caught.slice(0, 1); poi.hp = 0;
@@ -1112,7 +1118,14 @@ function lift(){
   var pen = 0, ofN = 0;
   caught.forEach(function(t){ t.caught = 1; if (t.fish){ fishN++; if (t.ofish){ ofN++; pen += [1, 2, 3][level]; } else pen += 1; } else n += t.king ? 10 : t.rain ? 5 : t.big ? 2 : 1; if (t.clock) clk++;
     if (t.king){ pop(W / 2, H * .3, "👑 キングゲット！ ＋10", "#FFD84A"); fx.push({ k: "f", t: 0 }); [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f, .2, "triangle", .14, i * .08); }); }
-    if (t.rain){ pop(t.x, t.y - 40, "🌈 にじいろ！ ＋5", "#FF5FA0"); [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f, .14, "sine", .12, i * .05); }); } });
+    if (t.rain){ var rbc = t.col, rbNew = G.rb && rbc !== undefined && !G.rb.col[rbc]; if (rbNew) G.rb.col[rbc] = 1;   // ★1203 7色あつめ
+      pop(t.x, t.y - 40, "🌈 " + (rbc !== undefined ? RB_NAME[rbc] + "！" : "にじいろ！") + " ＋5", rbc !== undefined ? RB_COL[rbc] : "#FF5FA0"); [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f, .14, "sine", .12, i * .05); });
+      if (G.rb && !G.rb.done && G.rb.col.every(Boolean)){ G.rb.done = 1; n += 30; pop(W / 2, H * .32, "🌈 にじ完成！ ＋30", "#FF5FA0"); fx.push({ k: "f", t: 0 });
+        [523, 659, 784, 1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f, .22, "triangle", .13, .25 + i * .07); }); } } });
+  if (G.schools){ var nsc = caught.filter(function(t){ return t.sc !== undefined && !t.fish; }).length;   // ★1203b いっぺんボーナス
+    if (nsc >= 10){ n += 10; pop(W / 2, H * .3, "🚩 遠足ごと すくった！ ＋10", "#FF5A5A"); fx.push({ k: "f", t: 0 }); [523, 659, 784, 1047].forEach(function(f, i){ tone(f, .2, "triangle", .14, i * .08); }); }
+    else if (nsc >= 5){ n += 3; pop(W / 2, H * .3, "🚩 " + nsc + "ひき いっしょ！ ＋3", "#FF5A5A"); [659, 784, 1047].forEach(function(f, i){ tone(f, .16, "triangle", .12, i * .07); }); } }
+  var gl = 0; caught.forEach(function(t){ if (t.glow > 0 && !t.fish) gl++; }); if (gl){ n += gl * 2; pop(W / 2, H * .36, "✨ キラキラ！ ＋" + gl * 2, "#FFD84A"); [1568, 2093, 2637].forEach(function(f, i){ tone(f, .1, "sine", .1, i * .05); }); }   // ★1203b 花火のキラキラ
   got += n;
   if (clk){ var addT = Math.min(G.clockMax - G.ext, clk * CLOCK_ADD); if (addT > 0){ G.ext += addT; timeLeft += addT; pop(W / 2, H * .18, "⏰ ＋" + addT + "秒！", "#FFD000"); [1047, 1319].forEach(function(f, i){ tone(f, .12, "square", .08, i * .08); }); } }
   if (fishN) G.fishGot = (G.fishGot || 0) + fishN;   // ★1201c すくった金魚は わたしの池へ
@@ -1166,9 +1179,11 @@ function step(dt){
     if (t.in > 0) t.in -= dt * 1.2;
     t.ph += dt * (t.flee > 0 ? 22 : 9); t.dv += dt * 1.3;
     t.turn += rnd(-1.5, 1.5) * dt; t.turn = Math.max(-1.2, Math.min(1.2, t.turn)); t.a += t.turn * dt;
+    if (t.munch > 0) t.munch -= dt; if (G.food && G.food.length && G.food.some(function(f){ return f.t < 4.5 && Math.hypot(f.x - t.x, f.y - t.y) < 30; })) t.munch = .5;   // ★1203b
+    if (t.glow > 0) t.glow -= dt;
     if (t.rain){ t.life -= dt; if (t.life < 0 && t.in <= 0){ t.in = 0; t.caught = .01; t.gone = 1; } }
     if (G.lure && G.lure.t > 0 && t.flee <= 0 && Math.random() < dt * 4){ t.a = Math.atan2(G.lure.y - t.y, G.lure.x - t.x) + rnd(-.35, .35); t.turn = 0; }
-    if (G.mag && G.mag.t > 0 && poi.down && t.flee <= 0 && Math.hypot(t.x - poi.x, t.y - poi.y) < R * 4.2){ t.a = Math.atan2(poi.y - t.y, poi.x - t.x) + rnd(-.2, .2); t.turn = 0; t.magd = 1; } else t.magd = 0;
+    if (G.mag && G.mag.t > 0 && poi.down && t.flee <= 0 && magOK(t) && Math.hypot(t.x - poi.x, t.y - poi.y) < R * (P.tiles ? 8 : 4.2)){ t.a = Math.atan2(poi.y - t.y, poi.x - t.x) + rnd(-.2, .2); t.turn = 0; t.magd = 1; } else t.magd = 0;
     if (G.mama && G.night && t.flee <= 0 && Math.random() < dt * .7){ t.a = Math.atan2(G.mama.y + rnd(-50, 50) - t.y, G.mama.x + rnd(-50, 50) - t.x); }
     if (G.leafs && Math.random() < dt * .35){ var nl = G.leafs[Math.floor(Math.random() * G.leafs.length)]; t.a = Math.atan2(nl.y - t.y, nl.x - t.x); }
     if (poi.down){
@@ -1181,7 +1196,7 @@ function step(dt){
     if (G.lure && G.lure.t > 0 && t.flee <= 0) sp *= 1.5;
     if (t.magd) sp *= 1.35;
     if (G.schools && t.sc !== undefined && t.flee <= 0){   // ★群れ：リーダーについていく
-      var sc = G.schools[t.sc], gx = sc.x + t.ox, gy = sc.y + t.oy, gd = Math.hypot(gx - t.x, gy - t.y);
+      var sc = G.schools[t.sc], tp = sc.trail[Math.max(0, sc.trail.length - 1 - (t.li + 1) * 7)] || sc, gx = tp.x, gy = tp.y, gd = Math.hypot(gx - t.x, gy - t.y);   // ★1203b 前の子のうしろ
       t.a = Math.atan2(gy - t.y, gx - t.x); sp = Math.min(120, 8 + gd * 2.4); }
     if (G.spin){ var ccx = W / 2, ccy = H / 2, ox0 = t.x - ccx; t.x += -(t.y - ccy) * G.spin * dt; t.y += ox0 * G.spin * dt; t.a += G.spin * dt; }
     t.x += Math.cos(t.a) * sp * dt; t.y += Math.sin(t.a) * sp * dt;
@@ -1290,24 +1305,31 @@ function drawFish(t){
 function drawTad(t, now){
   if (t.fish) return drawFish(t);
   if (t.gone) return;
-  var s = t.king ? 2.1 : t.big ? 1.15 : t.small ? .72 : 1, x = t.x, y = t.y, k = t.caught ? Math.max(0, 1 - t.caught * 2.2) : 1;
+  var s = t.king ? 2.1 : t.teacher ? 1.5 : t.big ? 1.15 : t.small ? .72 : 1, x = t.x, y = t.y, k = t.caught ? Math.max(0, 1 - t.caught * 2.2) : 1;
   if (k <= 0) return;
   var a0 = visible(t) ? 1 : .28;
   if (t.caught) y -= t.caught * 120;
   cx.save(); cx.translate(x, y); cx.rotate(t.a + Math.PI); cx.scale(s * k, s * k); cx.globalAlpha = k * a0;
   var body = t.big ? "#E8710A" : "#1B2B4A", fin = t.big ? "#F7B977" : "#8FA3C4", w = Math.sin(t.ph) * 6;
-  if (t.rain){ var hu = (now / 4 + t.ph * 20) % 360; body = "hsl(" + hu + ",85%,52%)"; fin = "hsl(" + ((hu + 60) % 360) + ",90%,75%)"; }
+  if (t.rain){ if (t.col !== undefined){ body = RB_COL[t.col]; fin = RB_FIN[t.col]; } else { var hu = (now / 4 + t.ph * 20) % 360; body = "hsl(" + hu + ",85%,52%)"; fin = "hsl(" + ((hu + 60) % 360) + ",90%,75%)"; } }
   if (t.king){ body = "#5B3FA0"; fin = "#C9B4F2"; }
+  if (t.teacher){ body = "#FF6FA8"; fin = "#FFC2DA"; }   // ★1203b 先生おたま
   cx.beginPath(); cx.moveTo(6, -5); cx.quadraticCurveTo(18, -6 + w, 30, w * 1.6); cx.quadraticCurveTo(18, 6 + w, 6, 5); cx.closePath(); cx.fillStyle = fin; cx.fill();
   cx.beginPath(); cx.moveTo(6, -2.5); cx.quadraticCurveTo(17, -2 + w, 27, w * 1.5); cx.quadraticCurveTo(17, 2 + w, 6, 2.5); cx.fillStyle = body; cx.fill();
   if (t.big){ cx.strokeStyle = body; cx.lineWidth = 3; cx.lineCap = "round"; var lg = Math.sin(t.ph * .7) * 2; cx.beginPath(); cx.moveTo(4, -8); cx.lineTo(9, -14 + lg); cx.moveTo(4, 8); cx.lineTo(9, 14 - lg); cx.stroke(); }
   cx.beginPath(); cx.arc(-3, 0, 11, 0, 6.29); cx.fillStyle = body; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = "#fff"; cx.stroke();
+  if (G.schools && t.sc !== undefined && !t.teacher){ cx.beginPath(); cx.arc(1, 0, 8.5, 0, 6.29); cx.fillStyle = "#FFD21F"; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = "#E3A500"; cx.stroke();   // ★1203b 黄色い帽子
+    cx.beginPath(); cx.arc(1, 0, 2, 0, 6.29); cx.fillStyle = "#E3A500"; cx.fill(); cx.beginPath(); cx.moveTo(-5, -8); cx.quadraticCurveTo(-9, 0, -5, 8); cx.strokeStyle = "#FFE680"; cx.lineWidth = 3; cx.stroke(); }
+  if (t.munch > 0){ var mo = 1 + 2 * Math.abs(Math.sin(now / 90 + t.ph)); cx.beginPath(); cx.ellipse(-14, 0, 2.2, mo, 0, 0, 6.29); cx.fillStyle = "#E8467A"; cx.fill(); }   // ★1203b もぐもぐ
   [[-8, -5], [-8, 5]].forEach(function(e){
     cx.beginPath(); cx.arc(e[0], e[1], 3.6, 0, 6.29); cx.fillStyle = "#fff"; cx.fill();
     cx.beginPath(); cx.arc(e[0] - .8, e[1], 2, 0, 6.29); cx.fillStyle = "#1B2B4A"; cx.fill();
     cx.beginPath(); cx.arc(e[0] + 4, e[1] * 1.6, 1.8, 0, 6.29); cx.fillStyle = "#F7A8C8"; cx.fill();
   });
   cx.restore();
+  if (t.glow > 0 && !t.caught){ cx.save(); var gr = cx.createRadialGradient(x, y, 4, x, y, 30), ga = Math.min(1, t.glow) * (.65 + .25 * Math.sin(now / 90 + t.ph));   // ★1203b キラキラ
+    gr.addColorStop(0, "hsla(" + t.gh + ",100%,85%," + ga + ")"); gr.addColorStop(1, "hsla(" + t.gh + ",100%,70%,0)"); cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y, 30, 0, 6.29); cx.fill();
+    cx.globalAlpha = Math.min(1, t.glow); cx.font = "12px sans-serif"; cx.textAlign = "center"; cx.fillText("✨", x + Math.cos(now / 200 + t.ph) * 16, y + Math.sin(now / 200 + t.ph) * 16); cx.restore(); }
   if (t.king && !t.caught){ cx.save(); cx.globalAlpha = k * a0; cx.font = "26px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "bottom"; cx.fillText("👑", x, y - 18 + Math.sin(now / 200) * 2);
     if (t.kh){ cx.font = "800 13px sans-serif"; cx.fillStyle = "#EE1E7B"; cx.fillText("あと1回", x, y + 40); } cx.restore(); }
   if (t.rain && !t.caught){ cx.save(); cx.globalAlpha = k * a0 * .8;
@@ -1501,7 +1523,7 @@ function drawFx(){
 function gimInit(SK){
   G.leafs = null; G.schools = null; G.ducks = SK === "duck" ? [] : null; G.fires = SK === "fire" ? [] : null; G.streaks = null; G.cracks = null; G.food = [];
   if (SK === "hide"){ G.leafs = []; for (var i = 0; i < 4; i++) G.leafs.push({ x: (i % 2 ? .7 : .3) * W + rnd(-30, 30), y: (i < 2 ? .3 : .72) * H + rnd(-30, 30), r: Math.min(W, H) * .15 + rnd(0, 10), a: rnd(0, 6.28), vx: rnd(-8, 8), vy: rnd(-8, 8), open: 0 }); }
-  if (SK === "school"){ G.schools = []; for (var j = 0; j < 3; j++) G.schools.push({ x: rnd(.2, .8) * W, y: (.2 + j * .3) * H, a: rnd(0, 6.28), sp: rnd(34, 44) * P.sp, turn: 0 }); }
+  if (SK === "school"){ G.schools = []; for (var j = 0; j < 3; j++) G.schools.push({ x: rnd(.2, .8) * W, y: (.2 + j * .3) * H, a: rnd(0, 6.28), sp: rnd(30, 38) * P.sp, turn: 0, n: 0, m: 0, trail: [], ph: rnd(0, 6), id0: j }); }
   if (SK === "rain"){ G.streaks = []; for (var r = 0; r < 46; r++) G.streaks.push({ x: rnd(0, 1), y: rnd(0, 1), v: rnd(.6, 1) }); }
   if (SK === "slide"){ G.cracks = []; for (var c = 0; c < 7; c++){ var pts = [[rnd(0, 1), rnd(0, 1)]]; for (var q = 0; q < 4; q++){ var lp = pts[pts.length - 1]; pts.push([lp[0] + rnd(-.12, .12), lp[1] + rnd(-.1, .1)]); } G.cracks.push(pts); } }
   G.crabs = null; G.mag = null; G.mama = null;
@@ -1513,7 +1535,15 @@ function gimInit(SK){
 function underLeaf(t){ return G.leafs.some(function(l){ return l.open <= 0 && Math.hypot(t.x - l.x, t.y - l.y) < l.r * .85; }); }
 function snackBtn(){ var sb = document.getElementById("snack"); if (sb) sb.innerHTML = "🍬 エサをまく <b>" + (G.snack || 0) + "</b>"; }
 function newKing(){ var t = newTad(true); t.sc = undefined; t.king = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.bub = false; t.kh = 0; return t; }
-function newRainbow(){ var t = newTad(true); t.sc = undefined; t.rain = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.bub = false; t.sp *= 1.7; t.life = 6; return t; }
+var RB_COL = ["#FF3B3B", "#FF9A1F", "#FFD21F", "#3CC85A", "#2E8BFF", "#3F4FD8", "#A64FE0"], RB_FIN = ["#FFA3A3", "#FFCB8A", "#FFEB8F", "#A3E8B3", "#9CC8FF", "#9CA6F0", "#D7A8F2"];   // ★1203 にじの7色
+var RB_NAME = ["あか", "だいだい", "きいろ", "みどり", "あお", "あい", "むらさき"];
+function rbPickCol(){   // まだ持っていない色が出やすい（同じ色ばかりにならないように）
+  var miss = [], alive = tads.filter(function(t){ return t.rain && !t.caught; }).map(function(t){ return t.col; });
+  for (var i = 0; i < 7; i++) if (!(G.rb && G.rb.col[i]) && alive.indexOf(i) < 0) miss.push(i);
+  if (miss.length && Math.random() < .6) return miss[Math.floor(Math.random() * miss.length)];
+  return Math.floor(Math.random() * 7);
+}
+function newRainbow(burst){ var t = newTad(true); t.sc = undefined; t.rain = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.bub = false; t.sp *= burst ? 1.35 : 1.7; t.life = 6; t.col = rbPickCol(); return t; }
 function poiShift(ax, ay){ poi.dx = (poi.dx || 0) + ax; poi.dy = (poi.dy || 0) + ay; poi.x = poi.fx + poi.dx; poi.y = Math.max(-poiR() * .5, poi.fy - poi.off) + poi.dy; }
 function gimStep(dt){
   var R = poiR();
@@ -1561,11 +1591,18 @@ function gimStep(dt){
   // 👑 キング
   if (G.k === "king" && !tads.some(function(t){ return t.king && !t.caught; })){ G.nextKing -= dt; if (G.nextKing <= 0){ G.nextKing = 3; tads.push(newKing()); pop(W / 2, H * .2, "👑 キングがきた！", "#FFD84A"); } }
   // 🌈 にじいろ
-  if (G.k === "rainbow" && !tads.some(function(t){ return t.rain && !t.caught; })){ G.nextRb -= dt; if (G.nextRb <= 0){ G.nextRb = rnd(2.5, 4.5); tads.push(newRainbow()); tone(1568, .1, "sine", .08); } }
+  if (G.rb){ var rbx = G.rb;   // ★1203 雨があがって にじいろタイム（5秒）
+    if (rbx.t < 0 && timeLeft <= rbx.at){ rbx.t = 5; pop(W / 2, H * .24, "☀️ 雨があがった！ にじいろタイム！", "#FF5FA0");
+      [784, 988, 1175, 1568, 1976].forEach(function(f, i){ tone(f, .18, "sine", .12, i * .07); }); for (var q = 0; q < 4; q++) tads.push(newRainbow(true)); }
+    if (rbx.t > 0){ rbx.t -= dt; if (rbx.t <= 0) rbx.t = 0; else if (tads.filter(function(t){ return t.rain && !t.caught; }).length < 3) tads.push(newRainbow(true)); }
+    else if (rbx.t === 0) rbx.fade = Math.min(1, rbx.fade + dt / 1.5); }
+  if (G.k === "rainbow" && !(G.rb && G.rb.t > 0) && !tads.some(function(t){ return t.rain && !t.caught; })){ G.nextRb -= dt; if (G.nextRb <= 0){ G.nextRb = rnd(2.5, 4.5); tads.push(newRainbow()); tone(1568, .1, "sine", .08); } }
   // 🫧 泡の子を ときどき足す
   // 🐠 群れのリーダー
   if (G.schools) G.schools.forEach(function(sc){ sc.turn += rnd(-1.4, 1.4) * dt; sc.turn = Math.max(-.9, Math.min(.9, sc.turn)); sc.a += sc.turn * dt;
-    sc.x += Math.cos(sc.a) * sc.sp * dt; sc.y += Math.sin(sc.a) * sc.sp * dt; var m = 60;
+    sc.x += Math.cos(sc.a) * sc.sp * dt; sc.y += Math.sin(sc.a) * sc.sp * dt; var m = 60; sc.ph += dt * 9;
+    var lt = sc.trail[sc.trail.length - 1]; if (!lt || Math.hypot(lt.x - sc.x, lt.y - sc.y) >= 3){ sc.trail.push({ x: sc.x, y: sc.y }); if (sc.trail.length > 200) sc.trail.shift(); }
+    var mem = tads.filter(function(t){ return t.sc === sc.id0 && !t.caught; }); mem.sort(function(a, b){ return a.rk - b.rk; }); mem.forEach(function(t, i){ t.li = i; }); sc.m = mem.length;
     if (sc.x < m){ sc.x = m; sc.a = Math.PI - sc.a; } if (sc.x > W - m){ sc.x = W - m; sc.a = Math.PI - sc.a; } if (sc.y < m){ sc.y = m; sc.a = -sc.a; } if (sc.y > H - m){ sc.y = H - m; sc.a = -sc.a; } });
   // 🍃 はっぱ
   if (G.leafs) G.leafs.forEach(function(l){ l.x += l.vx * dt; l.y += l.vy * dt; l.a += dt * .1; if (l.x < l.r * .6 || l.x > W - l.r * .6) l.vx = -l.vx; if (l.y < l.r * .6 || l.y > H - l.r * .6) l.vy = -l.vy;
@@ -1583,20 +1620,30 @@ function gimStep(dt){
         if (poi.down){ var pd = Math.hypot(poi.x - px, poi.y - py); if (pd < R + 16 && pd > 1) poiShift((poi.x - px) / pd * 230 * dt, (poi.y - py) / pd * 230 * dt); } } });
     G.ducks = G.ducks.filter(function(d){ return d.dir > 0 ? d.x - d.n * 30 < W + 40 : d.x + d.n * 30 > -40; }); }
   // 🎆 花火
-  if (G.fires){ G.nextFire -= dt; if (G.nextFire <= 0){ G.nextFire = rnd(6, 8); G.fires.push({ x: rnd(.2, .8) * W, ty: rnd(.25, .6) * H, y: H + 10, t: 0, boom: 0, ps: [] }); tone(400, .5, "sine", .04); }
+  if (G.fires){ G.nextFire -= dt; if (G.nextFire <= 0){ G.nextFire = rnd(4.5, 6); G.fires.push({ x: rnd(.2, .8) * W, ty: rnd(.25, .6) * H, y: H + 10, t: 0, boom: 0, ps: [] }); tone(400, .5, "sine", .04); }
     G.fires.forEach(function(f){ f.t += dt;
       if (!f.boom){ f.y -= (H + 10 - f.ty) / .8 * dt; if (f.y <= f.ty){ f.boom = f.t; f.y = f.ty; var hu = rnd(0, 360);
-          for (var i = 0; i < 40; i++){ var a = i / 40 * 6.28, v = rnd(90, 170); f.ps.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: "hsl(" + (hu + rnd(-30, 30)) + ",95%,65%)" }); }
-          G.lure = { x: f.x, y: f.y, t: 2.8 }; fx.push({ k: "f", t: 0 }); tone(90, .4, "sawtooth", .1); tone(60, .5, "sine", .14, .02); pop(f.x, f.y - 30, "ドーン！", "#FFD84A"); } }
+          for (var i = 0; i < 56; i++){ var a = i / 56 * 6.28, v = rnd(90, 190); f.ps.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: "hsl(" + (hu + rnd(-30, 30)) + ",95%,65%)" }); }
+          f.hu = hu; tads.forEach(function(t){ if (!t.caught && !t.fish && Math.hypot(t.x - f.x, t.y - f.y) < Math.min(W, H) * .42){ t.glow = 4.5; t.gh = hu; } });   // ★1203b 光が当たった子がキラキラ（集まらない）
+          fx.push({ k: "f", t: 0 }); tone(90, .4, "sawtooth", .1); tone(60, .5, "sine", .14, .02); pop(f.x, f.y - 30, "ドーン！", "#FFD84A"); } }
       else f.ps.forEach(function(p){ p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy = p.vy * .96 + 40 * dt; }); });
     G.fires = G.fires.filter(function(f){ return !f.boom || f.t - f.boom < 1.6; }); }
 }
 function gimUnder(now){
+  if (G.fires){ cx.fillStyle = "rgba(15,20,60,.28)"; cx.fillRect(0, 0, W, H); for (var si = 0; si < 22; si++){ cx.globalAlpha = .35 + .35 * Math.sin(now / 500 + si); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc((si * 89) % W, (si * 53) % H, 1.3, 0, 6.29); cx.fill(); } cx.globalAlpha = 1; }   // ★1203b 夜空
+  if (G.rb){ var rbu = G.rb;   // ★1203 はじめは小雨 → にじの橋
+    if (rbu.t < 0 && playing){ cx.fillStyle = "rgba(70,95,130,.12)"; cx.fillRect(0, 0, W, H); cx.strokeStyle = "rgba(255,255,255,.5)"; cx.lineWidth = 1.3;
+      for (var ri = 0; ri < 26; ri++){ var rx = (ri * 61 + now / 6) % (W + 40) - 20, ry = (ri * 83 + now / 2.2) % (H + 40) - 20; cx.beginPath(); cx.moveTo(rx, ry); cx.lineTo(rx - 4, ry + 12); cx.stroke(); } }
+    var ral = rbu.t > 0 ? Math.min(1, (5 - rbu.t) / .6) : rbu.t === 0 ? 1 - .75 * rbu.fade : 0;
+    if (ral > 0){ var R0 = Math.min(W * .62, H * .95), bw = R0 * .055; cx.save(); cx.globalAlpha = ral * .6;
+      for (var rc = 0; rc < 7; rc++){ cx.strokeStyle = RB_COL[rc]; cx.lineWidth = bw + 1; cx.beginPath(); cx.arc(W / 2, H * 1.02, R0 - rc * bw, Math.PI, 2 * Math.PI); cx.stroke(); } cx.restore(); } }
   if (G.cracks){ cx.strokeStyle = "rgba(255,255,255,.75)"; cx.lineWidth = 1.5; G.cracks.forEach(function(c){ cx.beginPath(); c.forEach(function(p){ cx.lineTo(p[0] * W, p[1] * H); }); cx.stroke(); });
     for (var i = 0; i < 12; i++){ var sx = ((i * 97 + now / 30) % (W + 40)) - 20, sy = (i * 53) % H; cx.fillStyle = "rgba(255,255,255,.7)"; cx.beginPath(); cx.arc(sx, sy, 1.6, 0, 6.29); cx.fill(); } }
   if (G.spin){ cx.save(); cx.translate(W / 2, H / 2); cx.rotate(G.t * G.spin); cx.strokeStyle = "rgba(255,255,255,.22)"; cx.lineWidth = 3;
     for (var a = 0; a < 4; a++){ cx.beginPath(); for (var u = 0; u < 50; u++){ var rr = 10 + u * Math.max(W, H) / 70, aa = a * 1.57 + u * .09; cx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } cx.stroke(); } cx.restore(); }
-  G.food.forEach(function(f){ for (var i = 0; i < 9; i++){ var a = i * .7, r = 6 + (i % 3) * 7; cx.fillStyle = ["#FF8FB8", "#FFD84A", "#8CE07A"][i % 3]; cx.globalAlpha = Math.max(0, 1 - f.t / 4.5);
+  G.food.forEach(function(f){ cx.save(); cx.globalAlpha = Math.max(0, 1 - f.t / 4.5); cx.font = '18px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; ['🍓', '🍪', '🍬'].forEach(function(e, i){ cx.fillText(e, f.x + Math.cos(i * 2.1) * 12, f.y + Math.sin(i * 2.1) * 12); });   // ★1203b
+    if (tads.some(function(t){ return t.munch > 0; })){ cx.font = "800 15px 'M PLUS Rounded 1c',sans-serif"; cx.globalAlpha = 1; cx.fillStyle = '#FF5FA0'; cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.strokeText('もぐもぐ♡', f.x, f.y - 46); cx.fillText('もぐもぐ♡', f.x, f.y - 46); } cx.restore();
+    for (var i = 0; i < 9; i++){ var a = i * .7, r = 6 + (i % 3) * 7; cx.fillStyle = ["#FF8FB8", "#FFD84A", "#8CE07A"][i % 3]; cx.globalAlpha = Math.max(0, 1 - f.t / 4.5);
     cx.beginPath(); cx.arc(f.x + Math.cos(a) * r, f.y + Math.sin(a) * r + Math.min(1, f.t * 3) * 3, 3, 0, 6.29); cx.fill(); } cx.globalAlpha = 1; });
 }
 // 💕 ママおたま（夜の池）：ふつうのおたまと同じ形・ピンク・茶色の細長いメガネ・ふんわり光る
@@ -1655,11 +1702,24 @@ function drawCrab(c, now){
   cx.restore();
   if (c.snap){ cx.save(); cx.font = "800 12px sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#D93A2B"; cx.strokeStyle = "#fff"; cx.lineWidth = 3; cx.strokeText("カチカチ", c.x, c.y - 26); cx.fillText("カチカチ", c.x, c.y - 26); cx.restore(); }
 }
+function magOK(t){ if (!P.tiles) return true; if (t.tile < 0 || t.fish) return false; for (var wk in want) if (want[wk]) return !!want[t.tile]; return true; }   // ★1203b ほしい牌がまだないときは、牌を持った子みんな
 function gimOver(now){
+  if (G.schools) G.schools.forEach(function(sc){ var tt = sc.tt || (sc.tt = { teacher: 1, tile: -1, caught: 0, in: 0, flee: 0 }); tt.x = sc.x; tt.y = sc.y; tt.a = sc.a; tt.ph = sc.ph; drawTad(tt, now);   // ★1203b 先生おたま🚩
+    cx.save(); cx.translate(sc.x, sc.y); cx.strokeStyle = "#8A5A2B"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, -10); cx.lineTo(0, -44); cx.stroke();
+    var wv = Math.sin(now / 160 + sc.ph) * 3; cx.beginPath(); cx.moveTo(0, -44); cx.quadraticCurveTo(10, -42 + wv, 20, -40); cx.lineTo(20, -28); cx.quadraticCurveTo(10, -30 + wv, 0, -30); cx.closePath(); cx.fillStyle = "#FF5A5A"; cx.fill();
+    cx.fillStyle = "#fff"; cx.font = "800 8px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("ドラ", 10, -36); cx.restore(); });
+  if (G.food && G.food.length) tads.forEach(function(t){ if (t.munch > 0 && !t.caught){ var hp0 = ((now / 900 + t.ph) % 1); cx.save(); cx.globalAlpha = (1 - hp0) * .95; cx.font = "800 16px sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#FF5FA0"; cx.fillText("♥", t.x + Math.sin(t.ph * 3) * 8, t.y - 16 - hp0 * 22); cx.restore(); } });
+  if (G.rb){ var rbo = G.rb, gx = W / 2 - 3 * 19, gy = 16;   // ★1203 あつめた色
+    cx.save(); cx.fillStyle = "rgba(255,255,255,.75)"; cx.beginPath(); if (cx.roundRect) cx.roundRect(gx - 16, gy - 11, 6 * 19 + 32, 22, 11); else cx.rect(gx - 16, gy - 11, 6 * 19 + 32, 22); cx.fill();
+    for (var ci = 0; ci < 7; ci++){ cx.beginPath(); cx.arc(gx + ci * 19, gy, 7, 0, 6.29);
+      if (rbo.col[ci]){ cx.fillStyle = RB_COL[ci]; cx.fill(); cx.strokeStyle = "#fff"; cx.lineWidth = 1.5; cx.stroke(); } else { cx.strokeStyle = RB_COL[ci]; cx.globalAlpha = .55; cx.lineWidth = 2; cx.stroke(); cx.globalAlpha = 1; } }
+    if (rbo.done || rbo.t > 0){ cx.font = "800 14px 'M PLUS Rounded 1c',sans-serif"; cx.textAlign = "center"; cx.lineWidth = 4; cx.strokeStyle = "#fff"; cx.fillStyle = "#FF5FA0";
+      var rtx = rbo.done ? "🌈 にじ完成！" : "🌈 にじいろタイム あと" + Math.ceil(rbo.t) + "秒"; cx.strokeText(rtx, W / 2, gy + 26); cx.fillText(rtx, W / 2, gy + 26); }
+    cx.restore(); }
   if (G.crabs) G.crabs.forEach(function(c){ drawCrab(c, now); });
   if (G.mag && G.mag.t > 0){
     cx.save(); cx.font = "800 16px 'M PLUS Rounded 1c',sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#FF5A3C"; cx.strokeStyle = "#fff"; cx.lineWidth = 4;
-    var tx0 = "🧲 じしゃくタイム！ あと" + Math.ceil(G.mag.t) + "秒" + (poi.down ? "" : "（ポイを入れて！）"); cx.strokeText(tx0, W / 2, 26); cx.fillText(tx0, W / 2, 26); cx.restore();
+    var tx0 = "🧲 じしゃくタイム！ " + (P.tiles ? "ほしい牌が来るよ " : "") + "あと" + Math.ceil(G.mag.t) + "秒" + (poi.down ? "" : "（ポイを入れて！）"); cx.strokeText(tx0, W / 2, 26); cx.fillText(tx0, W / 2, 26); cx.restore();
     if (poi.down){ var Rr = poiR(); cx.save(); cx.translate(poi.x, poi.y);
       for (var q = 0; q < 3; q++){ var rr = Rr * (1.4 + ((now / 400 + q / 3) % 1) * 2.6); cx.beginPath(); cx.arc(0, 0, rr, 0, 6.29); cx.strokeStyle = "rgba(255,90,60," + (.5 - q * .12) + ")"; cx.lineWidth = 2; cx.setLineDash([6, 8]); cx.lineDashOffset = now / 30; cx.stroke(); }
       cx.setLineDash([]); cx.font = "22px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("🧲", 0, -Rr - 14); cx.restore(); } }
@@ -1703,8 +1763,7 @@ function hud(){
   document.getElementById("lv").textContent = P.name + " " + (stg + 1);
   var bwEl = document.querySelector(".bowl"), bwShow = (P.tiles || G.soroi) ? "" : "none";
   if (bwEl.style.display !== bwShow){ bwEl.style.display = bwShow; setTimeout(fitPond, 0); }
-  var ph = ""; for (var i = 0; i < POI_N; i++) ph += '<span style="color:' + (i < poiLeft ? "#1A8BA3" : "#BFDCD8") + '">' + (i < poiLeft ? "◯" : "✕") + '</span>';
-  document.getElementById("pois").innerHTML = ph;
+  document.getElementById("pois").textContent = poiLeft;   // ★1203d ポイの数
   document.getElementById("got").textContent = got + bonus;
   document.getElementById("quota").textContent = (P.mult > 1 ? "池へ ×" + P.mult : "") + (bonusX() > 1 ? " 🌟×" + bonusX() : "");
   document.getElementById("melds").innerHTML = melds.length ? melds.map(function(m){ return '<span class="m ' + m.k + '">' + m.t.map(imgTag).join("") + '</span>'; }).join("") : '<span class="emp">ポン・チーはここ</span>';
