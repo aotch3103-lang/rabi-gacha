@@ -481,11 +481,12 @@ function mine(){
   let h = '<h2>わたしのラビ券</h2>';
   if (s.phase === 'result') h += resultCard(s.result);
   const ticket = (b, st, extra) => '<div class="ticket' + (st === 'win' ? ' win' : st === 'lose' ? ' lose' : '') + '"><span class="t">' + TN[b.type] + '　' + b.units + '口（' + fmt(b.amount) + 'ラビ）</span><span class="st">' +
-    (st === 'win' ? '当たり！ +' + fmt(b.payout) : st === 'lose' ? 'はずれ' : st === 'open' ? '受付ずみ' : '結果待ち') + '</span><span class="who">' + esc(b.names) + '</span>' + (extra || '') + '</div>';
+    (st === 'win' ? '当たり！ +' + fmt(b.payout) : st === 'lose' ? 'はずれ' : st === 'pend' ? '送っています…' : st === 'open' ? '受付ずみ' : '結果待ち') + '</span><span class="who">' + esc(b.names) + '</span>' + (extra || '') + '</div>';
   const list = (bets, phase, res) => {
     let got = 0;
     const hh = bets.map(b => {
       if (phase === 'result'){ got += b.paid; return ticket(b, b.payout > 0 ? 'win' : 'lose'); }
+      if (phase === 'open' && (b.pending || S.busy)) return ticket(b, b.pending ? 'pend' : 'open');
       if (phase === 'open') return ticket(b, 'open', '<div style="grid-column:1/-1;display:flex;gap:6px;margin-top:4px"><button class="btn" style="flex:1;min-height:40px" data-ed="' + b.id + '">変える</button><button class="btn" style="flex:1;min-height:40px" data-cx="' + b.id + '">取り消す</button></div>');
       if (phase === 'closed'){ const r = (s.odds.mine || {})[b.id] || 0; return ticket(b, 'wait', '<span class="who muted">当たったら <b style="color:var(--pinkd)">' + fmt(r * b.units) + 'ラビ</b>（オッズ ' + rt(r) + '）</span>'); }
       return ticket(b, 'wait');
@@ -596,7 +597,7 @@ let toastT = 0;
 function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
 function sheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('on'); }
 function closeSheet(){ $('modal').classList.remove('on'); }
-function busy(on){ S.busy = on; document.querySelectorAll('button').forEach(b => { if (on) b.dataset.was = b.disabled ? '1' : ''; b.disabled = on ? true : b.dataset.was === '1'; }); }
+function busy(on){ S.busy = on; document.body.style.cursor = on ? 'progress' : ''; }   // ★1203u ボタンは止めない（タブは見られる）
 
 /* ---------- 読み込み ---------- */
 function loadRank(month){
@@ -636,12 +637,24 @@ function boot(){
 }
 
 /* ---------- 操作 ---------- */
+// ★1203u 画面を先に変える（係の返事がきたら本物にする。だめだったら、もとにもどす）
+function predict(op, x){
+  const s = JSON.parse(JSON.stringify(S.srv)), nm = x.picks ? x.picks.map(nameOf).join(' → ') : '';
+  if (op === 'buy'){ const a = x.units * s.unit; s.gama -= a; s.used += a;
+    s.bets.push({id:'tmp', month:s.month, type:x.type, picks:x.picks.join('-'), names:nm, units:x.units, amount:a, payout:0, paid:0, pending:true}); return s; }
+  const b = s.bets.find(y => y.id === x.id); if (!b) return s;
+  if (op === 'cancel'){ s.gama += b.amount; s.used -= b.amount; s.bets = s.bets.filter(y => y !== b); return s; }
+  const a = x.units * s.unit; s.gama += b.amount - a; s.used += a - b.amount;
+  Object.assign(b, {type:x.type, picks:x.picks.join('-'), names:nm, units:x.units, amount:a, pending:true});
+  return s;
+}
 function doChange(op, extra, msg){
-  busy(true);
-  return call(op, Object.assign({r: rid()}, extra)).then(d => {
-    S.srv = d; closeSheet(); toast(msg);
-    S.edit = null; S.picks = []; S.units = 1; S.tab = 'mine'; render(); scrollTo(0, 0);
-  }).catch(e => { closeSheet(); toast(e.message); if (/締め切/.test(e.message)) load(); }).finally(() => busy(false));
+  const before = S.srv;
+  busy(true); S.srv = predict(op, extra); closeSheet();
+  S.edit = null; S.picks = []; S.units = 1; S.tab = 'mine'; render(); scrollTo(0, 0); toast('送っています…');
+  return call(op, Object.assign({r: rid()}, extra)).then(d => { S.srv = d; toast(msg); })
+    .catch(e => { S.srv = before; toast(e.message); if (/締め切/.test(e.message)) load(); })
+    .finally(() => { busy(false); render(); });
 }
 function confirmBuy(){
   const s = S.srv, a = S.units * s.unit - oldAmt();
@@ -659,7 +672,7 @@ function admLoad(mk){
 }
 
 $('reload').addEventListener('click', () => { if (S.busy) return; if (S.tab === 'admin' && S.adm) admLoad(); else { S.players = []; load().then(() => toast('読み込みなおしたよ')); } });
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !S.busy){ S.tab = b.dataset.t; render(); scrollTo(0, 0); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ S.tab = b.dataset.t; render(); scrollTo(0, 0); } });
 $('view').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || S.busy) return;
   const s = S.srv, a = b.dataset.a;
