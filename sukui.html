@@ -59,10 +59,12 @@ header .s{font-size:12px}
 /* ★1204a シンプル画面 */
 body:not(.inplay) .hud, body:not(.inplay) .bowl{display:none!important}
 #lifeV{display:none}
-.navrow{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin:6px 0 2px}
+.navrow{display:grid;grid-template-columns:1.3fr 1.15fr .8fr;gap:6px;margin:6px 0 2px}
 .navrow a,.navrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border-radius:14px;font:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer;line-height:1.2;padding:4px 2px}
-.navrow .nike{background:#4FAE4A;color:#fff;border:0;box-shadow:0 3px 0 #2F7A2B}.navrow .nike small{font-size:10.5px;font-weight:700;opacity:.95}
-.navrow button{background:#fff;color:#1C5D8C;border:2px solid #8FCBF0}
+.navrow .nike{background:#4FAE4A;color:#fff;border:0;box-shadow:0 3px 0 #2F7A2B}.navrow .nike small{font-size:10.5px;font-weight:700;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;letter-spacing:-.3px}
+.navrow .pondi{width:26px;height:16px;vertical-align:-3px}
+.navrow .tadi{width:19px;height:13px;vertical-align:-2px;margin-right:1px}
+.navrow button{background:#fff;color:#1C5D8C;border:2px solid #8FCBF0;white-space:nowrap;letter-spacing:-.3px}
 .visbar.one{padding:6px 10px;font-size:13px;text-align:center}
 #easy{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:330px}
 #easy .ezt{font-size:20px;font-weight:900;color:#1C7F9C}
@@ -245,7 +247,7 @@ body.busy .busymark{display:block}
   <div class="pondbar"><div class="r"><b>🌿 おたまじゃくし池</b><span id="pondN"></span></div><div class="bar"><i id="pondBar" style="width:0%"></i></div>
     <div class="r" style="font-size:12px"><span id="pondRate"></span><span id="todayV"></span></div>
     <div class="visbar" id="visBar" hidden></div>
-    <div class="navrow"><a class="nike" href="ike.html">🐸 わたしの池<small id="ikeInfo"></small></a><button type="button" id="openRank">🏆 ランキング</button><button type="button" id="openStat">📊 記録</button></div>
+    <div class="navrow"><a class="nike" href="ike.html"><span class="nk1"><svg class="pondi" viewBox="0 0 34 20" aria-hidden="true"><ellipse cx="17" cy="10.5" rx="16" ry="9" fill="#8B5A2B"/><ellipse cx="17" cy="10" rx="13.5" ry="7" fill="#3FA3F0"/><ellipse cx="13" cy="8" rx="5" ry="1.6" fill="#9BD6FF" opacity=".8"/><path d="M23 11 a3.6 3 0 1 0 .1 0 Z" fill="#5CB85C"/><path d="M23 11 L26 9.2 L26.4 11.2 Z" fill="#3FA3F0"/></svg> わたしの池</span><small id="ikeInfo"></small></a><button type="button" id="openRank">🏆 ランキング</button><button type="button" id="openStat">📊 記録</button></div>
     <div class="r" style="font-size:12px"><span id="lifeV"></span></div></div>
   <div class="hud">
     <div><small>コース</small><b id="lv" style="font-size:15px">本番 1</b></div>
@@ -2102,7 +2104,8 @@ function apply(j){
   document.getElementById("pondBar").style.width = Math.min(100, V.pond / V.need * 100) + "%";
   document.getElementById("pondRate").textContent = V.need + "ぴきで おたまが池へ🌿";
   visBar();   // ★1203e 来店日の帯
-  var IK = V.ike || {}; document.getElementById("ikeInfo").textContent = (IK.otama ? "おたま " + IK.otama.length : "") + (IK.frogs ? "・カエル " + (IK.frogs.length + (IK.house || []).length) : "") + (IK.fishes && IK.fishes.length ? "・🐟" + IK.fishes.length : "") + (IK.mamas && IK.mamas.length ? "・💕" + IK.mamas.length : "");
+  var IK = V.ike || {}; var TADI = '<svg class="tadi" viewBox="0 0 30 20" aria-hidden="true"><path d="M12 9 C17 2 22 12 29 3 C27 11 21 15 14 13 Z" fill="#1B2B4A"/><circle cx="9" cy="10" r="8" fill="#1B2B4A" stroke="#fff" stroke-width="1.6"/><circle cx="6" cy="10" r="2.6" fill="#fff"/><circle cx="5.6" cy="10.5" r="1.4" fill="#1B2B4A"/><circle cx="12" cy="10" r="2.6" fill="#fff"/><circle cx="11.6" cy="10.5" r="1.4" fill="#1B2B4A"/></svg>';
+  document.getElementById("ikeInfo").innerHTML = [IK.otama ? TADI + IK.otama.length : "", IK.frogs ? "🐸" + (IK.frogs.length + (IK.house || []).length) : "", IK.fishes && IK.fishes.length ? "🐟" + IK.fishes.length : "", IK.mamas && IK.mamas.length ? "💕" + IK.mamas.length : ""].filter(Boolean).join(" ");   // ★1204b
   document.getElementById("todayV").textContent = "きょう " + V.today.plays + "回・" + V.today.got + "ひき";
   if (V.tickets === undefined && old && old.tickets) V.tickets = old.tickets;
   document.getElementById("lifeV").textContent = "🐟 これまでに " + Number((V.stat && V.stat.got) || 0).toLocaleString() + "ひき すくったよ";
