@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
+/* ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
+   ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
    ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
    ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
    ★【新1201c】わたしの池（ポイ活おたまで おたまが1,000ぴき → カエルが池に来る）。係【新1201c】といっしょに入れてね
@@ -152,6 +153,12 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,60,70,.92);color:#fff;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:800;z-index:3000;max-width:90%;text-align:center}
 .toast[hidden]{display:none}
 .hide{display:none!important}
+.visbar{position:relative;overflow:hidden;margin:0 0 8px;padding:8px 12px;border-radius:14px;background:linear-gradient(120deg,#FF5FA0,#FF8FB5 55%,#FFB1CC);color:#fff;font-weight:800;font-size:13.5px;line-height:1.55;box-shadow:0 3px 0 #D94784}
+.visbar b{font-size:17px;color:#FFF59A}
+.visbar::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:visShine 3.2s ease-in-out infinite}
+@keyframes visShine{0%,55%{left:-60%}100%{left:130%}}
+.visbar .vsub{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -163,6 +170,7 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 
   <!-- 池 -->
   <section id="ike">
+    <div class="visbar" id="visBar" hidden></div>
     <div class="box"><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="fishmsg" id="fishMsg" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
       <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
     <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="cbtn qbtn" id="qbtn">❓ あそびかた</button><button type="button" class="cbtn zbtn" id="zbtn">🔍 大きく</button><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
@@ -987,6 +995,13 @@ function drawPond(){
   wb.innerHTML = '<span>' + w0.icon + ' 松山はいま「' + w0.name + '」</span><span>' + (D.wx === "rain" ? "カエルが元気！<br>ラビにすると＋50%" : D.wx === "sun" ? "カエルがひなたぼっこ中" : D.wx === "snow" ? "カエルはさむそう…" : "") + '</span>';
   wxInit();
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
+  (function(){ var vb = document.getElementById("visBar"); if (!vb) return;   // ★1203e 来店日の帯
+    if (!D.visit){ vb.hidden = true; return; }
+    var h = "🏪 ご来店ありがとう！ 今日はお店に来た日だよ🎉";
+    if (inP && !D.cherryDay) h += '<span class="vsub">💕 ママおたまに 🍒さくらんぼを あげられるよ（1日1回）</span><button type="button" onclick="openMama()">🍒 さくらんぼをあげる ›</button>';
+    else if (inP) h += '<span class="vsub">🍒 今日のさくらんぼは あげたよ。また来てね💕</span>';
+    if (tkLive.filter(function(t){ return tkState(t) === "new"; }).length) h += '<span class="vsub">🎫 ママカエル券は、お店に来た日だけ使えるよ</span><button type="button" onclick="openTickets()">🎫 券を見る ›</button>';
+    vb.innerHTML = h; vb.hidden = false; })();
   var fdn = D.feed ? food(D.feed) : null; document.getElementById("fN").textContent = fdn ? fdn.icon : "なし";
   var fmm = document.getElementById("feedMsg"); fdn = null; fmm.hidden = true; if (fdn) fmm.innerHTML = "🍽 いまのエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに きくよ</small>";
   document.getElementById("nRabi").textContent = D.rabiN; document.getElementById("vRabi").textContent = D.rabi;

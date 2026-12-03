@@ -12,6 +12,7 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1203e】12/3 来店日を目立たせる：池のカードにピンクの帯（🍒・🎫の案内つき）・遊んでいるあいだ「🏪来店×2」・結果の「お店に来た日×2」をピンクに
    ★【新1203d】12/3 上の帯：「ポイの数 ◯本」「すくったおたま ◯ひき」
    ★【新1203c】12/3 上の帯の「のこり」に「秒」をつけた
    ★【新1203b】12/3 ラッキー池の見直し：🐠大群→🚩「おたまの遠足」（🚩先生おたま＋黄色い帽子の行列・何びきすくってもポイの傷みは決まった分まで・5ひき＋3／10ぴき＋10）／🍬おやつ＝集まった子が「もぐもぐ♡」／🎆花火＝集まらない「光る池」（光が当たった子がキラキラ・すくうと＋2）／🧲じしゃく＝ほしい牌を持った子だけ寄ってくる
@@ -47,6 +48,14 @@ header .s{font-size:12px}
 .hud>div{background:#fff;border:2px solid #9FD8D0;border-radius:12px;padding:3px 4px;text-align:center}
 .hud small{display:block;font-size:11px;color:var(--soft)}
 .hud b{font-size:19px;color:var(--pink);font-weight:800}
+.visbar{position:relative;overflow:hidden;margin:0 0 8px;padding:8px 12px;border-radius:14px;background:linear-gradient(120deg,#FF5FA0,#FF8FB5 55%,#FFB1CC);color:#fff;font-weight:800;font-size:13.5px;line-height:1.55;box-shadow:0 3px 0 #D94784}
+.visbar b{font-size:17px;color:#FFF59A}
+.visbar::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:visShine 3.2s ease-in-out infinite}
+@keyframes visShine{0%,55%{left:-60%}100%{left:130%}}
+.visbar .vsub{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
+.hud .vx{display:block;font-size:10.5px;font-weight:800;color:#fff;background:#FF5FA0;border-radius:999px;padding:0 6px;margin:1px auto 0;width:max-content}
+.res .vis{background:#FFE3EE;border-radius:10px;color:#D94784;font-weight:800;padding:2px 8px}
 .hud .unit{font-size:12px;color:var(--pink);font-weight:800;margin-left:1px}
 .tbar{height:7px;background:#CDEBE6;border-radius:4px;overflow:hidden;margin-top:2px}.tbar i{display:block;height:7px;background:var(--pink)}
 .pois{font-size:15px;letter-spacing:1px;line-height:27px}
@@ -213,6 +222,7 @@ body.busy .busymark{display:block}
   <div class="gama"><span id="gamaL">👛 がま口</span><span class="v" id="gamaV"></span></div>
   <div class="pondbar"><div class="r"><b>🌿 おたまじゃくし池</b><span id="pondN"></span></div><div class="bar"><i id="pondBar" style="width:0%"></i></div>
     <div class="r" style="font-size:12px"><span id="pondRate"></span><span id="todayV"></span></div>
+    <div class="visbar" id="visBar" hidden></div>
     <a class="ikelink" href="ike.html">🐸 わたしの池へ <small id="ikeInfo"></small></a>
     <div class="r" style="font-size:12px"><span id="lifeV"></span><span><button type="button" class="mystat" id="openRank">🏆 ランキング</button> <button type="button" class="mystat" id="openStat">📊 わたしの記録</button></span></div></div>
   <div class="hud">
@@ -1765,7 +1775,7 @@ function hud(){
   if (bwEl.style.display !== bwShow){ bwEl.style.display = bwShow; setTimeout(fitPond, 0); }
   document.getElementById("pois").textContent = poiLeft;   // ★1203d ポイの数
   document.getElementById("got").textContent = got + bonus;
-  document.getElementById("quota").textContent = (P.mult > 1 ? "池へ ×" + P.mult : "") + (bonusX() > 1 ? " 🌟×" + bonusX() : "");
+  document.getElementById("quota").innerHTML = (P.mult > 1 ? "池へ ×" + P.mult : "") + (bonusX() > 1 ? " 🌟×" + bonusX() : "") + (V && V.visited && P.frogs ? '<span class="vx">🏪来店×2</span>' : "");   // ★1203e
   document.getElementById("melds").innerHTML = melds.length ? melds.map(function(m){ return '<span class="m ' + m.k + '">' + m.t.map(imgTag).join("") + '</span>'; }).join("") : '<span class="emp">ポン・チーはここ</span>';
   document.getElementById("hand").innerHTML = hand.length ? '<span class="h">' + hand.map(imgTag).join("") + '</span>' : '<span class="emp">すくった牌（8枚まで・持ちこし）</span>';
   hudTime();
@@ -1948,6 +1958,15 @@ function showPractice(){
   document.getElementById("tolv").addEventListener("click", toIntro);
 }
 function toIntro(){ document.getElementById("result").hidden = true; lvButtons(); reset(); document.getElementById("intro").hidden = false; }
+function visBar(){   // ★1203e 来店日：ピンクの帯。ママおたまに🍒・ママカエル券の案内も
+  var el = document.getElementById("visBar"); if (!el) return;
+  if (!V || !V.visited){ el.hidden = true; return; }
+  var IK = V.ike || {}, mm = (IK.mamas || []).filter(function(m){ return !m.away; }).length, tk = (IK.tickets || []).filter(function(t){ return t.state === "new"; }).length;
+  var h = "🏪 ご来店ありがとう！ 今日は池に入る数が <b>2倍</b> 🎉<span class=\"vsub\">🍀 ラッキー池は ＋" + Math.max(0, (V.luckyMax || 5) - 3) + "回あそべるよ</span>";
+  if (mm && !IK.cherry) h += '<a href="ike.html">🍒 ママおたまに さくらんぼをあげよう ›</a>';
+  if (tk) h += '<a href="ike.html">🎫 ママカエル券が使えるよ ›</a>';
+  el.innerHTML = h; el.hidden = false;
+}
 function showResult(){
   var r = lastRes, d = r.srv || {}, sum = d.put || 0, box = document.getElementById("result");
   var visit = d.mult && d.mult > r.mult * r.bx + .01;
@@ -1957,7 +1976,7 @@ function showResult(){
     r.ag.map(function(a){ return '<div class="y"><span>🎉 アガリ' + (a.ys.length ? '（' + a.ys.map(function(y){ return y[0]; }).join('・') + '）' : '') + '</span><b>+' + a.yb + '</b></div>'; }).join("") +
     (r.mult > 1 ? '<div><span>🔥 ' + P.name + 'ボーナス</span><b>×' + r.mult + '</b></div>' : '') +
     (r.bx > 1 ? '<div class="y"><span>🌟 ボーナスステージ（夜の池）</span><b>×' + r.bx + '</b></div>' : '') +
-    (visit ? '<div><span>🏪 お店に来た日</span><b>×2</b></div>' : '') +
+    (visit ? '<div class="vis"><span>🏪 お店に来た日（ご来店ありがとう！）</span><b>×2</b></div>' : '') +
     '<div class="t"><span>池に入った</span><span>' + sum + 'ひき</span></div></div>' +
     (d.cut ? '<div style="font-size:12px;color:#B00">（1回で入れられる数をこえたので、切ったよ）</div>' : '') +
     (d.arrive ? '<div class="frogbig">🌿</div><div style="font-weight:800;color:#3B6D11">' + V.need + 'ぴき すくったよ！<br>わたしの池に おたまが ' + d.arrive + 'ひき 来たよ</div>'
@@ -2016,7 +2035,8 @@ function apply(j){
   document.getElementById("gamaV").textContent = (V.gama === undefined || V.gama === null ? "…" : Number(V.gama).toLocaleString()) + " ラビ";
   document.getElementById("pondN").textContent = V.pond + " / " + V.need + " ひき";
   document.getElementById("pondBar").style.width = Math.min(100, V.pond / V.need * 100) + "%";
-  document.getElementById("pondRate").textContent = V.need + "ぴきで おたまが池へ🌿" + (V.visited ? "　🏪 きょうは来店で2倍！" : "");
+  document.getElementById("pondRate").textContent = V.need + "ぴきで おたまが池へ🌿";
+  visBar();   // ★1203e 来店日の帯
   var IK = V.ike || {}; document.getElementById("ikeInfo").textContent = (IK.otama ? "おたま " + IK.otama.length : "") + (IK.frogs ? "・カエル " + (IK.frogs.length + (IK.house || []).length) : "") + (IK.fishes && IK.fishes.length ? "・🐟" + IK.fishes.length : "") + (IK.mamas && IK.mamas.length ? "・💕" + IK.mamas.length : "");
   document.getElementById("todayV").textContent = "きょう " + V.today.plays + "回・" + V.today.got + "ひき";
   if (V.tickets === undefined && old && old.tickets) V.tickets = old.tickets;
