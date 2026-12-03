@@ -55,6 +55,28 @@ header .s{font-size:12px}
 .visbar .vsub{display:block;font-size:12px;font-weight:700;margin-top:2px}
 .visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
 .hud .vx{display:block;font-size:10.5px;font-weight:800;color:#fff;background:#FF5FA0;border-radius:999px;padding:0 6px;margin:1px auto 0;width:max-content}
+.mgift{margin:8px 0 4px;padding:9px 12px;border-radius:14px;background:#FF5FA0;color:#fff;font-size:13px;line-height:1.6;font-weight:700;box-shadow:0 3px 0 #D94784}.mgift b{display:block;font-size:15px;font-weight:900}.mgift .mg2{font-size:14px;margin-top:2px}
+/* ★1204a シンプル画面 */
+body:not(.inplay) .hud, body:not(.inplay) .bowl{display:none!important}
+#lifeV{display:none}
+.navrow{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin:6px 0 2px}
+.navrow a,.navrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border-radius:14px;font:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer;line-height:1.2;padding:4px 2px}
+.navrow .nike{background:#4FAE4A;color:#fff;border:0;box-shadow:0 3px 0 #2F7A2B}.navrow .nike small{font-size:10.5px;font-weight:700;opacity:.95}
+.navrow button{background:#fff;color:#1C5D8C;border:2px solid #8FCBF0}
+.visbar.one{padding:6px 10px;font-size:13px;text-align:center}
+#easy{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:330px}
+#easy .ezt{font-size:20px;font-weight:900;color:#1C7F9C}
+#ezGo{width:100%;border:3px solid #FFB3CB;border-radius:22px;padding:16px 10px 14px;background:#FFE3EE;color:#D94784;font:inherit;cursor:pointer;box-shadow:0 4px 0 #F5B5C9;display:flex;flex-direction:column;align-items:center;gap:4px}
+#ezGo .g1{font-size:26px;font-weight:900;letter-spacing:1px}
+#ezGo .g2{font-size:14px;font-weight:800;background:#fff;border-radius:999px;padding:3px 12px}
+#ezGo .g3{font-size:12px;font-weight:700;opacity:.95}
+#easy .ezrow{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+#easy .ezrow button{min-height:48px;border-radius:16px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;background:#fff;color:#1C7F9C;border:3px solid #6CC4A8;box-shadow:0 3px 0 #9FD8D0}
+#easy .ezrule{background:none;border:0;color:#1C5D8C;font:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
+.backez{align-self:flex-start;background:#fff;border:2px solid #9FD8D0;color:#1C7F9C;border-radius:999px;font:inherit;font-weight:800;font-size:13px;padding:4px 12px;cursor:pointer;margin-bottom:4px}
+#easy[hidden]{display:none}
+#intro{justify-content:flex-start;padding-top:22px}
+#fullpick{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}#fullpick[hidden]{display:none}
 .res .vis{background:#FFE3EE;border-radius:10px;color:#D94784;font-weight:800;padding:2px 8px}
 .hud .unit{font-size:12px;color:var(--pink);font-weight:800;margin-left:1px}
 .tbar{height:7px;background:#CDEBE6;border-radius:4px;overflow:hidden;margin-top:2px}.tbar i{display:block;height:7px;background:var(--pink)}
@@ -223,8 +245,8 @@ body.busy .busymark{display:block}
   <div class="pondbar"><div class="r"><b>🌿 おたまじゃくし池</b><span id="pondN"></span></div><div class="bar"><i id="pondBar" style="width:0%"></i></div>
     <div class="r" style="font-size:12px"><span id="pondRate"></span><span id="todayV"></span></div>
     <div class="visbar" id="visBar" hidden></div>
-    <a class="ikelink" href="ike.html">🐸 わたしの池へ <small id="ikeInfo"></small></a>
-    <div class="r" style="font-size:12px"><span id="lifeV"></span><span><button type="button" class="mystat" id="openRank">🏆 ランキング</button> <button type="button" class="mystat" id="openStat">📊 わたしの記録</button></span></div></div>
+    <div class="navrow"><a class="nike" href="ike.html">🐸 わたしの池<small id="ikeInfo"></small></a><button type="button" id="openRank">🏆 ランキング</button><button type="button" id="openStat">📊 記録</button></div>
+    <div class="r" style="font-size:12px"><span id="lifeV"></span></div></div>
   <div class="hud">
     <div><small>コース</small><b id="lv" style="font-size:15px">本番 1</b></div>
     <div><small>のこり</small><b id="time">30</b><span class="unit">秒</span><div class="tbar"><i id="tbar" style="width:100%"></i></div></div>
@@ -240,6 +262,9 @@ body.busy .busymark{display:block}
     <button class="snack" id="snack" type="button" hidden>🍬 エサをまく</button>
     <div class="cd" id="cd" hidden></div>
     <div class="cover" id="intro">
+      <div id="easy"></div>
+      <div id="fullpick" hidden>
+      <button type="button" class="backez" id="backez">‹ もどる</button>
       <div class="big" style="font-size:22px">コースとステージをえらんでね</div>
       <button class="btn2r rulesbig" id="openRules" type="button">📖 あそびかた・ルール</button>
       <div class="psize" id="psize"></div>
@@ -248,6 +273,7 @@ body.busy .busymark{display:block}
       <div style="font-size:13px;color:var(--soft);margin-top:4px">ステージをえらんでね</div>
       <div class="stgs" id="stgs"></div><div id="luckyV" class="luckyv"></div><div id="sdesc" style="font-size:12.5px;color:#1C5D8C;font-weight:800;min-height:20px"></div>
       <button class="btn" id="go">はじめる！</button>
+      </div>
     </div>
     <div class="cover" id="result" hidden></div>
   </div>
@@ -1114,7 +1140,8 @@ function lift(){
   var caught = [];
   tads.forEach(function(t){ if (!t.caught && t.in <= 0 && visible(t) && !t.bub && Math.hypot(t.x - poi.x, t.y - poi.y) < R * (t.king ? 1 : t.small ? .7 : .82)) caught.push(t); });
   if (G.mama && !(G.mama.in > 0) && Math.hypot(G.mama.x - poi.x, G.mama.y - poi.y) < R * .85){   // 💕 ママをすくった
-    G.mama = null; G.mamaGot = 1; got += 20; poi.hp -= 30; fx.push({ k: "f", t: 0 }); pop(W / 2, H * .3, "💕 ママをすくった！ ＋20", "#FF5FA0"); pop(W / 2, H * .4, level ? "わたしの池に 来てくれるよ💕" : "また会おうね〜💕", "#FFD84A");
+    G.mama = null; G.mamaGot = 1; got += 20; poi.hp -= 30; fx.push({ k: "f", t: 0 }); pop(W / 2, H * .3, "💕 ママをすくった！ ＋20", "#FF5FA0"); var mHas = V && V.ike && (V.ike.mamas || []).length;   // ★1203h 2ひき目は ごほうび
+    pop(W / 2, H * .4, level ? (mHas ? "もう池にいるから ごほうび🎁" : "わたしの池に 来てくれるよ💕") : "また会おうね〜💕", "#FFD84A");
     [784, 988, 1175, 1568, 1976].forEach(function(f, i){ tone(f, .2, "triangle", .14, i * .08); }); SND.got(5);
     if (poi.hp <= 0) tear(); hud(); return; }
   var kg = caught.filter(function(t){ return t.king && !t.kh; });   // ★キング：1回目はにげる
@@ -1797,6 +1824,35 @@ function luckyToday(){ return V && V.lucky !== undefined ? V.lucky : -1; }
 function luckyLeft(){ return V && V.luckyLeft !== undefined ? V.luckyLeft : 99; }   // ★1201a ラッキー池の今日の残り回数
 function canPlay(i){ if (level === 0) return true; var op = (V && V.open && V.open[level]) || 1; return i < op && (!STG[i].lucky || (i === luckyToday() && luckyLeft() > 0)); }
 function nextPlay(i){ for (var j = i + 1; j < STG.length; j++) if (canPlay(j)) return j; return -1; }
+// ★1204a かんたん画面：「今日のおすすめ」を1つだけ大きく
+function ezPick(){
+  var lv0 = level; level = 2;
+  var lt = luckyToday(), op = (V && V.open && V.open[2]) || 1, p = -1, lucky = false;
+  if (lt >= 0 && canPlay(lt)){ p = lt; lucky = true; }
+  else {
+    var last = -1; try { var x = JSON.parse(localStorage.getItem("sukui-pick") || "null"); if (x && x.c === 2) last = x.s | 0; } catch (e) {}
+    if (last >= 0 && canPlay(last)) p = last;
+    else { for (var i = Math.min(op, STG.length) - 1; i >= 0; i--) if (canPlay(i)){ p = i; break; } }
+  }
+  level = lv0; return { s: p < 0 ? 0 : p, lucky: lucky };
+}
+function showFull(on){ var e = document.getElementById("easy"), f = document.getElementById("fullpick"); if (!e || !f) return; e.hidden = !!on; f.hidden = !on; if (!on) ezRender(); }
+function ezRender(){
+  var el = document.getElementById("easy"); if (!el) return;
+  var k = ezPick(), g = STG[k.s];
+  el.innerHTML = '<div class="ezt">きょうも あそぼう！</div>' +
+    '<button type="button" id="ezGo"><span class="g1">▶ あそぶ</span><span class="g2">' + (k.lucky ? '🍀 今日のラッキー池　' : '') + g.icon + ' ' + g.name + '</span>' +
+    '<span class="g3">' + (k.lucky && luckyLeft() < 99 ? '今日はあと ' + luckyLeft() + ' 回あそべるよ' : k.lucky ? '曜日で かわる 池だよ' : 'すくったおたまが わたしの池に入るよ') + '</span></button>' +
+    '<div class="ezrow"><button type="button" id="ezAll">ほかの池をえらぶ ›<small style="display:block;font-size:11px;font-weight:700;color:#5A8A84">（練習もここから）</small></button></div>' +
+    '<button type="button" class="ezrule" id="ezRule">📖 あそびかた</button>';
+}
+document.getElementById("intro").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.id === "ezGo" || b.id === "ezPr"){ var k = ezPick(); level = b.id === "ezGo" ? 2 : 0; stg = k.s; remember(); lvButtons(); reset(); begin(); }
+  else if (b.id === "ezAll"){ lvButtons(); showFull(true); }
+  else if (b.id === "backez"){ showFull(false); }
+  else if (b.id === "ezRule"){ document.getElementById("openRules").click(); }
+});
 function lvButtons(){
   var h = ""; [0, 2].forEach(function(i){ h += '<button class="' + (i === level ? "on" : "") + '" data-l="' + i + '">' + (i === 0 ? "🌱 " : "🔥 ") + LV[i].name + '</button>'; });
   document.getElementById("lvls").innerHTML = h; document.getElementById("ldesc").textContent = LV[level].desc;
@@ -1804,7 +1860,7 @@ function lvButtons(){
   if (!canPlay(stg)){ var bk = stg; while (bk > 0 && !canPlay(bk)) bk--; stg = bk; }
   var lt = luckyToday();
   document.getElementById("stgs").innerHTML = STG.map(function(g, i){ var lk = i >= op, done = !lk && level !== 0 && g.lucky && i === lt && luckyLeft() <= 0, off = !lk && level !== 0 && g.lucky && (i !== lt || done); return '<button class="' + (i === stg ? "on" : "") + (lk ? " lock" : "") + (off ? " off" : "") + (g.lucky && i === lt && level !== 0 && !done ? " today" : "") + (g.bonus ? " bon" : "") + (g.lucky ? " lk" : "") + '" data-s="' + i + '"' + (lk ? ' data-lock="1"' : '') + (off ? ' data-off="1"' : '') + (done ? ' data-done="1"' : '') + '><span>' + (lk ? "🔒" : off ? "💤" : g.icon) + '</span>' + (i + 1) + ' ' + g.name + (g.bonus ? '<em>ボーナス×' + g.bonus + '</em>' : '') + (g.lucky ? '<em class="l">' + (done ? '今日はおしまい' : off ? DAYN[g.day] + 'ようび' : level !== 0 && i === lt ? '今日のラッキー🍀' : 'ラッキー🍀 ' + DAYN[g.day]) + '</em>' : '') + '</button>'; }).join("");
-  document.getElementById("sdesc").textContent = STG[stg].desc;
+  document.getElementById("sdesc").textContent = STG[stg].desc; ezRender();
   var lx = document.getElementById("luckyV");
   if (lx) lx.innerHTML = lt >= 0 ? '🍀 今日（' + DAYN[STG[lt].day] + '）のラッキー池：<b>' + STG[lt].icon + ' ' + STG[lt].name + '</b>' + (level !== 0 && V.luckyMax ? (luckyLeft() > 0 ? '（今日はあと<b>' + luckyLeft() + '回</b>）' : '（今日はもうおしまい）') : '') + (V.luckyNext !== undefined ? '<small>（あしたは ' + STG[V.luckyNext].icon + ' ' + STG[V.luckyNext].name + '）</small>' : '') : '';
 }
@@ -1825,6 +1881,7 @@ function begin(){
   bestBefore[stg] = (V && V.stat && V.stat.st && V.stat.st[stg] && V.stat.st[stg].best) || 0;
   startP = level === 0 ? null : api("start", { c: level, s: stg }).then(function(j){ apply(j); roundId = j.did && j.did.id; return true; }, function(e){ toast(e.message); return false; });
   document.getElementById("intro").hidden = true; document.getElementById("result").hidden = true;
+  document.body.classList.add("inplay");   // ★1204a
   reset(); lockScroll(true);
   counting = true; var cd = document.getElementById("cd");
   cd.textContent = bonusX() > 1 ? "🌟 ボーナスステージ！" : "よーい…"; cd.hidden = false; cd.classList.toggle("bon", bonusX() > 1);
@@ -1943,7 +2000,7 @@ function finish(){
   send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); })
     .catch(function(e){ box.innerHTML = '<div class="big">おしまい！</div><p>' + esc(e.message) + '</p><button class="btn" id="retryEnd">もう一度送る</button><button class="btn" id="tolv" style="background:#fff;color:#1A8BA3;box-shadow:0 0 0 2px #1A8BA3;font-size:14px;padding:8px 18px">コース・ステージをえらぶ</button>';
       document.getElementById("retryEnd").addEventListener("click", finishSend);
-      document.getElementById("tolv").addEventListener("click", toIntro); });
+      document.getElementById("tolv").addEventListener("click", function(){ toIntro(true); } /* ★1204a */); });
   finishSend = function(){ box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); }).catch(function(e){ toast(e.message); }); };
 }
 var finishSend = function(){};
@@ -1959,11 +2016,14 @@ function showPractice(){
     '<button class="btn" id="tolv" style="background:#fff;color:#1A8BA3;box-shadow:0 0 0 2px #1A8BA3;margin-top:8px;font-size:14px;padding:8px 18px">コース・ステージをえらぶ</button>';
   box.hidden = false;
   document.getElementById("again").addEventListener("click", begin);
-  document.getElementById("toreal").addEventListener("click", function(){ level = 2; remember(); box.hidden = true; lvButtons(); reset(); document.getElementById("intro").hidden = false; });
-  document.getElementById("tolv").addEventListener("click", toIntro);
+  document.getElementById("toreal").addEventListener("click", function(){ level = 2; remember(); box.hidden = true; document.body.classList.remove("inplay"); showFull(false); lvButtons(); reset(); document.getElementById("intro").hidden = false; });
+  document.getElementById("tolv").addEventListener("click", function(){ toIntro(true); } /* ★1204a */);
 }
-function toIntro(){ document.getElementById("result").hidden = true; lvButtons(); reset(); document.getElementById("intro").hidden = false; }
-function visBar(){   // ★1203e 来店日：ピンクの帯。ママおたまに🍒・ママカエル券の案内も
+function toIntro(full){ document.body.classList.remove("inplay"); showFull(full === true);   // ★1204a
+  document.getElementById("result").hidden = true; lvButtons(); reset(); document.getElementById("intro").hidden = false; }
+function visBar(){   // ★1204a 1行だけ（さくらんぼ・券の案内は わたしの池で）
+  var el0 = document.getElementById("visBar"); if (el0){ if (!V || !V.visited){ el0.hidden = true; } else { el0.className = "visbar one"; el0.innerHTML = "🏪 ご来店ありがとう！ 今日は池に入る数が <b>2倍</b> 🎉"; el0.hidden = false; } return; }
+   // ★1203e 来店日：ピンクの帯。ママおたまに🍒・ママカエル券の案内も
   var el = document.getElementById("visBar"); if (!el) return;
   if (!V || !V.visited){ el.hidden = true; return; }
   var IK = V.ike || {}, mm = (IK.mamas || []).filter(function(m){ return !m.away; }).length, tk = (IK.tickets || []).filter(function(t){ return t.state === "new"; }).length;
@@ -1990,7 +2050,7 @@ function showResult(){
     (d.fishIn ? '<div style="font-size:13px;color:#B23A0A">🐟 金魚を ' + d.fishIn + 'ひき すくっちゃった…<br>わたしの池に入ったよ' + (d.fishGot > d.fishIn ? '<br><small>（のこりの ' + (d.fishGot - d.fishIn) + 'ひきは にげていったよ）</small>' : '') + '</div>'
        : d.fishGot ? '<div style="font-size:12.5px;color:#1C5D8C">🐟 金魚を ' + d.fishGot + 'ひき すくったけど、にげていったよ</div>' : '') +
     (d.mamaIn ? '<div style="font-size:13px;color:#E8436F;font-weight:800">💕 ママおたまが わたしの池に来たよ！</div>' : '') +
-    (d.mamaBonus ? '<div style="font-size:13px;color:#E8436F;font-weight:800">💕 ママおたまは もう池にいるよ！<br>かわりに💗が全部もどって、池に＋100ぴき</div>' : '') +
+    (d.mamaBonus ? '<div class="mgift"><b>🎁 ママおたまの ごほうび！</b>ママおたまは 池に1ぴきだけ。<br>もう池にいるから、かわりに<br><b class="mg2">💗が全部もどって、池に＋100ぴき！</b></div>' : '')   /* ★1203h */ +
     (d.arrive || d.fishIn || d.mamaIn || d.mamaBonus ? '<a class="btn ikebtn" href="ike.html">🐸 わたしの池を見る</a>' : '<div><a class="ikesm" href="ike.html">🐸 わたしの池を見る</a></div>') +   // ★1202 何も来なかった回も、小さめのボタン
     (bestNow(r.got) ? '<div class="up" style="color:#B05A00">🏆 このステージのベスト更新！ ' + r.got + 'ひき</div>' : '') +
     (d.unlocked ? '<div class="up">🔓 ステージ' + d.unlocked + '「' + STG[d.unlocked - 1].name + '」があいたよ！</div>' : '') +
@@ -2002,7 +2062,7 @@ function showResult(){
   box.hidden = false;
   document.getElementById("again").addEventListener("click", begin);
   var nb = document.getElementById("nexts"); if (nb) nb.addEventListener("click", function(){ stg = nextPlay(stg); remember(); begin(); });
-  document.getElementById("tolv").addEventListener("click", toIntro);
+  document.getElementById("tolv").addEventListener("click", function(){ toIntro(true); } /* ★1204a */);
 }
 document.getElementById("go").addEventListener("click", begin);
 

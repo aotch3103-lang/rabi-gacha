@@ -160,6 +160,15 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 @keyframes visShine{0%,55%{left:-60%}100%{left:130%}}
 .visbar .vsub{display:block;font-size:12px;font-weight:700;margin-top:2px}
 .visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
+/* ★1204a シンプル画面 */
+#ike .wxbar,#mamaBar,#tkBar{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:800;border:2px solid #9FD8D0;background:#fff;color:#2E6B3A;line-height:1.2;min-height:34px}
+button.chip{cursor:pointer}
+.chip.mama{border-color:#FF9CC0;color:#D94784;background:#FFF0F6}.chip.tk{border-color:#F2C94C;color:#8A5A00;background:#FFF9E6}.chip.wx{color:#1C5D8C;border-color:#8FCBF0;background:#EEF8FF}
+.chip .cg{font-size:11px;opacity:.8}
+.visbar.one{padding:7px 10px;text-align:center}.visbar.one button{margin:5px 3px 0}
+.box.detail{margin-top:10px}.box.detail .dtl{font-weight:900;color:#3B6D11;font-size:13px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -172,10 +181,12 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
   <!-- 池 -->
   <section id="ike">
     <div class="visbar" id="visBar" hidden></div>
-    <div class="box"><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="fishmsg" id="fishMsg" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
-      <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="fishmsg" id="fishMsg" hidden></div>
     <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="cbtn qbtn" id="qbtn">❓ あそびかた</button><button type="button" class="cbtn zbtn" id="zbtn">🔍 大きく</button><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
     <div class="more" id="more"></div>
+    <div class="box detail"><div class="dtl">📋 くわしく</div><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
+      <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
     <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！</div>
   </section>
 
@@ -1003,11 +1014,16 @@ function drawPond(){
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
   (function(){ var vb = document.getElementById("visBar"); if (!vb) return;   // ★1203e 来店日の帯
     if (!D.visit){ vb.hidden = true; return; }
-    var h = "🏪 ご来店ありがとう！ 今日はお店に来た日だよ🎉";
-    if (inP && !D.cherryDay) h += '<span class="vsub">💕 ママおたまに 🍒さくらんぼを あげられるよ（1日1回）</span><button type="button" onclick="openMama()">🍒 さくらんぼをあげる ›</button>';
-    else if (inP) h += '<span class="vsub">🍒 今日のさくらんぼは あげたよ。また来てね💕</span>';
-    if (tkLive.filter(function(t){ return tkState(t) === "new"; }).length) h += '<span class="vsub">🎫 ママカエル券は、お店に来た日だけ使えるよ</span><button type="button" onclick="openTickets()">🎫 券を見る ›</button>';
-    vb.innerHTML = h; vb.hidden = false; })();
+    var h = "🏪 ご来店ありがとう！ 今日はお店に来た日だよ🎉<br>";   // ★1204a 1行＋ボタンだけ
+    if (inP && !D.cherryDay) h += '<button type="button" onclick="openMama()">🍒 ママおたまに さくらんぼ ›</button>';
+    if (tkLive.filter(function(t){ return tkState(t) === "new"; }).length) h += '<button type="button" onclick="openTickets()">🎫 ママカエル券を使う ›</button>';
+    vb.className = "visbar one"; vb.innerHTML = h; vb.hidden = false; })();
+  (function(){ var cp = document.getElementById("chips"); if (!cp) return;   // ★1204a 池の上の バッジ
+    var c = '<span class="chip">🌿 ' + D.tad.toLocaleString() + '<span class="cg">/' + NEED.toLocaleString() + 'ぴき</span></span>';
+    c += '<span class="chip wx">' + w0.icon + ' ' + w0.name + (D.wx === "rain" ? '・ラビ＋50%' : '') + '</span>';
+    if (D.mamas.length) c += '<button type="button" class="chip mama" onclick="openMama()">💕 ママ ' + D.mamas.length + ' ›</button>';
+    if (D.tickets.length) c += '<button type="button" class="chip tk" onclick="openTickets()">🎫 券 ' + tkLive.length + ' ›</button>';
+    cp.innerHTML = c; })();
   var fdn = D.feed ? food(D.feed) : null; document.getElementById("fN").textContent = fdn ? fdn.icon : "なし";
   var fmm = document.getElementById("feedMsg"); fdn = null; fmm.hidden = true; if (fdn) fmm.innerHTML = "🍽 いまのエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに きくよ</small>";
   document.getElementById("nRabi").textContent = D.rabiN; document.getElementById("vRabi").textContent = D.rabi;
