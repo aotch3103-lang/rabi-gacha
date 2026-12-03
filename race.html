@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドラパン予想部</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<!--
+  ドラパン予想部（お客さま用・もとの名前：ラビ王レース）★【新1203s】12/3
+  ・毎月のレース（第1回＝2027年1月 新春うさ金杯）の名前・色・絵は、下の RACES と ART で決めているよ
+  ・GitHub rabi-gacha に race.html として置いて、LINE（LIFF）で開く
+      https://liff.line.me/2012536500-bI5c4W5M/race.html
+  ・下の GAS_URL に、ドラパンゲームの係のURL（うさパイの画面に入っているのと同じURL）を貼り付けてね
+-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF8FB,#1d1619);--card:light-dark(#fff,#2a2024);--ink:light-dark(#4A4A4A,#f3e9ee);--soft:light-dark(#8f8a8c,#b7a9b0);--pink:#E6187E;--pinkd:light-dark(#AD1263,#ff7dbb);--pinks:light-dark(#FDE6F1,#43242f);--line:light-dark(#F6D8E7,#4a3540);--gray:#595757;--gold:#E8B94A;--golds:light-dark(#FFF6DC,#3c3220)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:460px;margin:0 auto;padding:0 14px 96px}
+.muted{color:var(--soft);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.btn{border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;background:var(--pinks);color:var(--pinkd)}
+.btn.main{background:var(--pink);color:#fff;width:100%;font-size:17px}.btn:disabled{opacity:.45;cursor:default}
+.odds{display:inline-block;background:var(--golds);color:light-dark(#8a6500,#f3cf75);border-radius:8px;padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap}
+.odds.fix{background:var(--pinks);color:var(--pinkd)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.head{display:flex;align-items:center;gap:12px;padding:16px 2px 4px}
+.crest{width:52px;height:52px;flex:none}
+.head h1{margin:0;font-size:30px;line-height:1.05;color:var(--pink);font-weight:800}
+.head .sub{font-size:13px;color:var(--soft)}
+.head .re{margin-left:auto;border:0;background:var(--pinks);color:var(--pinkd);border-radius:50%;width:40px;height:40px;font-size:18px;flex:none}
+.race{position:relative;overflow:hidden;border-radius:22px;padding:16px 18px;margin-top:10px;min-height:150px;background:var(--rb);color:var(--rt);border:3px solid var(--ra);box-shadow:0 5px 0 var(--rs)}
+.race .no{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--ra);color:var(--rn)}
+.race h2{margin:8px 0 2px;line-height:1.1;font-weight:800;color:var(--rt);max-width:64%;word-break:keep-all;text-wrap:balance}
+.race .ct{font-size:15px;font-weight:700;opacity:.95;max-width:62%}
+.race .mo{font-size:13px;opacity:.85;margin-top:2px;max-width:62%}
+.race svg.art{position:absolute;right:-6px;bottom:-6px;width:42%;max-width:180px;height:auto}
+.race .float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}
+.race .spin{animation:sp 24s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.race .fall{animation:fa 3s ease-in-out infinite}@keyframes fa{50%{transform:translateY(6px) rotate(2deg)}}
+.rcard{padding-top:0;overflow:hidden}.rhead{margin:0 -16px;padding:10px 16px;font-weight:800;font-size:17px}.rhead small{display:block;font-size:13px;opacity:.85}
+.wallet{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--pink);color:#fff;border-radius:20px;padding:14px 18px;margin-top:10px;box-shadow:0 6px 0 var(--pinkd)}
+.wallet .lab{font-size:13px;opacity:.9}.wallet .big{font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.wallet .big small{font-size:15px;margin-left:2px}
+.wallet .right{text-align:right;font-size:13px}
+.wallet .tag{display:inline-block;background:#fff;color:var(--pinkd);border-radius:8px;padding:0 6px;font-weight:700;margin-left:4px}
+.meter{grid-column:1/-1;height:8px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .4s}
+.wallet .cap{grid-column:1/-1;font-size:13px;opacity:.95}
+.status{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin-top:12px;padding:14px 16px;border-radius:18px;background:#FFE27A;color:#4A3B00;border:3px solid var(--gold);box-shadow:0 5px 0 #c99a1e}
+.status .badge{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:30px;font-weight:800;line-height:1.1;color:#4A3B00}
+.status .dot{width:14px;height:14px;border-radius:50%;background:#2fbf71;flex:none;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.status .when{grid-column:1;font-size:15px;line-height:1.5}
+.status .nw{white-space:nowrap}.status .sm{font-size:13px}
+.status .left{grid-column:2;grid-row:1/3;text-align:center;background:#fff;border-radius:14px;padding:6px 14px;min-width:76px;line-height:1.1;color:#AD1263}
+.status .left small{display:block;font-size:13px;font-weight:700;color:#7a6520}
+.status .left b{font-size:34px;font-weight:800}.status .left span{font-size:15px;font-weight:700}
+.status .left.today b{font-size:22px}
+.status.closed{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+.status.closed .badge{color:var(--ink);font-size:22px}.status.closed .dot{background:var(--soft);animation:none}
+.status.result{background:var(--pink);color:#fff;border-color:var(--pinkd);box-shadow:0 5px 0 var(--pinkd)}
+.status.result .badge{color:#fff}.status.result .dot{background:var(--gold);animation:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs div{display:flex;max-width:460px;width:100%;gap:4px}
+.tabs button{flex:1;border:0;background:none;color:var(--soft);border-radius:12px;min-height:52px;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button span{font-size:20px;line-height:1}.tabs button.on{color:var(--pink);background:var(--pinks)}
+h2{font-size:20px;margin:22px 2px 0;line-height:1.2}
+h3{font-size:17px;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{white-space:nowrap;font-size:13px;color:var(--soft);font-weight:700;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.n{text-align:right;white-space:nowrap}
+.rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pinks);color:var(--pinkd);font-weight:800;font-size:13px}
+.rk.r1{background:var(--gold);color:#fff}.rk.r2{background:#b9b6b8;color:#fff}.rk.r3{background:#d39a6a;color:#fff}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.types button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:62px;padding:6px 2px;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;letter-spacing:-.02em}
+.types button small{display:block;font-size:13px;letter-spacing:-.04em;color:var(--soft);font-weight:500}
+.types button.on{border-color:var(--pink);background:var(--pinks);color:var(--pinkd)}
+.picks{display:grid;gap:6px;margin-top:10px}
+.pick{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:52px;padding:6px 12px;text-align:left}
+.more{width:100%;min-height:44px;margin-top:8px;border:1px dashed var(--line);background:none;color:var(--pinkd);font-weight:700;border-radius:12px}
+.pick.on{border-color:var(--pink);background:var(--pinks)}
+.pick .slot{width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--soft)}
+.pick.on .slot{background:var(--pink);border:0;color:#fff}
+.pick .nm b{display:block;font-size:16px}.pick .nm small{color:var(--soft);font-size:13px}
+.units{display:flex;align-items:center;gap:10px;margin-top:14px}
+.units button{width:48px;height:48px;border-radius:50%;border:0;background:var(--pinks);color:var(--pinkd);font-size:24px;font-weight:800}
+.units .u{flex:1;text-align:center}.units .u b{font-size:28px}
+.box{background:var(--golds);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.box .pay{font-size:22px;font-weight:800;color:var(--pinkd)}
+.ticket{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--pink);border-radius:14px;padding:12px 14px;margin-top:8px}
+.ticket .t{font-weight:800}.ticket .who{grid-column:1/-1;font-size:15px}
+.ticket .st{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--pinks);color:var(--pinkd);align-self:start;white-space:nowrap}
+.ticket.win{border-left-color:var(--gold)}.ticket.win .st{background:var(--gold);color:#fff}
+.ticket.lose{opacity:.6}.ticket.lose .st{background:var(--line);color:var(--soft)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin-top:10px;text-align:center}
+.podium div{border-radius:12px 12px 4px 4px;color:#fff;padding:8px 4px;font-weight:800;font-size:15px}
+.podium small{display:block;font-size:13px;font-weight:700;opacity:.9;overflow-wrap:anywhere}
+.pay3{margin-top:12px;font-size:15px}
+.pay3 .pr{padding:8px 0;border-top:1px solid var(--line)}
+.pay3 .pr:first-child{border-top:0}
+.pay3 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pay3 .tg{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+.pay3 .ph b{color:var(--pinkd);text-align:right}
+.pay3 .ph b.no{color:var(--soft);font-weight:700;font-size:14px}
+.pay3 .pn{margin-top:2px;font-weight:700}
+.pay3 .pn span{white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.modal.on{display:flex}.sheet{background:var(--card);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px;font-size:20px}.row{display:flex;gap:8px;margin-top:14px}.row .btn{flex:1}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);background:var(--gray);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:6;font-size:15px;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+details.rule{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+details.rule summary{font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer}
+details.rule p{margin:4px 0 10px;font-size:15px}
+.msg{text-align:center;padding:40px 10px}
+.msg .big{font-size:40px}
+.link{border:0;background:none;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;padding:0 6px}
+.inp{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
+.seg button.on{background:var(--gray);color:#fff;border-color:var(--gray)}
+.adm td,.adm th{font-size:13px;padding:6px 4px}
+.warn{background:light-dark(#FFECEC,#4a2626);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.kv b{text-align:right}
+.loading{text-align:center;padding:60px 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="head">
+  <svg class="crest" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="22" fill="#FDE6F1"/><path d="M14 34 L17 18 L22 26 L26 14 L30 26 L35 18 L38 34 Z" fill="#E8B94A" stroke="#AD1263" stroke-width="1.5" stroke-linejoin="round"/><rect x="14" y="34" width="24" height="5" rx="2" fill="#E6187E"/><circle cx="26" cy="14" r="2.4" fill="#E6187E"/></svg>
+  <div><h1>ドラパン予想部</h1><div class="sub">毎月のラビ王を当てよう</div></div>
+  <button class="re" id="reload" aria-label="読み込みなおす" hidden>↻</button>
+</header>
+<div id="top"></div>
+<main id="view"><div class="loading">読み込んでいます…🐰</div></main>
+</div>
+<nav class="tabs" id="nav" hidden><div id="tabs">
+  <button data-t="home" class="on"><span>🏆</span>ランキング</button>
+  <button data-t="buy"><span>🎫</span>券を買う</button>
+  <button data-t="mine"><span>📋</span>わたしの券</button>
+  <button data-t="rule"><span>📖</span>あそび方</button>
+</div></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ▼▼▼ 設定 ▼▼▼
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec';   // うさパイの画面と同じURL
+const LIFF_ID = '2012536500-bI5c4W5M';
+// ▲▲▲ 設定 ▲▲▲
+const RANK_GAS_URL = 'https://script.google.com/macros/s/AKfycbztrm6f5EyVF_BeX-TfWlNBytpHcABgDrtOBCv0xahaPgYvhWO-XbjVNU3UlrdNLIVwHg/exec';
+const TN = {tan:'単勝', san:'3連単', mk:'まんキン単勝'};
+/* ---------- 毎月のレース（名前・色・絵）---------- */
+// ドラパンのロゴ（ママからもらった画像）
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAADcCAYAAAD+xArtAABFv0lEQVR42u29aXRc13Um+p1z7r01AShUFeZ5BkgMnECKokiJtAZLsmVJtglLiTvt5ZfYTvLi97I6P7rf6hWSK+nudFb/SGf1e55iO/EQd0RPchxJ1EBQMkeJIDhgIEHMM1CowgxU1b33nPfjVgFVGCgOVUBBrLMWliQKrLr3nH32+O1vE2yhdfnyZbm+vl4FAK/Xe3BoaIj7fP7/OTc3Vz89PaWXlZUxQsjLCiFjZdu2UULIOQBoaWlRqqurVUKIwBZcQgiZEKIG/71+fHxcGRsbE7Ki/HJ4aDhrfn4OLlfanGRmz+zbvY8QQs5v1fcmW+RACAAQQsT8/Pwjw6PDT7W13vzrKe8kbnV0YHB4CIIDqal21FRXw2wxo7SkGOnpmX+Xl5dzxmazvQ4Ax44do8ePHxdb5ICIEIIcP34cJ06c4EKImvn5+ecuX27623H3OObm5tHT04P+/gEIwZGUlITq6moUFRUiyWb7bllZ5Znc3KyfhfZvqwhl3Avka6+9xhoaGvTJycnU0dHRn1250rxvfmHB2djYqAYCKqGUMkIICW48uBC64AKMUf74oUNyZlaGeujQofeyMjP/AyGkbQsdEDEeVSiDg4M/b2tr2zMzO5fz5ptvaVNTU6CUgFImhV1a6DrXueC8fvduOSMjHQcPPvZWcrLzRH5+1sWWlhalpqYmkBDIB9OMlBDCr1/vc0xP979//UZLbVPTFXg8noDFYlFW/DJAIl/H5/OpycnJ8r59e1FTXe05fPiJpycmJjrT09NnQ58dj9bg5MmT9Etf+pLOOa9qbm7+bnd376HGM2cwNDQUMJlMCiFkxeuKiKP0+wOqoshs+/btdEdd7eL27dseq6ioaBZCMEKInhDI+xTG48eP4xvf+EZaX2/fW6feeXdXc3OzX5ZlmTFGhfh4BUcIAedcqKqq5+TmSC+/9BKqKivP5ObmvHDy5MlFAGhoaNDjSRjPnDnDjhw5ovX19f2/UzMzf/L6L3+NlrY2Xdd1IsvyXb+3EEL4fH4tIyNdfvbZZ+aLy8uP7K6t/aixsVE6cuSIlhDIezyYpqYmac+ePbYPP/zozDvvvrujqemKZjabJc75yo1fdRghE7by91RVVZ966kn5icefuLh9e9UhQogWL5oy6CcTQggfGhr6Xy0tbX/645/+VFMDAbbynNZ6x7X2gxCCQEDVXS4nXnr5xem6mprn8/PzL8WzpqRxeUsIEfX19eq5c+fOnD7daAijyRQhjADAOY84ACEEOOdY+XtCCBBCoCiKfOrtd7TTp0/vv3Gj9f3+/n4LIYSHgqbNFMbjx48vCeP16zf+9Ec//rHP7/NJawlj6B3XeveV720yKWxiYoL8+tevO2+0tLwzNTVV39TURI8dO0YTAnkX69ixY1QIQdpv3z5wo7Wt/Epzs6YoCuMrtAHnHA5HKnbu3IGnn34SzzzzNB59dD+qqiqRnJy85uEAgMVslt47fdr//gfvHwj4A28tLi4WNTU1SZt4QOTMmTPs+PHjSeOj439/7fr1P/3JT38aUFXVzBhb9cucc5jNZhQXF2NvfT2e/NSn8Oyzn8b+Rx9FVnYWhBBLFzDs9+nY6Jh+6dKHyQODg2+FUmfxuKR4e6CjR49KhJDAqVOn/npwYMCq61yllJKVwpWfn49nnnkKdbW1SElJASEEqqpidnYWN2/ewuWmK2hvb4fP5wMlFAJiSSjNZrPp1Km3fQX5BY8ziR2or6//58bGRvOJEyd8m3AB2ZEjRzQhhK1voP/Pfvzjn+qarimMslUaUJIkFBYWYMeOHairq0VmRiYURQZjDH6/H909PTh16m1cv34j4u9yzmGxWFjHrQ79o48uW65fv/7Vurq6H8Sj6ZbizHeUjh8/rrW3t3+h6UrzjtsdnQFJkuSVGiInJweff/kl1NfvgclkivgMu92OvLxcbN++DW+88SY++N1Z+P0+0BUHbLVaTL/+zW80i8X8X6anpy/b7faOY8eO0RMnTvCNNNWEEO3y5cty89Wrr/3mX3+raZrGKKWr/ENKKaqqqvDZzz6PbVXbYDZHvrfFYsHuXbvgcrnAmISmpqYlLRlaAVWl77//vqm2tvb7c3Nz+smTJ38ihJAIIVrCZK8dYeLEiRN8ZGTs0+03bzlVTSWURiY30tJc+MxnnsPevfUwmUzgQRMV/gMQ5OTk4KWXPocnP/UpWMzWCBMuhACljMxMT7P3P/igqKWl9fzs7GxtdXU12Sh/Mvg9khALBY5Ux7tXr147eOvWLcIYW2UNKKWoq63Fyy+9iLraOpjNplXvHPopLCjA519+CZWVFauEWpEVMjk5pTU3N6O1tdXa0NCgnzx5kiZ8yHXW4cOH9f7+/m+Pjo78UXtbu24ymeTwTTUpCg4dPITHDhyAohhpSEoIyIqfZeFNx0svvYhnnnkKFot5lQmUZZlcv34j8Luz51ytre1/29DQoL/55pvKRrxra2urTAhRu7tHXmhtb3/8V796fZEQwlYKEZMYduzYgS984WVUV28HY3QpuCHrvHtpaQmef+45OJ3OCH9SQECSFKm5+ao+P7/4OSFEVmtrq7bZQV1cCmSwcmIaHx//+tlz53RKCVsZWebm5mLv3npYrVZ8XD6OLJnwFDz//HM4fPgJKIqySiitVqt85coVtb+/b9fg4ODRgoIC0djYKMVaO/p8PiGEqBobG//mb//tDdVkUswrTawAULN9O1568QWUl5evMsF3ykPW1FSjtqZ6jUvImMfjEYzRZ8fHx0uCLkpCIFf6jgAwOjr6emtrmzo6Og5JkpY2M6jNsGNHLfLz8yNu/V18NlJTU/G5F17AgQOPQpKklYdHhBDSu++9l9nb2/cv1SXVmaHEfCz3vb6+Xr3SfPX9D373uwqvxyNLkkRC70sIga5zZKSl4cmnnkRZWdldv2/onZOSkrB//344nU5wri/9fUopNE2T3njzLd3j8f5KCGGJp4pVXJns6enp5MmpKZlzfdUGZ2ZmYEddHUwm5V41LwDA6XTiuWc/jeLiYui6HpFcliSJjI6O6e+88y65dP3S144cOaIdP46Y1eYJIXpfX9+LzVevOi9d+kgPv3wha5CUZMMTh59AdXU11kr/3M2qrKxATXUNCKGrfNK5uTk2NjaaTAhZTPiQK9aZM2eCflWb2tfXDxZ2QAAgyzJqa2pRXFwcIWT3qIWRn5+PTz/zNNLSXOCcR+TqrFYru3nrFp/weP9zX1/fX504QXi0TbcQQmpoaNDHxia+6PF4f3W1uZlIUmQZVAgBRVFw+PBhPPXUk0iy2e7H/YEQAjabDXv37obD4VgK6oQQYIzB7Xbz3r4+eXR09L8F/5wlBBIGxvHw4cN8YsL7nyRJ2t/X16dKYSpBCAGXy4n6+j0wm80P9F2MMezdW499+/aBMbrKv1JVTfzmX3+rXb12/QszMzNpbrebRtPhP3nyJHW73cl9A72fPvX2OxgYGNRXRtWcc5RXVOBTR55Aqt2Ou6ld38kyVFZWoLS0BJTSFSXFgBgbc0te79RngsJIEgIJYHx8nBJCeE9PF53weBQhBF9509PS0pCTm71m/fZetYbZbMbjjx9CUVHRqmqOoshsbHRUHx8f23bz5s2vNTQ0BKIVdQshWENDQ0ASomx6avoPm5qaViGWQv7uY4/uR1ZW1n1bg/CVmupAQX7+UnS+HL1L8Hq9uHXr5ighRA9ZqYdaIIUQ9NKlS6rP59um6eKLH374kU4plUMpDM4NAaqurkZyUsoDHxAhBAJASXExXnzxhaDpFhH+pCzL8vnzFzWvd/ILU1NTZRkZGTwKAQ4BwIUQ8u3+/r86fbpR6Louh9fZCSGQJAmHDh7Evn37VgVfD7LKy8uR5nItfZcQAoxS2tfXp01NT9f19Ax83u12xzy7sBU0JDlx4gT3+/WyJJtt59TUFGcRV9mIFsvLSqEo8n1rx5WSQQhBbW0dduzYGcQURvir1Ov1iv6Bgd1tt27tqq+vV0+ePBkNc0Z9Pl/e8NDwZ7p7eoiiKBG+o67ryM3NwaOPPoLk5KSobnJRUSHSMzJWZRf8fr+enJyc6ffP1zc0NOi5ubksEdQAGB0dH+jq7uJh1nppmc1mWK3WaGtmWMxmHDn8BMrLy4JgVxKGkDHJv/vdWd09OvYvHs/UpxsaGvQHAV8EIW761avXft7cfFUP+AM8XNMLIeB0OvDUU59CYWHhPaW1Pu49DVdEgdlsXnWhGWOsq6tLV1W1QAjhGhoa0jc7SU43Gf/HhRCW2fnJ/9jU1ERVVY2o43LOYbNZYbFYYgIDLSsrwYEDj8JqtSB0GZbSIrOzpONWB5mYGP8OABw/fpzcr+8YTPN8rqe3N//27duQ5eWcYyg3WFdbh337HoEsy9EsNgAATCYTigqLloQy5CIwxqQrTVc4CP19v9+/LwjcpQ+thgxWZ8xmk+lL4+NuMCbRlemPwsIC2O32KH9vSBAYdtTVobi4GOHKQwgBJsno7u3FhUuXvEII03e/+9372qs333xTEkIoPT09DYODQ+nzCwuchqk/Qzs6sWfP7qX3jIZ2XIkSqqqqhD0iag/6kwQYGBjQJycn/YkoO7gznokJda0zUBQF+fn5sNlsUTNjK7VHdnY2du3aCYvFEmHSJInRkZERdWF+fueVq1f/8utf/7ra0tJyTxF3Y6OQnn/+ef/g4OABfyBw9MMPP/SbTSZZrHiO8vJSVFSUxyTvEnonq8UMaa0EuwAAwVRVlRMCudyfJa30b0KmMwSiiNkGUIr63XtQVla66v/JskyvXbsuRkdHPzU9PV3R1tam30vEffgwuBAixe12/+HFi5cUXedS6CKEol2Hw4G9e/eu0F6I+sWjkhSxl6Gv0nUdngkP+oaHJx5qgQy3WoNDg1hc9GElDlCSpFV4x1iszKwM7K3fE6GJgxUNNj4+ripM3j897d0TbAij94B15ADMsqL8fk9Pr5CkyIQ/YwxVVVWoqqyMSFzHYtlsNqQ6HKt6bgBIl5uuQIL4lhAiabNbOjYzqKEA0N3d/duhoWEyMzPDQ4eyXPqywpHqiPVzgBCK6uoa5OXlruU2mE6987Y+O7v4LSFEQbAxjNydyW6Ubt26VX7+/HnN7/dHXDghBJwOB/burV8FE4tFAGdPSUFJSTFMJhNWBFRkdnYWsiTvBSBH5MAeJoE8efIkAMDn87n8fj9WpkEYY8jJyUVmZuaGPE9amgtFhYWga5QUBweHaPvNdjsA990K48mTJ+mRI0e0kZHR17q6uqWV78gYQ3lFOSorymNsiZbRUnm5OWumfyghmJmZ0TZbGOPCh+Scq5yLNU16WpoTDkdqDLVHZEmxtrYOTodjqXoT8mM1TUNz81VcuHDh7wgh4uNSQI2NjVJDQ4Pe0dH1x53d3cn9/YO6LMskXDsqioLysjK4wioosbQCACArSgTyZ+kMBIfOeQJcEc7bs7axoRFI6Fiv8vIylJWVgVISYVoJIRgdHRU9vb2v9Pf3Oz/muYnb7aYjIyO2wcG+zw8PDiX7/b5VGf/0tDQUFRVFPc1zpyVJEmRZWiuohK7pa/n3D6OGxJqWghACyjbm8ULaMDXVjj27jXxgOPCCMUY8Hq/mdk/YFhf93z5+/LhobW2V10EvSQ0NDQEhxB8EAoEnr12/7jeZTHJkb4uMbVVVKCws3NAAUpGVtUuwAjGJ8Ldo2ocvNWatTPlsRIS98tBqaqpRWVkBSunSEwkhQAnFzPQM6+y8PU8IEW1tbXf8vN7e3mm3e4IAJAIJLoSAKz0dO3fvhM1m3VBBkGR5CbQRkX4iq0kGHmKTvX5+cCMFMrScTifKysuWOhpDByfJktTa1qb6/f4XPR7P0aNHj2or0TFCCFpfX6/5fL4KRqT/fv78Bc6YgV5a8uUIQWZ6+oZpx5UmmzFpzeR4QkPCgPPruk6MIGK1QMY6Kb7eKistRVp6GngY2INSSvw+H5+bm3N0dvbIhBDudrsj9u+40fcgpjVtZm5xLm9qakqQFQ6ZxWzGtm1VSElO3vD3kqWQhhTrNcU93PCzhoYG/datDnVycnIpRxcya5IkwRZllM/dRqMF+fkoLiwCWxGRyooiNV1p5jNz068IITJXtpCeOHFCCCHoWG/vf7h8+YrQOSfh78U5h8vpxLZt2yDLcoQG3gh3xG5PRkZGOiiNbBERnGPR5wOTpImHUiAvX74sNzQ08NHR0T8XEBUjIyNaCAcZOrz09HTk5uZgM6pHVqsV+fm5UBTTUu9NqHLT19cnuKa/MD4+nnzixAm+IgUkCCF8Zmr6z/v6+gjnnKwkvMrOyUF6evqGU88JIWC325GbkwtJYpHIpvl53j8wSHp7en4UtFz0oRJIs9lMAAhV1evMZrNN07RVNiTVbl+C8W+0lqSUoryiAhmZGavNnqKgpbVNGxwc3LZW+mpqaqq0r6/P6/MtCkPARURr6rZtVbDbUzYlvWKg0tkq2j7OOaanpzAzO/vYQx7U8HlVVcV6BxPr+u6dVmZGBtLT01ezqHFOOzpuSdPTMycppQhxATU1NUkAMDwy/I/j4+70yckpnTFGQucuBIc9JQX5eblgjMVNELEc/QNaQJt92KNsSjczC3snfyvVjurt22Gz2SJaSCmlCARU9A8MTK2VKunu6p7yeL2rgCKMySgqLkR2dvamJ5/XynQQAlBG6EMukDQuSXyFEJCYhOLioqVW1LC8HZmZndXcbnd6a2vbT4M+sXXPnj360NDQNwOq9nRXV5cqMSPhFzKPJpOCgoICuFwuIE6plOPhkmwuXJ2u4qmPQAVs9gbl5GSjtLQUa2E1PRMeOjw8lCWEILOzs5QQwgcG+vjk5KRpcXGRkzBKS845nE4HCgsKNtUNucMVBIyLwx9ygaTrCp2mqlhc9G2q2U5NTcX2MLO9BHYFoHMO7+TkQrANwyeEKGFM+YO21jZdlmU5shZOUZBfgNKSkgfqLY9tIMcgK6YkADh69OjDXDoka9aV3W43hoeHN/WQCCHIyclCamoqdF0Pb7Jn/X19KgE5Mjw8/PUjR45oU1NThYuLvr09vb2CMkMNht5FMSnIycuBLSkprvzHUG7UZrPRjIwMocjS55fquQ8pUQBfD4M3OzeHyanJTb8oWVlZKC4qiiB8IoSQRZ9PjIyM2gYGBrKFEGRycpIPDQ/rlNJVb5SZkYFtVVX3TRoV6yXLMrKzM1FSUtLxUKN9ZFlONplMZCW7bRBVCk3VNlF7GP9MSUlBbm4OZEmKNNuUwuf3Y2R8fJIQImZmZmZ0XWcRBKFBVluHIxWZwUb9zTbX6wkbowwALHgYfcjq6mpVCEElSTqmqmpXVmamxMOkMpROjgcECmUM9lQ7JFleycgmd3Z26s7U1L8QQlQxxv6+u6sLlFIWriIppXA6Uh+YKCsagqjrOvx+/8dENw+hQBJCxMmTJ4nD4ejNycuZy8zKJOGcjevNXdkUPxJAQUEBMsKoSIJlRDI+7sbN9pt5XV1dz9zu7Krv7umBAaZY1pDJSUkoKyuPOvvG/dToJyenMDA4CFVVEWfp3/gw2ceOHaMWk4XSNfKxQogIFPNmruysLOTkZK+6MGaziZ09d15cv9HyPy9fvmxeWFiIKMsZs3QcKCwsCDICb65/Nj8/D69nEisvf0IgsYSOMfh8yGpcpK7rWPT74mKTTCbTEnHoSh9w0ecjv/rVr/Xu7p41fTVbkg22JdLRzbWIAU2FrsevdoyLtI9h4EjEYYXSEQvzC3ERAEiShOLiEiQlJa0mbKIUfr+frWzUWur0y8tD8iZgH9daqt+PgKpGXKxQDEkoSQjk0iOQNbsRoapqXCSNGWMoLy+Dy+mMiLTD69trMqxZLCgrK1sSyM3STKErFAgEoKqBoAKIHG1MKUsIZBBdcYd6dvxUNGw2G5JTku8YNKzU8LIsIynJirUmc21Gn0hAVREIaKu2mxACRum67/OQmex1atZCQNf5pkfaoWdLSrItJcjv9sDS09NizrxxT3LJ195PA+mT0JDGZlDC1xJInXOMjo3C4/HGRULZZDKhvLx8yY+8k/kNtWCUl5XFGdyMrN8BHyegD7qJU18BAIqipEgrxoCETN7o6BjGx8fiwo8EjKqNxWK5o9YOP3Kr1QazxRI3NevZ2dl1n11RFPKwa0genF94VJZlIUmRZKUGEDaAubn5uAHtpiQnIz3NBXEn3zaYh5RlGWaLadPRniFtPjc/j9udtzEfzJWGr+SkJFgt5rmHmtsntCkFBQUtVVUVSElJWZWw1VQNPn8gbnywtPQ0VFZVrZqZuFaGwOVyIi83L26efX5uHuNjbvAVU8wAqPv374fJZHqZEDIdnDQmHkY6vqUA1p6cAlmWVh0yFxxc1+MGM2gymZCeng5Zku/oRxJCkJeXj4KC/LjBPwYCASwsLqxSCAQEKSnJSElJ4ZuNhYwXBl2+PtxGIA5AzJHBjaKA3XGGjCGoNps1rEKz+f6vrmsIBAKrU2pkieYlMckrbGu0lTRxZAlgoceXQJoUKPL6M3OEMBA+NpstriJrIcQKD5Es/dN4TgkJgQzuSE5ujryWaQv4AxgcGobf54ub+qvZbIYsSXcQSAGrzYbcnJy4AORSajzTyOgYFhYX105+EwJJeshr2YQQceyYoADmdI3/ZV1dHYSAHs4UFlBV9Pb2YnJ6Om58MafTabD6rnFBQumVjLQ0lJaWLCXRN/cyEQQCAXR2dmJ2dnYJjRSOSkpNscNmsyVM9vHjIIQQNS3Neaq6ehtkWeIrWk6xuLAIv2/zR6iEniktLQ35BXlgdygHms3muABUhJ5P0zRMeiexEpmvaZq6Z88eedHn+7ukpKQPLl++LBNC9IfehzSZTHaJSWKtaoE/EIgLkAXCZudYzJY7aj1ZkeIO4qVqGlYjkiBys7OQlZUxRQgJBCluEkGNJEkkKclG1gIpqGoAmq7F1eESujbBQej5TYopLkpxIeELBALQNHXNBAdlDLIsm5HAQwKEEP073/mObDabz/b09H0rJztb0lbsXEBVMTszG1cCKUlSEKW0ts+mKEpcEQIMDg1hYsKzCkFFKSMms0k1m83TAFBdXZ2YwuBwOAghZCEvL2e0pLSE8LCRDIQQLMwv4vbt21g5VgObiCxMtdshr5P6IcRgSIsrgRwcgtfrjUj3qKqml5aWyrIkXczPz/+bxsZGiRCiPvQCuX37dgBAYX6hlJubKwihS+2jhBCoAT96evuwsLCw6ZF26KsLCwuRlZm5ihsdMObP2O32peT5Zl8iIQTmZueWiA7CI2xHaioKCgoEABw+fDhhsiMCAZNstlmtZGVlhlCK2dnZTaNVWWtlZKTD4XAEBS6SZ9Fut6OoqAiKIsfN8y76FlYh3Y0WXwrGWDKQ6KlZWj6fTwghCKX09qJvcSY4YChCDU5OTmJoeChucIWRVSWyYja1gjSXC5TQuMib+nw+zM3Nr/EsgjDGdJPZ/GE8wfM3XSDr6+vVM2fOsJSUlO+Nu91NTqdTDrFwhczLzMwM2tva4yr9s15TFCF0qT4cD6t/YAD9/QMR3EScczgdDpqVmblYUV7+jVCAmRBIhMb4HoYQgu7asYPm5uZC0yJhaJxzjI2NrZO62Pg0iqLIyM/LWyohhgcwaWkuWC3WTdfmIY040D+A8fHxJQUYYrBISk5GSUmxLoSIm5RPXPmQhBCenp7uykhPWxPh452cgsczecfZNhtJznTw4EHs2r0LAKBpKjRNQ35BPj515DDS0tLi5oBnZmaCTBV0VTbAarXZAcQVeiVOSuoGBE1SlJ8IIf6arDEhcnRkFJ2dncERwmJTmXeFEMjLy8XRo0dht9vR3dUDhzMVh594AnV1tZs2X2clSnxychJ9/QPQNG0lCQNPstmoLvjPAPDgbG+REMgw7QgAudnZ//2NN974z2lp6UlTU5MR4ISAGoDH44krHvLCgnz83quvwOv1wmq1wuFwxFX+cWRkBN1dXeCcLz1XkF6a79y5kzpTU/8fQogenF3+yRBIIYTc2tpKosSKZm1tbaWpqSnwej0R8C0ueFwFNaHDtdmWqVLihRk3dIkXFhaw6POtaq8wm83Iy8uDy+XKa2lpGe7t7aUtLS08Gqx2D6pp70UgSXAWCwkNXw9qi2hKSaCzs5MrK6beAwDXOYaGhuHxeOFyOeMA1oVV817iiRk3EAhgcGDQYKpYmpdDItp6k5OTB2pqagLRHheIyGltIQSXiIpACiHoyZMnSUNDg77Wh/b3D/4XTQs4/H5VAPyBToQxRnt7e01Tk1MRpo8QAq5z9PT2Ynh4GC6XM+7GiMST1iaEYHpmBi1tbfD5/GHMGcHql6rS6zduQFHk/9HefstN6YNycVKemppCs7Ky/pwQ4l9rj1577TV29OhREXLP7ksgW1paFEJIIPiiqWNjY19VVfUr7TfbVcGFPDo6ht/+229rl0p9DxhoCAh0dHRgfHx8FUMEoYYJmg6CdRPrzhfE6/XC6/GuByKm7713Gm63+4sWi+WBz07AIEZQNe3p3/72jUVFkXhWdja1p6RcLSgo+CYAiRAyEVJwdxJK6U6qt6amJiCEyGttbd393nunfz44NCT39PRgfn4BgIDP58fw8LAWDoiIQkpFXhkYhG693+/H8PAI/P4ATCYlIX3rLE3TcPv2bXi83lVuRUgo/X4/zp07r4koOb6cc6Snp5f1dPWAMgpJYsjJyaktKS7+cm5ujq761C9KJqmJEDL42muvsYaGBv2uuDVCKQAhBJ2YmDhx/caNLwz0D2w78/4HXFVVsri4KMIR3YyxqA7jWm9/CCHQNA3bt2/H1/7oj5Cbmx0XfmQ8Lp/Phx/9+Cc4fbpxQ90NXdd5+NQzSZKIzWolFquVP//8c7SyovJmWVnJ04SQwcZGIR05QrQ7asjwfFR7e/uvh4dHXzj19il0GpOpZEJIBOVG+CyWjSKTnJmeweLiQkLqPkZbBQLqmoHX3Vz+B5g7RBllS2pOCIG5hQXMLyzQ7373H/z1e3ZXPfvsMx8IIfYTQsaFEGxlyVIKF8ampiZJCEG6u7pfu3Dx4guv/+ZfFzjnZpNiksOnCqxkLdsQgRQGe5fT5YTNZk1I3ccAiFNT7UvCuVFWZC15CNH82WxWU9OVK7oQvFjX9Ys9PT0HCCGjK813aEY1OXPmDNu3b5/a1dX9L+fOX3jx9d/8JkAptUqSRMMFMZxyWdO0pSpAaCoXITTqP5QSUEaQk5ONg489CqfTGZcRLuKo72ffvr2orKyExFhMz8Y4H2pMk9U06LoeORw+KDucc1gsFtZ89ar65luniqemps54vd6ChoYGPTxVRIJ/iRFC9Pb29n9tutL82V/9+nVNlgyE6ap8IOdQFAU2mw2yLENRZKSlpQcn1ccm4U+IQRdXWFiEvfV74oIRIt6X4Bw3b91C89Vr8Pt9wfq/iJGLIDDh8WBkeAQ+nw8+nw+Li4tLFyEyV0uxuLig79q1i33uhc927Nq183BTU9PEnj17NEKIICG/cWZmJu3U22+P/OIXvxJCcGll43GI0Ss3JwfVNdUoLiqE1WqFxWJBamoqXC7XurD+jZiNmFjr+5Oxdqk45/B6J+F2uzE7N4vxsXFcu34dXV3dhmAyFoGIoZRiYWFB27u3Xnr22U/frt+zp2LJ3Thz5gybnfVX9fXd/sX1ay3QdZ3SFR1MxggMM/bt24snHn8cxcVFCS21RdZG1NYZY8jMzEBmZsaSO1dfvweXLn2Id997DxPuiQiGXs45rFYru3KlWUtLc+X39fU9VVBQ8B4Awv7pn/6Jf/nLr/7h1WvXGxpPN6qKKRJ7L4RAcnIynnrySbz44meD8HwlLktmiRUfxASUUqSkpKC8vBwORyqGhoYxE2TNCA+ihRA6pcyUnJxUVlZW9v1HHnlEYZOTc7s7u27//c9//ksTCORwFqwQeODpp5/EZ55/Dk7ncg05/CexEmutzAtjDHl5eUhJSUFfbx/m5uYi5IVSytzuiUBRYaHjb/7mb/v373/kKh3o6Ui+fbszc2ZmhjBGSXhaBwB279mNp558Cna7PZGITqx7Bp5QSrF3bz0+85nnkZRki6iZG7/DaUtru31iwv2cEMJB2zo6PF6vVxj/M3JQY1paGg7s3480lyshjIl133lJA2H/GA48+igkKZJmRpZlqb+/T83MzPgygJ20pKTspGfCQ1gY+DAkfNu2VaG8vAxIyGFiPaBvabVasWPnDiQlJa1K1nOuk77+Pn1ybs5Dh4YGqgYHByFJEgkvBaam2lFXWwubLSkRuCRWVFZOdg5ysrMjSs6MMSwsLJJr126wscHBA3RwaIjra4xLy8nJQWVlxR04bBIrse5NS2ZkpKOsonxVvpoxxoaHh2C3279FhVi781CW5biD5ifW1vYlJUmCPTl5zTF2hBB4vV6dJrYrsTZcOFe6f4RAcA4QwhICmVhxZNfjiCggsRILSAhkYiUEMrESKyGQiZUQyMRKrIRA3h1NeCKtGrdLeujeOFF4SmjIeCpfcfcs9OEpIxF7j39XzCxCTM5vPkFlQiC3vokWAMT4HHzfOYvF//U+xPTi3Znv4P8XUwvw/egSfD+8CL70dxOCufVNdky638hqUxwi+wr+uZhZhP/nV+D/5w9Bs+wQ7nnAYVv/GcnyR4uFANR/a4H/H86BpCVBfm47aKr1wey/2Io3m8Tc5ZE2x4cjG/I9QtUhfCow70fgnZvw/+A8MOOHwAwC792EyWEBscggVhMQjmoigOACYt4PLKhQz3fD94MLEO55CEKgNQ+CZtkBRkFtCnAvFVixVX1ZEjmwJ0ZwRGnj7pcAphahj0wDGo/qxSWpFtAcO4hkYIz5+Az0m2PQuifAe70QYzPQrvRDjM8CMoWY9cP/w4vQW0ZAM5NBi12QnygHK3BCeOag3RqH3jMBvccDjM1AaxkB754AJApMLsD/wwvQPuoDTTGD5KVCPlgGVpm57mSGlUpGcAExNgPuXQC4iH9tSYJCqEjGPiebY3afNk5DqhyBN1rg+/GHgF8NvmQUPlcXkF+oheWPDgJ2iyGQY7PwfesDqOe7DZo5LozvY9RgM6cEYnQa6m+uGyDR2hywQhdogRP6lA++H16A+u4tEF0PM/1kSaj4zTHw9lEIkwSpNB00PRmsLA2g0sc07wvje893Qz19C3rXBKDzraEcuQCxyGD7SyB/ehvkXXkgsrQFBTKo3sWsD2rjbfAbI9Gb48IBJJtAs1IAq7L0fdL2bCiv1ENvHYWYXAAYWR3AEIA4rJD2F8P0aj2kR4pAhAArdsH8lf3gw1PgN4YBiQQp+VeMMEgxQ3luO8xf2gNalwsisztvg86ht43A/4PzUN9uB5/2hUYubaU0BfTWEainb8HyzcMwfbYWkFlUZxBIG+Z7+FTo3jlDOCh9cO1IAGgcxGkDLUkzBCI0e5ARyI+XQ3u6EoGfN6/+LiEApw2mrzwC5Yu7QbNTQRgAQUAoIO0phPxYCfwdY0CAR2pzIQCbAuWLu2H5w0dB8p0fexaCc2hX+uH/7lmopzuAgL7kXmzJxMXNMfi+dw60JA3yjrwtlvYJnpbW4wHcwRxeVH4A6EGBTDGv+j7qsEJ+qgpwJRkmm0YCQ6UdeVC+uAc0zxFENC//PyJT0Ew7SGi8RwhUSg1Ny4pcML2yBzTfCXInHzD453rbCHzf+h3Ud28Z/jOjUdyHDf4hAGQG0ecFvzW6RX1IjUP/qA98dCbo1UdDyAWEzCDtzAXNti8LTtBF4PN+6B3jwLwfEAJC1Q1PgRqCRVItoE6r8WckMuoQmg59ZNqI0HUBoXMjeGKGYAqLAuqwLj8LuUOkP++H+lY7tPPdkcK4dasLwQyGBrGgRj1jIG0UExcfmwFUHqWHJwDnIFYF0vZsEOca+cRpH7QP+wDGwB4rAStJg5j1Q7vUCz7gBQJaWAS5+gLBOw9ilkBrssEqMiD8GrTLfRA9HsCv3V1CnQDajWGoH9wG5gNbXxg3ABOwYRpS+LXoHgYXIGYZxGExTO5Kx9osQdpXCPmpKshPlIM6rRCqDvVyHwLfvwCh6oYpX2sxClqXC3N5BqTDFWBZKRA6h3ZjCP6fXgYfmQY07a4kUu8YB+/xbtVsOD6RlRo+MAne542eQIb8xEInaK5jdQQc9CHNXz8EMLoUARMAynM1kHbkgQ9PAwqLNDkh7nSzDPOre43/VKTlv3ukElJNDvTuCSDVclcZbqHqEJr+CQJ1EEBwY+/MWy3tE/TntM5x8B7PcnARjc9lFKw2F6zItZxcXtnMZpKDiUMRIcssJxUs2278nXW0JDFJa1ZWaHoyaHry3aOHPmnoomB2gzptYDmpq0utW8KH9M4bAQKJZj0cgEIBE/sYIV+n/kruoi4r1qjfinus6fJPkFASI7MBiwL5mSqwmuytaLIFxIwvWC4kUZvGAE2Hfq4bgTdbIdXlLZvfqCTDCKjdCmJT1v7ue1lJSjD6D8sCbFlhFIBZhvxsNZQv1YO4krZQlB1Kv3jmwDvGgYBuZD1FlD6bUujtY1j8r6dAs1MAKboCySoyoTxdBbYrHzTFcu+bHmL+2pUPdXcB9DO3lkuYW0plBi2CqgNJJiif3wnTHzwCqTR9awY1vH8SWvsooOlBoYluYCNGZqAPR3/cnH65H+rZTphfrYfpy4+AJJnu3VcSACtLh/nrj8Gv69CaBoDFwNbTkhIBKXJCeb4apt/fC1rkitmlkmJ9sfjErFFPpiQ2aY9YkW8IAXHbDf8/fwRWlQX5ifJ7j1IIQBiFcqAUNC0JgcZb0D/qh5j1bxklSRQGVpoG6WA5pN35IC5bTB9dirWy57OBYEBDYucaxMpnUhj4wCT8b7SA7Q6a7vvBAlICqSoLrCwd/PPzRmJ9qyxGQe0Ww0JEOaLeOIEMlejm/eAdY4BPix7cbENdJwJoHLxzwmh5SLHc34EEUfJEYmCZKVszqOHi7jIT8akhjVPjw9PQLnQDi2p0/cfNqN8+aC5Z5+AjM+ADUxALgfg32TIDy7aD5qca+dwN4gmNrcme9YO75zbsZeJSscz7oV8fgnalH9qNEfCOMYhFLe4FkjACWuACq80Gq86B/FgJqNO2RQWSEAguoA9OGdpxy9nraABKBPjoNAJvtiLw2hXwLjfg143E8ha4oIIL8G4PtLOdIC4b9IbdMH1lP1iWPaZ+ZOw05EIA2sUuCO/8cmJ4K0JaCACTZICK73ZqLQG01iH4f3gR2pnbECErwajRlyO2SCI86PsK9xz8/3gRsCiw/OEBEJsJW6cvO7jZIqBBH5w2svtb1WJzgCSbIe8tXMY/0rvwFz1z8P+sCerr1yEm5g2UfKhRim8RIC4PA0LLDGLaB/Xdm9CHp2IKXKKxQohz7wLEnD926R5sAIUCF6A5dkiHykCsynId+2OCH/V8N/T3bxv4T/oJ4BPiwgAnzy4aOdQYSiSNVVTK20Ygeia2JgyQBEERMgWtzQErdt2178w9c9BOdxjwtk+a66yL9TGkcS2QnEPv925NDUnIkpshHS6H6d89AhKCm5GP147a5X5oH/UZYBLyCaOkYezufem4CGrEMn6TTy8aESWJgcDEaseFcZmIwwrpcDnMXz0AtiP37l4hVCodnQHf0oHcOn6xEECyyXBdYgj0lGKlITHrMzRN1M0Gj025MNiVSCsyYXplN+Snt4V1JH6SOXvuzgUjJglSXS5oZvLWy0PykRnoA9NBmFiUNUWy6WOb8u9ZgJIUsIoM0JJ0KIcrwOoLQK3K/X2eRVpu5vokjOMLslYgSQGrzgZxWLdeHlK/OQreMRp1bUG3ZcH00g6QjKTobUqQG4iVpoNmJINY5PsTpNC0qppcSMUuaM0DAKHLrsBWlkjOQYtdkGpyglsutorJDtawB6cgpn3RrUgwAvnRYih/8AioRYm/gCH4PFJlJqRnq6HdHAUW1NjB49bq2xExquObZcNyVGQg1o1CUrTRMcKnQh+ZMcpk0Ux7EALisBqmNCYbH4W9FoCQKJTP1YG7Z6G+0w4xPGP41CK2CXxD1ZOY+Ox0ezbkT28HMcsxb1yLusnmQ1PQbwwZfcuKFJ0ARAiDaaLQhbjmHg8WZFheKqx/dhjqI0XQLveDTy2sJqyK5p575sCbByCmfNEXFpME+VApWHk6sLXQPsHG+KFJ8N6JqKc9aEkapBCx0RaIFYjTBuXZasiHK4ycpIjdRdIHJ7H4X09Ba+yInpYMBjO0wAn5cAWIRYk5ODc2Qc28CjGvRh3RQlIsoGm2DUEtR5UBOWTmYin8SaagJRJRVAQGryYtSQMtScMWZK4gEKoOPj4bfRLOoP+4JOQkTgUQG8GnvqIIoXGoZ7ugt49F0YcMtuvazZAPlIA6rRu271JUG7rGZ6Fd6IGYD8CYfCyiAoEiVgWsJmeZTSLeBPBODGgihrD/YGVIO30LYmxmGdpGotODzaoyIR0qBQnFAhuQV43qCYsZH3ifFyTEI/igmxOEbJGsFEg78zYmhXIPF3DpP/0q+OgsxKxvqapB0pJAnNblSk+M3Azt2hC0y/1G8joEGYvGMsuQD5eDlaRtaJJfinbJUKjacvlQICqoG5pjXy5ZxYH/KGDMrdE73OCDXvDBKWiXB8CHpwDBQawmI5H8aDHk/cWgBc6gxYjBUjUgyWRosail2QRoRQbkJyoNpt8N7COXospG5rBBfmY7+I686LBUEACUQn60JDgXZnOFUcCYWaNfHUDg7XZoZ7sMElafBrGohvGeCmiX+6C+cwvq3nzIn62F8vQ2A+QropdiAgD5YClobuoymDZaQbbDBlbiijGgJcYakmSlwPInjy+DKkg02mkN80Ekuulj6cS0D4E3WuD/xwvgne4gPQw1oukQt1A4F9W8D1rjbWjXBsF7PTB/7aBxsaIoOKvY2JDgh1wWSEqAJBM+iUvM+hH4xRX4vnsOYnDKCCDC+YS4iAT3AkvCiokFBH7WBFrkgvno7uhqHBGjWjnBpoBDaMyofqP5s8mLTy8i8Ktr8P3DeYjhKUCmy8LAuTHIU2GASYLQwwKLUH+KzCC881Dfu7XMQxQ18layxJse1Z9NQipJifG/H98Oqp3thP8H5w3NyFiEwJH0JMifqoC8rxhEYcZQpDdaDaaLJRo+YTBg3BqD3uMBy01FYiXmZd9f4nnMmIvI+zxG92CYyqbFLpj/+BDkZ6sN3h9KIB0sheAC6s+vGpmG8Iuq6sE+9S1SbUJiPHHcLa11BNrFPkATESNNiN0C5Yu7Ib9QZwQqxOjdoC4bpN35gE0J44MMMx0JIYxzDclj1I7woI5/kDCLexYMsgMaVp7hAjTXDvlIBajNFKRtDpWrADIfABECgqz4QJmFBUIipgigzQpKtr5AbgStyH2ydnG/BuGeWaM3SICYFdDQvG2xzAymd7mhnu1c7rgMM800I2k5wU8pNmrOZEIg73a/FlXwiVnDt0KUpjOYJND05Ii6N/fOQ0wt3nPVSbs1BvWDTsCnLvcGhYgQxmeh3RiCkp0MMAqxqELvGIP/R5egXuoNE1JigFxzUyG/vAusMtP4+5MLRqlR06OfSVAkA8y8BVNw0qaZaUqg93rg+/tG8MHJBx/IGZwQQIpcsPzZYUiVmcb3qDoCv76OwOvX7hHmLwyhGZmJ1DLC0G58ZBq+75yF3uMGTUsGH5iEerEX+vVBI3AJ08oCAtLBMpheqAH3zkO/0AP1bCd4jwdiMRBd000AYlPAtmdD+cIuSNuztxT7nLSZ/Sd6nxfa1UGI/snlEcIPOD+FWeTlQeqUQB+agnrmFvSP+gwf7l581hBBPVkb2q8390NvHTY+V9WNcXU8zH8TAhAc0u4CKEd3QXfPwf+9c1AbOwx0jho7J1K73Ae91wPLN4+A7cy793beh0YgQ703c37oTf0Qk4uGo0+i8ME2BdLOPNAc+7LcDEyCd00ss4/d66zuOyWwBQx2YF+QcpCG+cTBlA+rL4T5/zoMmp4E3//3OwR+fTVI4EqDaSQSo+FGAlpjB3wWBea/eArSBoJst5hABseFzPmh3xozprVGQztyASgSaIHLoIsLTQ2bXDDm5FASXXhWhPYkEZUbcAGSlQz5sVKYXqkHKXDA962gMPq1FZR8InbwOC6gvdMOtTYH0v9xINjjFN+pJ2mzzDVmfGGBxoPipoKBQ5IpYmyw0Dn4rA8ioEeXNFWI5U6/FQEVSTGDZiZDObobytHdgE+F79tnEfhFs6FNJRLbdM+KtJVYUKFdHQRfCIAqUtxn5KXNcCAFAO3WGPj4TNT2RlACWpkBWpa2zOI7Pgvt2hDgV6MnjwQGvtFhC0645QbW0SQb4zN25YNWpEOqyQWxKvC91YbAb64Ds/5792GjVPoQs/6Y+qtbX0OqOrSrAwazLHlAsxVClcsMrCIzgjpPH5mG3jxgwMSi1ZKbaoHpq49COlBqDDAnwggYTDKo0wqakRw2BdcL9d2bxnvKmzQrW2BLDWranCg7oEG4Z5fnH4oojMuVKEiqJSL/KOZ8RoKakej093ABmpMKaX+xkVZa15wb02q1Pi/01hEjsS6RTaPUIBLdMiVLaTMAC3xkGmJsFkIII0UjosDwapFB05c5f0RAA+92A3P+6PlMjIKVpRtDJ0MBUng6hayoCmlic3kigwBnmpUSRtBFEgK5Kkd2Yxi8ewKEi2AJTTxwkEHzHWDlmUsCIqYXoX3UbwROchSI5jkAuwlSfT5Ymm0Zh4j4Zi0jLhuk/cVhvI4xoA4kW1wg+egM+BKZgHhwNUCp0dAeTr2s6gZxaDQP1yQZ2pHS5clWcT1FQUDaUwCpvhBCZlg1iJY89BrSmJkh/NoyVlBEJ71BUsyR/mNAj35kaZbuiYmCyHRztCgBoBv0hcqXdoNm2yNn0OscYt4f9OGj8HUmydDAUbig0kZXaPTRGfDuCaPMFrVOJwJity73bescescYxGj00koQAsSqgKSY774Ls9AJVpUJbWhqY4dHcQFang7zNw5BOlQGKDTiHPRrgwj8+toy9fQDLvlACZSXdhrcmg+Y5pQ2vEIzOAn95qiRipGiAagQINkpYJUZhkYCIFQOvXUUfHT6wUEbocskM9CydNA8x8e3hgZhZzTPAeXFOug3hg1aPoXFLjEdwnwKAbotE+Y/eQLKM9tAzJG+o9A51NO34P/ZZYO/8n6DytDepydB2l+83GdEtpgPKaYWozudgQvQbDukqsxljCHn4N656EW4QYGUyjPAslLuDmcYDLblwxXQeycR+NFFY4hSqLxIojx5lxLAJIHVZMH09cehHC4H1nAv+Pgs9K4Jg39JfoALQgAIHbTQAWlP4TKhwAOe68YL5JzPqOeS6A4ZD998EdANoefR4jgPfo7NdM/sYjTVCvO/3wepIBXq1UFjImynG2J6ITqXUqJgxWkgxS6wfAekA8WQq3MiW3TDUm562wh464jhXy9hCMT9jZ1jFGxnHmh2yhYLaoLk99ynQm8bNYCpUeSPJC6bQSUSXHrvBHi3JyiQNAqVIGJo4fKM+3NxHTYoL+6A/Jla8JlF8F6PgXKKQv6FKBJovgM0224UB8IHAohIiRSagH7bDd0994AFCQKoOkixC/LBMtAU8/J88a0T1AiIiXnobUHu7WhwxugCSDFB2p0PYrcsfY9+cwy81xPNxABosQtse/b9u4CMgjAKlp4MtilMEwT6kNcY6rQQeLD2PiEAiULeXwhWkxNV5SJtSB1VGKU0Me+HmJiLjqkK1sBJigW0PMOI8EICNDZr1JlpdCJbQowhnMRhWYa63U86J2QeRWQvkVD1qKVg1rwsQkAA0M52Qb8xGCxt3m8wYyCriN0MtrtwuUeIbAWBDJbShAiyhd0YAp+Yi9LDG/hGkmIGSbFE7r9PNXpVokjgKXwq+PgMWK7j/nOLYRhKEdDA3bPgIzPQrg1BjM/GFgThV6F92GcEVg/qVwepnll5hoF0EltEIHXvAniXG3q/B3rTALQrAxDehWV4/wP7pRTSrjzDf7pblPd9fpf2US8W/+otsPoCKPtLwLZlrg4c7uajdA7e64V6thPq+7fBh6eMQZ3zgdjngaNBkRg012xHHqSy9K1RqRELAWhXBxF4qw3a+S4Iz7xBLaLxKJlrAmg6SL4D0pNVBuQr1rjTiQWob7RCbeyAWpkF07/bC/mzNaDWu+/sEwEdWlMffN8/D/2jPojQdAayAXW8aFEA6gJIMoFty1z22+N6LMjMItS32uD/0SWjRSHUgRdNAqNgykHaXwR5R14QMRRjiQwheXwa9Ct9WJychyAEphfrIiL89U2mBvViD/zfPwftgy5A143KEgM2lQf9PqB+rDQN0u6CVa3BcSWQIVbZwL/egO975yC63IZJk2h0K2ahdtdcO+RPVRmQs41EChAAigTR64H/++eNZPnOvCByiazd26LpUM93w/+dDwxaliBecsuNnOMcxKpAPlwRCWRBPHL7LASgvnMT/u+dg+ieMMpksSrfMgLpUBnkfYXLB0vCKiQmObaghqAfxW+NQn2/wwig7vB9Wsc4Fv/pIrQLvcFqBrbmUHshQAockJ8oX3ZVSJwKpHp1EP4fXjSAExI1fKNYbLrGwbZlw/TyzrDB6pH+Jc2zg9iUIAUKiRlQBAEd2od9xiiUtUwiMSJ+tbED+ke9958uipshnDCm5hY4YnapaDR8EuHXoL1/22iajxX1cog8rCQNpq8dhFRfuNolDUbXrDoHtDR9Q7r6uHceYsa/2kkL/qve7Yb6wW1gxmdoc74FR8OSYAtxqhXSgVIQpy1mXlJUpEcf8EJvGw4OTCLRvzlBc0ELnTD/8SEoz1QZyJ51giRW5ASrzTX6WGKZ2xMAYdSYQrze3tx2g/d4tv5gd52D5aZAqs0xQBkiHvkhQ5QoVwagt4zEDkEdbK4yffVRKC/UAeuCQY0/IxbF4Gh02lZwNEY7R0FByzOAUC94JAwWS+imhWCmYStLpczAduaD5KbGNHyMiobk7rmw+dgi+o50vgPmP3oMyud3giaZ1uepIcu4S/nREsiPFEV/zF3491hNkB8pAktLCssnrk6EQ+dbl6iUGNE125kH0yv1YC5bTHO+NG43IdTHUuiE5RuHoHxxl4EquRt/BwDNSIbySj3o9iwDakWi/IBCgObYwSozgsVusT7/5VYNZEIg3FQrlJfqDDeIkJheLhqtmcpRE+2QA80oWE0OLN88AvnlnUCyGSsoaT/mcwTkAyWw/sVTRplP48HkfJTSPhYF8lOVoBWZ6+RBgxfDaTP6cLZaMEOClC92M5Tfq4fy2doNmRUkRaPPmlVngxY4wTvGg/Xd+wR8BrsFSboN8nPVUF6sg7QrHzDJ9yFHBERikJ+sAhfA4t++A35z1ADzPihcSghIO3KhfLbOILa6gwmTqrPBarKgjU0Hk6Qivl3J0FloOkiyCcqX98H01UdBXbYN4QWKSqVGqsuF9HgZAp3uMLMp7qKwGmR5CHF0J5nBKjOhvFAL5XN1oGlJD765MoPydBWIROH/4QVo1waBkL8bYrj92LoaWeYEJwDdmQfT//mEUc9dD7Yf/CNa5ILpKwfAvYvgzf3GWBESp/OVeRCAITPQskwoL++A8soesLTkDeOokqJxm6jNBNPLu6B3uaGf6Vyqpqx7xrq+XBs2SaBFLtDKTMh78iHtLzYg+ebojcQ1NGUlWEUG1PdvQ3273SChmvYZzxI+dWudkhkAkMwUSIdKYDq6B9IjRUYN/WOejzAK+bESQNXh+/YH0JsHDfdBxOE8DpMEWpAO6YkyKE9vA6vLNUj9N5AwTYpWwprVZMPy50/CZ1Gg/64LwhdY+7AYAUmzgW3PBs1NBct3gO3JByvLMLCNIaBClDeBUApW6AJ9NRXy4+XQPuqFdmMYwj0HrXUEYmhqXT+PuGxgu/IgP7XNGNmbmXJPUw6IIkE+XA6SlgT1TAf40FTcCSRRmMFbVF8AVp0FmmKBIGTD2fuiBq4gjELelQ/6l89Du9AD7l4biEsUBpptNwQyI9lwlOU1zFiMNoHIDKzIBVbghPK5HRBzPmhto+C3xw0CgzVuHM1KhrS7ADTXbnTX3Wfvi7w7H3JdLkQsiO4Rncm74QWHjUDFxRZ+RghYngPsqOOBh6JvRNmPmCQQUxKUQ2XAobIN2nG66ZNt8VCRTQmxPlH8Klxe2O+STYgklx7kLqZsCURv5HLchtlk0xP4UkzyV3eNXiaba6Lu5fvJJn0vErMOEyuxEgKZWImVEMjESghkYiVWQiATKyGQiZVYCYFMrK25ljALQqdknZyYEIAeRFsTksibJVZ0ViAQgFgHM2C3pzIqSZIu1miE8ng8GB4eSuxgYiE69RKCqelpDA4NQ9UCEX/OORc2axLm5xc+oPX1u1lqaio415c0IaUUo6OjaGtvR0hYRWJPE+u+LbIhPaMjI+ju7gbnxji+oDBCVmR95646npRk/RpVVf6VosJCBAIhYKAhtbrO0dvXh+np6dgwiiXWQ7U45+jp6cPU1BQopcuKTgiYFBMqyiuoy5WZS8fGhq/JsqQLoYtIFSvQ3nYTH350GZqmJfzIxHqgdft2J86eOwefzxchS5xzYTab4fP7O81maZzu37/fsWPnTkYpFeEqlhCKqakpNJ5uRG9vX2JHE+u+1/T0NN47fRpdXV0RJjwY5AQeO3BAUnXt24SQFpqVldXkcjp+sHPXTtnn86kh6RVCQJIk9A8M4J133sPIyEiETyASJjyx1vEXw2Vjbm4OFy5cwPXrN7C6k0XXc3JyTHaH/UZFaekvLl++LEuEkJmRkZG3d+7Y+XJrS6tNiEiiRU3TcOHiBczNzeLxxw9i+/ZqJCcnRfgGiZVYodgjpND8fj/6+vpx8dIlfPjhR5iamlr1u7quo7y01FdcWNjocDh6GxsbJdLR0WGqqKjwNzdf+92pt08dPH/+gmq1WuWVGpAAcDqdqK2txd76ehSXFMHhcCLhWiZW+Jqdm8PI8AiuXbuGK81XMTg4hEAgEDnFmRCoqipSU1PxxS98Xn/uuWdlIQQhhAipvLxcPXbsGK2sLP+Pmq69OzExYe7s7OYWi5mGaz8OYMLjwfsffICr166itKQU27dvh8vlTJxCYoEQgvmFBXR2dqGjowNj4+NQA4FgPLIsjZRSqKoqbDabePXVL9Hyyso/E0IsDRMiQbtPCSF8ampqX2dn53s/+9+vJXV1dXGLxRIhlISQoI9gNCjbbDZIkpQ4jcRact98Pl9QI5JVmRlCCDRNFUlJSYHf/73fM1VXV34jJyf/O42NjdKRI0e0CCx9S0uLUlNTE/B4PI8NDA7+9ic/+efkzs5OmM1mtsp8LwlmIrBJrPX9yHD5MIRREzabTfu9V1+Ri4tL/riiouzbIblbs1MkJKmjo6P7BwYHT//yl7+ydNzqgADRFcWYWZYQwsS6F+EMyYvf79cdjlT66quvkuKiwq+Vl5d/77XXXmMNDQ36HVuXQkI5MTGxr6e3941Tp952TUx40NfX56eMSRJjLAG4SKy7KRUCgKbrOqNUq6urNR08eBDFJcXfKMzP/84bb7xhev755/131UsnhGCEEB0AWltb/3hgYOAL3T29T167dgMez4RGKSW6rhNKaQK+llgrZUcQQnXKCBE6F9urq6X9j+xDRUXFe06n4xepqanfCmV27qm5MxSGh/778uXLf9Hd0/tielrawaGhIbS138To6AgYYwkznljG+D0hkGSzobauFg6HA/m5uRDA2ZKS0tfT013/AwCOHTtGT5w4we+721gIwU6ePMkaGhoCQggHgJr29nbV6538UnJy8v/tdrtVAHLiQB76pafY7cy3uPABY+w/5eXl0YKCAg6gnRAy2dLSolRXV+shy7ve+v8BUVfDQRfCOpYAAAAASUVORK5CYII=';
+const LG=(x,y,h)=>'<image href="'+LOGO+'" x="'+x+'" y="'+y+'" width="'+(h*164/220).toFixed(1)+'" height="'+h+'"/>';
+// 毎月のレース（色：rb 帯の地・rt 字・ra ふち／番号・rn 番号の字・rs 影）
+const RB=(x,y,ear,s)=>'<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><ellipse cx="-9" cy="-26" rx="6" ry="17" fill="#fff" stroke="#e9c9d4" transform="rotate(-10 -9 -26)"/><ellipse cx="9" cy="-26" rx="6" ry="17" fill="#fff" stroke="#e9c9d4" transform="rotate(10 9 -26)"/><ellipse cx="-9" cy="-25" rx="2.6" ry="11" fill="#F7A8C4" transform="rotate(-10 -9 -25)"/><ellipse cx="9" cy="-25" rx="2.6" ry="11" fill="#F7A8C4" transform="rotate(10 9 -25)"/><ellipse cx="0" cy="0" rx="20" ry="18" fill="#fff" stroke="#e9c9d4"/><ellipse cx="-7" cy="1" rx="3" ry="3.8" fill="#3a2a30"/><ellipse cx="7" cy="1" rx="3" ry="3.8" fill="#3a2a30"/><circle cx="-6" cy="-0.5" r="1.1" fill="#fff"/><circle cx="8" cy="-0.5" r="1.1" fill="#fff"/>'+(ear||'')+'</g>';
+const RACES=[
+ {m:1,name:'新春うさ金杯',ct:'1年の運だめし',rb:'linear-gradient(135deg,#B3001E,#D7263D)',rt:'#fff',ra:'#E8B94A',rn:'#5a1a00',rs:'#7d0015'},
+ {m:2,name:'節分ステークス',ct:'鬼は外、ラビは内',rb:'linear-gradient(135deg,#262223,#3d3537)',rt:'#fff',ra:'#E53935',rn:'#fff',rs:'#111'},
+ {m:3,name:'ひなうさ賞',ct:'春のおひなさま',rb:'linear-gradient(135deg,#FFE3EC,#FFF4F7)',rt:'#A3204F',ra:'#F49AB8',rn:'#fff',rs:'#e9a9bf'},
+ {m:4,name:'桜花うさ賞',ct:'桜の女王はだれ？',rb:'linear-gradient(160deg,#FFD3E2,#FFEFF5)',rt:'#A3204F',ra:'#F27BA6',rn:'#fff',rs:'#e58cae'},
+ {m:5,name:'うさぎダービー',ct:'頂点をきめる日',rb:'linear-gradient(135deg,#1F7A4A,#45A863)',rt:'#fff',ra:'#FFE27A',rn:'#3d3200',rs:'#145232'},
+ {m:6,name:'にじうさ杯',ct:'梅雨を吹き飛ばせ',rb:'linear-gradient(180deg,#9FDBF7,#E9F7FF 70%,#FFF5C2)',rt:'#174E6B',ra:'#5BB8E6',rn:'#fff',rs:'#7cc3e3'},
+ {m:7,name:'ドラパン杯',ct:'開店記念の大一番',rb:'linear-gradient(135deg,#E6187E,#FF5FA8)',rt:'#fff',ra:'#E8B94A',rn:'#5a3a00',rs:'#AD1263',sp:'開店記念'},
+ {m:8,name:'打上花ぴょん杯',ct:'夏の夜に大当たり',rb:'linear-gradient(180deg,#0E1638,#24306E)',rt:'#fff',ra:'#FF6FB1',rn:'#fff',rs:'#070b1f'},
+ {m:9,name:'月うさ杯',ct:'お月さまのうさぎ',rb:'linear-gradient(180deg,#1B2552,#36427E)',rt:'#FFF6D6',ra:'#FFE27A',rn:'#3d3200',rs:'#0f1533'},
+ {m:10,name:'おばけうさ|ステークス',ct:'トリック・オア・ラビ',rb:'linear-gradient(135deg,#43195E,#7A2E8E 60%,#E8731A)',rt:'#fff',ra:'#FF9A2E',rn:'#3a1800',rs:'#2a0f3b'},
+ {m:11,name:'ドラカップ',ct:'ドラパン最強決定戦',rb:'linear-gradient(135deg,#6E0C1C,#A3142B)',rt:'#fff',ra:'#E8B94A',rn:'#4a2e00',rs:'#45060f'},
+ {m:12,name:'おた馬記念',ct:'1年のしめくくり',rb:'linear-gradient(135deg,#0E4D30,#1B7A47)',rt:'#fff',ra:'#D62828',rn:'#fff',rs:'#08301d'}];
+// 帯の絵（月ごと）
+const ART={
+ 1:'<circle cx="120" cy="40" r="26" fill="#E8B94A" opacity=".9"/><g fill="#fff">'+[0,72,144,216,288].map(a=>'<circle cx="'+(70+12*Math.cos(a*Math.PI/180))+'" cy="'+(95+12*Math.sin(a*Math.PI/180))+'" r="9"/>').join('')+'</g><circle cx="70" cy="95" r="6" fill="#E8B94A"/><g fill="#2E7D32"><path d="M118 150 L128 70 L138 150Z"/><path d="M140 150 L150 85 L160 150Z"/><path d="M96 150 L106 92 L116 150Z"/></g><rect x="90" y="138" width="76" height="14" rx="4" fill="#C98A3B"/>',
+ 2:'<g class="float"><g transform="translate(112 84) scale(1.35)"><path d="M-17 40 Q-20 18 0 16 Q20 18 17 40Z" fill="#fff" stroke="#e9c9d4"/><path d="M-17 30 H17 L18 42 H-18Z" fill="#FFD84D"/><g stroke="#3a2a30" stroke-width="2.2"><line x1="-11" y1="30" x2="-13" y2="42"/><line x1="-2" y1="30" x2="-3" y2="42"/><line x1="7" y1="30" x2="6" y2="42"/><line x1="15" y1="31" x2="14" y2="41"/></g><g transform="translate(22 6) rotate(18)"><rect x="-3" y="-4" width="7" height="40" rx="3.5" fill="#9a9a9a"/><g fill="#5a5a5a"><circle cx="-2" cy="6" r="1.7"/><circle cx="3" cy="13" r="1.7"/><circle cx="-2" cy="20" r="1.7"/><circle cx="3" cy="27" r="1.7"/></g></g></g>'+RB(112,84,'<g fill="#FFD84D" stroke="#C99A1E" stroke-width="1.2" stroke-linejoin="round"><path d="M-18 -8 L-24 -16 L-14 -13Z"/><path d="M18 -8 L24 -16 L14 -13Z"/></g><ellipse cx="-12" cy="7" rx="4" ry="2.5" fill="#F7A8C4" opacity=".7"/><ellipse cx="12" cy="7" rx="4" ry="2.5" fill="#F7A8C4" opacity=".7"/>',1.35)+'</g>'+
+ '<g fill="#E8C98A">'+[[40,140],[56,128],[30,120],[166,150],[60,154],[186,130],[24,90],[176,62]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="6" ry="5"/>').join('')+'</g><g transform="translate(20 150)"><path d="M0 0 H40 L36 22 H4Z" fill="#C98A3B"/><path d="M0 0 H40" stroke="#8a5a2b" stroke-width="3"/><g fill="#E8C98A"><ellipse cx="12" cy="-2" rx="5" ry="4"/><ellipse cx="22" cy="-4" rx="5" ry="4"/><ellipse cx="31" cy="-2" rx="5" ry="4"/></g></g>',
+ 3:'<rect x="14" y="18" width="186" height="118" fill="#E8B94A"/><g stroke="#C99A1E" stroke-width="2"><line x1="60" y1="18" x2="60" y2="136"/><line x1="107" y1="18" x2="107" y2="136"/><line x1="154" y1="18" x2="154" y2="136"/></g><rect x="0" y="136" width="200" height="44" fill="#D7263D"/><rect x="0" y="136" width="200" height="6" fill="#B3001E"/>'+
+ '<path d="M14 150 L58 92 L102 150Z" fill="#2B3A67"/><path d="M40 150 L58 114 L76 150Z" fill="#E8B94A"/><rect x="73" y="100" width="4" height="34" rx="2" fill="#8a5a2b" transform="rotate(12 75 117)"/>'+RB(58,78,'<path d="M-7 -14 Q0 -40 9 -16Z" fill="#222"/>')+
+ '<path d="M108 150 L152 92 L196 150Z" fill="#D7263D"/><path d="M118 150 L152 102 L186 150Z" fill="#F49AB8"/><path d="M130 150 L152 116 L174 150Z" fill="#7FBF6A"/>'+RB(152,78,'<g fill="#FFD84D" stroke="#B3001E" stroke-width="1.5" stroke-linejoin="round"><path d="M-11 -13 L-8 -25 L-4 -16 L0 -29 L4 -16 L8 -25 L11 -13Z"/><circle cy="-31" r="3"/></g><circle cx="0" cy="-19" r="2" fill="#D7263D"/>')+'<g fill="#F7A8C4"><circle cx="30" cy="40" r="4"/><circle cx="186" cy="34" r="3"/></g>',
+ 4:'<g class="float">'+[[130,40,1],[90,80,.8],[150,100,1.1],[60,130,.7],[115,140,.9],[40,60,.6]].map(p=>'<g transform="translate('+p[0]+' '+p[1]+') scale('+p[2]+')">'+[0,72,144,216,288].map(a=>'<ellipse rx="7" ry="11" transform="rotate('+a+') translate(0 -10)" fill="#F7A8C4"/>').join('')+'<circle r="4" fill="#fff"/></g>').join('')+'</g>',
+ 5:'<path d="M160 30 L40 30 Q20 46 40 62 L160 62 L140 46Z" fill="#E6187E"/><circle cx="52" cy="44" r="7" fill="#fff"/><circle cx="52" cy="44" r="3" fill="#222"/><path d="M160 74 L60 74 Q42 88 60 102 L160 102 L142 88Z" fill="#5BB8E6"/><circle cx="72" cy="88" r="6" fill="#fff"/><rect x="166" y="20" width="5" height="140" fill="#8a6b3b"/><path d="M78 150 a26 26 0 1 1 52 0" stroke="#FFE27A" stroke-width="11" fill="none" stroke-linecap="round"/>',
+ 6:'<g fill="none" stroke-width="10">'+['#FF6B6B','#FFA94D','#FFE066','#69DB7C','#4DABF7','#9775FA'].map((c,i)=>'<path d="M'+(20+i*10)+' 160 A'+(90-i*10)+' '+(90-i*10)+' 0 0 1 '+(200-i*10)+' 160" stroke="'+c+'"/>').join('')+'</g><circle cx="160" cy="44" r="22" fill="#FFD43B"/><g class="float" fill="#fff"><circle cx="58" cy="70" r="20"/><circle cx="82" cy="62" r="24"/><circle cx="104" cy="74" r="18"/><rect x="40" y="70" width="80" height="22" rx="11"/></g>',
+ 7:'<defs><radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="104" cy="92" r="96"><stop offset="0" stop-color="#FFE27A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><g class="spin" style="transform-origin:104px 92px">'+Array.from({length:12},(_,i)=>'<path d="M104 92 L'+(104+150*Math.cos(i*Math.PI/6))+' '+(92+150*Math.sin(i*Math.PI/6))+' L'+(104+150*Math.cos(i*Math.PI/6+.26))+' '+(92+150*Math.sin(i*Math.PI/6+.26))+'Z" fill="url(#rg)"/>').join('')+'</g>'+
+ '<path d="M62 30 A30 30 0 0 1 100 6 L100 30Z" fill="#E8B94A" transform="rotate(-22 100 30)"/><path d="M146 30 A30 30 0 0 0 108 6 L108 30Z" fill="#E8B94A" transform="rotate(22 108 30)"/><rect x="100" y="0" width="8" height="10" fill="#fff"/>'+
+ '<g class="float">'+LG(52,44,118)+'</g>'+
+ '<g class="fall">'+[[20,20,'#fff'],[40,70,'#FFE27A'],[188,24,'#fff'],[30,140,'#7CE0FF'],[186,160,'#FFE27A'],[130,160,'#fff'],[14,100,'#FFE27A'],[120,40,'#7CE0FF'],[190,100,'#fff']].map(p=>'<rect x="'+p[0]+'" y="'+p[1]+'" width="10" height="6" rx="1" fill="'+p[2]+'" transform="rotate(35 '+p[0]+' '+p[1]+')"/>').join('')+'</g>',
+ 8:[[120,60,40,'#FF6FB1'],[60,100,26,'#FFE27A'],[165,120,22,'#7CE0FF']].map(f=>'<g class="float" stroke="'+f[3]+'" stroke-width="4" stroke-linecap="round">'+Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return '<line x1="'+(f[0]+f[2]*.35*Math.cos(a))+'" y1="'+(f[1]+f[2]*.35*Math.sin(a))+'" x2="'+(f[0]+f[2]*Math.cos(a))+'" y2="'+(f[1]+f[2]*Math.sin(a))+'"/>'}).join('')+'</g>').join('')+'<path d="M120 170 L120 104" stroke="#FF6FB1" stroke-width="3" stroke-dasharray="4 6"/>',
+ 9:'<circle cx="118" cy="62" r="44" fill="#FFE27A"/><circle cx="104" cy="52" r="8" fill="#F2CF55"/><circle cx="132" cy="78" r="6" fill="#F2CF55"/><g fill="#fff"><ellipse cx="72" cy="140" rx="22" ry="16"/><circle cx="90" cy="124" r="12"/><ellipse cx="86" cy="104" rx="4" ry="14"/><ellipse cx="96" cy="104" rx="4" ry="14"/></g><g stroke="#E8D9A0" stroke-width="3" fill="none"><path d="M160 170 Q156 120 140 98"/><path d="M170 170 Q170 120 182 96"/><path d="M150 170 Q140 130 120 116"/></g>',
+ 10:'<g><ellipse cx="96" cy="128" rx="44" ry="34" fill="#FF8C1A"/><path d="M96 94 v-14" stroke="#3a7d2c" stroke-width="7" stroke-linecap="round"/><path d="M76 120 l10 -10 l10 10Z M106 120 l10 -10 l10 10Z" fill="#3a1800"/><path d="M72 140 q24 16 48 0 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6Z" fill="#3a1800"/></g><g class="float"><path d="M140 80 a24 24 0 0 1 48 0 v46 l-8 -8 l-8 8 l-8 -8 l-8 8 l-8 -8 l-8 8Z" fill="#fff"/><circle cx="156" cy="78" r="4" fill="#43195E"/><circle cx="172" cy="78" r="4" fill="#43195E"/></g>',
+ 11:'<defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#C99A1E"/><stop offset=".45" stop-color="#FFE48A"/><stop offset="1" stop-color="#C99A1E"/></linearGradient></defs>'+
+ '<path d="M52 28 H24 Q18 74 60 84 M148 28 H176 Q182 74 140 84" stroke="url(#gd)" stroke-width="9" fill="none" stroke-linecap="round"/>'+
+ '<path d="M46 14 H154 V58 Q154 112 100 118 Q46 112 46 58Z" fill="url(#gd)"/>'+'<rect x="64" y="20" width="72" height="88" rx="10" fill="#fff" opacity=".25"/>'+LG(70,18,82)+
+ '<rect x="90" y="116" width="20" height="22" fill="#C99A1E"/><rect x="64" y="136" width="72" height="12" rx="3" fill="url(#gd)"/><rect x="56" y="148" width="88" height="16" rx="4" fill="#5a1a00"/><text x="100" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#FFE27A">DORA CUP</text>'+
+ '<g class="float" fill="#FFE48A"><path d="M24 120 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z"/><path d="M178 112 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z"/></g>',
+ 12:'<path d="M140 18 L178 92 H102Z" fill="#2E9E5B"/><path d="M140 54 L186 140 H94Z" fill="#2E9E5B"/><rect x="132" y="140" width="16" height="16" fill="#8a5a2b"/><path d="M140 6 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1Z" fill="#FFE27A"/><circle cx="124" cy="90" r="5" fill="#D62828"/><circle cx="156" cy="116" r="5" fill="#FFE27A"/><circle cx="128" cy="126" r="5" fill="#D62828"/>'+
+ '<g transform="translate(6 -16)"><g class="float"><path d="M36 120 Q10 118 -6 126 Q10 134 36 138Z" fill="#FFB6D0"/><path d="M36 124 Q14 124 2 126 Q14 130 36 133Z" fill="#FF5FA0"/><circle cx="56" cy="129" r="27" fill="#fff" opacity=".35"/><circle cx="56" cy="129" r="24" fill="#FF5FA0"/>'+
+ '<g stroke="#7A4A22" stroke-width="3.5"><rect x="61" y="107" width="17" height="17" fill="#fff"/><rect x="61" y="134" width="17" height="17" fill="#fff"/><line x1="69.5" y1="124" x2="69.5" y2="134"/></g><circle cx="70" cy="116" r="4.5" fill="#1B2B4A"/><circle cx="70" cy="143" r="4.5" fill="#1B2B4A"/><circle cx="71.5" cy="114.5" r="1.4" fill="#fff"/><circle cx="71.5" cy="141.5" r="1.4" fill="#fff"/></g></g>'+
+ '<g class="float" fill="#fff">'+[[30,40],[70,70],[190,40],[20,86],[96,30]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join('')+'</g>'
+};
+
+// 第◯回：2027年1月が第1回（それより前はプレ開催）
+const roundOf = mk => { const [y, m] = mk.split('-').map(Number); return (y - 2027) * 12 + m; };
+const roundTxt = mk => { const n = roundOf(mk); return n >= 1 ? '第' + n + '回' : 'プレ開催'; };
+const raceOf = mk => RACES[mOf(mk) - 1];
+const raceName = mk => raceOf(mk).name.replace('|', '');
+function raceHtml(mk){
+  const r = raceOf(mk), seg = r.name.split('|'), fs = Math.max(...seg.map(x => x.length)) <= 6 ? 32 : 26;
+  return '<section class="race" style="--rb:' + r.rb + ';--rt:' + r.rt + ';--ra:' + r.ra + ';--rn:' + r.rn + ';--rs:' + r.rs + '"><span class="no">' + roundTxt(mk) + (r.sp ? '・' + r.sp : '') + '</span>' +
+    '<h2 style="font-size:' + fs + 'px">' + seg.map(esc).join('<wbr>') + '</h2><div class="ct">' + esc(r.ct) + '</div><div class="mo">' + mOf(mk) + '月のラビ王を当てよう</div>' +
+    '<svg class="art" viewBox="0 0 200 180" aria-hidden="true">' + ART[mOf(mk)] + '</svg></section>';
+}
+const WD = '日月火水木金土';
+
+const S = {srv:null, players:[], rules:[], boys:[], rec:{}, recMonth:'', token:'', tab:'home', type:'tan', picks:[], units:1, edit:null, more:{},
+  busy:false, pin:'', adm:null, admMonth:'', admPrev:null};
+try { S.pin = sessionStorage.getItem('race-pin') || ''; } catch(e){}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('ja-JP');
+const f1 = v => (Math.floor(v * 10 + 1e-9) / 10).toFixed(1).replace(/\.0$/, '');
+const ot = (v, c = 99) => v >= c ? c + '倍以上' : (v < 10 ? f1(v) : Math.floor(v)) + '倍';
+const rt = r => r ? (r / 100).toFixed(1) + '倍' : '—';
+const mOf = mk => Number(String(mk).split('-')[1]);
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/* ---------- 通信 ---------- */
+function getJson(url, params){
+  return fetch(url + '?' + new URLSearchParams(params)).then(r => r.json()).then(d => { if (d && d.error) throw new Error(d.error); return d; });
+}
+function call(op, extra){
+  const body = Object.assign({a:'race', op, t:S.token}, extra || {});
+  return fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.login){ relogin(); throw new Error('LINEのログインをやりなおすね'); }
+      if (!d || !d.ok){ const e = new Error((d && d.error) || 'うまくいかなかったよ。もう一度ためしてね'); e.closed = !!(d && d.closed); throw e; }
+      return d;
+    });
+}
+function relogin(){ try { if (liff.isLoggedIn()) liff.logout(); liff.login({redirectUri: location.href}); } catch(e){} }
+
+/* ---------- ラビ王ランキング（ランキング画面と同じ決め方） ---------- */
+const DEFAULT_RULE = {first:3, second:1, third:-1, tobi:1, yakuman:0, mankin:0};
+function ruleFor(mk){ let a = null; (S.rules || []).forEach(r => { if (r && r.from <= mk && (!a || r.from > a.from)) a = r; }); return Object.assign({}, DEFAULT_RULE, a || {}); }
+function statsOf(pid, rec, rule){
+  let f=0,s=0,t=0,tb=0,y=0; const days = rec[pid] || {};
+  Object.keys(days).forEach(k => { const d = days[k] || {}; f+=d.first||0; s+=d.second||0; t+=d.third||0; tb+=d.tobi||0; y+=d.yakuman||0; });
+  return {g:f+s+t, yk:y, pt:f*rule.first + s*rule.second + t*rule.third + tb*rule.tobi + y*(rule.yakuman||0)};
+}
+function cands(type, mk){
+  if (type === 'mk') return S.players.slice();
+  const boys = (S.boys || []).indexOf(mk) >= 0;
+  return S.players.filter(p => !p.excluded && (boys || !p.boy));
+}
+// 今月の成績：pt（ポイント・まんキンのおまけ込み）・g（ゲーム数）・yk（役満）
+function board(mk){
+  const rule = ruleFor(mk), st = {};
+  S.players.forEach(p => st[p.id] = statsOf(p.id, S.rec, rule));
+  let maxY = 0; S.players.forEach(p => { if (st[p.id].g > 0 && st[p.id].yk > maxY) maxY = st[p.id].yk; });
+  const bonus = Number(rule.mankin) || 0;
+  if (bonus > 0 && maxY > 0) S.players.forEach(p => { if (st[p.id].g > 0 && st[p.id].yk === maxY) st[p.id].pt += bonus; });
+  const row = p => Object.assign({id:p.id, jan:p.jan}, st[p.id]);
+  const rank = cands('tan', mk).map(row).sort((a, b) => (b.g > 0) - (a.g > 0) || b.pt - a.pt || b.g - a.g);
+  const mkl = cands('mk', mk).map(row).sort((a, b) => b.yk - a.yk || b.g - a.g);
+  return {rank, mk:mkl, st};
+}
+const nameOf = id => { const p = S.players.find(x => x.id === id); return p ? p.jan : (S.srv && S.srv.result && S.srv.result.names[id]) || '？'; };
+
+/* ---------- 目安のオッズ（受付中だけ。配当には使わない。BOYS予想部と同じ出し方） ---------- */
+let ODDS_FIT = {tan:{a:0.7, b:0.3, c:0.01}, mk:{t0:0.5, t1:0.5, k:0.5, c0:0.1}, months:7, from:'2026-05', to:'2026-11'};
+try { const o = JSON.parse(localStorage.getItem('race-odds-fit') || 'null'); if (o && o.fit && o.fit.tan) ODDS_FIT = o.fit; } catch(e){}
+function daysIn(mk){ const a = mk.split('-').map(Number); return new Date(a[0], a[1], 0).getDate(); }
+function dataDays(){ return Math.max(0, Math.min(S.srv.days, S.srv.day - 1)); }   // 今日の分は営業のあとに入る
+function tanW(list, sc, d, dim, P){
+  let top = 0; list.forEach(p => { const v = (sc[p.id] || {}).s || 0; if (v > top) top = v; });
+  const pace = Math.max(3, top / Math.max(1, d)), T = 1 + P.a * pace * Math.pow(Math.max(0, dim - d), P.b), w = {}; let sum = 0;
+  list.forEach(p => { const x = sc[p.id] || {s:0, g:0}, v = Math.exp(((x.s || 0) - top) / T) * (x.g > 0 ? 1 : P.c); w[p.id] = v; sum += v; });
+  return {w, sum};
+}
+function mkW(list, sc, d, dim, P){
+  let top = 0; list.forEach(p => { const v = (sc[p.id] || {}).s || 0; if (v > top) top = v; });
+  const T = P.t0 + P.t1 * Math.max(0, dim - d) / dim, w = {}; let sum = 0;
+  list.forEach(p => { const x = sc[p.id] || {s:0, g:0}, v = Math.exp(((x.s || 0) - top) / T) * ((x.g || 0) + P.k) * (x.g > 0 ? 1 : P.c0); w[p.id] = v; sum += v; });
+  return {w, sum};
+}
+function guideW(type, B){
+  const mk = S.srv.month, list = cands(type, mk), sc = {}, d = dataDays(), dim = S.srv.days;
+  if (type === 'tan'){ B.rank.forEach(p => sc[p.id] = {s:p.g > 0 ? p.pt : 0, g:p.g}); return tanW(list, sc, d, dim, ODDS_FIT.tan); }
+  list.forEach(p => { const x = B.st[p.id]; sc[p.id] = {s:x.yk, g:x.g}; });
+  return mkW(list, sc, d, dim, ODDS_FIT.mk);
+}
+function guideOdds(type, B){ const g = guideW(type, B), o = {}; Object.keys(g.w).forEach(id => o[id] = Math.min(99, Math.max(1.1, g.sum / g.w[id]))); return o; }
+function guideSan(picks, B){
+  const g = guideW('tan', B); let left = g.sum, pr = 1;
+  for (const id of picks){ const x = g.w[id]; if (!x || left <= 0) return 999; pr *= x / left; left -= x; }
+  return Math.min(999, Math.max(1.1, 1 / pr));
+}
+function shiftMonth(mk, n){ let [y, m] = mk.split('-').map(Number); m += n; while (m < 1){ m += 12; y--; } while (m > 12){ m -= 12; y++; } return y + '-' + ('0' + m).slice(-2); }
+function dayNo(k){ const m = String(k).match(/(\d+)\D*$/); return m ? Number(m[1]) : 0; }
+// 前の12か月の成績で、目安のオッズの出し方を合わせなおす（1日1回・そのスマホにおぼえる）
+function fitOdds(){
+  const today = S.srv.today; let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('race-odds-fit') || 'null'); } catch(e){}
+  if (saved && saved.day === today) return;
+  const ms = []; for (let i = 1; i <= 12; i++) ms.push(shiftMonth(S.srv.month, -i));
+  Promise.all(ms.map(m => getJson(RANK_GAS_URL, {action:'getRecords', month:m}).then(r => ({m, rec:(r && r.records) || {}})).catch(() => ({m, rec:{}}))))
+    .then(all => {
+      const months = all.filter(x => Object.keys(x.rec).length > 0);
+      if (months.length < 3) return;
+      const obsT = [], obsM = [];
+      months.forEach(x => {
+        const mk = x.m, dim = daysIn(mk), rule = ruleFor(mk), tl = cands('tan', mk), ml = cands('mk', mk), inc = {};
+        Object.keys(x.rec).forEach(pid => {
+          const a = inc[pid] = []; for (let dd = 0; dd <= dim; dd++) a.push([0, 0, 0]);
+          const days = x.rec[pid] || {};
+          Object.keys(days).forEach(k => {
+            const n = dayNo(k), r = days[k]; if (n < 1 || n > dim) return;
+            a[n][0] += (r.first||0)*rule.first + (r.second||0)*rule.second + (r.third||0)*rule.third + (r.tobi||0)*rule.tobi + (r.yakuman||0)*(rule.yakuman||0);
+            a[n][1] += (r.first||0) + (r.second||0) + (r.third||0);
+            a[n][2] += (r.yakuman||0);
+          });
+        });
+        const cum = {}; Object.keys(inc).forEach(pid => { let c = [0,0,0]; cum[pid] = inc[pid].map(v => (c = [c[0]+v[0], c[1]+v[1], c[2]+v[2]])); });
+        const fin = pid => cum[pid] ? cum[pid][dim] : [0,0,0];
+        const rk = tl.filter(p => fin(p.id)[1] > 0).sort((a, b) => fin(b.id)[0] - fin(a.id)[0] || fin(b.id)[1] - fin(a.id)[1]);
+        let maxY = 0; ml.forEach(p => maxY = Math.max(maxY, fin(p.id)[2]));
+        const mkWin = maxY > 0 ? ml.filter(p => fin(p.id)[2] === maxY).map(p => p.id) : [];
+        for (let d = 1; d <= Math.min(20, dim - 1); d++){
+          const st = {}, sm = {};
+          Object.keys(cum).forEach(pid => { const c = cum[pid][d]; st[pid] = {s:c[0], g:c[1]}; sm[pid] = {s:c[2], g:c[1]}; });
+          if (rk.length) obsT.push({list:tl, sc:st, d, dim, win:rk[0].id});
+          if (mkWin.length) obsM.push({list:ml, sc:sm, d, dim, win:mkWin});
+        }
+      });
+      const loss = (obs, fn, P) => { let L = 0; obs.forEach(o => { const g = fn(o.list, o.sc, o.d, o.dim, P); let p = 0; [].concat(o.win).forEach(id => p += (g.w[id] || 0)); L -= Math.log(Math.max(1e-9, p / g.sum)); }); return L; };
+      const best = (obs, fn, grid, now) => { let b = now, bl = loss(obs, fn, now); grid.forEach(P => { const l = loss(obs, fn, P); if (l < bl){ bl = l; b = P; } }); return b; };
+      const gT = [], gM = [];
+      [0.25, 0.35, 0.5, 0.7, 1, 1.4].forEach(a => [0.3, 0.5, 0.7].forEach(b => [0.01, 0.03, 0.1].forEach(c => gT.push({a, b, c}))));
+      [0.3, 0.5, 0.8].forEach(t0 => [0.5, 1, 1.6].forEach(t1 => [0.5, 3].forEach(k => [0.01, 0.1, 1].forEach(c0 => gM.push({t0, t1, k, c0})))));
+      const keys = months.map(x => x.m).sort();
+      const fit = {tan:obsT.length ? best(obsT, tanW, gT, ODDS_FIT.tan) : ODDS_FIT.tan, mk:obsM.length ? best(obsM, mkW, gM, ODDS_FIT.mk) : ODDS_FIT.mk,
+        months:months.length, from:keys[0], to:keys[keys.length - 1]};
+      const changed = JSON.stringify(fit) !== JSON.stringify(ODDS_FIT);
+      ODDS_FIT = fit;
+      try { localStorage.setItem('race-odds-fit', JSON.stringify({day:today, fit})); } catch(e){}
+      if (changed && S.tab !== 'admin') render();
+    }).catch(e => console.error(e));
+}
+const fitNote = () => ODDS_FIT.from ? '（' + mOf(ODDS_FIT.from) + '月〜' + mOf(ODDS_FIT.to) + '月の' + ODDS_FIT.months + 'か月分の成績で、毎日合わせなおしているよ）' : '';
+
+/* ---------- 上の帯（がま口・受付のようす） ---------- */
+function dl(){
+  const s = S.srv, [y, m] = s.month.split('-').map(Number), d = s.deadline, nx = new Date(y, m - 1, d + 1);
+  return {day:m + '/' + d + '（' + WD[new Date(y, m - 1, d).getDay()] + '）', next:(nx.getMonth() + 1) + '/' + nx.getDate(), left:d - s.day};
+}
+function topHtml(){
+  const s = S.srv, m = mOf(s.month), D = dl();
+  let h = raceHtml(s.month) + '<div class="wallet"><div><div class="lab">🐸👛 ' + (s.trial ? 'お試しラビ<span class="tag">お試し中</span>' : 'がま口') + '</div><div class="big">' + fmt(s.gama) + '<small>ラビ</small></div></div>' +
+    '<div class="right">ようこそ<br><b>' + esc(s.nickname) + 'さん</b></div>' +
+    '<div class="meter"><i style="width:' + Math.min(100, s.used / s.cap * 100) + '%"></i></div>' +
+    '<div class="cap">今月のラビ券 ' + fmt(s.used) + ' / ' + fmt(s.cap) + 'ラビ　' + (s.used >= s.cap ? '今月はここまで' : 'あと' + fmt(s.cap - s.used)) + '</div></div>';
+  if (s.phase === 'open'){
+    h += '<div class="status"><div class="badge"><span class="dot"></span>受付中！</div><div class="when">' + esc(raceName(s.month)) + 'の締め切り<br><span class="nw"><b>' + D.day + '</b>営業終了まで</span><br><span class="nw sm">（' + D.next + ' 朝6時まで）</span></div>' +
+      (D.left > 0 ? '<div class="left"><small>あと</small><b>' + D.left + '</b><span>日</span></div>' : '<div class="left today"><small>締め切り</small><b>今日まで</b></div>') + '</div>';
+  } else if (s.phase === 'closed'){
+    h += '<div class="status closed"><div class="badge"><span class="dot"></span>締め切りました</div><div class="when"><span class="nw">結果発表は <b>最終営業日</b>（月末）</span> <span class="nw">たのしみに待っててね</span></div></div>';
+  } else {
+    h += '<div class="status result"><div class="badge"><span class="dot"></span>結果発表！</div><div class="when"><span class="nw">当たった券のラビは、</span><span class="nw">' + (s.trial ? 'お試しラビに入ったよ' : 'がま口に入ったよ') + '</span></div></div>';
+  }
+  return h;
+}
+
+/* ---------- 結果（表彰台と配当） ---------- */
+function resultCard(R){
+  const nm = id => id ? esc((R.names && R.names[id]) || nameOf(id)) : '—', rc = raceOf(R.month);
+  let h = '<div class="card rcard"><div class="rhead" style="background:' + rc.rb + ';color:' + rc.rt + '"><small>' + roundTxt(R.month) + '</small>' + esc(raceName(R.month)) + 'の結果</div><div class="podium">' +
+    '<div style="background:#b9b6b8;height:76px">2位<small>' + nm(R.second) + '</small></div>' +
+    '<div style="background:var(--gold);height:100px">1位<small>' + nm(R.first) + '</small></div>' +
+    '<div style="background:#d39a6a;height:62px">3位<small>' + nm(R.third) + '</small></div></div><div class="pay3">';
+  const co = t => (R.carryOut && R.carryOut[t]) ? '当たりなし（来月へ ' + fmt(R.carryOut[t]) + 'ラビ）' : '当たりなし';
+  const pay = r => '<b>100ラビ → ' + fmt(r) + 'ラビ</b>';
+  const row = (tag, val, who) => '<div class="pr"><div class="ph"><span class="tg">' + tag + '</span>' + val + '</div>' + (who ? '<div class="pn">' + who + '</div>' : '') + '</div>';
+  const nmw = id => '<span>' + nm(id) + '</span>';
+  const tr = (R.rate.tan || {})[R.first];
+  h += row('単勝', tr ? pay(tr) : '<b class="no">' + co('tan') + '</b>', nmw(R.first));
+  const sk = [R.first, R.second, R.third].join('-'), sr = (R.rate.san || {})[sk];
+  h += row('3連単', sr ? pay(sr) : '<b class="no">' + co('san') + '</b>', [R.first, R.second, R.third].map(nmw).join(' → '));
+  if (!R.mk.length) h += row('まんキン単勝', '<b class="no">まんキンなし（来月へ）</b>', '');
+  else {
+    const hit = R.mk.filter(id => (R.rate.mk || {})[id]);
+    R.mk.forEach(id => { const r = (R.rate.mk || {})[id];
+      h += row('まんキン単勝', r ? pay(r) : '<b class="no">' + (hit.length ? '券なし' : co('mk')) + '</b>', nmw(id) + (R.mkMax ? ' <span class="muted">（役満' + R.mkMax + '回）</span>' : '')); });
+  }
+  return h + '</div></div>';
+}
+
+/* ---------- 🏆 ランキング ---------- */
+function more(list, key, row, cols){
+  let h = list.slice(0, 10).map(row).join(''); if (list.length <= 10) return h;
+  if (S.more[key]) h += list.slice(10).map((p, i) => row(p, i + 10)).join('');
+  return h + '<tr><td colspan="' + cols + '" style="padding:0;border:0"><button class="more" data-more="' + key + '">' + (S.more[key] ? '▲ 11位から下をとじる' : '▼ 11位から下も見る（' + (list.length - 10) + '人）') + '</button></td></tr>';
+}
+function home(){
+  const s = S.srv, o = s.phase === 'open', cl = s.phase === 'closed', rs = s.phase === 'result', B = board(s.month), m = mOf(s.month);
+  const ot1 = o ? guideOdds('tan', B) : {}, om = o ? guideOdds('mk', B) : {};
+  let h = '';
+  if (rs) h += resultCard(s.result);
+  if (s.prevResult && s.day <= 10 && !rs) h += resultCard(s.prevResult);
+  if (s.prevWaiting) h += '<div class="box">' + mOf(shiftMonth(s.month, -1)) + '月のラビ券は、結果発表を待っているよ。もう少し待っててね🐰</div>';
+  const col = o ? '<th class="n">単勝の目安</th>' : cl ? '<th class="n">単勝オッズ</th>' : '';
+  const dd = dataDays();
+  h += '<h2>' + m + '月のランキング</h2><div class="card"><table><tr><th>順位</th><th>じゃんネーム</th><th class="n">ポイント</th>' + col + '</tr>' +
+    more(B.rank, 'rank', (p, i) => '<tr><td>' + (p.g > 0 ? '<span class="rk r' + (i + 1) + '">' + (i + 1) + '</span>' : '<span class="muted">—</span>') + '</td><td>' + esc(p.jan) + '</td><td class="n">' + (p.g > 0 ? p.pt + 'P' : '<span class="muted">まだ</span>') + '</td>' +
+      (o ? '<td class="n"><span class="odds">' + ot(ot1[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.tan[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 4 : 3) +
+    '</table><p class="muted">' + (rs ? 'これで' + m + '月のラビ王が決まったよ👑' : 'ランキングに成績が入ると、すぐここに出るよ（' + (dd ? m + '/' + dd + 'までの成績' : 'まだ成績はないよ') + '）。') + '</p></div>';
+  h += '<h2>まんキン（役満の回数）</h2><div class="card"><table><tr><th>じゃんネーム</th><th class="n">役満</th>' + (o ? '<th class="n">目安</th>' : cl ? '<th class="n">オッズ</th>' : '') + '</tr>' +
+    more(B.mk, 'mk', p => '<tr><td>' + esc(p.jan) + '</td><td class="n">' + p.yk + '回</td>' + (o ? '<td class="n"><span class="odds">' + ot(om[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.mk[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 3 : 2) +
+    '</table><p class="muted">まんキンには、ママ・店長・BOYSも入るよ。</p></div>';
+  if (cl){
+    h += '<h2>3連単の人気</h2><div class="card">' + (s.odds.san.length ? '<table><tr><th>人気</th><th>組み合わせ</th><th class="n">オッズ</th></tr>' +
+      s.odds.san.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + x.key.split('-').map(id => '<span style="white-space:nowrap">' + esc(nameOf(id)) + '</span>').join(' → ') + '</td><td class="n"><span class="odds fix">' + rt(x.rate) + '</span></td></tr>').join('') +
+      '</table><p class="muted">組み合わせがたくさんあるので、人気の5つだけ。自分の券のオッズは「わたしの券」で見られるよ。</p>' : '<p class="muted" style="margin:0">今月の3連単の券はなかったよ。</p>') + '</div>';
+    const ci = s.carryIn, cs = ['tan', 'san', 'mk'].filter(t => ci[t] > 0).map(t => TN[t] + ' ' + fmt(ci[t]));
+    h += '<div class="box"><b>締め切りのオッズ</b>は、締め切りまでに集まったみんなのラビ券で決まった、ほんとのオッズ。もう変わらないよ。当たった人がいなかった賭け方のラビは、来月にキャリーオーバー🎁<br><span class="muted">集まったラビ：単勝 ' + fmt(s.totals.tan) + '・3連単 ' + fmt(s.totals.san) + '・まんキン単勝 ' + fmt(s.totals.mk) +
+      (cs.length ? '<br>先月からのキャリーオーバー：' + cs.join('・') : '') + '</span></div>';
+  }
+  if (o){
+    h += '<p class="muted" style="margin:10px 4px">目安のオッズは、いまの成績とのこり日数から出した「だいたい」の倍率。ほんとの配当は、締め切りのあとにみんなのラビ券で決まるよ。</p>';
+    h += '<button class="btn main" style="margin-top:8px" data-go="buy">🎫 ラビ券を買う</button>';
+  }
+  return h;
+}
+
+/* ---------- 🎫 券を買う ---------- */
+function editBet(){ return S.edit ? S.srv.bets.find(b => b.id === S.edit) : null; }
+function oldAmt(){ const b = editBet(); return b ? b.amount : 0; }
+function maxU(){ const s = S.srv, o = oldAmt(); return Math.max(0, Math.floor(Math.min(s.gama + o, s.cap - s.used + o) / s.unit)); }
+function buy(){
+  const s = S.srv;
+  if (s.phase !== 'open') return '<h2>ラビ券を買う</h2><div class="card">今月の受付は締め切ったよ。<br>次は' + mOf(shiftMonth(s.month, 1)) + '月1日から買えるよ🐰</div>';
+  const t = S.type, need = t === 'san' ? 3 : 1, B = board(s.month), o = t === 'san' ? null : guideOdds(t, B);
+  let h = '<h2>' + (S.edit ? 'ラビ券を変える' : 'ラビ券を買う') + '</h2><div class="card"><div class="types">' +
+    ['tan', 'san', 'mk'].map(k => '<button data-ty="' + k + '" class="' + (k === t ? 'on' : '') + '">' + TN[k] + '<small>' + {tan:'1位を当てる', san:'1〜3位を順に', mk:'役満王を当てる'}[k] + '</small></button>').join('') + '</div>';
+  h += '<p class="muted" style="margin:10px 2px 0">' + (t === 'san' ? '1位→2位→3位の順にタップしてね' : t === 'mk' ? '今月いちばん役満を出す人を1人選んでね' : '今月のラビ王（1位）を1人選んでね') + '</p><div class="picks">';
+  const list = t === 'mk' ? B.mk : B.rank;
+  const row = p => { const i = S.picks.indexOf(p.id);
+    return '<button class="pick' + (i >= 0 ? ' on' : '') + '" data-pk="' + esc(p.id) + '"><span class="slot">' + (i >= 0 ? (need > 1 ? (i + 1) + '着' : '✓') : '') + '</span><span class="nm"><b>' + esc(p.jan) + '</b><small>' + (t === 'mk' ? '役満' + p.yk + '回' : p.g > 0 ? p.pt + 'P' : 'まだ遊んでいない') + '</small></span>' + (o ? '<span class="odds">' + ot(o[p.id]) + '</span>' : '') + '</button>'; };
+  h += list.slice(0, 10).map(row).join('');
+  if (list.length > 10){
+    const op = S.more.pick || list.slice(10).some(p => S.picks.indexOf(p.id) >= 0);
+    h += op ? list.slice(10).map(row).join('') + '<button class="more" data-more="pick">▲ 11位から下をとじる</button>' : '<button class="more" data-more="pick">▼ 11位から下も見る（' + (list.length - 10) + '人）</button>';
+  }
+  h += '</div>';
+  const max = maxU();
+  if (S.units > max) S.units = Math.max(1, max);
+  h += '<div class="units"><button data-u="-1" aria-label="へらす">−</button><div class="u"><b>' + S.units + '</b>口<br><span class="muted">' + fmt(S.units * s.unit) + 'ラビ</span></div><button data-u="1" aria-label="ふやす">＋</button></div>';
+  h += '<p class="muted" style="text-align:center;margin:4px 0 0">1口100ラビ・' + (S.edit ? 'この券は' : '今月あと') + max + '口まで' + (S.edit ? 'にできるよ' : '買えるよ') + '</p>';
+  const ready = S.picks.length === need && max >= 1;
+  if (S.picks.length === need){
+    const g = t === 'san' ? guideSan(S.picks, B) : o[S.picks[0]], cap = t === 'san' ? 999 : 99;
+    h += '<div class="box">' + esc(S.picks.map(nameOf).join(' → ')) + '<br>当たったら（目安）：<span class="pay">' + (g >= cap ? 'ものすごく大きい！' : '約' + fmt(Math.floor(S.units * 100 * g / 10) * 10) + 'ラビ') + '</span> <span class="odds">目安' + ot(g, cap) + '</span></div>';
+  }
+  if (max < 1) h += '<div class="box">' + (s.used >= s.cap && !S.edit ? '今月のラビ券は' + fmt(s.cap) + 'ラビまで買ったよ。また来月ね🐰' : s.trial ? 'お試しラビが足りないよ' : 'がま口のラビが足りないよ。お店でがま口にチャージしてね🐸') + '</div>';
+  h += '<button class="btn main" style="margin-top:14px" data-a="confirm" ' + (ready ? '' : 'disabled') + '>' + (S.edit ? 'この内容に変える' : (s.trial ? 'お試しラビで買う' : 'がま口から買う')) + '</button>';
+  if (S.edit) h += '<button class="btn" style="width:100%;margin-top:8px" data-a="noedit">変えるのをやめる</button>';
+  h += '<p class="muted">買った券は、締め切りまでなら変えたり取り消したりできるよ（取り消したラビは' + (s.trial ? 'お試しラビ' : 'がま口') + 'にもどる）。</p></div>';
+  return h;
+}
+
+/* ---------- 📋 わたしの券 ---------- */
+function mine(){
+  const s = S.srv, cur = s.bets.filter(b => b.month === s.month), prv = s.bets.filter(b => b.month !== s.month);
+  let h = '<h2>わたしのラビ券</h2>';
+  if (s.phase === 'result') h += resultCard(s.result);
+  const ticket = (b, st, extra) => '<div class="ticket' + (st === 'win' ? ' win' : st === 'lose' ? ' lose' : '') + '"><span class="t">' + TN[b.type] + '　' + b.units + '口（' + fmt(b.amount) + 'ラビ）</span><span class="st">' +
+    (st === 'win' ? '当たり！ +' + fmt(b.payout) : st === 'lose' ? 'はずれ' : st === 'open' ? '受付ずみ' : '結果待ち') + '</span><span class="who">' + esc(b.names) + '</span>' + (extra || '') + '</div>';
+  const list = (bets, phase, res) => {
+    let got = 0;
+    const hh = bets.map(b => {
+      if (phase === 'result'){ got += b.paid; return ticket(b, b.payout > 0 ? 'win' : 'lose'); }
+      if (phase === 'open') return ticket(b, 'open', '<div style="grid-column:1/-1;display:flex;gap:6px;margin-top:4px"><button class="btn" style="flex:1;min-height:40px" data-ed="' + b.id + '">変える</button><button class="btn" style="flex:1;min-height:40px" data-cx="' + b.id + '">取り消す</button></div>');
+      if (phase === 'closed'){ const r = (s.odds.mine || {})[b.id] || 0; return ticket(b, 'wait', '<span class="who muted">当たったら <b style="color:var(--pinkd)">' + fmt(r * b.units) + 'ラビ</b>（オッズ ' + rt(r) + '）</span>'); }
+      return ticket(b, 'wait');
+    }).join('');
+    return hh + (phase === 'result' && bets.length ? '<div class="box" style="text-align:center">' + (got > 0 ? (s.trial ? 'お試しラビ' : 'がま口') + 'に <span class="pay">+' + fmt(got) + 'ラビ</span> 入ったよ🎉' : '今回は当たりがなかったよ。また来月ね🐰') + '</div>' : '');
+  };
+  h += '<h3 style="margin-top:14px">' + esc(raceName(s.month)) + '（' + mOf(s.month) + '月）の券</h3>' + (cur.length ? list(cur, s.phase) : '<div class="card">まだ券はないよ。' + (s.phase === 'open' ? '<button class="btn main" style="margin-top:10px" data-go="buy">🎫 ラビ券を買う</button>' : '') + '</div>');
+  if (prv.length){
+    const pm = prv[0].month;
+    h += '<h3 style="margin-top:18px">' + esc(raceName(pm)) + '（' + mOf(pm) + '月）の券</h3>';
+    if (s.prevResult && s.prevResult.month === pm){ if (s.day > 10 || s.phase === 'result') h += resultCard(s.prevResult); h += list(prv, 'result'); }
+    else h += list(prv, 'wait');
+  }
+  return h;
+}
+
+/* ---------- 📖 あそび方 ---------- */
+function rule(){
+  const s = S.srv, sec = (t, b) => '<details class="rule"><summary>' + t + '</summary><p>' + b + '</p></details>';
+  let h = '<h2>あそび方</h2><div class="card">' +
+    sec('どんなゲーム？', '毎月のラビ王ランキングで、だれが勝つかを予想してラビを賭けるよ。毎月のレースには名前があるよ（1月は新春うさ金杯、7月は開店記念のドラパン杯、12月はおた馬記念…）。当たったら、配当ががま口に入るよ。') +
+    sec('賭け方は3つ', '単勝：1位を当てる<br>3連単：1位→2位→3位を順番どおり当てる<br>まんキン単勝：その月いちばん役満を出す人を当てる（ママ・店長・BOYSも入るよ）') +
+    sec('いくら賭けられる？', '1口100ラビ。1か月' + fmt(s.cap) + 'ラビまで（何枚に分けてもOK）。ラビはがま口から使うよ。がま口へのチャージは、お店に来たときにできるよ。') +
+    sec('締め切りは？', 'ふつうは毎月20日の営業終了まで。夜中も買えて、21日の朝6時で締め切るよ。月によって変わることがあるので、上のお知らせを見てね。締め切りまでは、券を変えたり取り消したりできるよ。') +
+    sec('目安のオッズって？', 'いまの成績とのこり日数から出した「だいたい」の倍率。ほんとの配当は締め切りのあと、みんなのラビ券の数で決まるよ。' + fitNote()) +
+    sec('配当のきまり', '賭け方ごとに、集まったラビの75%を当たった人で分けるよ（お店の取り分25%）。100ラビあたり10ラビ単位。当たりがいなかったら、来月の同じ賭け方にキャリーオーバー。まんキンが2人以上のときは同着で、配当を分けるよ。') +
+    sec('結果発表はいつ？', 'その月の最終営業日。成績がそろったら発表して、がま口に払い戻すよ。') +
+    '</div>';
+  if (s.trial) h += '<div class="card"><b>お試し中だよ</b><p class="muted" style="margin:4px 0 10px">お試しの人は、本物のがま口のかわりに「お試しラビ」で遊ぶよ。集まったラビ・オッズ・配当も、お試しの人だけで数えるよ。</p><button class="btn" style="width:100%" data-a="treset">お試しの券を全部消して、お試しラビをはじめにもどす</button></div>';
+  h += '<p style="text-align:center;margin-top:18px"><button class="link" data-a="admin">ママの設定</button></p>';
+  return h;
+}
+
+/* ---------- ママの設定 ---------- */
+const PH = {open:'受付中', closed:'締め切りのあと（結果待ち）', result:'結果発表ずみ', before:'まだ先'};
+function admin(){
+  let h = '<h2>ママの設定</h2>';
+  if (!S.adm) return h + '<div class="card"><label for="pin">暗証番号</label><input id="pin" class="inp" type="password" inputmode="numeric" autocomplete="off" style="margin-top:6px"><div class="row"><button class="btn" data-a="admback">もどる</button><button class="btn main" style="flex:1" data-a="admin-in">ひらく</button></div></div>';
+  const A = S.adm, mk = A.month, m = mOf(mk), last = A.days;
+  h += '<div class="seg" style="margin-top:10px">' + [0, -1, -2].map(n => { const x = shiftMonth(A.thisMonth, n); return '<button data-am="' + x + '" class="' + (x === mk ? 'on' : '') + '">' + mOf(x) + '月</button>'; }).join('') + '</div>';
+  h += '<div class="card"><div class="kv"><span>' + m + '月</span><b>' + PH[A.phase] + '</b><span>みんなに公開</span><b>' + (A.open ? 'してる（RACE_OPEN：on）' : 'まだ（お試しの人だけ）') + '</b></div></div>';
+  h += '<div class="card"><h3>締め切りの日</h3>' + (A.phase === 'result' ? '<p class="muted" style="margin:0">' + m + '/' + A.deadline + ' の営業終了まで（結果発表ずみなので変えられないよ）</p>' :
+    '<div style="display:flex;gap:8px;align-items:center"><span>' + m + '/</span><input id="dlv" class="inp" type="number" min="1" max="' + last + '" value="' + A.deadline + '" style="width:90px"><span>の営業終了まで</span><button class="btn" data-a="savedl">保存</button></div><p class="muted" style="margin:6px 0 0">ふだんは20日。入れた日の次の日の朝6時で締め切るよ。</p>') + '</div>';
+  const grp = (G, title) => {
+    const tt = G.totals, ci = G.carryIn;
+    let x = '<div class="card"><h3>' + title + '</h3><div class="kv"><span>券</span><b>' + G.count + '枚（' + G.people + '人）</b><span>単勝</span><b>' + fmt(tt.tan) + 'ラビ</b><span>3連単</span><b>' + fmt(tt.san) + 'ラビ</b><span>まんキン単勝</span><b>' + fmt(tt.mk) + 'ラビ</b>' +
+      (ci.tan || ci.san || ci.mk ? '<span>先月からのキャリー</span><b>' + fmt(ci.tan) + '・' + fmt(ci.san) + '・' + fmt(ci.mk) + '</b>' : '') + '</div>';
+    if (G.bets.length){
+      const open = S.more['adm' + title];
+      x += '<button class="more" data-more="adm' + title + '">' + (open ? '▲ 券の一覧をとじる' : '▼ 券の一覧を見る（' + G.bets.length + '枚）') + '</button>';
+      if (open) x += '<table class="adm" style="margin-top:6px"><tr><th>お名前</th><th>券</th><th class="n">ラビ</th><th class="n">状態</th></tr>' + G.bets.map(b => '<tr><td>' + esc(b.nickname) + '</td><td>' + TN[b.type] + '<br>' + esc(b.names) + '</td><td class="n">' + fmt(b.amount) + '</td><td class="n">' + (b.status === '受付' ? (b.payout ? '<b style="color:var(--pinkd)">+' + fmt(b.payout) + '</b>' + (b.paid !== b.payout ? '<br>（入ったのは' + fmt(b.paid) + '）' : '') : A.phase === 'result' ? 'はずれ' : '受付') : esc(b.status)) + '</td></tr>').join('') + '</table>';
+    }
+    return x + '</div>';
+  };
+  h += grp(A.groups.real, 'お客さまの券');
+  if (A.groups.T.bets.length) h += grp(A.groups.T, 'お試しの券');
+  // 結果発表
+  h += '<div class="card"><h3>結果発表</h3>';
+  if (A.phase === 'open' || A.phase === 'before') h += '<p class="muted" style="margin:0">締め切りのあとに、ここで結果発表できるよ。</p>';
+  else {
+    if (A.result){
+      const R = A.result;
+      h += '<div class="kv"><span>結果発表の日</span><b>' + esc(R.day) + '</b><span>1位</span><b>' + esc(R.names[R.first] || '—') + '</b><span>2位</span><b>' + esc(R.names[R.second] || '—') + '</b><span>3位</span><b>' + esc(R.names[R.third] || '—') + '</b><span>まんキン</span><b>' + (R.mk.length ? esc(R.mk.map(id => R.names[id] || id).join('・')) : 'なし') + '</b><span>払い出しの合計</span><b>' + fmt(R.payTotal) + 'ラビ</b><span>発表した日時</span><b>' + esc(R.at) + '</b></div>';
+      if (R.short && R.short.length) h += '<div class="warn"><b>引ききれなかった人</b><br>' + R.short.map(x => esc(x.nickname) + 'さん：' + fmt(x.short) + 'ラビ').join('<br>') + '<br><span class="muted">お店で話してね。もう一度「やり直し」をすると、またためすよ。</span></div>';
+      h += '<p class="muted">成績を直したときは、「やり直し」で計算しなおすよ。前との差の分だけ、がま口が動くよ。</p>';
+    } else h += '<p class="muted" style="margin:0 0 8px">成績を全部入れて確かめてから、その月の最終営業日を入れてね。すぐには払い出さずに、先に確認の画面が出るよ。</p>';
+    const dv = (A.result && A.result.day) || (mk + '-' + ('0' + last).slice(-2));
+    h += '<label class="muted" for="rday">結果発表の日（最終営業日）</label><input id="rday" class="inp" type="date" min="' + mk + '-01" max="' + mk + '-' + ('0' + last).slice(-2) + '" value="' + dv + '">';
+    h += '<button class="btn main" style="margin-top:10px" data-a="preview">' + (A.result ? 'やり直し（計算しなおす）' : '結果を確かめる') + '</button>';
+    if (A.result && !A.groups.real.bets.some(b => b.status === '受付' || b.paid)) h += '<button class="btn" style="width:100%;margin-top:8px" data-a="undo">結果発表をもとにもどす（お試しの券だけの月）</button>';
+  }
+  h += '</div>';
+  if (S.admPrev) h += previewHtml(S.admPrev);
+  h += '<p style="text-align:center"><button class="link" data-a="admout">ママの設定をとじる</button></p>';
+  return h;
+}
+function previewHtml(P){
+  const t = P.real, ty = x => fmt(x.tan) + '・' + fmt(x.san) + '・' + fmt(x.mk);
+  let h = '<div class="card" id="prev" style="border:3px solid var(--pink)"><h3>' + (P.redo ? 'やり直しの確認' : '結果発表の確認') + '（' + esc(P.day) + 'まで）</h3>';
+  h += P.dayGames > 0 ? '<p class="muted" style="margin:0 0 6px">' + mOf(P.month) + '/' + Number(P.day.slice(8)) + 'の成績：' + P.dayGames + 'ゲーム入っているよ</p>' : '<div class="warn">⚠️ ' + mOf(P.month) + '/' + Number(P.day.slice(8)) + 'の成績が、まだ入っていないみたい。成績を入れてから押してね</div>';
+  const pt = i => P.pts && P.pts[i] != null ? '（' + P.pts[i] + 'P）' : '';
+  h += '<div class="kv"><span>1位</span><b>' + esc(P.first) + pt(0) + '</b><span>2位</span><b>' + esc(P.second) + pt(1) + '</b><span>3位</span><b>' + esc(P.third) + pt(2) + '</b><span>まんキン</span><b>' + (P.mk.length ? esc(P.mk.join('・')) + '（役満' + P.mkMax + '回）' : 'なし') + '</b></div>';
+  h += '<div class="box"><b>お客さま</b><div class="kv"><span>集まったラビ</span><b>' + ty(t.totals) + '</b><span>当たった券</span><b>' + t.win + '枚</b><span>払い出しの合計</span><b>' + fmt(t.pay) + 'ラビ</b><span>来月へキャリー</span><b>' + ty(t.carryOut) + '</b></div><span class="muted">（単勝・3連単・まんキン単勝の順）</span></div>';
+  if (P.trial.totals.tan + P.trial.totals.san + P.trial.totals.mk > 0) h += '<p class="muted">お試し：当たった券 ' + P.trial.win + '枚・' + fmt(P.trial.pay) + 'お試しラビ（本物のがま口は動かないよ）</p>';
+  if (P.redo){
+    const ch = P.changes.filter(c => !c.trial);
+    h += '<div class="box"><b>がま口が動く人</b><br>' + (ch.length ? ch.map(c => esc(c.nickname) + 'さん：' + (c.diff > 0 ? '+' : '') + fmt(c.diff) + 'ラビ（' + esc(c.what) + '）').join('<br>') : 'いないよ（前と同じ）') + '</div>';
+  }
+  h += '<div class="row"><button class="btn" data-a="pcancel">やめる</button><button class="btn main" style="flex:2" data-a="settle">' + (P.redo ? 'この内容でやり直す' : 'この結果で払い出す') + '</button></div></div>';
+  return h;
+}
+
+/* ---------- 画面 ---------- */
+function render(){
+  const s = S.srv;
+  if (!s) return;
+  if (S.tab !== 'buy' && S.edit){ S.edit = null; S.picks = []; S.units = 1; }
+  $('top').innerHTML = topHtml();
+  $('view').innerHTML = {home, buy, mine, rule, admin}[S.tab]();
+  $('nav').hidden = false; $('reload').hidden = false;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
+}
+function message(icon, text, retry){
+  $('top').innerHTML = ''; $('nav').hidden = true;
+  $('view').innerHTML = '<div class="msg"><div class="big">' + icon + '</div><p>' + text + '</p>' + (retry ? '<button class="btn main" data-a="retry">もう一度</button>' : '') + '</div>';
+}
+let toastT = 0;
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+function sheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('on'); }
+function closeSheet(){ $('modal').classList.remove('on'); }
+function busy(on){ S.busy = on; document.querySelectorAll('button').forEach(b => { if (on) b.dataset.was = b.disabled ? '1' : ''; b.disabled = on ? true : b.dataset.was === '1'; }); }
+
+/* ---------- 読み込み ---------- */
+function loadRank(month){
+  const p1 = S.players.length ? Promise.resolve(null) : getJson(RANK_GAS_URL, {action:'getAll'});
+  return Promise.all([p1, getJson(RANK_GAS_URL, {action:'getRecords', month})]).then(r => {
+    if (r[0]){
+      const st = r[0].settings || {}, js = v => { if (Array.isArray(v)) return v; try { return JSON.parse(v || '[]') || []; } catch(e){ return []; } };
+      S.players = (r[0].players || []).map(p => ({id:String(p.id), jan:String(p.jan || p.id), excluded:!!p.excluded, boy:!!p.boy}));
+      S.rules = js(st.pointRules); S.boys = js(st.boyInPodiumMonths);
+    }
+    S.rec = (r[1] && r[1].records) || {}; S.recMonth = month;
+  });
+}
+function bizMonth(){ const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function load(){
+  return Promise.all([call('state'), loadRank(bizMonth())]).then(r => {
+    const d = r[0];
+    if (!d.member){ message('🐰', 'このLINEは、まだお店に登録されていないみたい。<br>公式LINEで「登録」と送ってね。'); return; }
+    S.srv = d;
+    const go = () => { render(); fitOdds(); };
+    if (S.recMonth !== d.month) return loadRank(d.month).then(go);
+    go();
+  }).catch(e => {
+    console.error(e);
+    if (e.closed) message('🏆', esc(e.message));
+    else message('🐸', esc(e.message || '読み込めなかったよ') + '<br><span class="muted">少し待ってから、もう一度ためしてね</span>', true);
+  });
+}
+function boot(){
+  if (GAS_URL.indexOf('http') !== 0){ message('🛠', 'race.html の GAS_URL に、ドラパンゲームの係のURLを貼り付けてね'); return; }
+  liff.init({liffId: LIFF_ID}).then(() => {
+    if (!liff.isLoggedIn()){ liff.login({redirectUri: location.href}); return; }
+    S.token = liff.getIDToken() || '';
+    if (!S.token){ relogin(); return; }
+    load();
+  }).catch(e => { console.error(e); message('🐸', 'LINEにつながらなかったよ。LINEのアプリから開いてね'); });
+}
+
+/* ---------- 操作 ---------- */
+function doChange(op, extra, msg){
+  busy(true);
+  return call(op, Object.assign({r: rid()}, extra)).then(d => {
+    S.srv = d; closeSheet(); toast(msg);
+    S.edit = null; S.picks = []; S.units = 1; S.tab = 'mine'; render(); scrollTo(0, 0);
+  }).catch(e => { closeSheet(); toast(e.message); if (/締め切/.test(e.message)) load(); }).finally(() => busy(false));
+}
+function confirmBuy(){
+  const s = S.srv, a = S.units * s.unit - oldAmt();
+  sheet('<h3>' + (S.edit ? 'この内容に変える？' : 'このラビ券を買う？') + '</h3><div class="box">' + TN[S.type] + '　' + esc(S.picks.map(nameOf).join(' → ')) + '<br>' + S.units + '口・<b>' + fmt(S.units * s.unit) + 'ラビ</b></div>' +
+    '<p class="muted">' + (s.trial ? 'お試しラビ ' : 'がま口 ') + fmt(s.gama) + ' → <b>' + fmt(s.gama - a) + '</b>ラビ</p><div class="row"><button class="btn" data-a="close">やめる</button><button class="btn main" data-a="ok">' + (S.edit ? '変える！' : '買う！') + '</button></div>');
+}
+function admCall(op, extra){
+  busy(true);
+  return call(op, Object.assign({pin:S.pin, month:S.admMonth}, extra || {})).finally(() => busy(false));
+}
+function admLoad(mk){
+  S.admMonth = mk || S.admMonth || (S.srv && S.srv.month);
+  return admCall('adm').then(d => { S.adm = d; S.admMonth = d.month; S.admPrev = null; try { sessionStorage.setItem('race-pin', S.pin); } catch(e){} render(); })
+    .catch(e => { toast(e.message); if (/暗証番号|お休み/.test(e.message)){ S.pin = ''; S.adm = null; try { sessionStorage.removeItem('race-pin'); } catch(x){} render(); } });
+}
+
+$('reload').addEventListener('click', () => { if (S.busy) return; if (S.tab === 'admin' && S.adm) admLoad(); else { S.players = []; load().then(() => toast('読み込みなおしたよ')); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !S.busy){ S.tab = b.dataset.t; render(); scrollTo(0, 0); } });
+$('view').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || S.busy) return;
+  const s = S.srv, a = b.dataset.a;
+  if (a === 'retry'){ $('view').innerHTML = '<div class="loading">読み込んでいます…🐰</div>'; load(); return; }
+  if (b.dataset.more){ S.more[b.dataset.more] = !S.more[b.dataset.more]; render(); return; }
+  if (b.dataset.go){ S.tab = b.dataset.go; render(); scrollTo(0, 0); return; }
+  if (b.dataset.ty){ S.type = b.dataset.ty; S.picks = []; render(); return; }
+  if (b.dataset.pk){ const id = b.dataset.pk, need = S.type === 'san' ? 3 : 1, i = S.picks.indexOf(id);
+    if (i >= 0) S.picks.splice(i, 1); else if (need === 1) S.picks = [id]; else if (S.picks.length < 3) S.picks.push(id); render(); return; }
+  if (b.dataset.u){ const max = maxU(); S.units = Math.max(1, Math.min(max, S.units + Number(b.dataset.u))); render(); return; }
+  if (a === 'confirm'){ confirmBuy(); return; }
+  if (b.dataset.ed){ const x = s.bets.find(y => y.id === b.dataset.ed); if (!x) return; S.edit = x.id; S.type = x.type; S.picks = x.picks.split('-'); S.units = x.units; S.tab = 'buy'; render(); scrollTo(0, 0); return; }
+  if (a === 'noedit'){ S.edit = null; S.picks = []; S.units = 1; S.tab = 'mine'; render(); return; }
+  if (b.dataset.cx){ const x = s.bets.find(y => y.id === b.dataset.cx); if (!x) return;
+    sheet('<h3>この券を取り消す？</h3><div class="box">' + TN[x.type] + '　' + esc(x.names) + '<br>' + x.units + '口・' + fmt(x.amount) + 'ラビ</div><p class="muted">' + fmt(x.amount) + 'ラビを' + (s.trial ? 'お試しラビ' : 'がま口') + 'にもどすよ</p><div class="row"><button class="btn" data-a="close">やめる</button><button class="btn main" data-a="cxok" data-id="' + x.id + '">取り消す</button></div>'); return; }
+  if (a === 'treset'){ sheet('<h3>お試しをはじめにもどす？</h3><p>お試しの券を全部消して、お試しラビを5,000にもどすよ。</p><div class="row"><button class="btn" data-a="close">やめる</button><button class="btn main" data-a="tresetok">もどす</button></div>'); return; }
+  // ママの設定
+  if (a === 'admin'){ S.tab = 'admin'; if (S.pin && !S.adm) admLoad(s.month); else render(); scrollTo(0, 0); return; }
+  if (a === 'admback'){ S.tab = 'rule'; render(); return; }
+  if (a === 'admin-in'){ S.pin = ($('pin').value || '').trim(); if (S.pin) admLoad(s.month); return; }
+  if (a === 'admout'){ S.adm = null; S.admPrev = null; S.pin = ''; try { sessionStorage.removeItem('race-pin'); } catch(x){} S.tab = 'rule'; render(); return; }
+  if (b.dataset.am){ admLoad(b.dataset.am); return; }
+  if (a === 'savedl'){ admCall('admDeadline', {deadline:$('dlv').value}).then(d => { S.adm = d; toast('締め切りの日を保存したよ'); render(); load(); }).catch(e => toast(e.message)); return; }
+  if (a === 'preview'){ const day = $('rday').value; admCall('admPreview', {day}).then(d => { S.admPrev = d; render(); const p = $('prev'); if (p) p.scrollIntoView({behavior:'smooth'}); }).catch(e => toast(e.message)); return; }
+  if (a === 'pcancel'){ S.admPrev = null; render(); return; }
+  if (a === 'settle'){ const P = S.admPrev; if (!P) return;
+    admCall('admSettle', {day:P.day, sig:P.sig}).then(d => { S.adm = d.view; S.admPrev = null; toast(P.redo ? 'やり直したよ' : '結果発表して、払い出したよ🎉'); render(); scrollTo(0, 0); call('state').then(x => { S.srv = x; render(); }).catch(() => {}); })
+      .catch(e => { toast(e.message); S.admPrev = null; render(); }); return; }
+  if (a === 'undo'){ admCall('admUndo').then(d => { S.adm = d; S.admPrev = null; toast('もとにもどしたよ'); render(); load(); }).catch(e => toast(e.message)); }
+});
+$('modal').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (e.target.id === 'modal' || (b && b.dataset.a === 'close')){ if (!S.busy) closeSheet(); return; }
+  if (!b || S.busy) return;
+  if (b.dataset.a === 'ok') doChange(S.edit ? 'edit' : 'buy', {id:S.edit || '', type:S.type, picks:S.picks.slice(), units:S.units}, S.edit ? '🎫 ラビ券を変えたよ！' : '🎫 ラビ券を買ったよ！');
+  if (b.dataset.a === 'cxok'){ const x = S.srv.bets.find(y => y.id === b.dataset.id); doChange('cancel', {id:b.dataset.id}, '取り消したよ。' + fmt(x ? x.amount : 0) + 'ラビを' + (S.srv.trial ? 'お試しラビ' : 'がま口') + 'にもどしたよ'); }
+  if (b.dataset.a === 'tresetok'){ busy(true); call('treset').then(d => { S.srv = d; closeSheet(); toast('お試しをはじめにもどしたよ'); render(); }).catch(e => { closeSheet(); toast(e.message); }).finally(() => busy(false)); }
+});
+boot();
+</script>
+</body>
+</html>
