@@ -77,6 +77,28 @@ td{padding:9px 6px;border-bottom:1px solid var(--line)}tr:last-child td{border-b
 .n{text-align:right;white-space:nowrap}
 .rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pinks);color:var(--pinkd);font-weight:800;font-size:13px}
 .rk.r1{background:var(--gold);color:#fff}.rk.r2{background:#b9b6b8;color:#fff}.rk.r3{background:#d39a6a;color:#fff}
+.buytop{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;width:100%;padding:14px 24px;border:0;border-radius:18px;color:#fff;text-align:left;
+  background:linear-gradient(135deg,#E6187E,#FF4FA3 55%,#E6187E);
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 10px,#000 11px) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 10px,#000 11px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,transparent 10px,#000 11px) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 10px,#000 11px) right/51% 100% no-repeat}
+.buytop::before{content:"";position:absolute;top:10px;bottom:10px;left:69px;border-left:2px dashed rgba(255,255,255,.55);pointer-events:none}
+.buytop::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.buytop .bt-ic{font-size:30px;line-height:1;width:34px;text-align:center}
+.buytop .bt-tx b{display:block;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:.02em}
+.buytop .bt-tx small{display:block;font-size:13px;font-weight:700;opacity:.95;margin-top:2px}
+.buytop .bt-ar{font-size:34px;font-weight:800;line-height:1;color:#FFE27A}
+.buywrap{margin-top:14px;filter:drop-shadow(0 5px 0 var(--pinkd)) drop-shadow(0 8px 10px rgba(230,24,126,.22))}
+.buywrap:active{transform:translateY(3px);filter:drop-shadow(0 2px 0 var(--pinkd))}
+.sanl{display:grid;gap:6px}
+.sanr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;font-size:15px}
+.sanr .sn{font-size:13px;font-weight:800;color:var(--soft);align-self:start;padding-top:2px}
+.sanr .who{display:grid;gap:4px}
+.sanr .ln{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sanr .ch{flex:none;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;line-height:1.5}
+.sanr .c1{background:var(--gold)}.sanr .c2{background:#a9a6a8}.sanr .c3{background:#d39a6a}
+.sanr .so{text-align:center;background:var(--golds);color:light-dark(#8a6500,#f3cf75);border-radius:10px;padding:6px 8px;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
+.sanr .so small{display:block;font-size:12px;font-weight:700}
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .types button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:62px;padding:6px 2px;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;letter-spacing:-.02em}
 .types button small{display:block;font-size:13px;letter-spacing:-.04em;color:var(--soft);font-weight:500}
@@ -113,7 +135,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line)}tr:last-child td{border-b
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .modal.on{display:flex}.sheet{background:var(--card);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 8px;font-size:20px}.row{display:flex;gap:8px;margin-top:14px}.row .btn{flex:1}
-.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);opacity:0;visibility:hidden;pointer-events:none;background:var(--gray);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s,opacity .3s,visibility .3s;z-index:6;font-size:15px;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);opacity:0;visibility:hidden;pointer-events:none;background:var(--gray);color:#fff;padding:10px 20px;border-radius:18px;font-weight:700;font-size:15px;line-height:1.5;width:max-content;max-width:calc(100vw - 32px);text-align:center;white-space:pre-line;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .3s,opacity .3s,visibility .3s;z-index:6}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 details.rule{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
 details.rule summary{font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer}
@@ -297,6 +319,13 @@ function guideW(type, B){
   list.forEach(p => { const x = B.st[p.id]; sc[p.id] = {s:x.yk, g:x.g}; });
   return mkW(list, sc, d, dim, ODDS_FIT.mk);
 }
+// ★1203w 単勝の目安の上位n人の3連単で、目安オッズの小さい順（当たりやすい順）に10こ
+function guideSanTop(B, n){
+  const g = guideW('tan', B), ids = Object.keys(g.w).sort((a, b) => g.w[b] - g.w[a]).slice(0, n), out = [];
+  if (ids.length < 3) return out;
+  ids.forEach(a => ids.forEach(b => ids.forEach(c => { if (a !== b && b !== c && a !== c) out.push({ids:[a, b, c], v:guideSan([a, b, c], B)}); })));
+  return out.sort((x, y) => x.v - y.v).slice(0, 10);
+}
 function guideOdds(type, B){ const g = guideW(type, B), o = {}; Object.keys(g.w).forEach(id => o[id] = Math.min(99, Math.max(1.1, g.sum / g.w[id]))); return o; }
 function guideSan(picks, B){
   const g = guideW('tan', B); let left = g.sum, pr = 1;
@@ -412,6 +441,8 @@ function home(){
   const s = S.srv, o = s.phase === 'open', cl = s.phase === 'closed', rs = s.phase === 'result', B = board(s.month), m = mOf(s.month);
   const ot1 = o ? guideOdds('tan', B) : {}, om = o ? guideOdds('mk', B) : {};
   let h = '';
+  if (o){ const L = s.deadline - s.day;   // ★1203x 目立つチケットの形の「ラビ券を買う」
+    h += '<div class="buywrap"><button class="buytop" data-go="buy"><span class="bt-ic" aria-hidden="true">🎫</span><span class="bt-tx"><b>ラビ券を買う</b><small>1口100ラビから・' + (L > 0 ? 'あと' + L + '日' : '今日まで') + '</small></span><span class="bt-ar" aria-hidden="true">›</span></button></div>'; }
   if (rs) h += resultCard(s.result);
   if (s.prevResult && s.day <= 10 && !rs) h += resultCard(s.prevResult);
   if (s.prevWaiting) h += '<div class="box">' + mOf(shiftMonth(s.month, -1)) + '月のラビ券は、結果発表を待っているよ。もう少し待っててね🐰</div>';
@@ -421,6 +452,13 @@ function home(){
     more(B.rank, 'rank', (p, i) => '<tr><td>' + (p.g > 0 ? '<span class="rk r' + (i + 1) + '">' + (i + 1) + '</span>' : '<span class="muted">—</span>') + '</td><td>' + esc(p.jan) + '</td><td class="n">' + (p.g > 0 ? p.pt + 'P' : '<span class="muted">まだ</span>') + '</td>' +
       (o ? '<td class="n"><span class="odds">' + ot(ot1[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.tan[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 4 : 3) +
     '</table><p class="muted">' + (rs ? 'これで' + m + '月のラビ王が決まったよ👑' : 'ランキングに成績が入ると、すぐここに出るよ（' + (dd ? m + '/' + dd + 'までの成績' : 'まだ成績はないよ') + '）。') + '</p></div>';
+  if (o){   // ★1203w 3連単の目安オッズ：単勝の目安の上位10人で、当たりやすい組み合わせ10こ
+    const top = guideSanTop(B, 10);
+    h += '<h2>3連単の目安</h2><div class="card">' + (top.length ? '<p class="muted" style="margin:0 0 6px">単勝の目安の上位10人の組み合わせ（720通り）から、当たりやすい順に10こ。押すと、その3人で券を買えるよ。</p><div class="sanl">' +
+      top.slice(0, S.more.san ? 10 : 5).map((x, i) => '<button class="sanr" data-san="' + esc(x.ids.join('-')) + '" aria-label="' + (i + 1) + '番目：' + esc(x.ids.map((id, k) => (k + 1) + '着 ' + nameOf(id)).join('、')) + '"><span class="sn">' + (i + 1) + '</span><span class="who">' +
+        x.ids.map((id, k) => '<span class="ln"><span class="ch c' + (k + 1) + '">' + (k + 1) + '着</span>' + esc(nameOf(id)) + '</span>').join('') + '</span><span class="so"><small>目安</small>' + ot(x.v, 999) + '</span></button>').join('') +
+      '</div>' + (top.length > 5 ? '<button class="more" data-more="san">' + (S.more.san ? '▲ 5番目までにする' : '▼ 6〜10番目も見る') + '</button>' : '') : '<p class="muted" style="margin:0">成績が入ったら出るよ。</p>') + '</div>';
+  }
   h += '<h2>まんキン（役満の回数）</h2><div class="card"><table><tr><th>じゃんネーム</th><th class="n">役満</th>' + (o ? '<th class="n">目安</th>' : cl ? '<th class="n">オッズ</th>' : '') + '</tr>' +
     more(B.mk, 'mk', p => '<tr><td>' + esc(p.jan) + '</td><td class="n">' + p.yk + '回</td>' + (o ? '<td class="n"><span class="odds">' + ot(om[p.id]) + '</span></td>' : cl ? '<td class="n"><span class="odds fix">' + rt(s.odds.mk[p.id]) + '</span></td>' : '') + '</tr>', o || cl ? 3 : 2) +
     '</table><p class="muted">まんキンには、ママ・店長・BOYSも入るよ。</p></div>';
@@ -594,7 +632,8 @@ function message(icon, text, retry){
   $('view').innerHTML = '<div class="msg"><div class="big">' + icon + '</div><p>' + text + '</p>' + (retry ? '<button class="btn main" data-a="retry">もう一度</button>' : '') + '</div>';
 }
 let toastT = 0;
-function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+// ★1203v 吹き出し：「。」のあとで行を分ける（言葉のとちゅうで折れないように）。長い文は少し長めに出す
+function toast(t){ const e = $('toast'); t = String(t).replace(/。(?=.)/g, '。\n'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200 + Math.min(3000, t.length * 60)); }
 function sheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('on'); }
 function closeSheet(){ $('modal').classList.remove('on'); }
 function busy(on){ S.busy = on; document.body.style.cursor = on ? 'progress' : ''; }   // ★1203u ボタンは止めない（タブは見られる）
@@ -679,6 +718,7 @@ $('view').addEventListener('click', e => {
   if (a === 'retry'){ $('view').innerHTML = '<div class="loading">読み込んでいます…🐰</div>'; load(); return; }
   if (b.dataset.more){ S.more[b.dataset.more] = !S.more[b.dataset.more]; render(); return; }
   if (b.dataset.go){ S.tab = b.dataset.go; render(); scrollTo(0, 0); return; }
+  if (b.dataset.san){ S.edit = null; S.type = 'san'; S.picks = b.dataset.san.split('-'); S.units = 1; S.tab = 'buy'; render(); scrollTo(0, 0); return; }
   if (b.dataset.ty){ S.type = b.dataset.ty; S.picks = []; render(); return; }
   if (b.dataset.pk){ const id = b.dataset.pk, need = S.type === 'san' ? 3 : 1, i = S.picks.indexOf(id);
     if (i >= 0) S.picks.splice(i, 1); else if (need === 1) S.picks = [id]; else if (S.picks.length < 3) S.picks.push(id); render(); return; }
@@ -699,7 +739,7 @@ $('view').addEventListener('click', e => {
   if (a === 'preview'){ const day = $('rday').value; admCall('admPreview', {day}).then(d => { S.admPrev = d; render(); const p = $('prev'); if (p) p.scrollIntoView({behavior:'smooth'}); }).catch(e => toast(e.message)); return; }
   if (a === 'pcancel'){ S.admPrev = null; render(); return; }
   if (a === 'settle'){ const P = S.admPrev; if (!P) return;
-    admCall('admSettle', {day:P.day, sig:P.sig}).then(d => { S.adm = d.view; S.admPrev = null; toast(P.redo ? 'やり直したよ' : '結果発表して、払い出したよ🎉'); render(); scrollTo(0, 0); call('state').then(x => { S.srv = x; render(); }).catch(() => {}); })
+    admCall('admSettle', {day:P.day, sig:P.sig}).then(d => { S.adm = d.view; S.admPrev = null; toast(P.redo ? 'やり直したよ' : '結果発表して払い出したよ🎉'); render(); scrollTo(0, 0); call('state').then(x => { S.srv = x; render(); }).catch(() => {}); })
       .catch(e => { toast(e.message); S.admPrev = null; render(); }); return; }
   if (a === 'undo'){ admCall('admUndo').then(d => { S.adm = d; S.admPrev = null; toast('もとにもどしたよ'); render(); load(); }).catch(e => toast(e.message)); }
 });
