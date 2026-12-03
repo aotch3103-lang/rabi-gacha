@@ -162,12 +162,13 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 .visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
 /* ★1204a シンプル画面 */
 #ike .wxbar,#mamaBar,#tkBar{display:none!important}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
-.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:800;border:2px solid #9FD8D0;background:#fff;color:#2E6B3A;line-height:1.2;min-height:34px}
+.nw{white-space:nowrap;display:inline-block}
+.chips{display:flex;flex-wrap:nowrap;gap:4px;justify-content:center;margin:2px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 7px;font:inherit;font-size:clamp(10.5px,3.4vw,12.5px);white-space:nowrap;flex:none;font-weight:800;border:2px solid #9FD8D0;background:#fff;color:#2E6B3A;line-height:1.2;min-height:34px}
 button.chip{cursor:pointer}
 .chip.mama{border-color:#FF9CC0;color:#D94784;background:#FFF0F6}.chip.tk{border-color:#F2C94C;color:#8A5A00;background:#FFF9E6}.chip.wx{color:#1C5D8C;border-color:#8FCBF0;background:#EEF8FF}
 .chip .cg{font-size:11px;opacity:.8}
-.visbar.one{padding:7px 10px;text-align:center}.visbar.one button{margin:5px 3px 0}
+.visbar.one{padding:7px 8px;text-align:center}.visbar.one button{margin:5px 3px 0;white-space:nowrap}
 .box.detail{margin-top:10px}.box.detail .dtl{font-weight:900;color:#3B6D11;font-size:13px;margin-bottom:4px}
 </style>
 </head>
@@ -1014,12 +1015,12 @@ function drawPond(){
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
   (function(){ var vb = document.getElementById("visBar"); if (!vb) return;   // ★1203e 来店日の帯
     if (!D.visit){ vb.hidden = true; return; }
-    var h = "🏪 ご来店ありがとう！ 今日はお店に来た日だよ🎉<br>";   // ★1204a 1行＋ボタンだけ
+    var h = "<span class=nw>🏪 ご来店ありがとう！</span> <span class=nw>今日はお店に来た日だよ🎉</span><br>";   // ★1204a 1行＋ボタンだけ
     if (inP && !D.cherryDay) h += '<button type="button" onclick="openMama()">🍒 ママおたまに さくらんぼ ›</button>';
     if (tkLive.filter(function(t){ return tkState(t) === "new"; }).length) h += '<button type="button" onclick="openTickets()">🎫 ママカエル券を使う ›</button>';
     vb.className = "visbar one"; vb.innerHTML = h; vb.hidden = false; })();
   (function(){ var cp = document.getElementById("chips"); if (!cp) return;   // ★1204a 池の上の バッジ
-    var c = '<span class="chip">🌿 ' + D.tad.toLocaleString() + '<span class="cg">/' + NEED.toLocaleString() + 'ぴき</span></span>';
+    var c = '<span class="chip">🌿 ' + D.tad.toLocaleString() + '<span class="cg">/' + NEED.toLocaleString() + '</span></span>';
     c += '<span class="chip wx">' + w0.icon + ' ' + w0.name + (D.wx === "rain" ? '・ラビ＋50%' : '') + '</span>';
     if (D.mamas.length) c += '<button type="button" class="chip mama" onclick="openMama()">💕 ママ ' + D.mamas.length + ' ›</button>';
     if (D.tickets.length) c += '<button type="button" class="chip tk" onclick="openTickets()">🎫 券 ' + tkLive.length + ' ›</button>';
