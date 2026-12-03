@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
+/* ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
+   ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
    ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
    ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
    ★【新1201f】はやくした：前に開いた池をすぐ出す・エサはすぐまく
@@ -978,7 +979,7 @@ var PBN = 0; function pondBg(){ var n = ++PBN; return POND_BG.replace(/id="(wg|w
 function drawPond(){
   var all = D.frogs, vis = visibleIdx(); calcSZ(vis.length); var h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
   vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || !inPond(f.x, f.y)){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; } placed.push(f); });
-  if (!all.length && !D.otama.length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
+  if (!all.length && !D.otama.length && !D.mamas.some(function(m){ return !m.away; }) && !(D.fishes || []).length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
   vis.forEach(function(i){ var f = all[i];
     h += '<div class="frog' + (i === lastCome ? " come" : "") + '" data-i="' + i + '" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>';
   });
