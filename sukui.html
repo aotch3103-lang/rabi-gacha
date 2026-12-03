@@ -286,9 +286,13 @@ function glock(t, n, v){ tone(t, n, .8, { v: v || .12, r: .9 }); tone(t, n, .8, 
 function musicbox(t, n, v){ tone(t, n, 1.2, { v: v || .1, r: 1.4 }); tone(t, n, 1.2, { v: (v || .1) * .3, r: .6, mul: 3 }); }
 function bass(t, n, d, v){ tone(t, n, d, { v: v || .16, r: d, type: "triangle", a: .01 }); }
 function pad(t, ns, d, v){ ns.forEach(function(n){ [-6, 6].forEach(function(dt){ tone(t, n, d, { v: v || .035, a: d * .35, r: d * .9, type: "triangle", det: dt }); }); }); }
+// ★1203g 雑音の素（ザッ・シャッの もと）は、長さごとに3つだけ作って使いまわす。毎回作るとAndroidで重くなるため
+var NBUF = {};
+function NB(d){ var c = AC, key = Math.round(d * 1000), a = NBUF[key] || (NBUF[key] = []);
+  if (a.length < 3){ var len = Math.max(1, Math.floor(c.sampleRate * d)), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1; a.push(b); return b; }
+  return a[Math.floor(Math.random() * 3)]; }
 function noise(t, d, f, v, out){
-  var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0);
-  for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+  var c = AC, b = NB(d);
   var s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = 1.2;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .4); g.gain.linearRampToValueAtTime(0, t + d);
   s.connect(fl); fl.connect(g); g.connect(out || MUSIC); s.start(t);
@@ -298,7 +302,7 @@ function kero(t, v, out){ var c = AC; [0, .13].forEach(function(dt){ var os = c.
 
 // ドラム
 function kick(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.frequency.setValueAtTime(140, t); os.frequency.exponentialRampToValueAtTime(45, t + .12); g.gain.setValueAtTime(v || .5, t); g.gain.exponentialRampToValueAtTime(.0001, t + .25); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .3); }
-function hit(t, d, f, type, v){ var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+function hit(t, d, f, type, v){ var c = AC, b = NB(d);
   var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; fl.type = type; fl.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(t); }
 function snare(t, v){ hit(t, .16, 1800, "highpass", v || .22); tone(t, 50, .08, { v: (v || .22) * .5, r: .08, type: "triangle", mul: 1 }); }
 function roll(t, v){ hit(t, .06, 2000, "highpass", v || .09); }
@@ -378,7 +382,7 @@ function tsuzumi(t, v, pon){ var c = AC, os = c.createOscillator(), g = c.create
 // やわらかい鈴「シャン…」
 function softBell(t, v){ var c = AC; [3100, 4650, 6200].forEach(function(f, j){ var os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = f * (1 + (Math.random() - .5) * .01);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((v || .02) / (j + 1), t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .5 + j * .1); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .7); });
-  var len = Math.floor(c.sampleRate * .35), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+  var b = NB(.35);
   var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g2 = c.createGain(); sr.buffer = b; fl.type = "bandpass"; fl.frequency.value = 6500; fl.Q.value = 2.5;
   g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime((v || .02) * .7, t + .03); g2.gain.exponentialRampToValueAtTime(.0001, t + .35); sr.connect(fl); fl.connect(g2); g2.connect(MUSIC); sr.start(t); }
 // ながくひびく音（ストリングスみたいな、やわらかい和音）
@@ -557,7 +561,8 @@ var MORE_SONGS = {
 // ★2月：チャチャチャ
 function cowbell(t, v){ var c = AC, fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "bandpass"; fl.frequency.value = 1000; fl.Q.value = 3; g.gain.setValueAtTime(v || .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); fl.connect(g); g.connect(MUSIC);
   [540, 800].forEach(function(f){ var os = c.createOscillator(); os.type = "square"; os.frequency.value = f; os.connect(fl); os.start(t); os.stop(t + .13); }); }
-function guiro(t, d, v){ var c = AC, len = Math.floor(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * (.5 + .5 * Math.sin(i / c.sampleRate * 2 * Math.PI * 32));
+var GBUF = {};
+function guiro(t, d, v){ var c = AC, gk = Math.round(d * 1000), b = GBUF[gk]; if (!b){ var len = Math.max(1, Math.floor(c.sampleRate * d)), x; b = c.createBuffer(1, len, c.sampleRate); x = b.getChannelData(0); for (var i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * (.5 + .5 * Math.sin(i / c.sampleRate * 2 * Math.PI * 32)); GBUF[gk] = b; }   // ★1203g
   var sr = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); sr.buffer = b; fl.type = "bandpass"; fl.frequency.value = 3200; fl.Q.value = 1.5; g.gain.setValueAtTime(v || .06, t); g.gain.linearRampToValueAtTime(.0001, t + d); sr.connect(fl); fl.connect(g); g.connect(MUSIC); sr.start(t); }   // ギロ（ギーッ）
 function conga(t, hi, v){ var c = AC, os = c.createOscillator(), g = c.createGain(), f = hi ? 330 : 220; os.type = "sine"; os.frequency.setValueAtTime(f * 1.15, t); os.frequency.exponentialRampToValueAtTime(f, t + .03); g.gain.setValueAtTime(v || .14, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .25); }
 function claves(t, v){ var c = AC, os = c.createOscillator(), g = c.createGain(); os.type = "sine"; os.frequency.value = 2500; g.gain.setValueAtTime(v || .07, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04); os.connect(g); g.connect(MUSIC); os.start(t); os.stop(t + .05); }
@@ -1643,7 +1648,7 @@ function gimUnder(now){
   if (G.fires){ cx.fillStyle = "rgba(15,20,60,.28)"; cx.fillRect(0, 0, W, H); for (var si = 0; si < 22; si++){ cx.globalAlpha = .35 + .35 * Math.sin(now / 500 + si); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc((si * 89) % W, (si * 53) % H, 1.3, 0, 6.29); cx.fill(); } cx.globalAlpha = 1; }   // ★1203b 夜空
   if (G.rb){ var rbu = G.rb;   // ★1203 はじめは小雨 → にじの橋
     if (rbu.t < 0 && playing){ cx.fillStyle = "rgba(70,95,130,.12)"; cx.fillRect(0, 0, W, H); cx.strokeStyle = "rgba(255,255,255,.5)"; cx.lineWidth = 1.3;
-      for (var ri = 0; ri < 26; ri++){ var rx = (ri * 61 + now / 6) % (W + 40) - 20, ry = (ri * 83 + now / 2.2) % (H + 40) - 20; cx.beginPath(); cx.moveTo(rx, ry); cx.lineTo(rx - 4, ry + 12); cx.stroke(); } }
+      cx.beginPath(); for (var ri = 0; ri < 26; ri++){ var rx = (ri * 61 + now / 6) % (W + 40) - 20, ry = (ri * 83 + now / 2.2) % (H + 40) - 20; cx.moveTo(rx, ry); cx.lineTo(rx - 4, ry + 12); } cx.stroke(); }   // ★1203g
     var ral = rbu.t > 0 ? Math.min(1, (5 - rbu.t) / .6) : rbu.t === 0 ? 1 - .75 * rbu.fade : 0;
     if (ral > 0){ var R0 = Math.min(W * .62, H * .95), bw = R0 * .055; cx.save(); cx.globalAlpha = ral * .6;
       for (var rc = 0; rc < 7; rc++){ cx.strokeStyle = RB_COL[rc]; cx.lineWidth = bw + 1; cx.beginPath(); cx.arc(W / 2, H * 1.02, R0 - rc * bw, Math.PI, 2 * Math.PI); cx.stroke(); } cx.restore(); } }
@@ -1746,7 +1751,7 @@ function gimOver(now){
     else { var al = Math.max(0, 1 - (f.t - f.boom) / 1.6); f.ps.forEach(function(p){ cx.globalAlpha = al; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.6, 0, 6.29); cx.fill(); }); cx.globalAlpha = 1; } });
   if (G.lure && G.lure.t > 0){ cx.beginPath(); cx.arc(G.lure.x, G.lure.y, 18 + Math.sin(now / 120) * 4, 0, 6.29); cx.strokeStyle = "rgba(255,216,74," + Math.min(.8, G.lure.t) + ")"; cx.lineWidth = 2; cx.stroke(); }
   if (G.streaks){ cx.fillStyle = "rgba(40,60,90,.12)"; cx.fillRect(0, 0, W, H); cx.strokeStyle = "rgba(255,255,255,.45)"; cx.lineWidth = 1.3;
-    G.streaks.forEach(function(r){ r.y += r.v * .02; r.x -= r.v * .006; if (r.y > 1.05){ r.y = -.05; r.x = rnd(0, 1.1); } cx.beginPath(); cx.moveTo(r.x * W, r.y * H); cx.lineTo(r.x * W - 5, r.y * H + 16); cx.stroke(); }); }
+    cx.beginPath(); G.streaks.forEach(function(r){ r.y += r.v * .02; r.x -= r.v * .006; if (r.y > 1.05){ r.y = -.05; r.x = rnd(0, 1.1); } cx.moveTo(r.x * W, r.y * H); cx.lineTo(r.x * W - 5, r.y * H + 16); }); cx.stroke(); }   // ★1203g まとめて1回でかく
 }
 function frame(now){
   var dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 0; lastT = now;
