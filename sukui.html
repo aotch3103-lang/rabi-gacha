@@ -280,7 +280,7 @@ body.busy .busymark{display:block}
     <div class="cover" id="result" hidden></div>
   </div>
   <div class="testbox" id="testbox" hidden><div class="tt">🧪 ためしボタン（お試しモードの人だけに出るよ）</div>
-    <button data-t="tvisit" id="tVisit">お店に来た日にする</button><button data-t="topen">ステージをぜんぶあける</button><button data-t="tpond">池をあと5ひきでカエルにする</button><button data-t="treset">お試しの記録をぜんぶ消す</button>
+    <button data-t="tvisit" id="tVisit">お店に来た日にする</button><button data-t="topen">ステージをぜんぶあける</button><button data-t="tpond">池をあと5ひきでカエルにする</button><button data-t="tgama">🪙 お試しラビ＋100</button><button data-t="treset">お試しの記録をぜんぶ消す</button>
   </div>
   </div>
 </div>
@@ -2142,7 +2142,7 @@ document.getElementById("testbox").addEventListener("click", function(e){
   if (b.dataset.t === "treset" && !b.dataset.ok){ b.dataset.ok = 1; b.textContent = "本当に消す？もう一回タップ"; return; }
   api(b.dataset.t).then(function(j){
     if (b.dataset.t === "treset"){ b.dataset.ok = ""; b.textContent = "お試しの記録をぜんぶ消す"; bowls = [null, { hand: [], melds: [] }, { hand: [], melds: [] }]; }
-    apply(j); lvButtons(); reset(); toast("できたよ🌿");
+    apply(j); lvButtons(); reset(); toast(b.dataset.t === "tgama" ? "🪙 お試しラビを100たしたよ" + (j && j.gama != null ? "（いま " + j.gama + "）" : "") : "できたよ🌿");
   }).catch(function(er){ toast(er.message); });
 });
 function boot(){
