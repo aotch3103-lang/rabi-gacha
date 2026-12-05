@@ -1404,6 +1404,7 @@ function sprinkle(icon){
 document.getElementById("fbtn").addEventListener("click", openFeed);
 // ---- 💕 ママおたま ----
 function hearts(m){ var h = ""; for (var i = 0; i < MAMA_HP; i++) h += i < m.hp ? "💗" : "🤍"; return h; }
+function wdate(n){ var d = new Date(); if (d.getHours() < 5) d = new Date(d.getTime() - 864e5); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + "日月火水木金土".charAt(d.getDay()) + "）"; }   // ★1205c つぎに大きくなれる日
 function cherRow(g){ var h = ""; for (var i = 0; i < MAMA_NEED; i++) h += i < g ? "🍒" : "⚪"; return h; }
 function openMama(){
   var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">💕ママカエルになれる<br>スペシャルなおたまだよ。<br>お店に来た日に🍒さくらんぼをあげてね。<br>毎週あげると、すくすく育つよ🌱</p>';
@@ -1413,9 +1414,9 @@ function openMama(){
     h += '<div class="mrow' + (m.away ? " away" : "") + '"><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div>' +
       '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + 'こにもどるよ）</div>') +
       '<div class="mg">🍒 ママカエルまで さくらんぼ あと<b>' + (MAMA_NEED - m.grow) + '回</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' + (m.grow ? '<div class="note">いまのおしゃれ：' + MAMA_STAGE[Math.min(m.grow, 7)] + '</div>' : '') +
-      (full && !m.away ? '<div class="note">いまは おなかいっぱい😋 つぎに大きくなるのは ' + m.wait + '日後<br>🍒をあげると、おたまの友だちを つれてきてくれるよ</div>' : '') +
+      (full && !m.away ? '<div class="note">いまは おなかいっぱい😋<br>つぎに🍒で大きくなれるのは<br><b>' + wdate(m.wait) + 'から</b></div>' : '') +
       '<div class="bt">' + (m.away ? '<button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat(' + i + ')">🍖 お肉を買って呼びもどす（' + MEAT + 'ラビ）</button>'
-              : '<button ' + (!D.visit || D.cherryDay ? "disabled" : "") + ' onclick="cherry(' + i + ')">🍒 さくらんぼをあげる</button><div class="note">' + (!D.visit ? "お店に来た日だけ あげられるよ" : D.cherryDay ? "今日は もうあげたよ" : "今日は1回 あげられるよ") + '</div>') + '</div></div>';
+              : '<button ' + (!D.visit || D.cherryDay ? "disabled" : "") + ' onclick="cherry(' + i + ')">🍒 さくらんぼをあげる</button><div class="note">' + (!D.visit ? "お店に来た日だけ あげられるよ" : D.cherryDay ? "今日は もうあげたよ" : full ? "今日あげると、💗満タン＋<br>おたまの友だち100ぴき<br>（大きくなるのは" + wdate(m.wait).replace(/（.）/, "") + "から）" : "今日は1回 あげられるよ") + '</div>') + '</div></div>';
   });
   h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸<br>ときどき会いに来てね💕</p><button class="btnw" onclick="hideModal()">とじる</button>';
   showModal(h);
@@ -1425,7 +1426,7 @@ function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherry
     if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "回で大きくなって…"); return; }
     openMama(); var k = D.mamas.findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
     if (c === "friend"){ toast("🍒 もぐもぐ… 💗元気いっぱい！ ママおたまが「ありがとう💕」って、おたまの友だちを100ぴき つれてきたよ"); setTimeout(function(){ bornShow(j.did.born); }, 900); }
-    else toast("🍒 さくらんぼをあげたよ！ 💗満タン・🌱 ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "回"); }); }
+    else toast("🌱 大きくなったよ！ つぎに大きくなれるのは" + wdate(7).replace(/（.）/, "") + "から（💗満タン・ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "回）"); }); }
 function meat(i){ var m = D.mamas[i]; if (!m || !m.away || D.gama < MEAT) return; act("meat", { id: m.id }).then(function(){ openMama(); toast("🍖 お肉で、ママおたまが池にもどってきたよ💕"); }); }
 function mamaHeart(i){ var mt = MTADS[i]; if (!mt) return; for (var k = 0; k < 6; k++) pop(mt.x + (Math.random() - .5) * 30, mt.y - 10 - Math.random() * 20, "💗"); }
 function nextDay(){ act("tday").then(function(){ toast("⏩ 1日すすめたよ"); }); }
