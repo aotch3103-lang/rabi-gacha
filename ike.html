@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
+/* ★【新1205d】12/6 「👀 みんなの池」タブは「👀 たまたまさんぽ」の入口だけにした（一覧と小さい池はなくした）・池の石とはすの葉をはずした。係はそのまま（1205c でOK）
+   ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
    ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
    ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
    ★【新1202】🎵音楽・🔔効果音のボタン（はじめは両方とも音なし）と、わたしの池の曲（ハープ・せせらぎ）。sukui.html といっしょに入れてね
@@ -18,6 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;word-break:auto-phrase;line-break:strict;background:#E9F7F4;color:var(--ink);font:15px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .wrap{max-width:520px;margin:0 auto;padding:0 8px 30px}
+.sanpo-go{display:flex;flex-direction:column;align-items:center;margin:16px 4px 10px;padding:18px 10px 16px;border-radius:20px;background:#1A8BA3;color:#fff;text-decoration:none;font-weight:800;font-size:22px;line-height:1.35;box-shadow:0 4px 0 #0E6A7D;text-align:center}.sanpo-go span{white-space:nowrap}.sanpo-go small{font-size:13px;font-weight:700;opacity:.95;white-space:nowrap}
 header{position:relative;background:linear-gradient(170deg,#1C7F9C 0%,#2AA5B5 55%,#4CC3A4 100%);color:#fff;text-align:center;padding:10px 10px 14px;margin:0 -8px 8px;border-radius:0 0 22px 22px}
 header h1{margin:0;font-size:22px;font-weight:800;text-shadow:0 2px 0 rgba(0,60,70,.25)}
 header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px}
@@ -199,11 +201,7 @@ button.chip{cursor:pointer}
 
   <!-- 見せっこ -->
   <section id="mise" class="hide">
-    <h3>🐸 わたしの池のカード</h3>
-    <div id="myCard"></div>
-    <h3 style="margin-top:14px">👀 みんなの池</h3>
-    <div class="more" style="text-align:left;margin-bottom:6px">タップすると、その人のカードが見られるよ</div>
-    <div class="plist" id="plist"></div>
+    <a class="sanpo-go" href="sanpo.html"><span>👀 たまたまさんぽ</span><small>みんなの池を のぞいたり、</small><small>わたしの池を デコったり できるよ</small></a>
   </section>
 
   <div class="test" id="testbox" hidden>
@@ -962,10 +960,9 @@ var POND_BG = '<svg class="pbg" viewBox="0 0 400 300" preserveAspectRatio="none"
   '<clipPath id="wc"><path d="' + WATER + '"/></clipPath></defs>' +
   '<path d="' + WATER + '" fill="#5A3A1C" stroke="#5A3A1C" stroke-width="20" stroke-linejoin="round" transform="translate(0,-4)"/>' +
   '<path d="' + WATER + '" fill="#6E4A26" stroke="#7A5230" stroke-width="11" stroke-linejoin="round"/>' +
-  rock(40, 112, 10) + rock(56, 100, 6) + rock(100, 74, 8) + rock(122, 66, 13) + rock(142, 64, 7) + rock(196, 58, 6) + rock(244, 60, 11) + rock(262, 62, 6) + rock(306, 62, 9) + rock(346, 70, 7) + rock(378, 94, 11) + rock(392, 110, 6) +
   '<path d="' + WATER + '" fill="#62C8FF"/>' +
   '<g clip-path="url(#wc)"><path d="' + WATER + '" fill="url(#wg)" transform="translate(0,10)"/></g></svg>';
-var POND_FG = '<svg class="pfg" viewBox="0 0 400 300" preserveAspectRatio="none">' + rock(10, 168, 9) + rock(16, 206, 11) + rock(34, 228, 6) + rock(62, 258, 13) + rock(84, 270, 7) + rock(150, 288, 9) + rock(170, 292, 5) + rock(236, 290, 7) + rock(300, 276, 12) + rock(320, 270, 6) + rock(360, 244, 10) + rock(388, 206, 8) + '</svg>';
+var POND_FG = '';   // ★1205d 手前の石もはずした
 // 池の中？（x・y は％。カエルの足もと）
 function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
 function freeSpot(others, near){
@@ -981,8 +978,6 @@ function freeSpot(others, near){
 var pondEl = document.getElementById("pond");
 function deco(){
   var h = "";
-  [[16, 46, 0], [84, 40, 1], [70, 84, 1], [34, 34, 0]].forEach(function(p, i){ h += '<div class="deco pad" style="left:' + p[0] + '%;top:' + p[1] + '%;transform:translate(-50%,-50%) rotate(' + (i * 80) + 'deg)"></div>'; });
-  h += '<div class="deco lotus" style="left:86%;top:33%">🪷</div>';
   [[40, 55], [66, 66]].forEach(function(p, i){ h += '<div class="deco ripple amb" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * 1.4) + 's"></div>'; });
   return h;
 }
@@ -1582,7 +1577,7 @@ function cardHtml(nm, have, all, frogs){
     (frogs && frogs.length ? '<div class="sub" style="margin-top:8px">🌿 池のようす</div>' + miniPond(frogs) : '') +
     '<div class="mini">' + FROGS.map(function(f, k){ return have.indexOf(k) >= 0 ? FS(k) : SIL; }).join("") + '</div></div>';
 }
-function drawMise(){
+function drawMise(){ return;   // ★1205d みんなの池は たまたまさんぽへ
   var my = myHave();
   document.getElementById("myCard").innerHTML = cardHtml(V && V.nickname || "わたし", my, total(), D.frogs.filter(function(f){ return f.x !== undefined; }));
   var pl = document.getElementById("plist");
@@ -1618,7 +1613,7 @@ document.querySelector(".test").addEventListener("click", function(e){
 
 
 // ---- しくみ ----
-function tab(t){ document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); }); ["ike", "zukan", "mise"].forEach(function(s){ document.getElementById(s).classList.toggle("hide", s !== t); }); window.scrollTo(0, 0); if (t === "ike"){ tadInit(); wxInit(); } if (t === "mise") loadOthers(); }
+function tab(t){ document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); }); ["ike", "zukan", "mise"].forEach(function(s){ document.getElementById(s).classList.toggle("hide", s !== t); }); window.scrollTo(0, 0); if (t === "ike"){ tadInit(); wxInit(); } }
 document.getElementById("tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) tab(b.dataset.t); });
 // ★1202 🔍 池を大きく（ふつう ⇄ 2倍）。大きいときは、水のところを指1本でなぞって見て回れるよ
 var ZOOM = false;
