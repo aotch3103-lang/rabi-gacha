@@ -451,7 +451,8 @@ body.busy::after{content:"";position:fixed;top:10px;right:10px;width:18px;height
 </style>
 </head>
 <body>
-<!-- ★【新1205h】たまたまさんぽ（🎁 プレゼントを開けて えらぶ・係【新1205f】）
+<!-- ★【新1205i】たまたまさんぽ（もっと速く・係【新1205g】）
+     ★【新1205h】たまたまさんぽ（🎁 プレゼントを開けて えらぶ）
      ★【新1205f】たまたまさんぽ 本番（速くした・題名を押すと しかけ）。係＝ドラパンゲームの係【新1205d】（apiSanpo）。URL：liff.line.me/2012536500-bI5c4W5M/sanpo.html -->
 <div class="gate" id="gate">🐸<br>よみこみ中…</div>
 <div class="wrap" id="app" hidden>
@@ -886,6 +887,7 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 <script src="sanpo_parts.js?v=1205h"></script>
 <script>
 // ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
+// ★1205g うしろの保存は🔄を出さない（画面はもう変わっている。失敗したときだけ知らせて もどす）・係【新1205g】
 // ★1205f 🎁プレゼントは開けて えらぶ（sanpo_gift.js）：エサ＝すぐ使う／エサばこ、デコ＝すぐ飾る／デコばこ
 // ★1205e デコの絵・表は sanpo_parts.js（わたしの池と分けあう）。🔍デコるモード・指でかくれない・⬅⬆⬇➡・大きさ0.5〜2.5倍・ものによって はじめの大きさ
 // ★1205d 速くした：前に見た画面をすぐ出す・自分の池と一覧を同時にもらう・並べ方と買うは べつの列・買う／🎁はすぐ画面に出す・保存は2秒まとめて
@@ -913,7 +915,7 @@ function api(op, extra){
   function once(){ return fetch(GAS_URL, { method: "POST", body: payload }).then(function(r){ return r.json(); }); }
   var p = (par ? TOKEN_P : lane ? LQ : Q).then(function(){
     body.t = token; payload = JSON.stringify(body);
-    if (quiet) bt = setTimeout(function(){ document.body.classList.add("busy"); }, 3000); else document.body.classList.add("busy");
+    if (!quiet) document.body.classList.add("busy");   // ★1205g うしろの保存（quiet）は くるくるを出さない
     return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); });
   }).then(function(j){
     clearTimeout(bt); document.body.classList.remove("busy");
@@ -1259,7 +1261,6 @@ function openGift(){
       var g0 = ME.gama, w0 = p.want.slice(); ME.gama -= it.p; DAY.sent++; DAY.to.push(p.no); p.gifted = true; var wi = p.want.indexOf(k); if (wi >= 0) p.want.splice(wi, 1);
       bg.remove(); toast2("🎁 " + p.nm + " さんに " + it.n + " を送ったよ"); if (CUR === p) openPond(p, false);
       api("gift", { no: p.no, k: k, _q: 1 }).then(function(j){ apply(j);
-        if (!FOOD[k]) api("pond", { no: p.no, _par: 1 }).then(function(j2){ if (CUR && CUR.no === p.no && !CUR.me){ var q = toPond(j2.pond, false); openPond(q, false); } }, function(){});
       }, function(e){ ME.gama = g0; DAY.sent--; DAY.to = DAY.to.filter(function(x){ return x !== p.no; }); p.gifted = false; p.want = w0; if (CUR === p) openPond(p, false); toast2(e.message); });
     });
   });
