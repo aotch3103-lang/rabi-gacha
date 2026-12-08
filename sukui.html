@@ -12,6 +12,7 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1205f】12/8 「👀 たまたまさんぽ」のボタンに、とどいたものの赤い丸
    ★【新1205d】12/6 「👀 たまたまさんぽ」のボタンをつけた（わたしの池のボタンの下）。ほかは 1205a のまま
    ★【新1203e】12/3 来店日を目立たせる：池のカードにピンクの帯（🍒・🎫の案内つき）・遊んでいるあいだ「🏪来店×2」・結果の「お店に来た日×2」をピンクに
    ★【新1203d】12/3 上の帯：「ポイの数 ◯本」「すくったおたま ◯ひき」
@@ -66,7 +67,7 @@ body:not(.inplay) .hud, body:not(.inplay) .bowl{display:none!important}
 .navrow .pondi{width:26px;height:16px;vertical-align:-3px}
 .navrow .tadi{width:19px;height:13px;vertical-align:-2px;margin-right:1px}
 .navrow button{background:#fff;color:#1C5D8C;border:2px solid #8FCBF0;white-space:nowrap;letter-spacing:-.3px}
-.nsanpo{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:4px 0 2px;border-radius:14px;background:#fff;color:#1A8BA3;border:2px solid #9FD8D0;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;overflow:hidden}.nsanpo small{font-size:11px;font-weight:700;color:#4B6B6F}
+.nsanpo{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:4px 0 2px;border-radius:14px;background:#fff;color:#1A8BA3;border:2px solid #9FD8D0;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;overflow:hidden}.nsanpo.sp-dot{position:relative}.nsanpo.sp-dot::after{content:"";position:absolute;top:6px;right:8px;width:11px;height:11px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 2px #fff}.nsanpo small{font-size:11px;font-weight:700;color:#4B6B6F}
 .visbar.one{padding:6px 8px;font-size:12.5px;text-align:center;letter-spacing:-.3px}
 #easy{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:330px}
 #easy .ezt{font-size:20px;font-weight:900;color:#1C7F9C}
@@ -2096,6 +2097,7 @@ function api(op, extra){
   return p;
 }
 function apply(j){
+  if (j && j.sp){ var nb = document.querySelector(".nsanpo"); if (nb) nb.classList.toggle("sp-dot", j.sp.un > 0); }   // ★1205e
   if (!j || !j.member) return;
   var old = V; V = j;
   if (typeof j.mamaRate === "number") MAMA_RATE = j.mamaRate > 0 ? 1 / j.mamaRate : 0;   // ★1201b
