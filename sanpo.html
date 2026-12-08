@@ -451,7 +451,8 @@ body.busy::after{content:"";position:fixed;top:10px;right:10px;width:18px;height
 </style>
 </head>
 <body>
-<!-- ★【新1205f】たまたまさんぽ 本番（速くした・題名を押すと しかけ）。係＝ドラパンゲームの係【新1205d】（apiSanpo）。URL：liff.line.me/2012536500-bI5c4W5M/sanpo.html -->
+<!-- ★【新1205h】たまたまさんぽ（🎁 プレゼントを開けて えらぶ・係【新1205f】）
+     ★【新1205f】たまたまさんぽ 本番（速くした・題名を押すと しかけ）。係＝ドラパンゲームの係【新1205d】（apiSanpo）。URL：liff.line.me/2012536500-bI5c4W5M/sanpo.html -->
 <div class="gate" id="gate">🐸<br>よみこみ中…</div>
 <div class="wrap" id="app" hidden>
   <div class="mihon" id="wxsw" hidden>🧪（お試しの人だけ）天気をためす：<button type="button" data-w="sun">☀️</button><button type="button" data-w="cloud">☁️</button><button type="button" data-w="rain">☔</button><button type="button" data-w="snow">❄️</button><br>時間：<button type="button" data-t="7">🌅朝</button><button type="button" data-t="12">🌤昼</button><button type="button" data-t="17.3">🌇夕方</button><button type="button" data-t="21">🌙夜</button><button type="button" data-t="ff">⏩1日を早送り</button></div>
@@ -881,9 +882,11 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 
 
 </script>
-<script src="sanpo_parts.js?v=1205f"></script>
+<script src="sanpo_gift.js?v=1205h"></script>
+<script src="sanpo_parts.js?v=1205h"></script>
 <script>
-// ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205e】の apiSanpo）とつながる =====
+// ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
+// ★1205f 🎁プレゼントは開けて えらぶ（sanpo_gift.js）：エサ＝すぐ使う／エサばこ、デコ＝すぐ飾る／デコばこ
 // ★1205e デコの絵・表は sanpo_parts.js（わたしの池と分けあう）。🔍デコるモード・指でかくれない・⬅⬆⬇➡・大きさ0.5〜2.5倍・ものによって はじめの大きさ
 // ★1205d 速くした：前に見た画面をすぐ出す・自分の池と一覧を同時にもらう・並べ方と買うは べつの列・買う／🎁はすぐ画面に出す・保存は2秒まとめて
 // ★1205d 題名（たまたまさんぽ）を押すと、はじめのしかけを いつでも もう一回 見られる
@@ -941,6 +944,7 @@ function apply(j, full){
   if (j.day) DAY = j.day; if (j.inbox) INBOX = j.inbox; if (j.list) LIST = j.list;
   if (j.month) MONTH = j.month; if (j.dayMax) DAY_MAX = j.dayMax; if (j.decoMax) DECO_MAX = j.decoMax;
   if (j.wx && !WXT) WX = j.wx;
+  if (j.pend && window.SPGIFT) SPGIFT.set(j.pend);
   if (j.me){
     if (full || !MEP){ MEP = toPond(j.me, true); LASTLAY = laySig(); }
     else { var m = j.me; ["box", "ownTh", "ownRim", "ownAcc", "likes", "have", "all"].forEach(function(k){ if (m[k] !== undefined) MEP[k] = m[k]; });
@@ -1311,16 +1315,31 @@ function openWant(){
 function saveWant(){ clearTimeout(WANT_T); WANT_T = setTimeout(function(){ api("want", { want: MEP.want, _q: 1 }).then(function(j){ WANT_T = 0; apply(j); }, function(e){ WANT_T = 0; toast2(e.message); }); }, 600); }
 
 // ---- 📬 とどいた ----
+// ★1205f 🎁を開けたあと：えらんだ場所へ つれていく
+function giftDone(r){
+  var j = r.j; apply(j);
+  INBOX.forEach(function(x){ if (x.t === "g" && x.k === r.k && x.op === 0 && j.did && x.id === j.did.open){ x.op = 1; x.w = r.w; } });
+  if (!$("s-inbox").hidden) drawInbox();
+  if (r.food){ if (r.how === "use"){ location.href = "ike.html#feed=" + r.k; return; } toast2("🧺 " + r.n + " を エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）"); return; }
+  if (j.me && j.me.deco){ MEP.deco = JSON.parse(JSON.stringify(j.me.deco)); LASTLAY = laySig(); }
+  VIEW = false; tab("mine");
+  if (r.w === "pond"){ toast2("🎁 " + r.n + " を池に置いたよ！ さわると動かせるよ"); return; }
+  if (r.full){ toast2("🐸 池がいっぱいだから デコばこに入れたよ。どれか1つしまってから 出してね"); openBox(); return; }
+  toast2("🧺 " + r.n + " を デコばこに入れたよ（［🧺 デコばこ］から出せるよ）");
+}
+SPGIFT.init({ bottom: 84, toast: toast2, done: giftDone,
+  call: function(op, x){ var e = { _q: 1 }; for (var k in x) e[k] = x[k]; if (op === "open"){ if (LT){ clearTimeout(LT); flushLay(); } e._lay = 1; } return api(op, e); } });
 function badge(){ var n = INBOX.filter(function(x){ return x.t === "g" && !x.ty; }).length; $("bd").hidden = !n; $("bd").textContent = n; }
-var WHERE = { food: "🧺 エサばこに入れたよ（わたしの池）", pond: "🐸 わたしの池に置いたよ（動かせるよ）", box: "🧺 デコばこに入れたよ" };
+var WHERE = { food: "🧺 エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）", use: "🧺 エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）", pond: "🐸 わたしの池に置いたよ（動かせるよ）", box: "🧺 デコばこに入れたよ（［🧺 デコばこ］から出せるよ）", pend: "🎁 まだ開けていないよ" };
 function drawInbox(){
   if (!INBOX.length){ $("inbox").innerHTML = '<div class="note">まだ なにも とどいていないよ。みんなの池を のぞいてみてね👀</div>'; return; }
   $("inbox").innerHTML = INBOX.map(function(x, i){ var it = item(x.k) || { n: x.k };
     if (x.t === "t") return '<div class="ib ty-in"><div class="em">💕</div><div class="t"><b>' + esc2(x.from) + '</b> さんから <span style="white-space:nowrap">ありがとう💕</span><small>' + x.at + '・あなたが送った ' + it.n + '</small></div></div>';
     return '<div class="ib"><div class="em">' + icon(x.k) + '</div><div class="t">🎁 <b>' + esc2(x.from) + '</b> さんから<br><span style="white-space:nowrap">' + it.n + '</span> が届いたよ<small>' + x.at + '・' + (WHERE[x.w] || "") + '</small></div>' +
-      '<button type="button" class="ty' + (x.ty ? " done" : "") + '" data-i="' + i + '">' + (x.ty ? "💕 ありがとうを送ったよ" : "💕 ありがとう") + '</button></div>';
+      (x.op === 0 ? '<button type="button" class="ty gopen" data-o="' + x.id + '">🎁 あける</button></div>' :
+      '<button type="button" class="ty' + (x.ty ? " done" : "") + '" data-i="' + i + '">' + (x.ty ? "💕 ありがとうを送ったよ" : "💕 ありがとう") + '</button></div>');
   }).join("") + '<div class="note">ありがとうは押さなくても大丈夫（押していないことは、相手にわからないよ）</div>';
-  $("inbox").onclick = function(e){ var b = e.target.closest(".ty"); if (!b) return; var x = INBOX[+b.dataset.i]; if (!x || x.ty) return; x.ty = 1; drawInbox(); badge();
+  $("inbox").onclick = function(e){ var go = e.target.closest(".gopen"); if (go){ SPGIFT.open(+go.dataset.o); return; } var b = e.target.closest(".ty"); if (!b) return; var x = INBOX[+b.dataset.i]; if (!x || x.ty) return; x.ty = 1; drawInbox(); badge();
     api("thanks", { id: x.id, _q: 1 }).then(function(j){ apply(j); toast2("💕 " + x.from + " さんに ありがとう を送ったよ"); }, function(e){ x.ty = 0; drawInbox(); badge(); toast2(e.message); }); };
 }
 
@@ -1362,7 +1381,7 @@ $("again").onclick = function(){ gag(true); };
 $("ttlBtn").onclick = function(){ gag(true); };
 // ★ ポイ活おたま・わたしの池へ（並べ方をのこしてから移る）
 document.querySelectorAll(".homebar a").forEach(function(a){ a.addEventListener("click", function(e){ var ch = MEP && laySig() !== LASTLAY; if (!ch && !LF && !WANT_T) return; e.preventDefault(); if (ch){ clearTimeout(LT); flushLay(); } setTimeout(function(){ Promise.all([Q, LQ]).then(function(){ location.href = a.getAttribute("href"); }); }, WANT_T ? 700 : 0); }); });
-var CKEY = "sanpo_cache_v1", START = location.hash === "#mine" ? "mine" : "look";
+var CKEY = "sanpo_cache_v1", START = /^#mine/.test(location.hash) ? "mine" : "look", OPENBOX = /box/.test(location.hash);
 function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, list: LIST, month: MONTH, wx: WX, me: MEP })); } catch (e) {} }
 function showApp(){ $("wxsw").hidden = !TRIAL; $("again").hidden = true; $("gate").hidden = true; $("app").hidden = false; }
 function boot(){
@@ -1385,6 +1404,7 @@ function boot(){
       if (keep){ MEP.deco = keep.deco; MEP.gsave = keep.gsave; MEP.thDone = keep.thDone; MEP.gstDone = keep.gstDone; MEP.theme = keep.theme; MEP.rim = keep.rim; LASTLAY = ""; syncLay(); }
       showApp(); saveCache();
       if (CUR_MINE) openPond(MEP, true); else if (!VIEW && !$("s-list").hidden) drawList(); else if (!$("s-inbox").hidden) drawInbox();
+      if (OPENBOX){ OPENBOX = false; try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(openBox, 300); }
     });
   }).catch(function(e){ if (C) toast2(e.message); else gate("うまく開けなかったよ…もう一度開いてみてね🐰<br><small>" + esc2(e.message) + "</small>"); });
 }

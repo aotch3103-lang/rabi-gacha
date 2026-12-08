@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ★【新1205g】12/8 おたまの窓の絵を、池の中のおたまとまったく同じ形にした（白わく・足・目・ほっぺ・しっぽ。同じ描き方 otamaBody を使う）
+/* ★【新1205h】12/8 🎁 とどいたプレゼントを わたしの池でも開けられる（sanpo_gift.js）・エサを「すぐ使う」と、あげるおたまをえらべる（#feed=）・天気の色・夜・雨や雪を たまたまさんぽと同じに
+   ★【新1205g】12/8 おたまの窓の絵を、池の中のおたまとまったく同じ形にした（白わく・足・目・ほっぺ・しっぽ。同じ描き方 otamaBody を使う）
    ★【新1205f】12/8 たまたまさんぽでデコった池が、わたしの池にも出る（見るだけ・デコの絵は sanpo_parts.js）・💕の数・「🎨 デコる」ボタン・とどいたものの赤い丸。係は【新1205e】
    ★【新1205d】12/6 「👀 みんなの池」タブは「👀 たまたまさんぽ」の入口だけにした（一覧と小さい池はなくした）・池の石とはすの葉をはずした。係はそのまま（1205c でOK）
    ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
@@ -862,7 +863,7 @@ function api(op, extra){
   return p;
 }
 function apply(j){
-  if (!j || !j.ike) return; V = j; var I = j.ike; if (j.sp){ window.SP_LAST = j.sp; if (window.SPIKE) SPIKE.set(j.sp); }   // ★1205e
+  if (!j || !j.ike) return; V = j; var I = j.ike; if (j.sp){ window.SP_LAST = j.sp; if (window.SPIKE) SPIKE.set(j.sp); if (window.SPGIFT) SPGIFT.set(j.sp.pend); }   // ★1205e・1205f
   try { var c = Object.assign({}, j); delete c.did; delete c.stages; delete c.courses; localStorage.setItem("ike-cache", JSON.stringify(c)); } catch (e) {}   // つぎに開いたとき、すぐ出せるように
   D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }), fish: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }).length, feed: "", tad: j.pond, gama: Math.round(((j.gama || 0) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
         rabi: I.rabi, rabiN: I.rabiN, otama: I.otama || [], stock: I.stock || {}, mamas: I.mamas, tickets: I.tickets, wx: I.wx, visit: !!j.visited, cherryDay: I.cherry, trial: !!j.trial };
@@ -1693,7 +1694,7 @@ function firstHowto(){
   slide(0);
 }
 var HT_ONCE = false;
-function showModal(h){ document.getElementById("mIn").innerHTML = h; document.getElementById("modal").hidden = false; }
+function showModal(h){ document.getElementById("mIn").innerHTML = h; document.getElementById("modal").hidden = false; if (window.SP_GF) spGfMark(); }
 function hideModal(){ document.getElementById("modal").hidden = true; }
 document.getElementById("modal").addEventListener("click", function(e){ if (e.target.id === "modal") hideModal(); });
 var tt; function toast(m){ var t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 3000); }
@@ -1825,6 +1826,25 @@ DPBGM.mount(document.querySelector("header"));   // ★1202 🎵音楽・🔔効
 DPBGM.want("ike");   // ★1202 わたしの池の曲（🎵のとき。iPhoneは画面をさわったら鳴りはじめる）
 boot();
 </script>
-<script src="sanpo_parts.js?v=1205f"></script>
+<script src="sanpo_gift.js?v=1205h"></script>
+<script src="sanpo_parts.js?v=1205h"></script>
+<script>
+// ★1205f 🎁 プレゼントを開けたあと（エサ＝わたしの池で すぐ使う・エサばこ／デコ＝たまたまさんぽへ）
+var SP_GF = "";
+function spGfMark(){ document.querySelectorAll('#mIn button[onclick*="\'' + SP_GF + '\'"]').forEach(function(b){ b.style.outline = "3px solid #FF5FA0"; b.style.boxShadow = "0 0 0 6px rgba(255,95,160,.25)"; b.insertAdjacentHTML("afterbegin", '<span style="position:absolute;margin:-18px 0 0 -6px;font-size:16px">🎁</span>'); b.addEventListener("click", function(){ SP_GF = ""; }); }); }
+function spFeedHint(k, n){
+  var has = D && ((D.otama || []).length || (D.mamas || []).some(function(m){ return !m.away; }));
+  if (!has){ toast("🧺 " + n + " を エサばこに入れたよ（おたまが来たら使えるよ）"); return; }
+  SP_GF = k; toast("🎁 " + n + " を あげたい おたまを タップしてね");
+}
+SPGIFT.init({ bottom: 18, token: function(){ return token; }, toast: function(m){ toast(m); }, done: function(r){
+  if (!r.food){ location.href = "sanpo.html#mine" + (r.w === "pond" ? "" : "&box"); return; }
+  api("ike", { _q: 1 }).then(function(j){ apply(j); drawAll(); if (r.how === "use") spFeedHint(r.k, r.n); else toast("🧺 " + r.n + " を エサばこに入れたよ（おたまをタップすると使えるよ）"); }, function(e){ toast(e.message); });
+} });
+if (window.SP_LAST) SPGIFT.set(SP_LAST.pend);
+(function(){ var m = location.hash.match(/feed=(\w+)/); if (!m) return; try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  var k = m[1], n = (window.FOOD && FOOD[k] && FOOD[k].n) || k, t0 = Date.now();
+  (function wait(){ if (typeof V !== "undefined" && V && V.ike && D && D.otama && (Date.now() - t0 > 2500 || token)) spFeedHint(k, n); else setTimeout(wait, 300); })(); })();
+</script>
 </body>
 </html>

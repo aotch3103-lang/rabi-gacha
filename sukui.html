@@ -12,6 +12,7 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1205h】12/8 🎁 とどいたプレゼントを ポイ活でも開けられる（sanpo_gift.js・「👀 たまたまさんぽ」の上に出る）
    ★【新1205f】12/8 「👀 たまたまさんぽ」のボタンに、とどいたものの赤い丸
    ★【新1205d】12/6 「👀 たまたまさんぽ」のボタンをつけた（わたしの池のボタンの下）。ほかは 1205a のまま
    ★【新1203e】12/3 来店日を目立たせる：池のカードにピンクの帯（🍒・🎫の案内つき）・遊んでいるあいだ「🏪来店×2」・結果の「お店に来た日×2」をピンクに
@@ -2097,7 +2098,7 @@ function api(op, extra){
   return p;
 }
 function apply(j){
-  if (j && j.sp){ var nb = document.querySelector(".nsanpo"); if (nb) nb.classList.toggle("sp-dot", j.sp.un > 0); }   // ★1205e
+  if (j && j.sp){ window.SP_LAST = j.sp; var nb = document.querySelector(".nsanpo"); if (nb) nb.classList.toggle("sp-dot", j.sp.un > 0); if (window.SPGIFT) SPGIFT.set(j.sp.pend); }   // ★1205e・1205f
   if (!j || !j.member) return;
   var old = V; V = j;
   if (typeof j.mamaRate === "number") MAMA_RATE = j.mamaRate > 0 ? 1 / j.mamaRate : 0;   // ★1201b
@@ -2168,6 +2169,15 @@ lvButtons(); requestAnimationFrame(frame);
 DPBGM.mount(document.querySelector("header"), true);   // ★1202 🎵音楽・🔔効果音のボタン
 boot();
 }
+</script>
+<script src="sanpo_gift.js?v=1205h"></script>
+<script>
+// ★1205f 🎁 プレゼントを開けたあと（エサ＝すぐ使う→わたしの池・エサばこ／デコ＝たまたまさんぽへ）
+SPGIFT.init({ host: document.querySelector(".nsanpo"), token: function(){ return token; }, toast: function(m){ toast(m); }, done: function(r){
+  if (r.food){ if (r.how === "use"){ location.href = "ike.html#feed=" + r.k; return; } toast("🧺 " + r.n + " を エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）"); return; }
+  location.href = "sanpo.html#mine" + (r.w === "pond" ? "" : "&box");
+} });
+if (window.SP_LAST) SPGIFT.set(SP_LAST.pend);
 </script>
 </body>
 </html>
