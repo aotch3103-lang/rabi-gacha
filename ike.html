@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1209f】12/9 ママおたまの窓の絵を いちばん上に大きく・「また お店に来た日にね」が段落ちしないように（係は1209eのまま） */
 /* ★【新1209e】12/9 💕ママおたまを ひとまわり大きく（ふつうのおたまの1.1倍→🍒で1.3倍）・🍒と🍖お肉は 画面を先に変える（🍒5こめだけ 係を待つ）・いじりぃの説明（上限なし）（係【新1209e】といっしょに入れてね） */
 /* ★【新1209d】12/9 池の下のボタンを1列に（🏠おうち・🍽エサ・🎨デコる・💕 ❓）・🍽エサの窓で エサをえらんで→あげる子をえらぶ（🧺エサばこも ここに）・💕ママおたま：タップしやすく・窓にいまの姿の絵・姿は🍒0〜4この5段（係【新1209d】といっしょに入れてね） */
 /* ★【新1209a】12/9 😜いじりぃ（なまず・ふぐ）：金魚5ひきで合体→🫧いじりぃ鉢・いじられたら🎣つりざお・なまずの横取り・ふぐの育ちどろぼう／💕ママおたま（何びきでも・🍒をえらんで1つ・🍒5こ・🍖5ラビでみんな）／カエル→ラビ（ごっちゃん10・ママカエル50）・🎫券はなくした／🏠おうち・🍽エサは池の下・❓は小さく・🔍は2本指で（係【新1209a】といっしょに入れてね）
@@ -128,10 +129,10 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 #lk2{font-weight:800;color:#E0407A;font-size:13px;white-space:nowrap}
 .qbtn3{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#E8436F;color:#fff;font:inherit;font-weight:800;font-size:15px;line-height:1;padding:0;box-shadow:0 2px 5px rgba(0,0,0,.22);cursor:pointer}
 /* ★1209d ママおたまの窓：いまの姿の絵・タップした子を光らせる */
-.mrow .mhd{display:flex;align-items:center;gap:6px;margin-bottom:2px}
-.mrow canvas.mmcv{flex:none;width:96px;height:64px;border-radius:12px;background:#A8DDF7;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.mrow .mhd{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:4px}
+.mrow canvas.mmcv{flex:none;width:66%;max-width:220px;height:auto;aspect-ratio:3/2;border-radius:12px;background:#A8DDF7;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .mrow.away canvas.mmcv{filter:grayscale(.7);opacity:.6}
-.mrow .mhd .mt{min-width:0}.mrow .mhd .mt small{display:block;font-size:11px;color:#B8204D;font-weight:700;line-height:1.35;margin-top:1px}
+.mrow .mhd .mt{min-width:0;text-align:center}.note2 .nw{white-space:nowrap}.mrow .mhd .mt small{display:block;font-size:11px;color:#B8204D;font-weight:700;line-height:1.35;margin-top:1px}
 .mrow.on{border-color:#FF5FA0;box-shadow:0 0 0 3px rgba(255,95,160,.25)}
 .fbox{border:2px solid #E8B92E;background:#FFF8DC;border-radius:14px;padding:6px 8px;margin:2px 0 6px;text-align:left;font-size:13px;color:#7A5200}.fbox small{font-size:11px;font-weight:700}
 .fbk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.fbk button{border:2px solid #E8B92E;background:#fff;border-radius:12px;font:inherit;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer;display:flex;align-items:center;gap:2px}.fbk button small{font-size:12px;font-weight:800;color:#7A5200}
@@ -1513,22 +1514,22 @@ function openMama(fi){   // ★1209d fi＝タップした子（その子を光�
   h += '<div class="mid">';
   D.mamas.forEach(function(m, i){
     var lk = mamaLook(m.grow);
-    h += '<div class="mrow' + (m.away ? " away" : "") + (i === fi ? " on" : "") + '" id="mrow' + i + '"><div class="mhd"><canvas class="mmcv" data-g="' + lk + '" width="192" height="128"></canvas><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b><small>' + (lk ? 'いまのおしゃれ：<br>' + MAMA_STAGE[lk] : 'まだ おしゃれ前…🍒で かわいくなるよ') + '</small>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div></div>' +
+    h += '<div class="mrow' + (m.away ? " away" : "") + (i === fi ? " on" : "") + '" id="mrow' + i + '"><div class="mhd"><canvas class="mmcv" data-g="' + lk + '" width="384" height="256"></canvas><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b><small>' + (lk ? 'いまのおしゃれ：<br>' + MAMA_STAGE[lk] : 'まだ おしゃれ前…🍒で かわいくなるよ') + '</small>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div></div>' +
       '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + 'こにもどるよ）</div>') +
       '<div class="mg">🍒 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + 'こ</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
       (m.away ? '' : '<div class="bt"><button ' + (can ? "" : "disabled") + ' onclick="cherry(' + i + ')">🍒 この子に あげる</button></div>') + '</div>';
   });
   if (aw) h += '<div class="mrow away"><div class="bt"><button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat()">🍖 お肉で 呼びもどす（' + MEAT + 'ラビ' + (aw > 1 ? '・' + aw + 'ひき みんな' : '') + '）</button></div></div>';
   h += '</div><div class="bot">';
-  if (D.mamas.length) h += '<p class="note2">' + (!D.visit ? "🍒は お店に来た日だけ あげられるよ" : D.cherryDay ? "🍒は 今日は もう あげたよ（また お店に来た日にね）" : "🍒 今日は 1つ あげられるよ") + '</p>';
+  if (D.mamas.length) h += '<p class="note2">' + (!D.visit ? '<span class="nw">🍒は お店に来た日だけ</span> <span class="nw">あげられるよ</span>' : D.cherryDay ? '<span class="nw">🍒は 今日は もう あげたよ</span><br><span class="nw">また お店に来た日にね</span>' : "🍒 今日は 1つ あげられるよ") + '</p>';
   h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸</p><button class="btnw" onclick="hideModal()">とじる</button></div>';
   ijModal(h); mamaAnim();
   if (fi >= 0){ var r = document.getElementById("mrow" + fi); if (r) setTimeout(function(){ r.scrollIntoView({ block: "nearest" }); }, 30); }
 }
 // ★1209d ママおたまの絵（池と同じ描き方。池の絵を直すと ここも同じに変わる）。窓が開いているあいだ ゆらゆら動く・ほかのおたまと同じ左向き
 function mamaPicDraw(cv, g, now){
-  var c = cv.getContext("2d"), W = cv.width, H = cv.height, k = W / 84, s0 = TW / 760 * SZ * 1.1 || 1, keep = tcx;
-  c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2 - 8 * k, H / 2 + 1 * k); c.scale(k / s0, k / s0);
+  var c = cv.getContext("2d"), W = cv.width, H = cv.height, k = W / 66, s0 = TW / 760 * SZ * 1.1 || 1, keep = tcx;
+  c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2 - 8 * k, H / 2); c.scale(k / s0, k / s0);
   tcx = c; try { drawMamaTad({ x: 0, y: 0, a: Math.PI, ph: now / 160 }, now, g); } finally { tcx = keep; }
   c.restore();
 }
