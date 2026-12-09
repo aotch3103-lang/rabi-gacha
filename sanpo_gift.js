@@ -1,4 +1,4 @@
-// ===== sanpo_gift.js【新1205h】（🎁は むらさき）🎁 とどいたプレゼントを開けて えらぶ（たまたまさんぽ・わたしの池・ポイ活で分けあう） =====
+// ===== sanpo_gift.js【新1209a】（🎁は むらさき・★1209a 帯も 丸いボタンも ぴょこぴょこ動かさない）🎁 とどいたプレゼントを開けて えらぶ（たまたまさんぽ・わたしの池・ポイ活で分けあう） =====
 //   SPGIFT.init({ token: function(){ return token; }, done: function(r){ … } })・SPGIFT.set(係の pend)・SPGIFT.open(id)
 //   えらぶ：エサ＝［🍽 すぐ使う］［🧺 エサばこに入れる］／デコ＝［🐸 すぐ飾る］［🧺 デコばこに入れる］（＋💕 ありがとうも送る）
 var SPGIFT = (function(){
@@ -14,7 +14,7 @@ var SPGIFT = (function(){
     return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); }).then(function(j){ if (!j || !j.ok) throw new Error((j && j.error) || "うまくつながらなかったよ🐰"); return j; });
   }
   function css(){ var s = document.createElement("style"); s.textContent =
-    '.spg-btn{position:fixed;right:12px;bottom:' + ((O && O.bottom) || 84) + 'px;z-index:880;width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:linear-gradient(160deg,#B79BFF,#7E57C2);box-shadow:0 4px 14px rgba(94,62,160,.45);font-size:30px;line-height:1;padding:0;animation:spgHop 1.6s ease-in-out infinite;cursor:pointer}' +
+    '.spg-btn{position:fixed;right:12px;bottom:' + ((O && O.bottom) || 84) + 'px;z-index:880;width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:linear-gradient(160deg,#B79BFF,#7E57C2);box-shadow:0 4px 14px rgba(94,62,160,.45);font-size:30px;line-height:1;padding:0;cursor:pointer}' +
     '.spg-btn b{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#7E57C2;font-size:14px;line-height:22px;border:2px solid #7E57C2;font-family:inherit}' +
     '@keyframes spgHop{0%,70%,100%{transform:translateY(0) rotate(0)}78%{transform:translateY(-8px) rotate(-8deg)}86%{transform:translateY(0) rotate(6deg)}}' +
     '.spg-bg{position:fixed;inset:0;z-index:990;background:rgba(20,50,60,.5);display:flex;align-items:center;justify-content:center;padding:16px}' +
@@ -27,7 +27,7 @@ var SPGIFT = (function(){
     '.spg .ty{margin:10px auto 0;font:inherit;font-weight:800;font-size:13px;border-radius:999px;border:2px solid #F7B3C7;background:#fff;color:#C2406A;padding:6px 14px}.spg .ty.on{background:#FFE3EE;border-color:#E8436F}' +
     '.spg .later{display:block;margin:8px auto 0;font:inherit;font-size:12px;color:#7A6A8E;background:none;border:0;text-decoration:underline}' +
     '.spg .n2{font-size:11.5px;color:#7A6A8E;margin:8px 0 0}' +
-    '.spg-inl{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin:4px 0 2px;padding:0 8px;border-radius:14px;border:0;background:linear-gradient(160deg,#B79BFF,#7E57C2);color:#fff;font:inherit;font-weight:800;font-size:13.5px;overflow:hidden;white-space:nowrap;box-shadow:0 3px 0 #5E3EA0;cursor:pointer;animation:spgHop 2.4s ease-in-out infinite}.spg-inl b{font-size:16px;margin:0 1px}.spg-inl .go{background:#fff;color:#7E57C2;border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}';
+    '.spg-inl{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin:4px 0 2px;padding:0 8px;border-radius:14px;border:0;background:linear-gradient(160deg,#B79BFF,#7E57C2);color:#fff;font:inherit;font-weight:800;font-size:13.5px;overflow:hidden;white-space:nowrap;box-shadow:0 3px 0 #5E3EA0;cursor:pointer}.spg-inl[hidden],.spg-btn[hidden]{display:none}.spg-inl b{font-size:16px;margin:0 1px}.spg-inl .go{background:#fff;color:#7E57C2;border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}';
     document.head.appendChild(s); }
   function init(o){ O = o; css(); btn = document.createElement("button"); btn.type = "button"; btn.hidden = true; btn.setAttribute("aria-label", "とどいたプレゼントを開ける");
     if (O.host){ btn.className = "spg-inl"; btn.innerHTML = '<span class="t">🎁 プレゼントが<b>0</b>こ届いたよ</span><span class="go">あける</span>'; O.host.parentNode.insertBefore(btn, O.host); }

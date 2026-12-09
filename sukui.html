@@ -12,6 +12,7 @@
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
    COLOUR and TYPE: ドラパンのピンク #1A8BA3 と池の水色、M PLUS Rounded 1c
    LAYOUT: 上にレベル・時間・ポイ・すくった数、まん中に池、下におわん（手牌と面子）
+   ★【新1209a】12/9 💕ママおたまは 何びきでも池に入る（2ひき目の ごほうびの お知らせを なくした）・🎫ママカエル券の案内を なくした（係【新1209a】といっしょに入れてね）
    ★【新1205h】12/8 🎁 とどいたプレゼントを ポイ活でも開けられる（sanpo_gift.js・「👀 たまたまさんぽ」の上に出る）
    ★【新1205f】12/8 「👀 たまたまさんぽ」のボタンに、とどいたものの赤い丸
    ★【新1205d】12/6 「👀 たまたまさんぽ」のボタンをつけた（わたしの池のボタンの下）。ほかは 1205a のまま
@@ -2036,7 +2037,6 @@ function visBar(){   // ★1204a 1行だけ（さくらんぼ・券の案内は 
   var IK = V.ike || {}, mm = (IK.mamas || []).filter(function(m){ return !m.away; }).length, tk = (IK.tickets || []).filter(function(t){ return t.state === "new"; }).length;
   var h = "🏪 ご来店ありがとう！ 今日は池に入る数が <b>2倍</b> 🎉<span class=\"vsub\">🍀 ラッキー池は ＋" + Math.max(0, (V.luckyMax || 5) - 3) + "回あそべるよ</span>";
   if (mm && !IK.cherry) h += '<a href="ike.html">🍒 ママおたまに さくらんぼをあげよう ›</a>';
-  if (tk) h += '<a href="ike.html">🎫 ママカエル券が使えるよ ›</a>';
   el.innerHTML = h; el.hidden = false;
 }
 function showResult(){
@@ -2057,7 +2057,6 @@ function showResult(){
     (d.fishIn ? '<div style="font-size:13px;color:#B23A0A">🐟 金魚を ' + d.fishIn + 'ひき すくっちゃった…<br>わたしの池に入ったよ' + (d.fishGot > d.fishIn ? '<br><small>（のこりの ' + (d.fishGot - d.fishIn) + 'ひきは にげていったよ）</small>' : '') + '</div>'
        : d.fishGot ? '<div style="font-size:12.5px;color:#1C5D8C">🐟 金魚を ' + d.fishGot + 'ひき すくったけど、にげていったよ</div>' : '') +
     (d.mamaIn ? '<div style="font-size:13px;color:#E8436F;font-weight:800">💕 ママおたまが わたしの池に来たよ！</div>' : '') +
-    (d.mamaBonus ? '<div class="mgift"><b>🎁 ママおたまの ごほうび！</b>ママおたまは 池に1ぴきだけ。<br>もう池にいるから、かわりに<br><b class="mg2">💗が全部もどって、池に＋100ぴき！</b></div>' : '')   /* ★1203h */ +
     (d.arrive || d.fishIn || d.mamaIn || d.mamaBonus ? '<a class="btn ikebtn" href="ike.html">🐸 わたしの池を見る</a>' : '<div><a class="ikesm" href="ike.html">🐸 わたしの池を見る</a></div>') +   // ★1202 何も来なかった回も、小さめのボタン
     (bestNow(r.got) ? '<div class="up" style="color:#B05A00">🏆 このステージのベスト更新！ ' + r.got + 'ひき</div>' : '') +
     (d.unlocked ? '<div class="up">🔓 ステージ' + d.unlocked + '「' + STG[d.unlocked - 1].name + '」があいたよ！</div>' : '') +
@@ -2170,7 +2169,7 @@ DPBGM.mount(document.querySelector("header"), true);   // ★1202 🎵音楽・�
 boot();
 }
 </script>
-<script src="sanpo_gift.js?v=1205h"></script>
+<script src="sanpo_gift.js?v=1209a"></script>
 <script>
 // ★1205f 🎁 プレゼントを開けたあと（エサ＝すぐ使う→わたしの池・エサばこ／デコ＝たまたまさんぽへ）
 SPGIFT.init({ host: document.querySelector(".nsanpo"), token: function(){ return token; }, toast: function(m){ toast(m); }, done: function(r){
