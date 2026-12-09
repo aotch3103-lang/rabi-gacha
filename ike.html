@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1209d】12/9 池の下のボタンを1列に（🏠おうち・🍽エサ・🎨デコる・💕 ❓）・🍽エサの窓で エサをえらんで→あげる子をえらぶ（🧺エサばこも ここに）・💕ママおたま：タップしやすく・窓にいまの姿の絵・姿は🍒0〜4この5段（係【新1209d】といっしょに入れてね） */
 /* ★【新1209a】12/9 😜いじりぃ（なまず・ふぐ）：金魚5ひきで合体→🫧いじりぃ鉢・いじられたら🎣つりざお・なまずの横取り・ふぐの育ちどろぼう／💕ママおたま（何びきでも・🍒をえらんで1つ・🍒5こ・🍖5ラビでみんな）／カエル→ラビ（ごっちゃん10・ママカエル50）・🎫券はなくした／🏠おうち・🍽エサは池の下・❓は小さく・🔍は2本指で（係【新1209a】といっしょに入れてね）
    ★【新1205h】12/8 🎁 とどいたプレゼントを わたしの池でも開けられる（sanpo_gift.js）・エサを「すぐ使う」と、あげるおたまをえらべる（#feed=）・天気の色・夜・雨や雪を たまたまさんぽと同じに
    ★【新1205g】12/8 おたまの窓の絵を、池の中のおたまとまったく同じ形にした（白わく・足・目・ほっぺ・しっぽ。同じ描き方 otamaBody を使う）
@@ -115,6 +116,26 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 .pbtns .hbtn{position:static;width:100%;min-height:44px;font-size:14.5px;padding:6px 4px;white-space:nowrap}
 .pbtns .fbtn{left:auto;right:auto}
 .qbtn2{position:absolute;right:2.5%;top:1.5%;z-index:400;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(232,67,111,.92);color:#fff;font:inherit;font-weight:800;font-size:16px;line-height:1;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+/* ★1209d 池の下のボタンを1列に：🏠おうち・🍽エサ・🎨デコる・💕 ❓（ママから見て左から） */
+.sp-bar{display:none!important}
+.pb4{grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:stretch}
+.pb4 .hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13.5px;line-height:1.15;padding:5px 2px;min-height:50px;min-width:0;text-decoration:none;color:#fff;border-radius:14px}
+.pb4 .hbtn span{white-space:nowrap}
+.pb4 .hbtn b{margin:0;font-size:11px;padding:0 7px;line-height:1.5;white-space:nowrap}
+.pb4 .dbtn{background:#1A8BA3;box-shadow:0 3px 0 #0E6A7D,0 4px 10px rgba(0,0,0,.2)}.pb4 .dbtn b{color:#0E6A7D}
+.lkq{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 2px}
+#lk2{font-weight:800;color:#E0407A;font-size:13px;white-space:nowrap}
+.qbtn3{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#E8436F;color:#fff;font:inherit;font-weight:800;font-size:15px;line-height:1;padding:0;box-shadow:0 2px 5px rgba(0,0,0,.22);cursor:pointer}
+/* ★1209d ママおたまの窓：いまの姿の絵・タップした子を光らせる */
+.mrow .mhd{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.mrow canvas.mmcv{flex:none;width:96px;height:64px;border-radius:12px;background:#A8DDF7;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.mrow.away canvas.mmcv{filter:grayscale(.7);opacity:.6}
+.mrow .mhd .mt{min-width:0}.mrow .mhd .mt small{display:block;font-size:11px;color:#B8204D;font-weight:700;line-height:1.35;margin-top:1px}
+.mrow.on{border-color:#FF5FA0;box-shadow:0 0 0 3px rgba(255,95,160,.25)}
+.fbox{border:2px solid #E8B92E;background:#FFF8DC;border-radius:14px;padding:6px 8px;margin:2px 0 6px;text-align:left;font-size:13px;color:#7A5200}.fbox small{font-size:11px;font-weight:700}
+.fbk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.fbk button{border:2px solid #E8B92E;background:#fff;border-radius:12px;font:inherit;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer;display:flex;align-items:center;gap:2px}.fbk button small{font-size:12px;font-weight:800;color:#7A5200}
+.fhd{font-size:13px;font-weight:800;text-align:left;margin-top:6px}.fhd small{font-size:11px;font-weight:700;color:var(--soft)}
+.opick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.opick button{border:2px solid #BFE3F5;background:#F2FAFF;border-radius:14px;padding:4px 2px 5px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.opick button b{font-size:12px}.opick button small{font-size:10.5px;color:var(--soft);white-space:nowrap}
 .zback{position:absolute;right:2.5%;bottom:3%;z-index:400;border:2px solid #fff;background:rgba(26,139,163,.94);color:#fff;border-radius:999px;font:inherit;font-weight:800;font-size:12px;padding:4px 10px;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
 .zback[hidden]{display:none}
 /* ★1209a 😜 いじりぃ */
@@ -236,8 +257,8 @@ button.chip{cursor:pointer}
     <div class="visbar" id="visBar" hidden></div>
     <div class="chips" id="chips"></div>
     <div class="fishmsg" id="fishMsg" hidden></div>
-    <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="qbtn2" id="qbtn" aria-label="あそびかた">？</button><button type="button" class="zback" id="zbtn" hidden>🔍 1倍にもどす</button></div>
-    <div class="pbtns"><button type="button" class="hbtn" id="hbtn">🏠 おうち <b id="hN">0</b></button><button type="button" class="hbtn fbtn" id="fbtn">🍽 エサ <b id="fN">なし</b></button></div>
+    <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="zback" id="zbtn" hidden>🔍 1倍にもどす</button></div>
+    <div class="pbtns pb4"><button type="button" class="hbtn" id="hbtn"><span>🏠 おうち</span><b id="hN">0ひき</b></button><button type="button" class="hbtn fbtn" id="fbtn"><span>🍽 エサ</span><b id="fN">🧺 0こ</b></button><a class="hbtn dbtn" id="dbtn" href="sanpo.html#mine"><span>🎨 デコる</span><b>さんぽ</b></a><div class="lkq"><span id="lk2">💕 0</span><button type="button" class="qbtn3" id="qbtn" aria-label="あそびかた">？</button></div></div>
     <div class="more" id="more"></div>
     <div class="box detail"><div class="dtl">📋 くわしく</div><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
       <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
@@ -986,6 +1007,8 @@ function steal(fk){
 }
 // 🧺 エサばこ（錦鯉がはき出したエサ）。あるときは ラビを使わずにあげられる
 function allFood(k){ var g = GROWF.filter(function(x){ return x.k === k; })[0]; return g || food(k); }
+function stockN(){ var n = 0; for (var k in (D && D.stock) || {}) n += Math.max(0, D.stock[k] || 0); return n; }
+function lkUp(){ var n = 0; try { if (window.SP_LAST) n = SP_LAST.likes || 0; else { var C = JSON.parse(localStorage.getItem("sanpo_cache_v1") || "null"); n = (C && C.me && C.me.likes) || 0; } } catch (e) {} var el = document.getElementById("lk2"); if (el) el.textContent = "💕 " + n; }
 function stockTxt(){ var ks = Object.keys(D.stock).filter(function(k){ return D.stock[k] > 0; }); return ks.map(function(k){ return allFood(k).icon + "×" + D.stock[k]; }).join(" "); }
 function useStock(k){ if (D.stock[k] > 0){ D.stock[k]--; return true; } return false; }
 function stealMsg(r){ return "🐟 パクッ！ 金魚にエサを横取りされちゃった…" + (r.changed ? "　あれ？ " + FISH_FORM[r.form].name + "に 変身しちゃった！" : ""); }
@@ -1072,7 +1095,8 @@ function drawPond(){
     if (D.mamas.length) c += '<button type="button" class="chip mama" onclick="openMama()">💕 ママ ' + D.mamas.length + ' ›</button>';
     if (D.tickets.length) c += '<button type="button" class="chip tk" onclick="openTickets()">🎫 券 ' + tkLive.length + ' ›</button>';
     cp.innerHTML = c; })();
-  var fdn = D.feed ? food(D.feed) : null; document.getElementById("fN").textContent = fdn ? fdn.icon : "なし";
+  document.getElementById("fN").textContent = "🧺 " + stockN() + "こ";   // ★1209d エサばこの数
+  lkUp();
   var fmm = document.getElementById("feedMsg"); fdn = null; fmm.hidden = true; if (fdn) fmm.innerHTML = "🍽 いまのエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに きくよ</small>";
   document.getElementById("nRabi").textContent = D.rabiN; document.getElementById("vRabi").textContent = D.rabi;
   document.getElementById("more").innerHTML = "池で遊んでいるカエル " + all.length + " / " + PLAY_MAX + "ひき" + (D.house.length ? "<br>🏠 おうちで待っている " + D.house.length + "ひき" : "");
@@ -1120,7 +1144,7 @@ function tadStep(dt, now){
     if (t.food && now < t.food.until && t.flee <= 0){ t.ta = Math.atan2(t.food.y - t.y + Math.sin(t.ph) * 8, t.food.x - t.x + Math.cos(t.ph) * 8); t.turn = .3; }
     var o = otamaOf(t.oid); if (o){ t.sp = o.age >= 3 ? 16 : 12; move(t, dt); drawOtama(t, o, now); }
   });
-  var MW = D.mamas.filter(function(m){ return !m.away; }); MTADS.forEach(function(t, i){ t.sp = 9; move(t, dt); drawMamaTad(t, now, (MW[i] || {}).grow || 0); });
+  var MW = D.mamas.filter(function(m){ return !m.away; }); MTADS.forEach(function(t, i){ t.sp = 9; move(t, dt); drawMamaTad(t, now, mamaLook((MW[i] || {}).grow)); });
   FISH.forEach(function(f){
     if (f.out){ f.out += dt; return; }
     if (f.chase === undefined || (f.chase -= dt) < 0){ f.chase = 2 + Math.random() * 2; var tg = TADS[Math.floor(Math.random() * TADS.length)]; if (tg) f.ta = Math.atan2(tg.y - f.y, tg.x - f.x); }   // おたまを追いかける
@@ -1174,7 +1198,10 @@ function drawTad(t){
 }
 // 💕 ママおたま（ピンク・茶色の細いスクエアメガネ・ほっぺなし・ふんわり光る）
 // ★1202 ママおたま：🍒で育つたびに、かざり・メガネ・足・しっぽが かわる（g＝育った回数 0〜7）
-var MAMA_STAGE = ["", "🎀 ちいさいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花", "🌼 お花のかんむり", "💗 ハートのカチューシャ", "👑 キラキラティアラ", "💎 ハートのティアラ"];
+var MAMA_STAGE = ["", "🎀 ちいさいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花・まえあし", "🌼 お花のかんむり", "💗 ハートのカチューシャ・うしろあし", "👑 キラキラティアラ", "💎 ハートのティアラ・ハートのしっぽ"];
+// ★1209d 🍒5こでママカエルなので、ママおたまの姿は🍒0〜4この5段（最後の🍒4こで いちばん豪華な💎ハートのティアラ）
+var MAMA_LOOK5 = [0, 2, 3, 5, 7];
+function mamaLook(g){ g = Math.max(0, g || 0); var st = Math.max(1, (typeof MAMA_NEED === "number" ? MAMA_NEED : 5) - 1); return st === 4 ? MAMA_LOOK5[Math.min(4, g)] : Math.min(7, Math.round(g / st * 7)); }
 function mmHeart(c, x, y, k, col){ c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.moveTo(0, 2.5); c.bezierCurveTo(-4.5, -1, -2, -5, 0, -2.2); c.bezierCurveTo(2, -5, 4.5, -1, 0, 2.5); c.lineWidth = .9; c.strokeStyle = "#fff"; c.stroke(); c.fill(); c.restore(); }
 function mmRibbon(c, x, y, k, dots){
   c.save(); c.translate(x, y); c.scale(k, k);
@@ -1341,9 +1368,11 @@ pondEl.addEventListener("click", function(e){
   var hit = null, hd = Math.pow(TW * .09 * SZ, 2);
   FISH.forEach(function(f){ if (f.out) return; var d = Math.pow(f.x - px, 2) + Math.pow(f.y - py, 2); if (d < hd){ hd = d; hit = f; } });
   if (hit){ var hf = fishById(hit.fid), fm0 = hf ? formOf(hf.eat) : 0; if (fm0) openPoi(hit, fm0); else scoopFish(hit); return; }   // 金魚をすくい出す（変身した子は、とくべつなポイ）
+  // ★1209d 💕ママおたまは ふつうのおたまより先に・当たりも大きく（2本指で大きくしても TW といっしょに大きくなる）
+  var mh = -1, mdd = Math.pow(TW * .12 * SZ, 2); MTADS.forEach(function(t, i){ var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2); if (d < mdd){ mdd = d; mh = i; } });
+  if (mh >= 0){ var mw0 = D.mamas.filter(function(m){ return !m.away; })[mh], mi0 = mw0 ? D.mamas.indexOf(mw0) : -1; mamaHeart(mh); setTimeout(function(){ openMama(mi0); }, 350); return; }
   var oh = null, od = Math.pow(TW * .09 * SZ, 2); TADS.forEach(function(t){ var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2); if (d < od){ od = d; oh = t; } });
   if (oh){ openOtama(oh.oid); return; }
-  var mh = -1; MTADS.forEach(function(t, i){ if (Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2) < Math.pow(TW * .08, 2)) mh = i; }); if (mh >= 0){ mamaHeart(mh); setTimeout(openMama, 350); return; }
   var rp = document.createElement("div"); rp.className = "ripple"; rp.style.left = px + "px"; rp.style.top = py + "px"; pondEl.appendChild(rp); setTimeout(function(){ rp.remove(); }, 1700);
   { TADS.forEach(function(t){ var dx = t.x - px, dy = t.y - py; if (dx * dx + dy * dy < Math.pow(TW * .15, 2)){ t.a = t.ta = Math.atan2(dy, dx); t.flee = .7; t.turn = 1; } }); return; }
 });
@@ -1431,15 +1460,34 @@ function rateTable(cur){
       cols.map(function(c){ return '<td>' + (c[0] === "l" && !f.rate.l ? "—" : f.rate[c[0]] + "%") + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' +
     '<div style="font-size:11px;color:var(--soft);text-align:left">🍙 ドラパンごはん＝おいしいエサと同じ。💕ママは、ママおたまをすくったときにも ときどき育つよ</div>';
 }
+// ★1209d 🍽 エサ：エサのことは ここで ぜんぶ（🧺エサばこ・ラビであげるエサ・ふつうのエサ・🍒）。エサをえらぶ → あげる子をえらぶ
+function fdBtn(f, grow){ var box = D.stock[f.k] > 0, off = !box && f.cost > D.gama;
+  return '<button type="button" ' + (off ? "disabled" : "") + ' onclick="feedPick(\'' + f.k + '\')"><span class="ic">' + f.icon + '</span><span class="t"><b>' + f.name + '</b><small>' + f.note + '</small></span><span class="c">' + (box ? "🧺×" + D.stock[f.k] + "<br><small>無料</small>" : f.cost + "ラビ") + '</span></button>'; }
 function openFeed(){
-  var cur = D.feed ? food(D.feed) : null;
-  var h = '<h2>🍽 おたまにエサをあげる</h2><p style="font-size:12px">🍓🍰👑のエサは、<br><b>池のおたまをタップ</b>して、<br>あげたい子にあげてね🐸<br>（めずらしいカエルになりやすくなるよ）</p>' +
-    '<div class="flist">' +
-    FOODS.slice(1).filter(function(f){ return !f.rate; }).map(function(f){ var off = (f.visit && (!D.visit || D.cherryDay)) || (f.cost > D.gama);
-      return '<button type="button" class="' + (f.visit ? "ch" : "") + '" ' + (off ? "disabled" : "") + ' onclick="giveFood(\'' + f.k + '\')"><span class="ic">' + f.icon + '</span><span class="t"><b>' + f.name + '</b><small>' + (f.note || "") + '</small></span><span class="c">' + (f.visit ? (!D.visit ? "来店日だけ" : D.cherryDay ? "今日はあげたよ" : "今日は無料") : f.cost ? f.cost + "ラビ" : "無料") + '</span></button>'; }).join("") +
-    '</div><p style="font-size:11px;color:var(--soft)">💕ママカエルは、ママおたまからしか育たないよ<br>（ママおたまをタップしてね）</p><button class="btnw" onclick="hideModal()">とじる</button>';
-  showModal(h);
+  var sn = stockN(), ks = Object.keys(D.stock || {}).filter(function(k){ return D.stock[k] > 0; });
+  var h = '<h2>🍽 エサ</h2><p style="font-size:12px;margin:2px 0 6px">エサを えらんで、あげる子を えらんでね🐸<br><small style="color:var(--soft)">（池のおたまを タップしても あげられるよ）</small></p><div class="mid">' +
+    '<div class="fbox"><b>🧺 エサばこ</b> <small>' + (sn ? "無料で あげられるよ" : "") + '</small><div class="fbk">' +
+    (sn ? ks.map(function(k){ var f = allFood(k); return '<button type="button" onclick="feedPick(\'' + k + '\')">' + f.icon + '<small>×' + D.stock[k] + '</small></button>'; }).join("") : '<small>からっぽ。🎣つりや、錦鯉が はき出したエサが 入るよ</small>') + '</div></div>';
+  if (D.fishes.length) h += '<div class="fishmsg">⚠️ 金魚がエサをねらってるよ！<br><small>先に金魚を池から出すと、横取りされないよ</small></div>';
+  h += '<div class="fhd">🍽 めずらしいカエルに なりやすくなるエサ</div><div class="flist">' + FOODS.filter(function(f){ return f.rate && f.cost; }).map(function(f){ return fdBtn(f); }).join("") + '</div>' +
+    '<div class="fhd">🌱 早く育つエサ <small>なるカエルは かわらないよ</small></div><div class="flist">' + GROWF.map(function(g){ return fdBtn(g, 1); }).join("") + '</div>' +
+    '<div class="fhd">🌿 ふつうのエサ</div><div class="flist"><button type="button" onclick="giveFood(\'plain\')"><span class="ic">🌿</span><span class="t"><b>ふつうのエサ</b><small>池にまくと、おたまが あつまってくるよ<br>（ききめはないよ）</small></span><span class="c">無料</span></button></div>';
+  if (D.mamas.some(function(m){ return !m.away; })) h += '<div class="fhd">💕 ママおたま</div><div class="flist"><button type="button" class="ch" onclick="openMama()"><span class="ic">🍒</span><span class="t"><b>さくらんぼ</b><small>お店に来た日に 1つ。ママおたまだけ</small></span><span class="c">' + (!D.visit ? "来店日だけ" : D.cherryDay ? "今日はあげたよ" : "今日は無料") + '</span></button></div>';
+  h += '</div><div class="bot"><button class="btnw" onclick="hideModal()">とじる</button></div>';
+  ijModal(h);
 }
+function feedPick(k){
+  var g = GROWF.filter(function(x){ return x.k === k; })[0], f = allFood(k), box = D.stock[k] > 0;
+  if (!box && f.cost > D.gama){ toast("👛 ラビが たりないよ"); return; }
+  var list = D.otama.slice().sort(function(a, b){ return b.age - a.age || a.id - b.id; });
+  var h = '<h2>' + f.icon + ' ' + f.name + '</h2><p style="font-size:12px;margin:2px 0 6px">' + (box ? "🧺 エサばこから（無料）" : "👛 " + f.cost + "ラビ") + '<br><b>どの子に あげる？</b></p><div class="mid">';
+  if (!list.length) h += '<p style="margin:18px 0">池に おたまが いないよ🐸<br><small>ポイ活おたまで すくうと 来てくれるよ</small></p>';
+  else h += '<div class="opick">' + list.map(function(o){ var left = GROW_DAYS - o.age;
+    return '<button type="button" onclick="feedTo(' + o.id + ',\'' + k + '\')">' + otamaPic(o).replace("width:46%", "width:100%") + '<b>No.' + o.id + '</b><small>' + (D.fish ? "🐟 育てないよ" : "🐸 あと" + left + "日") + '</small>' + (o.fed ? '<small>' + Object.keys(o.fed).map(function(x){ return food(x).icon; }).join("") + '</small>' : '') + '</button>'; }).join("") + '</div>';
+  h += '</div><div class="bot"><button class="btnw" onclick="openFeed()">← エサを えらびなおす</button></div>';
+  ijModal(h);
+}
+function feedTo(id, k){ hideModal(); if (GROWF.some(function(x){ return x.k === k; })) growGo(id, k); else feedGo(id, k); }
 function giveFood(k){
   var f = food(k); if (f.cost > D.gama) return;
   act("feed", { k: k }).then(function(){ hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をあげたよ！" + (f.rate ? "次に生まれるカエルにきくよ✨" : "おたまがあつまってきたよ")); });
@@ -1456,32 +1504,47 @@ document.getElementById("fbtn").addEventListener("click", openFeed);
 function hearts(m){ var h = ""; for (var i = 0; i < MAMA_HP; i++) h += i < m.hp ? "💗" : "🤍"; return h; }
 function wdate(n){ var d = new Date(); if (d.getHours() < 5) d = new Date(d.getTime() - 864e5); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + "日月火水木金土".charAt(d.getDay()) + "）"; }   // ★1205c つぎに大きくなれる日
 function cherRow(g){ var h = ""; for (var i = 0; i < MAMA_NEED; i++) h += i < g ? "🍒" : "⚪"; return h; }
-function openMama(){   // ★1209a 何びきでも・🍒は来店した日に1つ（どの子にあげるか えらぶ）・🍒5こでママカエル・🍖お肉1つで みんな もどる
+function openMama(fi){   // ★1209d fi＝タップした子（その子を光らせる）・いまの姿の絵　★1209a 何びきでも・🍒は来店した日に1つ（どの子にあげるか えらぶ）・🍒5こでママカエル・🍖お肉1つで みんな もどる
   var can = D.visit && !D.cherryDay, aw = D.mamas.filter(function(m){ return m.away; }).length;
+  if (typeof fi !== "number") fi = -1;
   var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">お店に来た日に 🍒さくらんぼを <b>1つ</b> あげられるよ。<br>どの子に あげるか えらんでね。<br>🍒' + MAMA_NEED + 'こで 💕ママカエルに！</p>';
   if (!D.mamas.length) h += '<p style="margin:20px 0">池にママおたまがいないよ。<br>ポイ活おたまで、<br>ピンクのママおたまをすくってね💕</p>';
+  h += '<div class="mid">';
   D.mamas.forEach(function(m, i){
-    h += '<div class="mrow' + (m.away ? " away" : "") + '"><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div>' +
+    var lk = mamaLook(m.grow);
+    h += '<div class="mrow' + (m.away ? " away" : "") + (i === fi ? " on" : "") + '" id="mrow' + i + '"><div class="mhd"><canvas class="mmcv" data-g="' + lk + '" width="192" height="128"></canvas><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b><small>' + (lk ? 'いまのおしゃれ：<br>' + MAMA_STAGE[lk] : 'まだ おしゃれ前…🍒で かわいくなるよ') + '</small>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div></div>' +
       '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + 'こにもどるよ）</div>') +
-      '<div class="mg">🍒 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + 'こ</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' + (m.grow ? '<div class="note">いまのおしゃれ：' + MAMA_STAGE[Math.min(m.grow, 7)] + '</div>' : '') +
+      '<div class="mg">🍒 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + 'こ</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
       (m.away ? '' : '<div class="bt"><button ' + (can ? "" : "disabled") + ' onclick="cherry(' + i + ')">🍒 この子に あげる</button></div>') + '</div>';
   });
   if (aw) h += '<div class="mrow away"><div class="bt"><button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat()">🍖 お肉で 呼びもどす（' + MEAT + 'ラビ' + (aw > 1 ? '・' + aw + 'ひき みんな' : '') + '）</button></div></div>';
+  h += '</div><div class="bot">';
   if (D.mamas.length) h += '<p class="note2">' + (!D.visit ? "🍒は お店に来た日だけ あげられるよ" : D.cherryDay ? "🍒は 今日は もう あげたよ（また お店に来た日にね）" : "🍒 今日は 1つ あげられるよ") + '</p>';
-  h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸</p><button class="btnw" onclick="hideModal()">とじる</button>';
-  showModal(h);
+  h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸</p><button class="btnw" onclick="hideModal()">とじる</button></div>';
+  ijModal(h); mamaAnim();
+  if (fi >= 0){ var r = document.getElementById("mrow" + fi); if (r) setTimeout(function(){ r.scrollIntoView({ block: "nearest" }); }, 30); }
 }
+// ★1209d ママおたまの絵（池と同じ描き方。池の絵を直すと ここも同じに変わる）。窓が開いているあいだ ゆらゆら動く・ほかのおたまと同じ左向き
+function mamaPicDraw(cv, g, now){
+  var c = cv.getContext("2d"), W = cv.width, H = cv.height, k = W / 84, s0 = TW / (TAD_SIZE * .8) * SZ || 1, keep = tcx;
+  c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2 - 8 * k, H / 2 + 1 * k); c.scale(k / s0, k / s0);
+  tcx = c; try { drawMamaTad({ x: 0, y: 0, a: Math.PI, ph: now / 160 }, now, g); } finally { tcx = keep; }
+  c.restore();
+}
+function mamaAnim(){ if (mamaAnim.on) return; mamaAnim.on = 1;
+  (function f(now){ var cvs = document.querySelectorAll("#mIn canvas.mmcv"); if (!cvs.length || document.getElementById("modal").hidden){ mamaAnim.on = 0; return; }
+    cvs.forEach(function(cv){ mamaPicDraw(cv, +cv.dataset.g, now); }); requestAnimationFrame(f); })(performance.now()); }
 function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
   act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
     if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "こで大きくなって…"); return; }
-    openMama(); var k = D.mamas.filter(function(x){ return !x.away; }).findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
+    openMama(i); var k = D.mamas.filter(function(x){ return !x.away; }).findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
     toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "こ"); }); }
 function meat(){ if (!D.mamas.some(function(m){ return m.away; }) || D.gama < MEAT) return; act("meat").then(function(j){ openMama(); toast("🍖 お肉で、ママおたまが " + ((j.did && j.did.meat) || "") + "ひき 池にもどってきたよ💕"); }); }
 function mamaHeart(i){ var mt = MTADS[i]; if (!mt) return; for (var k = 0; k < 6; k++) pop(mt.x + (Math.random() - .5) * 30, mt.y - 10 - Math.random() * 20, "💗"); }
 function nextDay(){ act("tday").then(function(){ toast("⏩ 1日すすめたよ"); }); }
 function bornShowL(list){ if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま No." + o.id + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサのききめ！" : "") + (o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$/, "") + "色だったのに…！）" : "")); return; }
   showModal('<p>🌿 おたまが ' + list.length + 'ひき カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>'); }
-document.getElementById("mamaBar").addEventListener("click", openMama);
+document.getElementById("mamaBar").addEventListener("click", function(){ openMama(); });
 document.getElementById("tkBar").addEventListener("click", openTickets);
 // ---- 🎫 ママカエル → 5ゲーム無料券（期限1か月）。使うのは1日だけ：使った日に5ゲームまで無料。その日がおわったら券はおしまい ----
 var TK_GAMES = 5, TK_DAYS = 30;

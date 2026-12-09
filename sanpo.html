@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 
+/* ★【新1209d】12/9 ママおたまの姿を🍒0〜4この5段に（わたしの池と同じ）。カエルが くっつかないのは係で直したよ */
 /* ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
    ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
    ★【新1202b】音のしくみを sukui.html と同じにした（12月・1月の曲の切りかえ）
@@ -719,7 +720,7 @@ function tadStep(dt, now){
     if (t.food && now < t.food.until && t.flee <= 0){ t.ta = Math.atan2(t.food.y - t.y + Math.sin(t.ph) * 8, t.food.x - t.x + Math.cos(t.ph) * 8); t.turn = .3; }
     var o = otamaOf(t.oid); if (o){ t.sp = o.age >= 3 ? 16 : 12; move(t, dt); drawOtama(t, o, now); }
   });
-  var MW = D.mamas.filter(function(m){ return !m.away; }); MTADS.forEach(function(t, i){ t.sp = 9; move(t, dt); drawMamaTad(t, now, (MW[i] || {}).grow || 0); });
+  var MW = D.mamas.filter(function(m){ return !m.away; }); MTADS.forEach(function(t, i){ t.sp = 9; move(t, dt); drawMamaTad(t, now, mamaLook((MW[i] || {}).grow)); });   // ★1209d 🍒0〜4この5段
   FISH.forEach(function(f){
     if (f.out){ f.out += dt; return; }
     if (f.chase === undefined || (f.chase -= dt) < 0){ f.chase = 2 + Math.random() * 2; var tg = TADS[Math.floor(Math.random() * TADS.length)]; if (tg) f.ta = Math.atan2(tg.y - f.y, tg.x - f.x); }   // おたまを追いかける
@@ -770,6 +771,8 @@ function drawTad(t){
 }
 // 💕 ママおたま（ピンク・茶色の細いスクエアメガネ・ほっぺなし・ふんわり光る）
 // ★1202 ママおたま：🍒で育つたびに、かざり・メガネ・足・しっぽが かわる（g＝育った回数 0〜7）
+var MAMA_LOOK5 = [0, 2, 3, 5, 7];   // ★1209d 🍒5こでママカエルなので、姿は🍒0〜4この5段（わたしの池と同じ）
+function mamaLook(g){ return MAMA_LOOK5[Math.max(0, Math.min(4, g || 0))]; }
 var MAMA_STAGE = ["", "🎀 ちいさいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花", "🌼 お花のかんむり", "💗 ハートのカチューシャ", "👑 キラキラティアラ", "💎 ハートのティアラ"];
 function mmHeart(c, x, y, k, col){ c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.moveTo(0, 2.5); c.bezierCurveTo(-4.5, -1, -2, -5, 0, -2.2); c.bezierCurveTo(2, -5, 4.5, -1, 0, 2.5); c.lineWidth = .9; c.strokeStyle = "#fff"; c.stroke(); c.fill(); c.restore(); }
 function mmRibbon(c, x, y, k, dots){
