@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1209h】12/10 ステージの作り直し：🌙夜の池の3倍は1日5回まで・夜の池は ほしい牌が光らない・😳おたまのけいかい（技A ぽちゃん／B あわてすくい／C ぴょん）・⭐今日のおすすめ池1.5倍・練習をなくした・たまたまさんぽの赤い●はなし（係【新1209h】といっしょに） */
 /* VOICE: 縁日の金魚すくいみたいに、にぎやかでやさしい
    IDEA: ドラパンの池でおたまじゃくしすくい。すくった牌で麻雀の役ができる
    PICTURE: 池そのものが主役。泳ぐおたまじゃくし・じゃまするカエル・ポイ
@@ -190,6 +191,11 @@ body{touch-action:manipulation}
 .stgs button.bon.on{border-color:#FFD84A;box-shadow:0 0 0 3px #FFD84A,0 0 16px rgba(255,216,74,.8)}
 .stgs button.bon.lock{opacity:.6}
 .stgs button em.l{background:#8CE07A;color:#1F5A1C}
+.stgs button em.o{background:#FF8FC0;color:#fff}.stgs button em.n0{background:#D8D8E8;color:#555}   /* ★1209h ⭐おすすめ・🌙3倍おしまい */
+.stgs button.osu{box-shadow:0 0 0 3px #FF8FC0,0 0 12px rgba(255,143,192,.8)}
+.cd.osu{background:radial-gradient(circle,rgba(255,120,180,.45),rgba(120,20,70,.55));color:#FFF3A8;font-size:30px;text-shadow:0 0 14px #FF5FA0,0 3px 0 #7A1846}
+.cd.kk{background:radial-gradient(circle,rgba(60,20,20,.35),rgba(30,10,10,.6));font-size:17px;line-height:1.6;text-align:center;padding:0 14px;color:#FFE9E0;text-shadow:0 2px 0 #5A1A10}   /* ★1209h お話の一言 */
+.luckyv .osuv{display:block;color:#D0367A}.luckyv .nv{display:block;color:#4A3FA0}
 .stgs button em{display:block;font-style:normal;font-size:10px;background:#FFD84A;color:#5A3A00;border-radius:999px;margin:2px auto 0;width:max-content;padding:0 6px}
 .cd.bon{background:radial-gradient(circle,rgba(40,30,90,.55),rgba(10,10,40,.75));color:#FFE27A;font-size:30px;text-shadow:0 0 14px #FFB800,0 3px 0 #5A3A00}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,58,66,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:14px;z-index:90;max-width:90%;text-align:center}
@@ -208,27 +214,27 @@ body.busy .busymark{display:block}
   <div class="rin">
     <h2>🐟 あそびかた</h2>
     <div class="rcard">👆 指を池に入れて、<b>そーっと</b>近づいて、<b>はなすとすくえる</b><br>
-        🌱 <b>練習</b>はラビなしで、ゆっくり・牌なし。<b>🔥 本番</b>は🐸と🀄が出てきて、すくった数が池に入るよ<br>
+        🔥 🐸と🀄が出てきて、すくった数が わたしの池に入るよ<br>
         💨 速く動かすと、にげる＆ポイが破れやすい。入れっぱなしでも弱る<br>
         🐸 <b>カエル</b>がじゃまするよ！ポイに乗られたり、すくうと破れる<br>
-        🗺️ ステージは<b>21こ</b>。こまる仕掛けと🍀ラッキーの池がこうたいで出てくるよ。ラストは<b>🌙夜の池（ボーナス・3倍）</b><br>
+        🗺️ ステージは<b>21こ</b>。こまる仕掛けと🍀ラッキーの池がこうたいで出てくるよ。ラストは<b>🌙夜の池（ボーナス・3倍は1日5回まで）</b><br>
+        ⭐ 毎日1つ、<b>今日のおすすめ池</b>があるよ。池に入る数が<b>1.5倍</b>！<br>
 
         🀄 背中の牌は<b>おわん</b>へ。同じ3枚で<b>ポン</b>、つづき3枚で<b>チー</b><br>
         🎉 面子4つ＋同じ牌2枚で<b>アガリ！</b> 役がつくとボーナス<br>
         🥣 おわんの牌は<b>次の回に持ちこせる</b>よ。何回か遊んでアガろう<br>
         💕 どの池にも、たまに<b>ママおたま</b>（ピンク・メガネ）があらわれるよ。7秒でいなくなるから、そーっとすくってね（＋20）。本番ですくうと、🐸わたしの池に来てくれるよ。夜の池ではママが光って、まわりが明るくなるよ<br>
         🐟 どの池にも、おたまにそっくりな<b>金魚</b>がまぎれているよ。すくうと1ぴき へっちゃうし、本番では🐸わたしの池に入っちゃう（金魚がいると、おたまのごはんを食べて おたまが育たないよ）<br>
-        ✨ 光って「ほしい！」の札がついた子は、いまの手に<b>ほしい牌</b>。すくうとポン・チー・アガリに近づいて、ボーナスがもらえるよ<br>
+        ✨ 光って「ほしい！」の札がついた子は、いまの手に<b>ほしい牌</b>。すくうとポン・チー・アガリに近づいて、ボーナスがもらえるよ（🌙夜の池では光らないよ。まっくらの中で さがしてね）<br>
         🧡 足のある子は速いけど2ひき分<br>
         ⏰ 時計を背負った子をすくうと<b>＋5秒</b>（1回で＋30秒まで）<br>
         📱 ポイは<b>指の少し上</b>に出るよ。池の下のほうの子は、指を池の外（下）までずらすとすくえる</div>
-    <h2>🗺️ コースとステージ</h2>
-    <div class="rcard"><b>コース</b>：🌱 練習（池には入らない・ステージは全部ためせる）／🔥 本番（牌と役・いつもカエル・もぐる子・池に入る）<br>
-    <b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじの子は＋5・7色そろうと＋30・とちゅうで「にじいろタイム」）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🚩おたまの遠足🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×2）<br>
+    <h2>🗺️ ステージ</h2>
+    <div class="rcard"><b>ステージ</b>：1 🌿ふつうの池／2 🐸カエルおじゃま／3 🌈にじいろおたま🍀（にじの子は＋5・7色そろうと＋30・とちゅうで「にじいろタイム」）／4 🐟金魚まぎれ（金魚は−1、本番の黄色は−3）／5 ❄️すべる池（ポイがすべる）／6 🍬おやつタイム🍀（エサでよってくる）／7 🌊ながれる池／8 🫧あわあわ池（泡はつついてわる）／9 🎆花火の池🍀（花火に集まる）／10 👑おたまキング（2回で＋10）／11 🌧️雨の池（雨つぶでにげる）／12 🚩おたまの遠足🍀／13 🦆アヒル親子（ポイを押す）／14 🀄そろい牌の池🍀／15 🪵にょっきり棒／16 🌀ぐるぐる池／17 ⏰時計の池🍀（時計の子がいっぱい）／18 🍃かくれんぼ池（はっぱをめくる）／19 🦞ザリガニの池（はさみでちょきん）／20 🧲じしゃくポイの池🍀（じしゃくタイム）／21 🌙夜の池（ボーナス×3・1日5回まで）<br>
     <b>役のボーナス（ひき）</b>：ポン＋3／チー＋2／アガリ＋10／役牌（白發中）＋3／三暗刻・一気通貫＋8／混一色＋6／清一色＋12／小三元＋8／対々和＋8／四暗刻・大三元（役満）＋30<br>
-    ・池に入る数（本番）＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池はさらに×3）。池が<b>1,000ぴき</b>になるたびに、えらばれた<b>おたまが1ぴき</b> 🌿<b>わたしの池</b>に来るよ。5日でカエルになって、わたしの池で ラビにできるよ<br>
-    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🚩遠足・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ。練習ではいつでも遊べる<br>
-    ・📊 <b>わたしの記録</b>：これまでにすくった数と、ステージごとの合計・平均・ベスト。平均がいちばん多いステージに🏅（本番だけ・3回以上遊んだステージ）<br>
+    ・池に入る数＝（すくった数＋ボーナス）× お店に来た日2（🌙夜の池は1日5回まで さらに×3・⭐今日のおすすめ池は さらに×1.5）。池が<b>1,000ぴき</b>になるたびに、えらばれた<b>おたまが1ぴき</b> 🌿<b>わたしの池</b>に来るよ。5日でカエルになって、わたしの池で ラビにできるよ<br>
+    ・🍀 <b>ラッキーの池</b>は、曜日で1つだけ遊べるよ（月🌈にじいろ・火🍬おやつ・水🎆花火・木🚩遠足・金🀄そろい牌・土⏰時計・日🧲じしゃく）。本番は<b>1日3回まで</b>（🏪お店に来た日は<b>5回</b>まで）。お休みの日は、とばして先のステージへ進めるよ<br>
+    ・📊 <b>わたしの記録</b>：これまでにすくった数と、ステージごとの合計・平均・ベスト。平均がいちばん多いステージに🏅（3回以上遊んだステージ）<br>
     ・ステージは、1回で<b>20ぴき</b>以上すくうと、次のステージがあくよ（ラッキーの池はとばして、つぎの池まであく）<br>
     ・ポイは指の少し上に出るよ。池の下のほうの子は、指を池の外（下）までずらすとすくえるよ<br>
     <span style="font-size:11.5px">⚠️ ラビについて：ラビは、ドラパンの中だけで使えるアミューズメントコインです。換金・転売はできません。ゲームのしくみを不正に使ったときは、ラビの取り消しや利用停止をすることがあります。</span></div>
@@ -273,12 +279,10 @@ body.busy .busymark{display:block}
       <div id="easy"></div>
       <div id="fullpick" hidden>
       <button type="button" class="backez" id="backez">‹ もどる</button>
-      <div class="big" style="font-size:22px">コースとステージをえらんでね</div>
+      <div class="big" style="font-size:22px">ステージをえらんでね</div>
       <button class="btn2r rulesbig" id="openRules" type="button">📖 あそびかた・ルール</button>
       <div class="psize" id="psize"></div>
-      <div id="ldesc" style="font-size:12.5px;color:var(--pink);font-weight:800"></div>
-      <div class="lvls" id="lvls"></div>
-      <div style="font-size:13px;color:var(--soft);margin-top:4px">ステージをえらんでね</div>
+      <div id="ldesc" hidden></div><div class="lvls" id="lvls" hidden></div>   <!-- ★1209h 練習をなくした（本番だけ） -->
       <div class="stgs" id="stgs"></div><div id="luckyV" class="luckyv"></div><div id="sdesc" style="font-size:12.5px;color:#1C5D8C;font-weight:800;min-height:20px"></div>
       <button class="btn" id="go">はじめる！</button>
       </div>
@@ -1033,10 +1037,22 @@ function reset(){
   frogs = []; for (var f = 0; f < G.frogs; f++) frogs.push(newFrog());
   pads = []; for (var p = 0; p < 4; p++) pads.push({ x: rnd(.1, .9) * W, y: rnd(.1, .9) * H, r: rnd(18, 30), a: rnd(0, 6.28) });
   fx = []; poiLeft = POI_N; got = 0; bonus = 0; timeLeft = TIME; poi.hp = 100; poi.down = false;
+  G.kk = kkLv(); G.tr = kkTr();   // ★1209h 😳けいかい・おたまの技
   var bw = bowls[level]; hand = bw ? bw.hand : []; melds = bw ? bw.melds : []; agari = false; agariLog = [];
   calcWant(); hud();
 }
-function bonusX(){ return STG[stg].bonus || 1; }
+// ★1209h 🌙夜の池の3倍は1日5回まで・⭐今日のおすすめ池×1.5
+function nightLeft(){ return V && V.nightLeft !== undefined ? V.nightLeft : 99; }
+function osuToday(){ return V && V.osu !== undefined ? V.osu : -1; }
+function nightX(i){ i = i === undefined ? stg : i; return STG[i].bonus && nightLeft() > 0 ? STG[i].bonus : 1; }
+function osuX(i){ i = i === undefined ? stg : i; return i === osuToday() ? ((V && V.osuX) || 1.5) : 1; }
+function bonusX(){ return nightX() * osuX(); }
+// ★1209h 😳けいかい：同じ池をつづけて3回目から（見た目だけ。数は係が決める）。0＝なし・1〜3＝だんだん強く
+// ★1209h 技のつよさ（ar・ap・ad＝🅰のはんい・わりあい・にげる時間／bt＝🅱 この秒より早いと失敗（ミリ秒）／cp＝🅲 にげる割合／fr・ft・fs＝けいかいの にげ足）
+var KK_POW = [{ name: "やさしい", ar: 1.0, ap: .35, ad: .15, bt: 100, cp: .12, fr: .15, ft: .07, fs: .1 }, { name: "ふつう", ar: 1.2, ap: .5, ad: .18, bt: 100, cp: .2, fr: .25, ft: .11, fs: .2 }, { name: "むずかしい", ar: 1.7, ap: .8, ad: .22, bt: 100, cp: .3, fr: .5, ft: .22, fs: .45 }];
+var KKP = KK_POW[0];   // ママが えらんだ「やさしい」
+function kkTr(i){ i = i === undefined ? stg : i; var k = V && V.kk; return k && k.s === i && kkLv(i) ? String(k.nx || "") : ""; }   // ★1209h この回の技（a・b・c）
+function kkLv(i){ i = i === undefined ? stg : i; var k = V && V.kk, n = k && k.s === i ? k.n + 1 : 1; return n < 3 ? 0 : Math.min(3, n - 2); }
 function poiR(){ return Math.max(34, Math.min(W, H) * .12); }
 function visible(t){ return (!t.dive || Math.sin(t.dv) > -.35) && !(G.leafs && underLeaf(t)); }   // もぐっているあいだは、すくえない
 
@@ -1126,7 +1142,10 @@ function place(p){ poi.fx = p.x; poi.fy = p.y; var tx = p.x + (poi.dx || 0), ty 
 pond.addEventListener("pointerdown", function(e){
   if (!playing || poiLeft <= 0) return;
   var p = pos(e); poi.off = e.pointerType === "mouse" ? 0 : poiR() + 46; poi.dx = 0; poi.dy = 0;
-  place(p); poi.lx = p.x; poi.ly = p.y; poi.lt = performance.now(); poi.down = true; poi.spd = 0;
+  place(p); poi.lx = p.x; poi.ly = p.y; poi.lt = performance.now(); poi.t0 = poi.lt; poi.down = true; poi.spd = 0;
+  if (G.tr && G.tr.indexOf("a") >= 0){ var bk = 0, Ra = poiR(); tads.forEach(function(t){ if (t.caught || t.in > 0 || t.teacher) return; var da = Math.hypot(t.x - poi.x, t.y - poi.y);   // ★1209h 技A：ぽちゃん！でびっくり（近くの子が ぴゅっとにげる）
+    if (da < Ra * KKP.ar && Math.random() < KKP.ap){ t.a = Math.atan2(t.y - poi.y, t.x - poi.x) + rnd(-.5, .5); t.flee = .9; t.dart = KKP.ad; bk++; } });
+    if (bk) pop(Math.max(50, Math.min(W - 50, poi.x)), poi.y - poiR() - 10, "びくっ！", "#FF5A3C"); }
   try { pond.setPointerCapture(e.pointerId); } catch (er) {}
   ripple(poi.x, poi.y); SND.dip();
 });
@@ -1141,6 +1160,9 @@ function lift(){
   poi.down = false;
   if (!playing) return;
   var R = poiR();
+  if (G.tr && G.tr.indexOf("b") >= 0 && performance.now() - (poi.t0 || 0) < KKP.bt){   // ★1209h 技B：あわてすくいは失敗
+    pop(Math.max(90, Math.min(W - 90, poi.x)), poi.y - 20, "ぱしゃっ！はやすぎ〜", "#1C5D8C"); ripple(poi.x, poi.y); SND.miss();
+    tads.forEach(function(t){ if (!t.caught && Math.hypot(t.x - poi.x, t.y - poi.y) < R * 1.6){ t.a = Math.atan2(t.y - poi.y, t.x - poi.x) + rnd(-.5, .5); t.flee = .7; } }); return; }
   // カエルをすくっちゃった
   if (frogs.some(function(f){ return !f.hop && Math.hypot(f.x - poi.x, f.y - poi.y) < R * .8; })){
     pop(poi.x, poi.y, "カエルは重い！", "#3B6D11"); SND.kero(); tear(); return;
@@ -1152,6 +1174,9 @@ function lift(){
     pop(W / 2, H * .4, level ? (mHas ? "もう池にいるから ごほうび🎁" : "わたしの池に 来てくれるよ💕") : "また会おうね〜💕", "#FFD84A");
     [784, 988, 1175, 1568, 1976].forEach(function(f, i){ tone(f, .2, "triangle", .14, i * .08); }); SND.got(5);
     if (poi.hp <= 0) tear(); hud(); return; }
+  if (G.tr && G.tr.indexOf("c") >= 0){ var jumped = caught.filter(function(t){ return !t.fish && !t.king && !t.teacher && Math.random() < KKP.cp; });   // ★1209h 技C：ぴょん！とはねてにげる
+    jumped.forEach(function(t){ t.a = rnd(0, 6.28); t.flee = 1; t.dart = .25; t.x += Math.cos(t.a) * R * .6; t.y += Math.sin(t.a) * R * .6; pop(t.x, t.y - 24, "ぴょん！", "#3B8F3B"); });
+    if (jumped.length){ tone(990, .07, "triangle", .1); tone(1480, .09, "triangle", .08, .06); caught = caught.filter(function(t){ return jumped.indexOf(t) < 0; }); } }
   var kg = caught.filter(function(t){ return t.king && !t.kh; });   // ★キング：1回目はにげる
   if (kg.length){ kg.forEach(function(t){ t.kh = 1; t.flee = 1; t.a = rnd(0, 6.28); pop(t.x, t.y - 46, "👑 あと1回！", "#FFD84A"); });
     caught = caught.filter(function(t){ return kg.indexOf(t) < 0; }); poi.hp -= 25; tone(330, .15, "square", .08); tone(262, .2, "square", .07, .1);
@@ -1239,10 +1264,11 @@ function step(dt){
     if (poi.down){
       var d = Math.hypot(t.x - poi.x, t.y - poi.y);
       if (t.bub && d < R * .9){ t.bub = false; t.flee = .45; t.a = Math.atan2(t.y - poi.y, t.x - poi.x); ripple(t.x, t.y); tone(1400, .06, "sine", .1); tone(900, .08, "sine", .07, .04); pop(t.x, t.y - 26, "パチン！", "#7FD0F2"); }
-      if (d < R * 2.6 && poi.spd > (t.big ? P.flee * .55 : P.flee)){ t.a = Math.atan2(t.y - poi.y, t.x - poi.x) + rnd(-.4, .4); t.flee = .7; }
+      if (d < R * (2.6 + KKP.fr * G.kk) && poi.spd > (t.big ? P.flee * .55 : P.flee) * (1 - KKP.ft * G.kk)){ t.a = Math.atan2(t.y - poi.y, t.x - poi.x) + rnd(-.4, .4); t.flee = .7 + .1 * G.kk; if (G.kk) t.ex = 1; }   // ★1209h けいかい中は 早めに・すばやくにげる
     }
     if (t.flee > 0) t.flee -= dt;
-    var sp = t.sp * (t.tile >= 0 ? .85 : 1) * (t.flee > 0 ? 3.4 : 1) * (.7 + .3 * Math.sin(t.ph * .5)) * (t.king ? .55 : 1);
+    if (t.dart > 0) t.dart -= dt;   // ★1209h 技A・C：ぴゅっと すばやく
+    var sp = t.sp * (t.dart > 0 ? 11 : 1) * (t.tile >= 0 ? .85 : 1) * (t.flee > 0 ? 3.4 + KKP.fs * G.kk : 1) * (.7 + .3 * Math.sin(t.ph * .5)) * (t.king ? .55 : 1);
     if (G.lure && G.lure.t > 0 && t.flee <= 0) sp *= 1.5;
     if (t.magd) sp *= 1.35;
     if (G.schools && t.sc !== undefined && t.flee <= 0){   // ★群れ：リーダーについていく
@@ -1326,6 +1352,15 @@ function step(dt){
 }
 
 // ----- 描く -----
+// ★1209h 😳けいかい：頭に❗（ときどき ぴょこっ・にげるときは大きく）。金魚にも同じように出す（見分けがつかないように）
+function kkMark(t, x, y, s, al, now){
+  if (!G.kk || t.caught || t.teacher) return;
+  var kp = Math.sin(now / 520 + t.ph * 2.3);
+  if (!(kp > .15 - .25 * G.kk || t.flee > 0)) return;
+  var kb = t.flee > 0 ? 1.25 : 1 + .12 * Math.sin(now / 90), fz = Math.round(15 * kb * (t.king ? 1.4 : 1));
+  cx.save(); cx.globalAlpha = al; cx.font = "800 " + fz + "px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "bottom";
+  cx.lineWidth = 4; cx.strokeStyle = "rgba(255,255,255,.9)"; cx.strokeText("❗", x + 17 * s, y - 4 * s); cx.fillStyle = "#E8202A"; cx.fillText("❗", x + 17 * s, y - 4 * s); cx.restore();
+}
 function drawFish(t){
   // ★1126g おたまじゃくしにそっくりな金魚。ちがいは「しっぽが2つに分かれている」「横にひれ」「ほっぺがない」。初級だけ少し赤い
   var x = t.x, y = t.y, k = t.caught ? Math.max(0, 1 - t.caught * 2.2) : 1;
@@ -1345,12 +1380,14 @@ function drawFish(t){
     cx.beginPath(); cx.moveTo(4, -8); cx.lineTo(8, -12 + fw); cx.moveTo(4, 8); cx.lineTo(8, 12 - fw); cx.stroke();
   } else { cx.beginPath(); cx.ellipse(2, -10, 4, 2.2, -.6 + fw * .05, 0, 6.29); cx.ellipse(2, 10, 4, 2.2, .6 - fw * .05, 0, 6.29); cx.fillStyle = fin; cx.fill(); }
   // からだと目（ほっぺはなし）
+  var fnow = performance.now(), fky = G.kk && !t.caught ? Math.sin(fnow / 160 + t.ph * 3) : 0, fkx = G.kk && !t.caught ? .8 + .6 * Math.cos(fnow / 230 + t.ph) : 0;   // ★1209h キョロキョロ
   cx.beginPath(); cx.arc(-3, 0, 11, 0, 6.29); cx.fillStyle = body; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = "#fff"; cx.stroke();
   [[-8, -5], [-8, 5]].forEach(function(e){
-    cx.beginPath(); cx.arc(e[0], e[1], 3.4, 0, 6.29); cx.fillStyle = "#fff"; cx.fill();
-    cx.beginPath(); cx.arc(e[0] - .8, e[1], 2, 0, 6.29); cx.fillStyle = "#1B2B4A"; cx.fill();
+    cx.beginPath(); cx.arc(e[0], e[1], 3.4 + (G.kk ? .5 : 0), 0, 6.29); cx.fillStyle = "#fff"; cx.fill();
+    cx.beginPath(); cx.arc(e[0] - .8 + fkx * (fky > 0 ? -1 : 1) * .6, e[1] + fky * 1.6, 2, 0, 6.29); cx.fillStyle = "#1B2B4A"; cx.fill();
   });
   cx.restore();
+  kkMark(t, x, y, 1, k * (visible(t) ? 1 : .28), fnow);   // ★1209h
 }
 function drawTad(t, now){
   if (t.fish) return drawFish(t);
@@ -1371,9 +1408,10 @@ function drawTad(t, now){
   if (G.schools && t.sc !== undefined && !t.teacher){ cx.beginPath(); cx.arc(1, 0, 8.5, 0, 6.29); cx.fillStyle = "#FFD21F"; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = "#E3A500"; cx.stroke();   // ★1203b 黄色い帽子
     cx.beginPath(); cx.arc(1, 0, 2, 0, 6.29); cx.fillStyle = "#E3A500"; cx.fill(); cx.beginPath(); cx.moveTo(-5, -8); cx.quadraticCurveTo(-9, 0, -5, 8); cx.strokeStyle = "#FFE680"; cx.lineWidth = 3; cx.stroke(); }
   if (t.munch > 0){ var mo = 1 + 2 * Math.abs(Math.sin(now / 90 + t.ph)); cx.beginPath(); cx.ellipse(-14, 0, 2.2, mo, 0, 0, 6.29); cx.fillStyle = "#E8467A"; cx.fill(); }   // ★1203b もぐもぐ
+  var ky = G.kk && !t.caught ? Math.sin(now / 160 + t.ph * 3) : 0, kx2 = G.kk && !t.caught ? .8 + .6 * Math.cos(now / 230 + t.ph) : 0;   // ★1209h けいかい：目がキョロキョロ
   [[-8, -5], [-8, 5]].forEach(function(e){
-    cx.beginPath(); cx.arc(e[0], e[1], 3.6, 0, 6.29); cx.fillStyle = "#fff"; cx.fill();
-    cx.beginPath(); cx.arc(e[0] - .8, e[1], 2, 0, 6.29); cx.fillStyle = "#1B2B4A"; cx.fill();
+    cx.beginPath(); cx.arc(e[0], e[1], 3.6 + (G.kk ? .5 : 0), 0, 6.29); cx.fillStyle = "#fff"; cx.fill();
+    cx.beginPath(); cx.arc(e[0] - .8 + kx2 * (ky > 0 ? -1 : 1) * .6, e[1] + ky * 1.6, 2, 0, 6.29); cx.fillStyle = "#1B2B4A"; cx.fill();
     cx.beginPath(); cx.arc(e[0] + 4, e[1] * 1.6, 1.8, 0, 6.29); cx.fillStyle = "#F7A8C8"; cx.fill();
   });
   cx.restore();
@@ -1382,6 +1420,7 @@ function drawTad(t, now){
     cx.globalAlpha = Math.min(1, t.glow); cx.font = "12px sans-serif"; cx.textAlign = "center"; cx.fillText("✨", x + Math.cos(now / 200 + t.ph) * 16, y + Math.sin(now / 200 + t.ph) * 16); cx.restore(); }
   if (t.king && !t.caught){ cx.save(); cx.globalAlpha = k * a0; cx.font = "26px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "bottom"; cx.fillText("👑", x, y - 18 + Math.sin(now / 200) * 2);
     if (t.kh){ cx.font = "800 13px sans-serif"; cx.fillStyle = "#EE1E7B"; cx.fillText("あと1回", x, y + 40); } cx.restore(); }
+  kkMark(t, x, y, s, k * a0, now);   // ★1209h けいかい：頭に❗
   if (t.rain && !t.caught){ cx.save(); cx.globalAlpha = k * a0 * .8;
     for (var rb = 0; rb < 5; rb++){ var ra = now / 300 + rb * 1.26; cx.fillStyle = "hsl(" + (rb * 72 + now / 5) % 360 + ",90%,65%)"; cx.beginPath(); cx.arc(x + Math.cos(ra) * 22, y + Math.sin(ra) * 22, 3, 0, 6.29); cx.fill(); } cx.restore(); }
   if (t.bub && !t.caught){ cx.save(); cx.globalAlpha = k * a0; var br = 21 * s;
@@ -1396,7 +1435,7 @@ function drawTad(t, now){
   if (t.tile >= 0 && timg[t.tile] && timg[t.tile].complete){
     var tw = 18 * Math.max(.85, s) * k, th = tw * 125 / 96, gx = x - tw / 2 + 1, gy = y - th - 4;
     cx.save(); cx.globalAlpha = k * a0;
-    if (!(want[t.tile] && !t.caught)) cx.drawImage(timg[t.tile], gx, gy, tw, th);   // ほしい牌は drawWant でいちばん上に描く
+    if (!(want[t.tile] && !t.caught && !G.night)) cx.drawImage(timg[t.tile], gx, gy, tw, th);   // ほしい牌は drawWant でいちばん上に描く（★1209h 夜の池はふつうに描く）
     cx.restore();
   }
 }
@@ -1499,6 +1538,7 @@ function drawNight(){
 }
 // ★ほしい牌の子：くるくる光るすじ・輪・きらきら・「ほしい！」の札（夜の池でも見える）
 function drawWant(now){
+  if (G.night) return;   // ★1209h 夜の池では ほしい牌が光らない・「ほしい！」の札も出ない
   tads.forEach(function(t){
     if (t.caught || t.tile < 0 || !want[t.tile] || t.in > 0) return;
     var x = t.x, y = t.y - 14, a0 = visible(t) ? 1 : .35, ph = now / 600 + t.ph * .1;
@@ -1830,7 +1870,7 @@ function hudTime(){
 var DAYN = ["日", "月", "火", "水", "木", "金", "土"];
 function luckyToday(){ return V && V.lucky !== undefined ? V.lucky : -1; }
 function luckyLeft(){ return V && V.luckyLeft !== undefined ? V.luckyLeft : 99; }   // ★1201a ラッキー池の今日の残り回数
-function canPlay(i){ if (level === 0) return true; var op = (V && V.open && V.open[level]) || 1; return i < op && (!STG[i].lucky || (i === luckyToday() && luckyLeft() > 0)); }
+function canPlay(i){ var op = (V && V.open && V.open[level]) || 1; return i < op && (!STG[i].lucky || (i === luckyToday() && luckyLeft() > 0)); }
 function nextPlay(i){ for (var j = i + 1; j < STG.length; j++) if (canPlay(j)) return j; return -1; }
 // ★1204a かんたん画面：「今日のおすすめ」を1つだけ大きく
 function ezPick(){
@@ -1851,30 +1891,30 @@ function ezRender(){
   el.innerHTML = '<div class="ezt">きょうも あそぼう！</div>' +
     '<button type="button" id="ezGo"><span class="g1">▶ あそぶ</span>' + (k.lucky ? '<span class="g0">🍀 今日のラッキー池</span>' : '') + '<span class="g2">' + g.icon + ' ' + g.name + '</span>' +
     '<span class="g3">' + (k.lucky && luckyLeft() < 99 ? '今日はあと ' + luckyLeft() + ' 回あそべるよ' : k.lucky ? '曜日で かわる 池だよ' : 'すくったおたまが わたしの池に入るよ') + '</span></button>' +
-    '<div class="ezrow"><button type="button" id="ezAll">ほかの池をえらぶ ›<small style="display:block;font-size:11px;font-weight:700;color:#5A8A84">（練習もここから）</small></button></div>' +
+    '<div class="ezrow"><button type="button" id="ezAll">ほかの池をえらぶ ›' + (osuToday() >= 0 && canPlay(osuToday()) && osuToday() !== k.s ? '<small style="display:block;font-size:11px;font-weight:700;color:#D0367A">⭐今日のおすすめは ' + STG[osuToday()].icon + ' ' + STG[osuToday()].name + '（×1.5）</small>' : '') + '</button></div>' +
     '<button type="button" class="ezrule" id="ezRule">📖 あそびかた</button>';
 }
 document.getElementById("intro").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
-  if (b.id === "ezGo" || b.id === "ezPr"){ var k = ezPick(); level = b.id === "ezGo" ? 2 : 0; stg = k.s; remember(); lvButtons(); reset(); begin(); }
+  if (b.id === "ezGo"){ var k = ezPick(); level = 2; stg = k.s; remember(); lvButtons(); reset(); begin(); }
   else if (b.id === "ezAll"){ lvButtons(); showFull(true); }
   else if (b.id === "backez"){ showFull(false); }
   else if (b.id === "ezRule"){ document.getElementById("openRules").click(); }
 });
 function lvButtons(){
-  var h = ""; [0, 2].forEach(function(i){ h += '<button class="' + (i === level ? "on" : "") + '" data-l="' + i + '">' + (i === 0 ? "🌱 " : "🔥 ") + LV[i].name + '</button>'; });
-  document.getElementById("lvls").innerHTML = h; document.getElementById("ldesc").textContent = LV[level].desc;
-  var op = level === 0 ? STG.length : (V && V.open && V.open[level]) || 1;   // 練習は、いつも全部あいている
+  level = 2; P = LV[2];   // ★1209h 練習をなくした（本番だけ）
+  var op = (V && V.open && V.open[level]) || 1, ot = osuToday();
   if (!canPlay(stg)){ var bk = stg; while (bk > 0 && !canPlay(bk)) bk--; stg = bk; }
   var lt = luckyToday();
-  document.getElementById("stgs").innerHTML = STG.map(function(g, i){ var lk = i >= op, done = !lk && level !== 0 && g.lucky && i === lt && luckyLeft() <= 0, off = !lk && level !== 0 && g.lucky && (i !== lt || done); return '<button class="' + (i === stg ? "on" : "") + (lk ? " lock" : "") + (off ? " off" : "") + (g.lucky && i === lt && level !== 0 && !done ? " today" : "") + (g.bonus ? " bon" : "") + (g.lucky ? " lk" : "") + '" data-s="' + i + '"' + (lk ? ' data-lock="1"' : '') + (off ? ' data-off="1"' : '') + (done ? ' data-done="1"' : '') + '><span>' + (lk ? "🔒" : off ? "💤" : g.icon) + '</span>' + (i + 1) + ' ' + g.name + (g.bonus ? '<em>ボーナス×' + g.bonus + '</em>' : '') + (g.lucky ? '<em class="l">' + (done ? '今日はおしまい' : off ? DAYN[g.day] + 'ようび' : level !== 0 && i === lt ? '今日のラッキー🍀' : 'ラッキー🍀 ' + DAYN[g.day]) + '</em>' : '') + '</button>'; }).join("");
+  document.getElementById("stgs").innerHTML = STG.map(function(g, i){ var lk = i >= op, done = !lk && level !== 0 && g.lucky && i === lt && luckyLeft() <= 0, off = !lk && level !== 0 && g.lucky && (i !== lt || done); return '<button class="' + (i === stg ? "on" : "") + (lk ? " lock" : "") + (off ? " off" : "") + (g.lucky && i === lt && level !== 0 && !done ? " today" : "") + (i === ot && !lk ? " osu" : "") + (g.bonus ? " bon" : "") + (g.lucky ? " lk" : "") + '" data-s="' + i + '"' + (lk ? ' data-lock="1"' : '') + (off ? ' data-off="1"' : '') + (done ? ' data-done="1"' : '') + '><span>' + (lk ? "🔒" : off ? "💤" : g.icon) + '</span>' + (i + 1) + ' ' + g.name + (g.bonus ? (nightLeft() >= 99 ? '<em>ボーナス×' + g.bonus + '</em>' : nightLeft() > 0 ? '<em>🌙' + g.bonus + '倍 あと' + nightLeft() + '回</em>' : '<em class="n0">3倍は また明日</em>') : '') + (i === ot && !lk ? '<em class="o">⭐おすすめ×' + osuX(i) + '</em>' : '') + (g.lucky ? '<em class="l">' + (done ? '今日はおしまい' : off ? DAYN[g.day] + 'ようび' : level !== 0 && i === lt ? '今日のラッキー🍀' : 'ラッキー🍀 ' + DAYN[g.day]) + '</em>' : '') + '</button>'; }).join("");
   document.getElementById("sdesc").textContent = STG[stg].desc; ezRender();
   var lx = document.getElementById("luckyV");
-  if (lx) lx.innerHTML = lt >= 0 ? '🍀 今日（' + DAYN[STG[lt].day] + '）のラッキー池：<b>' + STG[lt].icon + ' ' + STG[lt].name + '</b>' + (level !== 0 && V.luckyMax ? (luckyLeft() > 0 ? '（今日はあと<b>' + luckyLeft() + '回</b>）' : '（今日はもうおしまい）') : '') + (V.luckyNext !== undefined ? '<small>（あしたは ' + STG[V.luckyNext].icon + ' ' + STG[V.luckyNext].name + '）</small>' : '') : '';
+  if (lx) lx.innerHTML = (ot >= 0 ? '<span class="osuv">⭐ 今日のおすすめ池：' + STG[ot].icon + ' ' + STG[ot].name + '（池に入る数 ×' + osuX(ot) + '）' + (ot >= op ? '<small>（まだあいていないよ）</small>' : '') + '</span>' : '') +
+    (lt >= 0 ? '🍀 今日（' + DAYN[STG[lt].day] + '）のラッキー池：<b>' + STG[lt].icon + ' ' + STG[lt].name + '</b>' + (level !== 0 && V.luckyMax ? (luckyLeft() > 0 ? '（今日はあと<b>' + luckyLeft() + '回</b>）' : '（今日はもうおしまい）') : '') + (V.luckyNext !== undefined ? '<small>（あしたは ' + STG[V.luckyNext].icon + ' ' + STG[V.luckyNext].name + '）</small>' : '') : '') + (V && V.nightMax && op >= STG.length ? '<span class="nv">🌙 夜の池の3倍：' + (nightLeft() > 0 ? '今日はあと<b>' + nightLeft() + '回</b>' : '今日はおしまい（また明日ね）') + '</span>' : '');
 }
 document.getElementById("stgs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; if (b.dataset.lock){ toast("ひとつ前のステージで、1回に" + ((V && V.clear) || 20) + "ぴき以上すくうと、あくよ🐸"); return; }
-  if (b.dataset.done){ toast("🍀今日のラッキー池は、もう" + V.luckyMax + "回あそんだよ。また明日ね" + (V.visited ? "" : "（お店に来た日は＋2回）") + "！（練習ならいつでも遊べるよ）"); return; }
-  if (b.dataset.off){ toast("🍀このラッキー池は " + DAYN[STG[+b.dataset.s].day] + "ようび に遊べるよ。今日のラッキー池は「" + STG[luckyToday()].name + "」！（練習ならいつでも遊べるよ）"); return; } stg = +b.dataset.s; remember(); lvButtons(); reset(); });
+  if (b.dataset.done){ toast("🍀今日のラッキー池は、もう" + V.luckyMax + "回あそんだよ。また明日ね" + (V.visited ? "" : "（お店に来た日は＋2回）") + "！"); return; }
+  if (b.dataset.off){ toast("🍀このラッキー池は " + DAYN[STG[+b.dataset.s].day] + "ようび に遊べるよ。今日のラッキー池は「" + STG[luckyToday()].name + "」！"); return; } stg = +b.dataset.s; remember(); lvButtons(); reset(); });
 document.getElementById("lvls").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; level = +b.dataset.l; remember(); lvButtons(); reset(); });
 var roundId = "", starting = false;
 // ★1126g 係の返事を待たずに始める（start はうしろで送る。end は start の返事を待ってから送る）
@@ -1887,16 +1927,20 @@ function begin(){
   tone(660, .1, "triangle", .1);   // 音は、タップしたときにならす（スマホの決まり）
   roundId = "";
   bestBefore[stg] = (V && V.stat && V.stat.st && V.stat.st[stg] && V.stat.st[stg].best) || 0;
-  startP = level === 0 ? null : api("start", { c: level, s: stg }).then(function(j){ apply(j); roundId = j.did && j.did.id; return true; }, function(e){ toast(e.message); return false; });
+  startP = api("start", { c: level, s: stg }).then(function(j){ apply(j); roundId = j.did && j.did.id; return true; }, function(e){ toast(e.message); return false; });
   document.getElementById("intro").hidden = true; document.getElementById("result").hidden = true;
   document.body.classList.add("inplay");   // ★1204a
   reset(); lockScroll(true);
   counting = true; var cd = document.getElementById("cd");
-  cd.textContent = bonusX() > 1 ? "🌟 ボーナスステージ！" : "よーい…"; cd.hidden = false; cd.classList.toggle("bon", bonusX() > 1);
+  var nx0 = nightX() > 1, ox0 = osuX() > 1, kd = G.kk ? 1700 : 0;   // ★1209h
+  if (kd){ cd.innerHTML = "😳 おたまたちが、<br>あなたのポイを<br>おぼえたみたい…"; cd.hidden = false; cd.classList.add("kk"); tone(392, .18, "sine", .1); tone(330, .25, "sine", .09, .2); }
+  setTimeout(function(){ cd.classList.remove("kk");
+  cd.textContent = nx0 ? "🌟 ボーナスステージ！" : ox0 ? "⭐ 今日のおすすめ池！" : "よーい…"; cd.hidden = false; cd.classList.toggle("bon", nx0); cd.classList.toggle("osu", ox0 && !nx0);
   if (bonusX() > 1){ [523, 784, 1047, 1568].forEach(function(f, i){ tone(f, .2, "triangle", .13, i * .09); }); setTimeout(function(){ cd.textContent = "池に入る数 ×" + bonusX() + "！"; }, 600); }
-  setTimeout(function(){ cd.textContent = "スタート！"; tone(880, .15, "triangle", .14); }, bonusX() > 1 ? 1300 : 700);
-  setTimeout(function(){ cd.hidden = true; cd.classList.remove("bon"); counting = false; starting = false; playing = true;
-    if (G.flow) pop(W / 2, H * .25, G.fd > 0 ? "🌊 右へ ながれているよ！" : "🌊 左へ ながれているよ！", "#fff"); }, bonusX() > 1 ? 1800 : 1150);
+  }, kd);
+  setTimeout(function(){ cd.textContent = "スタート！"; tone(880, .15, "triangle", .14); }, kd + (bonusX() > 1 ? 1300 : 700));
+  setTimeout(function(){ cd.hidden = true; cd.classList.remove("bon"); cd.classList.remove("osu"); counting = false; starting = false; playing = true;
+    if (G.flow) pop(W / 2, H * .25, G.fd > 0 ? "🌊 右へ ながれているよ！" : "🌊 左へ ながれているよ！", "#fff"); }, kd + (bonusX() > 1 ? 1800 : 1150));
 }
 // ★1126g 遊んでいるあいだは、ページが動かないように固定する
 // ★1126h iPhoneでも動かないように：ページそのものを「ピン止め」する（position:fixed）。終わったら、もとの場所にもどす
@@ -1999,7 +2043,6 @@ function finish(){
   lastRes = { got: got, meld: bonus - mb, ag: agariLog.slice(), mult: P.mult, bx: bonusX(), total: Math.round((got + bonus) * P.mult * bonusX()), srv: null };
   var box = document.getElementById("result");
   lockScroll(false);
-  if (level === 0){ showPractice(); return; }
   box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; box.hidden = false;
   var bw = P.tiles ? { hand: hand.slice(), melds: melds.map(function(m){ return { k: m.k, t: m.t.slice() }; }) } : null, g0 = got, b0 = bonus, m0 = G.mamaGot ? 1 : 0, f0 = G.fishGot || 0;
   var send = function(){ return (startP || Promise.resolve(false)).then(function(ok){
@@ -2041,15 +2084,17 @@ function visBar(){   // ★1204a 1行だけ（さくらんぼ・券の案内は 
 }
 function showResult(){
   var r = lastRes, d = r.srv || {}, sum = d.put || 0, box = document.getElementById("result");
-  var visit = d.mult && d.mult > r.mult * r.bx + .01;
+  var visit = d.vis ? d.vis > 1 : d.mult && d.mult > r.mult * r.bx + .01;   // ★1209h
   box.innerHTML = '<div class="big">おしまい！</div>' +
     '<div class="res"><div><span>すくった子</span><b>' + r.got + 'ひき</b></div>' +
     (P.tiles ? '<div><span>🀄 ポン・チー</span><b>+' + r.meld + '</b></div>' : '') +
     r.ag.map(function(a){ return '<div class="y"><span>🎉 アガリ' + (a.ys.length ? '<small class="ysl">' + a.ys.map(function(y){ return '<i>' + y[0] + '</i>'; }).join('') + '</small>' : '') + '</span><b>+' + a.yb + '</b></div>'; }).join("") +
     (r.mult > 1 ? '<div><span>🔥 ' + P.name + 'ボーナス</span><b>×' + r.mult + '</b></div>' : '') +
-    (r.bx > 1 ? '<div class="y"><span>🌟 ボーナスステージ（夜の池）</span><b>×' + r.bx + '</b></div>' : '') +
+    (d.bx > 1 ? '<div class="y"><span>🌟 ボーナスステージ（夜の池）</span><b>×' + d.bx + '</b></div>' : STG[stg].bonus && d.bx === 1 ? '<div><span style="font-size:12px">🌙 夜の池の3倍は 今日はおしまい</span><b>×1</b></div>' : '') +
+    (d.osuX > 1 ? '<div class="y"><span>⭐ 今日のおすすめ池</span><b>×' + d.osuX + '</b></div>' : '') +
     (visit ? '<div class="vis"><span style="white-space:nowrap">🏪 ご来店ありがとう！</span><b>×2</b></div>' : '') +
     '<div class="t"><span>池に入った</span><span>' + sum + 'ひき</span></div></div>' +
+    (d.kk ? '<div style="font-size:12.5px;color:#B23A0A;font-weight:800">😳 おたまたちが けいかいしてたみたい…</div>' : '') +
     (d.cut ? '<div style="font-size:12px;color:#B00">（1回で入れられる数をこえたので、切ったよ）</div>' : '') +
     (d.arrive ? '<div class="frogbig">🌿</div><div style="font-weight:800;color:#3B6D11">' + V.need + 'ぴき すくったよ！<br>わたしの池に おたまが ' + d.arrive + 'ひき 来たよ</div>'
        : d.otamaFull && V.pond >= V.need ? '<div style="font-size:13px;color:#B23A0A;font-weight:800">🌿 池のおたまが いっぱい（30ぴき）！<br>おたまがカエルになったら、また来られるよ</div>'
@@ -2097,7 +2142,7 @@ function api(op, extra){
   return p;
 }
 function apply(j){
-  if (j && j.sp){ window.SP_LAST = j.sp; var nb = document.querySelector(".nsanpo"); if (nb) nb.classList.toggle("sp-dot", j.sp.un > 0); if (window.SPGIFT) SPGIFT.set(j.sp.pend); }   // ★1205e・1205f
+  if (j && j.sp){ window.SP_LAST = j.sp; var nb = document.querySelector(".nsanpo"); if (nb) nb.classList.toggle("sp-dot", false); /* ★1209h 赤い●は さんぽの「📬 とどいた」だけ */ if (window.SPGIFT) SPGIFT.set(j.sp.pend); }   // ★1205e・1205f
   if (!j || !j.member) return;
   var old = V; V = j;
   if (typeof j.mamaRate === "number") MAMA_RATE = j.mamaRate > 0 ? 1 / j.mamaRate : 0;   // ★1201b
@@ -2141,7 +2186,7 @@ function toast(t){ var d = document.createElement("div"); d.className = "toast";
 function relogin(){ try { liff.logout(); } catch (e) {} liff.login({ redirectUri: location.href }); }
 function gate(html){ document.getElementById("app").hidden = true; var g = document.getElementById("gate"); g.hidden = false; g.innerHTML = html; }
 function remember(){ try { localStorage.setItem("sukui-pick", JSON.stringify({ c: level, s: stg })); } catch (e) {} }
-function recall(){ try { var x = JSON.parse(localStorage.getItem("sukui-pick") || "null"); if (x && x.c >= 0 && x.c < 3){ level = x.c === 0 ? 0 : 2; stg = Math.max(0, Math.min(STG.length - 1, x.s | 0)); } } catch (e) {} }
+function recall(){ try { var x = JSON.parse(localStorage.getItem("sukui-pick") || "null"); if (x && x.c >= 0 && x.c < 3){ level = 2; stg = Math.max(0, Math.min(STG.length - 1, x.s | 0)); } } catch (e) {} }
 document.getElementById("testbox").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b || playing) return;
   if (b.dataset.t === "treset" && !b.dataset.ok){ b.dataset.ok = 1; b.textContent = "本当に消す？もう一回タップ"; return; }

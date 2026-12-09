@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 
+/* ★【新1209h】12/10 「📬 とどいた」タブに赤い●（まだ見ていないものがあるとき。開くと消える）。わたしの池・ポイ活のボタンの●はなくした（係【新1209h】の seen を使う） */
 /* ★【新1209e】12/9 💕ママおたまを ひとまわり大きく（ふつうのおたまの1.1倍→🍒で1.3倍）・😜いじりぃは上限なし（同じ人にも何びきでも）・のぞいた池を スマホにおぼえて すぐ出す（係【新1209e】といっしょに入れてね） */
 /* ★【新1209d】12/9 ママおたまの姿を🍒0〜4この5段に（わたしの池と同じ）。カエルが くっつかないのは係で直したよ */
 /* ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
@@ -190,6 +191,7 @@ body{background:#E9F7F4;min-height:100vh}
 .tabs button{flex:1;font:inherit;font-weight:800;font-size:14px;border:2px solid #9FD8D0;background:#fff;color:var(--sp);border-radius:999px;padding:7px 4px;white-space:nowrap;position:relative}
 .tabs button.on{background:var(--sp);border-color:var(--sp);color:#fff}
 .tabs .bd{position:absolute;top:-6px;right:4px;background:var(--pk);color:#fff;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
+.tabs .bd.dot{min-width:0;width:12px;height:12px;padding:0;top:-3px;right:8px;background:#FF3B5C;box-shadow:0 0 0 2px #fff}   /* ★1209h まだ見ていない とどいたもの */
 /* のぞく：カード */
 .plist{display:flex;flex-direction:column;gap:8px}
 .pc{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;background:#fff;border:2px solid #CDEDE8;border-radius:16px;padding:8px 12px;text-align:left;font:inherit;color:inherit;width:100%}
@@ -931,7 +933,7 @@ function esc2(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":
 var LIFF_ID = "2012536500-bI5c4W5M";
 var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
 var TOKEN_OK, TOKEN_P = new Promise(function(res){ TOKEN_OK = res; });
-var token = "", Q = TOKEN_P, LQ = TOKEN_P, LSEQ = Date.now(), MEP = null, LIST = [], INBOX = [], DAY = { sent: 0, to: [], liked: [] }, TRIAL = false, ADMIN = false, MONTH = new Date().getMonth() + 1, NICK = "";
+var token = "", Q = TOKEN_P, LQ = TOKEN_P, LSEQ = Date.now(), MEP = null, LIST = [], INBOX = [], SEENIB = 0, DAY = { sent: 0, to: [], liked: [] }, TRIAL = false, ADMIN = false, MONTH = new Date().getMonth() + 1, NICK = "";
 function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 // お願いは1つずつ順番に送る。答えが来なかったときは、同じお願いの番号でもう1回だけ送る（2回動くことはないよ）
 function api(op, extra){
@@ -968,6 +970,7 @@ function flags(p){ p.liked = DAY.liked.indexOf(p.no) >= 0; p.gifted = DAY.to.ind
 // 係の答えを入れる（full：わたしの池をまるごと入れかえる）
 function apply(j, full){
   if (j.gama !== undefined) ME.gama = j.gama;
+  if (j.seen !== undefined) SEENIB = j.seen;   // ★1209h
   if (j.day) DAY = j.day; if (j.inbox) INBOX = j.inbox; if (j.list) LIST = j.list; if (j.bowl) BOWL = j.bowl;   // ★1209a 🫧いじりぃ鉢
   if (j.month) MONTH = j.month; if (j.dayMax) DAY_MAX = j.dayMax; if (j.decoMax) DECO_MAX = j.decoMax;
   if (j.wx && !WXT) WX = j.wx;
@@ -1364,7 +1367,8 @@ function giftDone(r){
 }
 SPGIFT.init({ bottom: 84, toast: toast2, done: giftDone,
   call: function(op, x){ var e = { _q: 1 }; for (var k in x) e[k] = x[k]; if (op === "open"){ if (LT){ clearTimeout(LT); flushLay(); } e._lay = 1; } return api(op, e); } });
-function badge(){ var n = INBOX.filter(function(x){ return x.t === "g" && !x.ty; }).length; $("bd").hidden = !n; $("bd").textContent = n; }
+function badge(){ var n = INBOX.filter(function(x){ return x.t === "g" && !x.ty; }).length, un = INBOX.filter(function(x){ return x.id > SEENIB; }).length;   // ★1209h まだ見ていないものは 赤い●
+  $("bd").hidden = !n && !un; $("bd").textContent = n || ""; $("bd").classList.toggle("dot", !n && un > 0); }
 var WHERE = { food: "🧺 エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）", use: "🧺 エサばこに入れたよ（わたしの池で おたまをタップすると使えるよ）", pond: "🐸 わたしの池に置いたよ（動かせるよ）", box: "🧺 デコばこに入れたよ（［🧺 デコばこ］から出せるよ）", pend: "🎁 まだ開けていないよ" };
 function drawInbox(){
   if (!INBOX.length){ $("inbox").innerHTML = '<div class="note">まだ なにも とどいていないよ。みんなの池を のぞいてみてね👀</div>'; return; }
@@ -1408,7 +1412,7 @@ function gag(force){
 $("topOt").innerHTML = OT_R;
 $("t-look").onclick = function(){ VIEW = false; tab("look"); api("list", { _q: 1, _par: 1 }).then(function(j){ LIST = j.list || LIST; saveCache(); if (!$("s-list").hidden) drawList(); }, function(){}); };
 $("t-mine").onclick = function(){ tab("mine"); };
-$("t-inbox").onclick = function(){ tab("inbox"); api("state", { _q: 1, nolist: 1, seen: 1 }).then(function(j){ apply(j); if (!$("s-inbox").hidden) drawInbox(); }, function(){}); };
+$("t-inbox").onclick = function(){ tab("inbox"); INBOX.forEach(function(x){ if (x.id > SEENIB) SEENIB = x.id; }); badge(); saveCache(); api("state", { _q: 1, nolist: 1, seen: 1 }).then(function(j){ apply(j); if (!$("s-inbox").hidden) drawInbox(); }, function(){}); };
 $("vback").onclick = function(){ VIEW = false; tab("look"); };
 $("bLike").onclick = like; $("bGift").onclick = openGift;
 $("bShop").onclick = openShop; $("bWant").onclick = openWant; $("bBox").onclick = openBox;
@@ -1417,7 +1421,7 @@ $("ttlBtn").onclick = function(){ gag(true); };
 // ★ ポイ活おたま・わたしの池へ（並べ方をのこしてから移る）
 document.querySelectorAll(".homebar a").forEach(function(a){ a.addEventListener("click", function(e){ var ch = MEP && laySig() !== LASTLAY; if (!ch && !LF && !WANT_T) return; e.preventDefault(); if (ch){ clearTimeout(LT); flushLay(); } setTimeout(function(){ Promise.all([Q, LQ]).then(function(){ location.href = a.getAttribute("href"); }); }, WANT_T ? 700 : 0); }); });
 var CKEY = "sanpo_cache_v1", START = /^#mine/.test(location.hash) ? "mine" : "look", OPENBOX = /box/.test(location.hash);
-function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, list: LIST, month: MONTH, wx: WX, me: MEP })); } catch (e) {} }
+function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, seen: SEENIB, list: LIST, month: MONTH, wx: WX, me: MEP })); } catch (e) {} }
 function showApp(){ $("wxsw").hidden = !TRIAL; $("again").hidden = true; $("gate").hidden = true; $("app").hidden = false; }
 // ===== ★【新1209a】😜 いじりぃ（なまず・ふぐ）を池に出す・［😜 おたまを いじる］・🔍 いきなり2本指で 大きく =====
 // ★ 😜 いじりぃなまず（前から見た形）。v：1 まんまる目／2 小さい目。w：しっぽのゆれ・fw：ひれ・pk：ちょんちょん（0〜1）・sd：ちょんちょんする ひげ（-1 左／1 右）
@@ -1620,7 +1624,7 @@ function boot(){
   gag(false);
   var C = null; try { C = JSON.parse(localStorage.getItem(CKEY) || "null"); } catch (e) {}
   if (C && C.me){   // ★1205d 前に見た画面を すぐ出す（係の答えが来たら 入れかえる）
-    NICK = C.nick; TRIAL = !!C.trial; ADMIN = !!C.admin; ME.gama = C.gama || 0; DAY = C.day || DAY; INBOX = C.inbox || []; LIST = C.list || []; MONTH = C.month || MONTH; if (C.wx) WX = C.wx;
+    NICK = C.nick; TRIAL = !!C.trial; ADMIN = !!C.admin; ME.gama = C.gama || 0; DAY = C.day || DAY; INBOX = C.inbox || []; SEENIB = C.seen || 0; LIST = C.list || []; MONTH = C.month || MONTH; if (C.wx) WX = C.wx;
     MEP = toPond(C.me, true); LASTLAY = laySig(); badge(); showApp(); tab(START);
   }
   if (!window.liff){ if (!C) gate("LINEのアプリから開いてね🐰"); return; }
