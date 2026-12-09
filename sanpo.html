@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 
+/* ★【新1209e】12/9 💕ママおたまを ひとまわり大きく（ふつうのおたまの1.1倍→🍒で1.3倍）・😜いじりぃは上限なし（同じ人にも何びきでも）・のぞいた池を スマホにおぼえて すぐ出す（係【新1209e】といっしょに入れてね） */
 /* ★【新1209d】12/9 ママおたまの姿を🍒0〜4この5段に（わたしの池と同じ）。カエルが くっつかないのは係で直したよ */
 /* ★【新1203f】ママおたまや金魚だけが池にいるときは「まだだれもいないよ」を出さない
    ★【新1203e】来店日：池のカードの上にピンクの帯（🍒ママおたま・🎫ママカエル券の案内つき）
@@ -818,7 +819,7 @@ function mmDeco(c, g, now){   // メガネから少しはなして、メガネ�
 }
 function drawMamaTad(t, now, g){
   g = Math.max(0, Math.min(7, g || 0));
-  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / (TAD_SIZE * .8) * SZ * (1 + g * .05), tail = g >= 6 ? 1 - (g - 5) * .22 : 1;
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / 760 * SZ * (1.1 + g * .2 / 7), tail = g >= 6 ? 1 - (g - 5) * .22 : 1;
   c.save(); c.translate(t.x, t.y);
   var R = 24 * s * 1.4 * (1 + Math.sin(now / 400) * .08), gr = c.createRadialGradient(0, 0, 2, 0, 0, R);
   gr.addColorStop(0, "rgba(255,170,210," + (g >= 4 ? .8 : .55) + ")"); gr.addColorStop(1, "rgba(255,170,210,0)"); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R, 0, 6.29); c.fill();
@@ -1006,9 +1007,18 @@ function tab(t){
   if (t === "inbox") drawInbox();
 }
 function bestFrog(p){ var order = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]; var ks = p.frogs.map(function(f){ return f.k; }); for (var i = 0; i < order.length; i++) if (ks.indexOf(order[i]) >= 0) return order[i]; return 0; }
+// ★1209e ⚡ 前に のぞいた池は スマホに おぼえておいて すぐ出す（12こまで）。係から新しい池がとどいて、ちがっていたら 入れかえる
+var PKEY = "sanpo_ponds_v1";
+function pcAll(){ try { return JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (e) { return {}; } }
+function pcPut(no, v){ try { var c = pcAll(); c[no] = { v: v, t: Date.now() }; Object.keys(c).sort(function(a, b){ return c[b].t - c[a].t; }).slice(12).forEach(function(k){ delete c[k]; }); localStorage.setItem(PKEY, JSON.stringify(c)); } catch (e) {} }
 function openOther(no){
-  toast2("👀 のぞいているよ…");
-  api("pond", { no: no, _par: 1 }).then(function(j){ var p = toPond(j.pond, false); VIEW = true; $("s-list").hidden = true; $("s-pond").hidden = false; openPond(p, false); TT.hidden = true; }, function(e){ toast2(e.message); });
+  var ce = pcAll()[no], cv = ce && ce.v, cs = cv ? JSON.stringify(cv) : "", shown = null;
+  function show(v){ var p = toPond(v, false); VIEW = true; $("s-list").hidden = true; $("s-pond").hidden = false; openPond(p, false); TT.hidden = true; return p; }
+  if (cv && !!cv.tr === TRIAL) shown = show(cv); else toast2("👀 のぞいているよ…");
+  api("pond", { no: no, _par: 1 }).then(function(j){ pcPut(no, j.pond);
+    if (!shown) show(j.pond);
+    else if (JSON.stringify(j.pond) !== cs && CUR === shown && !shown.touched && VIEW && !$("s-pond").hidden && !document.querySelector(".sh-bg")) show(j.pond);
+  }, function(e){ if (!shown) toast2(e.message); });
 }
 function drawList(){
   var myNo = MEP ? MEP.no : 0, others = LIST.filter(function(p){ return p.no !== myNo; });
@@ -1231,7 +1241,7 @@ document.querySelectorAll("#wxsw button").forEach(function(b){ b.onclick = funct
 function like(){ var p = CUR; if (p.liked) { toast2("💕 この池には今日もう押したよ（明日また押せる）"); return; }
   if (!!p.tr !== TRIAL){ toast2("🧪 お試しの池は 見るだけだよ"); return; }
   p.liked = true; p.likes++; $("vlk").textContent = "💕 " + p.likes; drawActs(); hearts();
-  api("like", { no: p.no, _q: 1 }).then(function(j){ apply(j); if (j.did && j.did.likes) p.likes = j.did.likes; p.liked = true; if (CUR === p){ $("vlk").textContent = "💕 " + p.likes; drawActs(); }
+  p.touched = 1; api("like", { no: p.no, _q: 1 }).then(function(j){ apply(j); if (j.did && j.did.likes) p.likes = j.did.likes; p.liked = true; if (CUR === p){ $("vlk").textContent = "💕 " + p.likes; drawActs(); }
     LIST.forEach(function(e){ if (e.no === p.no) e.likes = p.likes; }); toast2("💕 かわいい！を送ったよ（だれが押したかは ないしょ）"); },
     function(e){ p.liked = false; p.likes--; if (CUR === p){ $("vlk").textContent = "💕 " + p.likes; drawActs(); } toast2(e.message); }); }
 function hearts(){ for (var i = 0; i < 6; i++){ (function(i){ var h = document.createElement("div"); h.textContent = "💕"; h.style.cssText = "position:absolute;left:" + (35 + Math.random() * 30) + "%;top:70%;font-size:22px;z-index:700;transition:top 1.4s ease-out,opacity 1.4s;pointer-events:none"; pondEl.appendChild(h); setTimeout(function(){ h.style.top = (20 + Math.random() * 20) + "%"; h.style.opacity = 0; }, 30 + i * 90); setTimeout(function(){ h.remove(); }, 1700 + i * 90); })(i); } }
@@ -1284,7 +1294,7 @@ function openGift(){
       if (!ok) return;
       var g0 = ME.gama, w0 = p.want.slice(); ME.gama -= it.p; DAY.sent++; DAY.to.push(p.no); p.gifted = true; var wi = p.want.indexOf(k); if (wi >= 0) p.want.splice(wi, 1);
       bg.remove(); toast2("🎁 " + p.nm + " さんに " + it.n + " を送ったよ"); if (CUR === p) openPond(p, false);
-      api("gift", { no: p.no, k: k, _q: 1 }).then(function(j){ apply(j);
+      p.touched = 1; api("gift", { no: p.no, k: k, _q: 1 }).then(function(j){ apply(j);
       }, function(e){ ME.gama = g0; DAY.sent--; DAY.to = DAY.to.filter(function(x){ return x !== p.no; }); p.gifted = false; p.want = w0; if (CUR === p) openPond(p, false); toast2(e.message); });
     });
   });
@@ -1541,12 +1551,11 @@ function ijInfo(p){ var L = p.ijis || []; if (!L.length) return; var nN = L.filt
 var _ijDrawActs = drawActs;
 drawActs = function(){
   _ijDrawActs(); var p = CUR, b = $("bIji"); if (!b || !p) return;
-  var done = (DAY.ij || []).indexOf(p.no) >= 0, full = (p.ijis || []).length >= 3, nb = BOWL.filter(function(x){ return x.k === "n"; }).length, nf = BOWL.length - nb;
+  var done = false, full = (p.ijis || []).length >= 99, nb = BOWL.filter(function(x){ return x.k === "n"; }).length, nf = BOWL.length - nb;
   b.disabled = done || full || !BOWL.length;
-  b.innerHTML = done ? '😜 今日は もう いじったよ<small>また明日 いじれるよ</small>' : full ? '😜 この池は いじりぃで いっぱい<small>（3びきまで）</small>'
+  b.innerHTML = done ? '😜 今日は もう いじったよ<small>また明日 いじれるよ</small>' : full ? '😜 この池は いじりぃで いっぱい'
     : !BOWL.length ? '😜 おたまを いじる<small>いじりぃ鉢が からっぽだよ（わたしの池で、ふつうの金魚5ひきで作れるよ）</small>'
     : '😜 おたまを いじる<small>いじりぃ鉢に ' + [nb ? "なまず " + nb : "", nf ? "🐡ふぐ " + nf : ""].filter(String).join("・") + '</small>';
-  $("vlim").insertAdjacentHTML("beforeend", '<span>😜 いじるのは この池に1日1回</span>');
 };
 function openIji(){
   var p = CUR; if (!p || !BOWL.length) return;
@@ -1565,7 +1574,7 @@ function sendIji(p, b){
   if (CUR === p){ ijSync(); var t = IJIS.filter(function(x){ return x.iid === tmp.id; })[0]; if (t){ t.x = TW * (.35 + Math.random() * .3); t.y = TH * (.45 + Math.random() * .2); }
     var r = pondEl.getBoundingClientRect(); if (t) ijRip(t.x, t.y); drawActs(); }
   toast2("😜 " + p.nm + " さんの おたまを いじったよ！（" + IJ_IC[b.k] + IJ_NM[b.k] + "）");
-  api("iji", { no: p.no, bid: b.id, _q: 1 }).then(function(j){ apply(j); if (j.bowl) BOWL = j.bowl; tmp.id = (j.did && j.did.id) || tmp.id;
+  p.touched = 1; api("iji", { no: p.no, bid: b.id, _q: 1 }).then(function(j){ apply(j); if (j.bowl) BOWL = j.bowl; tmp.id = (j.did && j.did.id) || tmp.id;
     IJIS.forEach(function(t){ if (t.iid < 0) t.iid = tmp.id; }); if (CUR === p) drawActs(); },
     function(e){ BOWL = b0; DAY.ij = d0; p.ijis = i0; if (CUR === p){ ijSync(); drawActs(); } toast2(e.message); });
 }

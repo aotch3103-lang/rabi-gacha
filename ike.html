@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1209e】12/9 💕ママおたまを ひとまわり大きく（ふつうのおたまの1.1倍→🍒で1.3倍）・🍒と🍖お肉は 画面を先に変える（🍒5こめだけ 係を待つ）・いじりぃの説明（上限なし）（係【新1209e】といっしょに入れてね） */
 /* ★【新1209d】12/9 池の下のボタンを1列に（🏠おうち・🍽エサ・🎨デコる・💕 ❓）・🍽エサの窓で エサをえらんで→あげる子をえらぶ（🧺エサばこも ここに）・💕ママおたま：タップしやすく・窓にいまの姿の絵・姿は🍒0〜4この5段（係【新1209d】といっしょに入れてね） */
 /* ★【新1209a】12/9 😜いじりぃ（なまず・ふぐ）：金魚5ひきで合体→🫧いじりぃ鉢・いじられたら🎣つりざお・なまずの横取り・ふぐの育ちどろぼう／💕ママおたま（何びきでも・🍒をえらんで1つ・🍒5こ・🍖5ラビでみんな）／カエル→ラビ（ごっちゃん10・ママカエル50）・🎫券はなくした／🏠おうち・🍽エサは池の下・❓は小さく・🔍は2本指で（係【新1209a】といっしょに入れてね）
    ★【新1205h】12/8 🎁 とどいたプレゼントを わたしの池でも開けられる（sanpo_gift.js）・エサを「すぐ使う」と、あげるおたまをえらべる（#feed=）・天気の色・夜・雨や雪を たまたまさんぽと同じに
@@ -1246,7 +1247,7 @@ function mmDeco(c, g, now){   // メガネから少しはなして、メガネ�
 }
 function drawMamaTad(t, now, g){
   g = Math.max(0, Math.min(7, g || 0));
-  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / (TAD_SIZE * .8) * SZ * (1 + g * .05), tail = g >= 6 ? 1 - (g - 5) * .22 : 1;
+  var c = tcx, w = Math.sin(t.ph) * 5, s = TW / 760 * SZ * (1.1 + g * .2 / 7), tail = g >= 6 ? 1 - (g - 5) * .22 : 1;
   c.save(); c.translate(t.x, t.y);
   var R = 24 * s * 1.4 * (1 + Math.sin(now / 400) * .08), gr = c.createRadialGradient(0, 0, 2, 0, 0, R);
   gr.addColorStop(0, "rgba(255,170,210," + (g >= 4 ? .8 : .55) + ")"); gr.addColorStop(1, "rgba(255,170,210,0)"); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R, 0, 6.29); c.fill();
@@ -1526,7 +1527,7 @@ function openMama(fi){   // ★1209d fi＝タップした子（その子を光�
 }
 // ★1209d ママおたまの絵（池と同じ描き方。池の絵を直すと ここも同じに変わる）。窓が開いているあいだ ゆらゆら動く・ほかのおたまと同じ左向き
 function mamaPicDraw(cv, g, now){
-  var c = cv.getContext("2d"), W = cv.width, H = cv.height, k = W / 84, s0 = TW / (TAD_SIZE * .8) * SZ || 1, keep = tcx;
+  var c = cv.getContext("2d"), W = cv.width, H = cv.height, k = W / 84, s0 = TW / 760 * SZ * 1.1 || 1, keep = tcx;
   c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2 - 8 * k, H / 2 + 1 * k); c.scale(k / s0, k / s0);
   tcx = c; try { drawMamaTad({ x: 0, y: 0, a: Math.PI, ph: now / 160 }, now, g); } finally { tcx = keep; }
   c.restore();
@@ -1541,6 +1542,20 @@ function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherry
     toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "こ"); }); }
 function meat(){ if (!D.mamas.some(function(m){ return m.away; }) || D.gama < MEAT) return; act("meat").then(function(j){ openMama(); toast("🍖 お肉で、ママおたまが " + ((j.did && j.did.meat) || "") + "ひき 池にもどってきたよ💕"); }); }
 function mamaHeart(i){ var mt = MTADS[i]; if (!mt) return; for (var k = 0; k < 6; k++) pop(mt.x + (Math.random() - .5) * 30, mt.y - 10 - Math.random() * 20, "💗"); }
+// ★1209e ⚡ 🍒と🍖は 画面を先に変える（係には うしろで送る。だめだったら もとにもどる）。🍒5こめで ママカエルになるときだけ 係を待つ
+function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
+  if (m.grow + 1 >= MAMA_NEED){ act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
+    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "こで大きくなって…"); return; } openMama(i); }); return; }
+  m.grow++; m.hp = MAMA_HP; D.cherryDay = 1; drawAll(); openMama(i);
+  var k = D.mamas.filter(function(x){ return !x.away; }).findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
+  toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - m.grow) + "こ");
+  bg("cherry", { id: m.id }, function(){ if (!document.getElementById("modal").hidden && document.querySelector("#mIn canvas.mmcv")) openMama(i); });
+}
+function meat(){ var aw = D.mamas.filter(function(m){ return m.away; }); if (!aw.length || D.gama < MEAT) return;
+  D.gama -= MEAT; aw.forEach(function(m){ m.away = 0; m.hp = MAMA_HP; }); drawAll(); openMama();
+  toast("🍖 お肉で、ママおたまが " + aw.length + "ひき 池にもどってきたよ💕");
+  bg("meat", null, function(){ if (!document.getElementById("modal").hidden && document.querySelector("#mIn canvas.mmcv")) openMama(); });
+}
 function nextDay(){ act("tday").then(function(){ toast("⏩ 1日すすめたよ"); }); }
 function bornShowL(list){ if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま No." + o.id + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサのききめ！" : "") + (o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$/, "") + "色だったのに…！）" : "")); return; }
   showModal('<p>🌿 おたまが ' + list.length + 'ひき カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>'); }
@@ -2084,7 +2099,7 @@ function ijBowlRows(){ return (D.bowl || []).map(function(b){ return '<div class
 function ijBowl(){
   var h = '<div class="mid"><h2>🫧 いじりぃ鉢</h2>';
   if (!(D.bowl || []).length) h += '<p>いまは からっぽだよ。<br>ふつうの金魚5ひきで、いじりぃが作れるよ😜</p>';
-  else h += ijBowlRows() + '<p style="font-size:12px">たまたまさんぽで 人の池をのぞいて<br>［😜 おたまを いじる］で入れられるよ。<br>同じ人には 1日1回まで。<br>3日だれにも入れないと、ごっちゃんちに お引越し🏠</p>';
+  else h += ijBowlRows() + '<p style="font-size:12px">たまたまさんぽで 人の池をのぞいて<br>［😜 おたまを いじる］で入れられるよ。<br>何びきでも、何回でも 入れられるよ。<br>3日だれにも入れないと、ごっちゃんちに お引越し🏠</p>';
   ijModal(h + '</div><div class="bot">' + ((D.bowl || []).length ? '<a class="btn" href="sanpo.html">👀 たまたまさんぽへ</a><br>' : '') + '<button class="btnw" onclick="hideModal()">とじる</button></div>');
 }
 // ---- 開いたときの お知らせ（いじられた・お引越し） ----
