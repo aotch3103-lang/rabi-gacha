@@ -566,6 +566,27 @@ var SP_SKY = [ // [時, R, G, B, こさ, 街灯]
 function spSkyAt(h){ for (var i = 0; i < SP_SKY.length - 1; i++){ var a = SP_SKY[i], b = SP_SKY[i + 1]; if (h >= a[0] && h <= b[0]){ var k = (h - a[0]) / (b[0] - a[0] || 1), f = function(n){ return a[n] + (b[n] - a[n]) * k; }; return { r: Math.round(f(1)), g: Math.round(f(2)), b: Math.round(f(3)), a: f(4), lamp: f(5) }; } } return { r: 0, g: 0, b: 0, a: 0, lamp: 0 }; }
 (function(){ try { var s = document.createElement("style"); s.textContent = NEW_CSS.replace(".nw-glow{opacity:.22}.night .nw-glow{opacity:1}", ".nw-glow{opacity:calc(.22 + var(--lamp,0) * .78)}"); document.head.appendChild(s); } catch (e) {} })();
 
+// ★【1211e】夕方・夜・天気の色を、デコそのものに つける（上にはみ出した ところも 同じ色に）
+//   お庭のデコの紙を 色の幕より上に出して、デコの絵に フィルターで 同じ色を まぜる（幕と同じ計算：もとの色×(1−こさ)＋幕の色×こさ）
+var SP_WXT = { cloud: [90, 100, 120, .14], rain: [40, 60, 100, .2], snow: [235, 245, 255, .32] };
+function spTod(g, k, wx){
+  if (!g) return;
+  if (!document.getElementById("sptodf")){
+    var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg");
+    sv.setAttribute("width", "0"); sv.setAttribute("height", "0"); sv.setAttribute("aria-hidden", "true"); sv.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    sv.innerHTML = '<filter id="sptodf" color-interpolation-filters="sRGB"><feColorMatrix id="sptodw" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/><feColorMatrix id="sptods" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>';
+    document.body.appendChild(sv);
+    var st = document.createElement("style");
+    st.textContent = "#dland,#spland{z-index:456!important}.garden.tod .dland .dk>*,.garden.tod .dland .frog svg{filter:url(#sptodf)}";
+    document.head.appendChild(st);
+  }
+  var mx = function(r, gg, b, m){ var q = (1 - m).toFixed(3); return [q, 0, 0, 0, (m * r / 255).toFixed(3), 0, q, 0, 0, (m * gg / 255).toFixed(3), 0, 0, q, 0, (m * b / 255).toFixed(3), 0, 0, 0, 1, 0].join(" "); };
+  var w = SP_WXT[wx] || null, ms = k ? k.a * .8 : 0;   // デコは お庭のはしに多いので、はしの こさに近く
+  document.getElementById("sptodw").setAttribute("values", w ? mx(w[0], w[1], w[2], w[3]) : mx(0, 0, 0, 0));
+  document.getElementById("sptods").setAttribute("values", mx(k ? k.r : 0, k ? k.g : 0, k ? k.b : 0, ms));
+  g.classList.toggle("tod", !!w || ms > .01);
+}
+
 // ===== ★【1205e】わたしの池に、たまたまさんぽでデコった池を出す（見るだけ） =====
 //   ike.html から使う：SPIKE.set(係の sp)・SPIKE.after()（池を描いたあと）・SPIKE.bg()（池の下の絵）
 var SPIKE = (function(){
@@ -589,7 +610,8 @@ var SPIKE = (function(){
     document.querySelectorAll('[data-t="mise"],.sanpo-go').forEach(function(b){ b.classList.toggle("sp-dot", n > 0); });
     var lk = $i("splk"); if (lk) lk.textContent = P ? "💕 " + (P.likes || 0) : ""; }
   function sky(){ if (!G) return; var d = new Date(), k = spSkyAt(d.getHours() + d.getMinutes() / 60), rgb = k.r + "," + k.g + "," + k.b, A = function(m){ return "rgba(" + rgb + "," + (k.a * m).toFixed(3) + ")"; };
-    $i("spnight").style.background = "radial-gradient(ellipse 62% 56% at 50% 55%, " + A(.3) + " 0%, " + A(.55) + " 58%, " + A(1) + " 100%)"; G.style.setProperty("--lamp", k.lamp.toFixed(2)); }
+    $i("spnight").style.background = "radial-gradient(ellipse 62% 56% at 50% 55%, " + A(.3) + " 0%, " + A(.55) + " 58%, " + A(1) + " 100%)"; G.style.setProperty("--lamp", k.lamp.toFixed(2));
+    spTod(G, k, (typeof D !== "undefined" && D && D.wx) || "sun"); }   // ★1211e デコにも 同じ色
   function after(){
     if (!P || !mount()) return; var sc = $i("pscroll"), pond = $i("pond"); if (!sc || !pond) return;
     if (!pond.querySelector("#wg2") && typeof drawPond === "function" && typeof D !== "undefined" && D && !after.re){ after.re = 1; try { drawPond(); } finally { after.re = 0; } return; }   // 池の下の絵を さんぽの形に

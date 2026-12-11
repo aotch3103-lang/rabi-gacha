@@ -475,6 +475,7 @@ body:not(.zm) .zmv{touch-action:pan-y}
 </style>
 </head>
 <body>
+<!-- ★【新1211e】12/11 夕方・夜・天気の色を デコそのものに つけた（上にはみ出したところも 同じ色・街灯や看板の光は そのまま）。sanpo_parts.js【新1211e】といっしょに入れてね -->
 <!-- ★【新1211d】12/11 🫧いじりぃ鉢を すぐ出す：鉢の中身も スマホにおぼえておく（開いたらすぐ「おたまを いじる」が押せる）・係の答えが来たら、見ている池のボタンも すぐ かきなおす -->
 <!-- ★【新1211b】12/11 🐸お庭にいるカエルも お庭に出す（3時間で池にもどる・雨の日はずっと）／「図鑑・カエル…」と天気は 池の下へ／デコが上にはみ出したら、そのぶん池を下げて 上のボタンや字に かからないように（いまの係のままで動く。お庭の時こくは 係【新1211c】で） -->
 <!-- ★【新1209a】12/9 😜いじりぃ：のぞいた池に［😜 おたまを いじる］（いじりぃ鉢から1ぴき・同じ人に1日1回・1つの池に3びきまで）・池に いじりぃが泳ぐ（名札つき）・📬に「いじられた」「いたずら報告」／🔍 どの池でも いきなり2本指で大きく（デコを置く ➖➕の帯は そのまま）（係【新1209a】といっしょに入れてね） -->
@@ -914,7 +915,7 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1211b"></script>
+<script src="sanpo_parts.js?v=1211e"></script>
 <script>
 // ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
 // ★1205g うしろの保存は🔄を出さない（画面はもう変わっている。失敗したときだけ知らせて もどす）・係【新1205g】
@@ -1242,6 +1243,7 @@ function skyPaint(){ var g = $("garden"), h = hourNow(), k = skyAt(h);
   var rgb = k.r + "," + k.g + "," + k.b, A = function(m){ return "rgba(" + rgb + "," + (k.a * m).toFixed(3) + ")"; };
   g.querySelector(".nightf").style.background = "radial-gradient(ellipse 62% 56% at 50% 55%, " + A(.3) + " 0%, " + A(.55) + " 58%, " + A(1) + " 100%)";
   g.style.setProperty("--lamp", k.lamp.toFixed(2));
+  if (window.spTod) spTod(g, k, WX);   // ★1211e デコにも 同じ色
 
   $("wxnow").textContent = { sun: "☀️ はれ", cloud: "☁️ くもり", rain: "☔ あめ", snow: "❄️ ゆき" }[WX] + " ・ " + timeName(h); }
 function wxGarden(){ var g = $("garden"), th = CUR ? CUR.theme : "kusa"; g.className = "garden wx-" + WX + " th-" + th; $("thx").innerHTML = themeHtml(th, g.clientWidth, g.clientHeight); var f = $("snowf"); if (f) f.innerHTML = WX === "snow" ? SNOW : ""; skyPaint(); }
