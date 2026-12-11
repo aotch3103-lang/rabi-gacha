@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1211f】12/11 なおし：お庭に出して3時間たったカエルがいると、ひらいたとき（LINEの合言葉をもらう前）に係へ送ってしまい「LINEのログインをやりなおすね」がくり返していた → 合言葉をもらう前は 係に送らない（池にもどすのは 見せ方だけ。係も同じように もどして見せる） */
 /* ★【新1211e】12/11 夕方・夜・天気の色を デコとお庭のカエルにも つけた（sanpo_parts.js【新1211e】） */
 /* ★【新1211b】12/11 🐸カエルを お庭にも置ける（3時間で自分で池にもどる・雨の日はずっとお庭でOK）／😜いじりぃは 顔を出したときに タップで ポーン！（たまに出てくるカエル・おたまを たたくと1びょう ストップ）／いじりぃのお知らせは1行にまとめて 池の下へ／デコが上にはみ出したら、そのぶん池を下げる（いまの係のままで動く。お庭に出した時こく out を係がおぼえるのは、係【新1211c】で足す） */
 .ijline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;border:2px solid #B996EA;background:#F7F1FF;border-radius:12px;color:#4A2590;font:inherit;font-weight:800;font-size:13px;padding:6px 10px;text-align:left;cursor:pointer;margin-bottom:6px}
@@ -934,6 +935,7 @@ function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&":
 function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 // お願いは1つずつ順番に送る。答えが来なかったときは、同じお願いの番号でもう1回だけ送る（2回動くことはないよ）
 function api(op, extra){
+  if (!token) return Promise.reject(new Error("つながる じゅんび中だよ🐰 少し待ってね"));   // ★1211f 合言葉をもらう前は 係に送らない（ログインのくり返しを ふせぐ）
   var body = { a: "sukui", t: token, op: op, r: rid() }, quiet = !!(extra && extra._q), bt = null;
   if (extra) for (var k in extra) if (k !== "_q") body[k] = extra[k];
   var payload = JSON.stringify(body);
@@ -1076,7 +1078,7 @@ function placeFrogEl(el, f){   // 池の中なら 池の紙、お庭なら お�
 }
 function landFrogs(){ var L = landLayer(); if (!L || !D) return; pondEl.querySelectorAll(".frog").forEach(function(el){ var f = D.frogs[+el.dataset.i]; if (f && landOK(f)) placeFrogEl(el, f); }); }
 function landBack(){   // かわいたカエルは「ぽちゃん💧」と池へ
-  if (!D || drag) return; var moved = 0;
+  if (!D || drag || !token) return;   // ★1211f 合言葉をもらう前は 送らない var moved = 0;
   D.frogs.forEach(function(f, i){ if (!f.out || landOK(f)) return; if (inPond(f.x, f.y)){ f.out = 0; return; }
     var p = freeSpot(D.frogs.filter(function(o){ return o !== f; }), { x: 51, y: 61 }); f.x = p.x; f.y = p.y; f.out = 0; moved++;
     var el = document.querySelector('#ike .frog[data-i="' + i + '"]'); if (el){ placeFrogEl(el, f); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
@@ -1111,7 +1113,7 @@ function frogW(y){ return FROG_SIZE * SZ * (.8 + .2 * (y / 100)); }   // ★ 小
 var PBN = 0; function pondBg(){ if (window.SPIKE && SPIKE.on()) return SPIKE.bg(); var n = ++PBN; return POND_BG.replace(/id="(wg|wc|lawn|gb)"/g, 'id="$1' + n + '"').replace(/url\(#(wg|wc|lawn|gb)\)/g, "url(#$1" + n + ")"); }
 function drawPond(){
   var all = D.frogs, vis = visibleIdx(); calcSZ(vis.length); var h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
-  vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || (!inPond(f.x, f.y) && !landOK(f))){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; if (f.out){ f.out = 0; if (f.id) act("place", { id: f.id, x: f.x, y: f.y, out: 0 }, true).catch(function(){}); } } placed.push(f); });   // ★1211b お庭の子は そのまま
+  vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || (!inPond(f.x, f.y) && !landOK(f))){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; if (f.out) f.out = 0; } placed.push(f); });   // ★1211b お庭の子は そのまま
   if (!all.length && !D.otama.length && !D.mamas.some(function(m){ return !m.away; }) && !(D.fishes || []).length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
   vis.forEach(function(i){ var f = all[i];
     h += '<div class="frog' + (i === lastCome ? " come" : "") + '" data-i="' + i + '" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>';
