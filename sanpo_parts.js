@@ -558,7 +558,11 @@ function spBase(d){   // 大きさ1のときの文字の大きさ（--dfs の何
   if (d.pi !== undefined){ var q = SETS[d.d].parts[d.pi], pa = DEC[q[0]]; return { m: q[3] * 1.12 * (pa && pa.tall ? .72 : 1), art: partArt(q[0]) }; }
   var it = DEC[d.d] || THOBJ[d.d] || GUEST[d.d]; return { m: it.gm || it.bm || (it.big ? 1.6 : it.wide ? 1.25 : it.tall ? .72 : it.sm ? .8 : 1), art: d.gst ? guestArt(d) : it.svg || it.e };
 }
-function spInner(d){ var b = spBase(d); return d.r ? '<span class="rot" style="transform:rotate(' + d.r + 'deg)">' + b.art + '</span>' : b.art; }
+// ★1211g ↔ 反転（f:1）。字が入っているデコ（ドラパンの看板）は 反転しない
+var SP_NOFLIP = { kanban: 1 };
+function spCanFlip(d){ return !!d && !SP_NOFLIP[d.d]; }
+function spInner(d){ var b = spBase(d), t = (d.r ? "rotate(" + d.r + "deg)" : "") + (d.f && spCanFlip(d) ? " scaleX(-1)" : ""); return t ? '<span class="rot" style="transform:' + t + '">' + b.art + '</span>' : b.art; }
+(function(){ try { var s = document.createElement("style"); s.textContent = ".dk .rot{display:block;transform-origin:50% 85%}"; document.head.appendChild(s); } catch (e) {} })();
 // 夜の明るさ（さんぽと同じ）
 var SP_SKY = [ // [時, R, G, B, こさ, 街灯]
   [0, 14, 20, 64, .52, 1], [4.5, 14, 20, 64, .52, 1], [5.5, 80, 60, 130, .38, .8], [6.5, 255, 150, 110, .26, .3], [8, 255, 205, 150, .13, 0],
