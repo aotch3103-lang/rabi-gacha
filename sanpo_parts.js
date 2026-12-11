@@ -228,7 +228,7 @@ var ACCS = {
   balloon: { p: 15, n: "風船", e: "🎈", an: function(L){ return [L.hx[0], L.hh]; }, d: function(L){ var x = L.hx[0], y = L.hh; return '<path d="M' + x + ' ' + (y - 2) + ' Q' + (x - 6) + ' ' + (y - 30) + ' ' + (x - 4) + ' ' + (y - 52) + '" fill="none" stroke="#777" stroke-width="1"/><ellipse cx="' + (x - 4) + '" cy="' + (y - 64) + '" rx="10" ry="12" fill="#FF7AA8" stroke="#D9487D" stroke-width="1.2"/><path d="M' + (x - 6) + ' ' + (y - 52) + ' l2 -2 l2 2Z" fill="#D9487D"/><ellipse cx="' + (x - 7) + '" cy="' + (y - 68) + '" rx="2.4" ry="4" fill="#fff" opacity=".6"/>'; } },
   flower: { p: 15, n: "花束", e: "💐", an: function(L){ return [L.hx[1], L.hh - 8]; }, d: function(L){ var x = L.hx[1], y = L.hh; return '<path d="M' + (x - 4) + ' ' + (y - 8) + ' L' + (x + 4) + ' ' + (y - 8) + ' L' + (x + 1) + ' ' + (y + 6) + ' L' + (x - 1) + ' ' + (y + 6) + 'Z" fill="#A6D98A" stroke="#5C9C46" stroke-width="1"/>' + [[-5, -12, "#FF5FA0"], [4, -13, "#FFD84A"], [0, -18, "#B57CFF"], [-7, -19, "#FF8A3D"], [6, -20, "#FF5FA0"]].map(function(q){ return '<circle cx="' + (x + q[0]) + '" cy="' + (y + q[1]) + '" r="3.6" fill="' + q[2] + '" stroke="#fff" stroke-width=".8"/>'; }).join("") + '<path d="M' + (x - 3) + ' ' + (y - 3) + ' l3 2 l3 -2" fill="none" stroke="#FF5FA0" stroke-width="1.6"/>'; } }
 };
-function accT(o, ax, ay){ o = o || {}; return 'translate(' + (ax + (o.x || 0)) + ' ' + (ay + (o.y || 0)) + ') rotate(' + (o.r || 0) + ') scale(' + (o.s || 1) + ') translate(' + (-ax) + ' ' + (-ay) + ')'; }
+function accT(o, ax, ay){ o = o || {}; var s = o.s || 1; return 'translate(' + (ax + (o.x || 0)) + ' ' + (ay + (o.y || 0)) + ') rotate(' + (o.r || 0) + ') scale(' + (o.f ? -s : s) + ' ' + s + ') translate(' + (-ax) + ' ' + (-ay) + ')'; }   // ★1211h f＝ぼうし・小物の反転
 function guestArt(d){ var G = GUEST[d.d], L = GL[d.d], h = HATS[d.hat || "none"], a = ACCS[d.acc || "none"], an = a.an ? a.an(L) : [50, 100];
   return '<span class="gwrap"><img class="gst" src="' + G.img + '" alt="' + G.n + '" draggable="false"><svg class="gacc" viewBox="0 0 100 173" xmlns="http://www.w3.org/2000/svg">' + (a.d ? '<g transform="' + accT(d.accO, an[0], an[1]) + '">' + a.d(L) + '</g>' : "") + (h.d ? '<g transform="translate(0 ' + L.hy + ')"><g transform="' + accT(d.hatO, 50, 10) + '">' + h.d(L) + '</g></g>' : "") + '</svg></span>'; }
 
@@ -559,8 +559,9 @@ function spBase(d){   // 大きさ1のときの文字の大きさ（--dfs の何
   var it = DEC[d.d] || THOBJ[d.d] || GUEST[d.d]; return { m: it.gm || it.bm || (it.big ? 1.6 : it.wide ? 1.25 : it.tall ? .72 : it.sm ? .8 : 1), art: d.gst ? guestArt(d) : it.svg || it.e };
 }
 // ★1211g ↔ 反転（f:1）。字が入っているデコ（ドラパンの看板）は 反転しない
-var SP_NOFLIP = { kanban: 1 };
-function spCanFlip(d){ return !!d && !SP_NOFLIP[d.d]; }
+// ★1211h ママとごっちゃんは 本体は反転しない（ぼうし・小物だけ 反転できる：hatO.f・accO.f）
+var SP_NOFLIP = { kanban: 1, g_mama: 1, g_gocchan: 1 };
+function spCanFlip(d){ return !!d && !d.gst && !SP_NOFLIP[d.d]; }
 function spInner(d){ var b = spBase(d), t = (d.r ? "rotate(" + d.r + "deg)" : "") + (d.f && spCanFlip(d) ? " scaleX(-1)" : ""); return t ? '<span class="rot" style="transform:' + t + '">' + b.art + '</span>' : b.art; }
 (function(){ try { var s = document.createElement("style"); s.textContent = ".dk .rot{display:block;transform-origin:50% 85%}"; document.head.appendChild(s); } catch (e) {} })();
 // 夜の明るさ（さんぽと同じ）

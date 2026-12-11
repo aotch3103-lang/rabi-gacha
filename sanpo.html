@@ -475,6 +475,7 @@ body:not(.zm) .zmv{touch-action:pan-y}
 </style>
 </head>
 <body>
+<!-- ★【新1211h】12/11 ママとごっちゃんは 本体は反転しないで、ぼうし・小物だけ ↔ 反転できるように（ぼうし・小物のタブの「ずらす」の下に ↔）。sanpo_parts.js・係【新1211h】といっしょに -->
 <!-- ★【新1211g】12/11 ↔ デコの反転：デコをタップした窓に「↔ 左右を反転」（ママとごっちゃんも。字が入っているドラパンの看板は なし）。sanpo_parts.js【新1211g】・係【新1211g】といっしょに入れてね -->
 <!-- ★【新1211e】12/11 夕方・夜・天気の色を デコそのものに つけた（上にはみ出したところも 同じ色・街灯や看板の光は そのまま）。sanpo_parts.js【新1211e】といっしょに入れてね -->
 <!-- ★【新1211d】12/11 🫧いじりぃ鉢を すぐ出す：鉢の中身も スマホにおぼえておく（開いたらすぐ「おたまを いじる」が押せる）・係の答えが来たら、見ている池のボタンも すぐ かきなおす -->
@@ -916,7 +917,7 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1211g"></script>
+<script src="sanpo_parts.js?v=1211h"></script>
 <script>
 // ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
 // ★1205g うしろの保存は🔄を出さない（画面はもう変わっている。失敗したときだけ知らせて もどす）・係【新1205g】
@@ -1165,7 +1166,7 @@ function decoMenu(j){ var me = myP(), d = me.deco[j]; if (!d) return; var own = 
   var bg = document.createElement("div"); bg.className = "dlg-bg";
   var lv = function(){ var i = SIZES.indexOf(d.s || 1); return i < 0 ? 2 : i; };
   var adj = function(w){ var o = d[w + "O"] || {}; return '<div class="gadj" data-w="' + w + '"><span class="gl">ずらす</span><button type="button" data-a="l"' + ((o.x || 0) <= -AOX_MAX ? " disabled" : "") + '>⬅</button><button type="button" data-a="u"' + ((o.y || 0) <= -AOY_MAX ? " disabled" : "") + '>⬆</button><button type="button" data-a="d"' + ((o.y || 0) >= AOY_MAX ? " disabled" : "") + '>⬇</button><button type="button" data-a="r"' + ((o.x || 0) >= AOX_MAX ? " disabled" : "") + '>➡</button></div>' +
-    '<div class="gadj" data-w="' + w + '"><button type="button" data-a="sm"' + ((o.s || 1) <= AS_MIN + .01 ? " disabled" : "") + '>➖</button><button type="button" data-a="lg"' + ((o.s || 1) >= AS_MAX - .01 ? " disabled" : "") + '>➕</button><button type="button" data-a="rl"' + ((o.r || 0) <= -ROT_MAX ? " disabled" : "") + '>↺</button><button type="button" data-a="rr"' + ((o.r || 0) >= ROT_MAX ? " disabled" : "") + '>↻</button><button type="button" data-a="z" class="gz">もどす</button></div>'; };
+    '<div class="gadj" data-w="' + w + '"><button type="button" data-a="sm"' + ((o.s || 1) <= AS_MIN + .01 ? " disabled" : "") + '>➖</button><button type="button" data-a="lg"' + ((o.s || 1) >= AS_MAX - .01 ? " disabled" : "") + '>➕</button><button type="button" data-a="rl"' + ((o.r || 0) <= -ROT_MAX ? " disabled" : "") + '>↺</button><button type="button" data-a="rr"' + ((o.r || 0) >= ROT_MAX ? " disabled" : "") + '>↻</button><button type="button" data-a="f" aria-label="左右を反転"' + (o.f ? ' style="background:#FFE1EC;border-color:#E0407A"' : '') + '>↔</button><button type="button" data-a="z" class="gz">もどす</button></div>'; };   // ★1211h ぼうし・小物の反転
   var tabSel = "size";   // ★2人の窓のタブ：size（大きさ・かたむき）／hat（ぼうし）／acc（小物）
   var draw = function(){ var i = lv(), r = d.r || 0, ds = bg.querySelector(".dscroll"), sc = ds ? ds.scrollTop : 0;
     var mvRow = '<div class="szrow mvrow"><span class="mvl">ちょっと動かす</span>' + [["⬅", -1, 0], ["⬆", 0, -1], ["⬇", 0, 1], ["➡", 1, 0]].map(function(m){ return '<button type="button" class="mvb" data-mx="' + m[1] + '" data-my="' + m[2] + '">' + m[0] + '</button>'; }).join("") + '</div>';
@@ -1197,6 +1198,7 @@ function decoMenu(j){ var me = myP(), d = me.deco[j]; if (!d) return; var own = 
       if (a === "l") o.x = cx((o.x || 0) - AO_STEP); if (a === "r") o.x = cx((o.x || 0) + AO_STEP); if (a === "u") o.y = cy((o.y || 0) - AO_STEP); if (a === "d") o.y = cy((o.y || 0) + AO_STEP);
       if (a === "sm") o.s = Math.max(AS_MIN, Math.round(((o.s || 1) - .1) * 10) / 10); if (a === "lg") o.s = Math.min(AS_MAX, Math.round(((o.s || 1) + .1) * 10) / 10);
       if (a === "rl") o.r = Math.max(-ROT_MAX, (o.r || 0) - ROT_STEP); if (a === "rr") o.r = Math.min(ROT_MAX, (o.r || 0) + ROT_STEP);
+      if (a === "f"){ if (o.f) delete o.f; else o.f = 1; }   // ★1211h
       if (a === "z") delete d[w2 + "O"]; upd(); return; }
     var fl = e.target.closest(".flb"); if (fl){ if (d.f) delete d.f; else d.f = 1; upd(); return; }   // ★1211g ↔ 反転
     var rt = e.target.closest(".rtb"); if (rt && !rt.disabled){ d.r = Math.max(-ROT_MAX, Math.min(ROT_MAX, (d.r || 0) + ROT_STEP * (+rt.dataset.r))); if (!d.r) delete d.r; upd(); return; }
