@@ -475,6 +475,7 @@ body:not(.zm) .zmv{touch-action:pan-y}
 </style>
 </head>
 <body>
+<!-- ★【新1211d】12/11 🫧いじりぃ鉢を すぐ出す：鉢の中身も スマホにおぼえておく（開いたらすぐ「おたまを いじる」が押せる）・係の答えが来たら、見ている池のボタンも すぐ かきなおす -->
 <!-- ★【新1211b】12/11 🐸お庭にいるカエルも お庭に出す（3時間で池にもどる・雨の日はずっと）／「図鑑・カエル…」と天気は 池の下へ／デコが上にはみ出したら、そのぶん池を下げて 上のボタンや字に かからないように（いまの係のままで動く。お庭の時こくは 係【新1211c】で） -->
 <!-- ★【新1209a】12/9 😜いじりぃ：のぞいた池に［😜 おたまを いじる］（いじりぃ鉢から1ぴき・同じ人に1日1回・1つの池に3びきまで）・池に いじりぃが泳ぐ（名札つき）・📬に「いじられた」「いたずら報告」／🔍 どの池でも いきなり2本指で大きく（デコを置く ➖➕の帯は そのまま）（係【新1209a】といっしょに入れてね） -->
 <!-- ★【新1205i】たまたまさんぽ（もっと速く・係【新1205g】）
@@ -985,7 +986,8 @@ function apply(j, full){
       if (!WANT_T && m.want) MEP.want = m.want.slice();
       if (m.deco && !LT && !LF && m.deco.length !== MEP.deco.length){ MEP.deco = JSON.parse(JSON.stringify(m.deco)); LASTLAY = laySig(); if (CUR === MEP) openPond(MEP, true); } }
   }
-  badge(); if (CUR && !CUR.me) flags(CUR);
+  badge(); if (CUR && !CUR.me){ flags(CUR); if (j.bowl && !$("vacts").hidden) drawActs(); }   // ★1211d 鉢が来たら、見ている池のボタンも すぐ かきなおす
+  if (j.bowl) saveCache();
 }
 // ---- わたしの池の並べ方を係にのこす（さわったら少しまって送る） ----
 var LASTLAY = "", LT = 0, LF = 0, WANT_T = 0, WXT = 0;
@@ -1433,7 +1435,7 @@ $("ttlBtn").onclick = function(){ gag(true); };
 // ★ ポイ活おたま・わたしの池へ（並べ方をのこしてから移る）
 document.querySelectorAll(".homebar a").forEach(function(a){ a.addEventListener("click", function(e){ var ch = MEP && laySig() !== LASTLAY; if (!ch && !LF && !WANT_T) return; e.preventDefault(); if (ch){ clearTimeout(LT); flushLay(); } setTimeout(function(){ Promise.all([Q, LQ]).then(function(){ location.href = a.getAttribute("href"); }); }, WANT_T ? 700 : 0); }); });
 var CKEY = "sanpo_cache_v1", START = /^#mine/.test(location.hash) ? "mine" : "look", OPENBOX = /box/.test(location.hash);
-function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, seen: SEENIB, list: LIST, month: MONTH, wx: WX, me: MEP })); } catch (e) {} }
+function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, seen: SEENIB, list: LIST, month: MONTH, wx: WX, me: MEP, bowl: BOWL })); } catch (e) {} }
 function showApp(){ $("wxsw").hidden = !TRIAL; $("again").hidden = true; $("gate").hidden = true; $("app").hidden = false; }
 // ===== ★【新1209a】😜 いじりぃ（なまず・ふぐ）を池に出す・［😜 おたまを いじる］・🔍 いきなり2本指で 大きく =====
 // ★ 😜 いじりぃなまず（前から見た形）。v：1 まんまる目／2 小さい目。w：しっぽのゆれ・fw：ひれ・pk：ちょんちょん（0〜1）・sd：ちょんちょんする ひげ（-1 左／1 右）
@@ -1636,7 +1638,7 @@ function boot(){
   gag(false);
   var C = null; try { C = JSON.parse(localStorage.getItem(CKEY) || "null"); } catch (e) {}
   if (C && C.me){   // ★1205d 前に見た画面を すぐ出す（係の答えが来たら 入れかえる）
-    NICK = C.nick; TRIAL = !!C.trial; ADMIN = !!C.admin; ME.gama = C.gama || 0; DAY = C.day || DAY; INBOX = C.inbox || []; SEENIB = C.seen || 0; LIST = C.list || []; MONTH = C.month || MONTH; if (C.wx) WX = C.wx;
+    NICK = C.nick; TRIAL = !!C.trial; ADMIN = !!C.admin; ME.gama = C.gama || 0; DAY = C.day || DAY; INBOX = C.inbox || []; SEENIB = C.seen || 0; LIST = C.list || []; if (C.bowl) BOWL = C.bowl; MONTH = C.month || MONTH; if (C.wx) WX = C.wx;
     MEP = toPond(C.me, true); LASTLAY = laySig(); badge(); showApp(); tab(START);
   }
   if (!window.liff){ if (!C) gate("LINEのアプリから開いてね🐰"); return; }
