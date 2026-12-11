@@ -7,6 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1211b】12/11 🐸カエルを お庭にも置ける（3時間で自分で池にもどる・雨の日はずっとお庭でOK）／😜いじりぃは 顔を出したときに タップで ポーン！（たまに出てくるカエル・おたまを たたくと1びょう ストップ）／いじりぃのお知らせは1行にまとめて 池の下へ／デコが上にはみ出したら、そのぶん池を下げる（いまの係のままで動く。お庭に出した時こく out を係がおぼえるのは、係【新1211c】で足す） */
+.ijline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;border:2px solid #B996EA;background:#F7F1FF;border-radius:12px;color:#4A2590;font:inherit;font-weight:800;font-size:13px;padding:6px 10px;text-align:left;cursor:pointer;margin-bottom:6px}
+.ijline small{font-size:11.5px;font-weight:700;color:#6A3FB0;flex-basis:100%}.ijline u{font-size:12px;text-decoration:none;color:#8A63D2;white-space:nowrap}
+.ijlist .row{display:flex;align-items:center;gap:6px;border-top:1px dashed #D9C8F3;padding:5px 0;text-align:left;font-size:12.5px;color:#4A2590;font-weight:800}
+.ijlist .row canvas{width:38px;height:32px;flex:none}.ijlist .row div{flex:1}.ijlist .row small{font-weight:700;color:#6A3FB0}
+.ijlist .row button{flex:none;border:2px solid #B996EA;background:#fff;color:#6A3FB0;border-radius:999px;font:inherit;font-size:12px;font-weight:800;padding:3px 9px;cursor:pointer}
+.fakepop{position:absolute;transform:translate(-50%,-92%);z-index:320;cursor:pointer;animation:fkpop 1.25s ease-in-out forwards;touch-action:manipulation}
+.fakepop svg{width:100%;height:auto;display:block;pointer-events:none}
+@keyframes fkpop{0%{transform:translate(-50%,-40%) scale(.4);opacity:0}18%{transform:translate(-50%,-105%) scale(1.05);opacity:1}75%{transform:translate(-50%,-100%) scale(1);opacity:1}100%{transform:translate(-50%,-30%) scale(.5);opacity:0}}
+.frog.land .in{animation-duration:3.4s}
+.dland .frog{pointer-events:auto}
 /* ★【新1211a】12/11 池のふちの近くのデコ（ママ・ごっちゃんなど）が、池のふちどりの下にもぐらないようにした。お庭のデコの紙を、たまたまさんぽと同じく池より上に置く */
 .garden.sp-ike .dland{z-index:4}
 /* ★【新1209h】12/10 🎨デコる・👀みんなの池の赤い●はなくした（赤い●は たまたまさんぽの「📬 とどいた」だけ） */
@@ -262,13 +273,13 @@ button.chip{cursor:pointer}
   <section id="ike">
     <div class="visbar" id="visBar" hidden></div>
     <div class="chips" id="chips"></div>
-    <div class="fishmsg" id="fishMsg" hidden></div>
     <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="zback" id="zbtn" hidden>🔍 1倍にもどす</button></div>
     <div class="pbtns pb4"><button type="button" class="hbtn" id="hbtn"><span>🏠 おうち</span><b id="hN">0ひき</b></button><button type="button" class="hbtn fbtn" id="fbtn"><span>🍽 エサ</span><b id="fN">🧺 0こ</b></button><a class="hbtn dbtn" id="dbtn" href="sanpo.html#mine"><span>🎨 デコる</span><b>さんぽ</b></a><div class="lkq"><span id="lk2">💕 0</span><button type="button" class="qbtn3" id="qbtn" aria-label="あそびかた">？</button></div></div>
+    <div class="fishmsg" id="fishMsg" hidden></div>
     <div class="more" id="more"></div>
     <div class="box detail"><div class="dtl">📋 くわしく</div><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
       <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 12</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
-    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは タップで 🎣<br>🔍 池は 2本指で ひろげると 大きくなるよ</div>
+    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは 顔を出したら タップ🔨<br>🌳 カエルは お庭にも置けるよ（3時間で 池にもどる）<br>🔍 池は 2本指で ひろげると 大きくなるよ</div>
   </section>
 
   <!-- 図鑑 -->
@@ -1046,6 +1057,33 @@ var POND_BG = '<svg class="pbg" viewBox="0 0 400 300" preserveAspectRatio="none"
 var POND_FG = '';   // ★1205d 手前の石もはずした
 // 池の中？（x・y は％。カエルの足もと）
 function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
+// ★1211b お庭のカエル：f.out＝お庭に出した時こく。3時間で 自分で池にもどる（雨の日は ずっとお庭でOK）
+var LAND_MS = 3 * 3600 * 1000;
+function landOK(f){ return !!(f && f.out) && !inPond(f.x, f.y) && ((D && D.wx === "rain") || Date.now() - f.out < LAND_MS); }
+function landLayer(){ return (typeof ZOOM === "undefined" || !ZOOM) ? document.getElementById("spland") : null; }
+function landBox(){ var g = document.getElementById("spg"), Q = pondEl.getBoundingClientRect(); if (!g || !landLayer() || !Q.width) return null; var G = g.getBoundingClientRect();
+  return { x0: (G.left - Q.left) / Q.width * 100 + 5, x1: (G.right - Q.left) / Q.width * 100 - 5, y0: (G.top - Q.top) / Q.height * 100 + 14, y1: (G.bottom - Q.top) / Q.height * 100 - 2 }; }
+function landGP(x, y){ var g = document.getElementById("spg"), G = g.getBoundingClientRect(), Q = pondEl.getBoundingClientRect();
+  return { x: (Q.left - G.left + x / 100 * Q.width) / G.width * 100, y: (Q.top - G.top + y / 100 * Q.height) / G.height * 100, k: Q.width / G.width }; }
+function placeFrogEl(el, f){   // 池の中なら 池の紙、お庭なら お庭の紙（デコと同じ重なり）
+  var L = landOK(f) ? landLayer() : null;
+  el.classList.toggle("land", !!L);
+  if (L && document.getElementById("spg")){ var q = landGP(f.x, f.y); if (el.parentNode !== L) L.appendChild(el);
+    el.style.left = q.x + "%"; el.style.top = q.y + "%"; el.style.width = frogW(f.y) * q.k + "%"; el.style.zIndex = 10 + Math.round(q.y); return; }
+  if (el.parentNode !== pondEl) pondEl.appendChild(el);
+  el.style.left = f.x + "%"; el.style.top = f.y + "%"; el.style.width = frogW(f.y) + "%"; el.style.zIndex = 10 + Math.round(f.y);
+}
+function landFrogs(){ var L = landLayer(); if (!L || !D) return; pondEl.querySelectorAll(".frog").forEach(function(el){ var f = D.frogs[+el.dataset.i]; if (f && landOK(f)) placeFrogEl(el, f); }); }
+function landBack(){   // かわいたカエルは「ぽちゃん💧」と池へ
+  if (!D || drag) return; var moved = 0;
+  D.frogs.forEach(function(f, i){ if (!f.out || landOK(f)) return; if (inPond(f.x, f.y)){ f.out = 0; return; }
+    var p = freeSpot(D.frogs.filter(function(o){ return o !== f; }), { x: 51, y: 61 }); f.x = p.x; f.y = p.y; f.out = 0; moved++;
+    var el = document.querySelector('#ike .frog[data-i="' + i + '"]'); if (el){ placeFrogEl(el, f); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+      setTimeout(function(){ var r = pondEl.getBoundingClientRect(); pop(f.x / 100 * r.width, f.y / 100 * r.height - r.width * .06, "ぽちゃん💧"); }, 300); }
+    act("place", { id: f.id, x: f.x, y: f.y, out: 0 }, true).catch(function(){}); });
+  return moved;
+}
+setInterval(landBack, 20000);
 function freeSpot(others, near){
   var best = null, bd = -1;
   for (var t = 0; t < 40; t++){
@@ -1072,13 +1110,13 @@ function frogW(y){ return FROG_SIZE * SZ * (.8 + .2 * (y / 100)); }   // ★ 小
 var PBN = 0; function pondBg(){ if (window.SPIKE && SPIKE.on()) return SPIKE.bg(); var n = ++PBN; return POND_BG.replace(/id="(wg|wc|lawn|gb)"/g, 'id="$1' + n + '"').replace(/url\(#(wg|wc|lawn|gb)\)/g, "url(#$1" + n + ")"); }
 function drawPond(){
   var all = D.frogs, vis = visibleIdx(); calcSZ(vis.length); var h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
-  vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || !inPond(f.x, f.y)){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; } placed.push(f); });
+  vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || (!inPond(f.x, f.y) && !landOK(f))){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; if (f.out){ f.out = 0; if (f.id) act("place", { id: f.id, x: f.x, y: f.y, out: 0 }, true).catch(function(){}); } } placed.push(f); });   // ★1211b お庭の子は そのまま
   if (!all.length && !D.otama.length && !D.mamas.some(function(m){ return !m.away; }) && !(D.fishes || []).length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
   vis.forEach(function(i){ var f = all[i];
     h += '<div class="frog' + (i === lastCome ? " come" : "") + '" data-i="' + i + '" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>';
   });
   h += POND_FG + '<canvas id="wcv" class="wcv"></canvas><div class="wtint wt-' + D.wx + '"></div>';
-  pondEl.innerHTML = h; lastCome = -1; save(); tadInit(); if (window.SPIKE) SPIKE.after();   // ★1205e
+  document.querySelectorAll("#spland .frog").forEach(function(e){ e.remove(); }); pondEl.innerHTML = h; lastCome = -1; save(); tadInit(); if (window.SPIKE) SPIKE.after(); landFrogs();   // ★1205e・★1211b お庭のカエル
   document.getElementById("nAll").textContent = total();
   document.getElementById("hN").textContent = D.house.length + "ひき";
   document.getElementById("gV").textContent = Math.round(D.gama * 10) / 10; document.getElementById("nOt").textContent = D.otama.length;
@@ -1384,19 +1422,23 @@ pondEl.addEventListener("click", function(e){
 });
 // ★ カエル：タップ＝ぴょん＋くわしく（ラビにする）／ドラッグ＝すきな場所へ
 var drag = null;
-pondEl.addEventListener("pointerdown", function(e){ var fr = e.target.closest(".frog"); if (!fr) return; e.preventDefault(); drag = { el: fr, i: +fr.dataset.i, sx: e.clientX, sy: e.clientY, moved: false }; try { fr.setPointerCapture(e.pointerId); } catch (er) {} });
-pondEl.addEventListener("pointermove", function(e){ if (!drag) return; var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-  if (!drag.moved && dx * dx + dy * dy < 49) return; drag.moved = true; drag.el.classList.add("drag");
+var IKE_SEC = document.getElementById("ike");   // ★1211b お庭のカエルも さわれるように（池の紙・お庭の紙 どちらでも）
+IKE_SEC.addEventListener("pointerdown", function(e){ if (ijUpHit(e)) return; var fr = e.target.closest(".frog"); if (!fr || !IKE_SEC.contains(fr)) return; e.preventDefault(); drag = { el: fr, i: +fr.dataset.i, sx: e.clientX, sy: e.clientY, moved: false }; try { fr.setPointerCapture(e.pointerId); } catch (er) {} });
+IKE_SEC.addEventListener("pointermove", function(e){ if (!drag) return; var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (!drag.moved && dx * dx + dy * dy < 49) return; if (!drag.moved && drag.el.parentNode !== pondEl){ pondEl.appendChild(drag.el); drag.el.classList.remove("land"); try { drag.el.setPointerCapture(e.pointerId); } catch (er) {} } drag.moved = true; drag.el.classList.add("drag");
   var r = pondEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100 + 3;
   drag.el.style.left = x + "%"; drag.el.style.top = y + "%"; drag.x = x; drag.y = y; });
 function endDrag(){ if (!drag) return; var d = drag; drag = null; d.el.classList.remove("drag");
   if (!d.moved){ frogTap(d.el); return; }
-  var x = d.x, y = d.y, n = 0; while (!inPond(x, y) && n++ < 40){ x += (51 - x) * .08; y += (61 - y) * .08; }   // 池の外なら、池の中へもどす
-  var f = D.frogs[d.i]; f.x = Math.round(x * 10) / 10; f.y = Math.round(y * 10) / 10; f.mv = 1;
-  d.el.style.left = f.x + "%"; d.el.style.top = f.y + "%"; d.el.style.width = frogW(f.y) + "%"; d.el.style.zIndex = 10 + Math.round(f.y);
+  var x = d.x, y = d.y, n = 0, B = landBox(), land = !inPond(x, y) && B && x > B.x0 && x < B.x1 && y > B.y0 && y < B.y1;   // ★1211b お庭の中なら お庭に置ける
+  if (!land) while (!inPond(x, y) && n++ < 40){ x += (51 - x) * .08; y += (61 - y) * .08; }   // お庭の外なら、池の中へもどす
+  var f = D.frogs[d.i]; f.x = Math.round(x * 10) / 10; f.y = Math.round(y * 10) / 10; f.mv = 1; f.out = land ? Date.now() : 0;
+  if (land && f.y > 0 && inPond(f.x, f.y)){ f.out = 0; }
+  placeFrogEl(d.el, f);
   d.el.classList.remove("hop"); void d.el.offsetWidth; d.el.classList.add("hop");
-  act("place", { id: f.id, x: f.x, y: f.y }, true).catch(function(){}); }
-pondEl.addEventListener("pointerup", endDrag); pondEl.addEventListener("pointercancel", endDrag);
+  if (land){ var r0 = pondEl.getBoundingClientRect(); try { if (!localStorage.getItem("ike-land1")){ localStorage.setItem("ike-land1", "1"); toast("🌳 お庭に出たよ！ 3時間くらいで かわいて、池にもどるよ（☔雨の日は ずっとお庭でOK）"); } } catch (er) {} }
+  act("place", { id: f.id, x: f.x, y: f.y, out: f.out }, true).catch(function(){}); }
+IKE_SEC.addEventListener("pointerup", endDrag); IKE_SEC.addEventListener("pointercancel", endDrag);
 function frogTap(fr){
   fr.classList.remove("hop"); void fr.offsetWidth; fr.classList.add("hop");
   var i = +fr.dataset.i, f = D.frogs[i], fk = FROGS[f.k], rk = RK[fk.r], rb = RABI[fk.r];
@@ -1663,17 +1705,17 @@ function toRabi(i){
 // おたまが1,000ぴき以上で、金魚がいなければ、カエルが生まれる
 function birth(){ return false; }   // カエルが生まれるのは係（GAS）が決める
 // ときどき、だれかがぴょん
-setInterval(function(){ var fs = pondEl.querySelectorAll(".frog"); if (!fs.length || document.getElementById("ike").classList.contains("hide")) return;
+setInterval(function(){ var fs = document.querySelectorAll("#ike .frog"); if (!fs.length || document.getElementById("ike").classList.contains("hide")) return;
   var el = fs[Math.floor(Math.random() * fs.length)], f = D.frogs[+el.dataset.i]; if (drag) return;
-  if (!f.mv && Math.random() < .55){   // ときどき、ぴょんぴょんと場所をかえる（自分で置いた子は、その場でぴょんだけ）
+  if (!f.mv && !landOK(f) && Math.random() < .55){   // ときどき、ぴょんぴょんと場所をかえる（自分で置いた子は、その場でぴょんだけ）
     var others = visibleIdx().filter(function(i){ return i !== +el.dataset.i; }).map(function(i){ return D.frogs[i]; }), p = freeSpot(others, f);
     f.x = p.x; f.y = p.y; save(); el.style.left = p.x + "%"; el.style.top = p.y + "%"; el.style.width = frogW(p.y) + "%"; el.style.zIndex = 10 + Math.round(p.y);
   }
   el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }, 2200);
 // ☔ 雨の日は、カエルが元気にぴょんぴょん（ケロケロ）
-setInterval(function(){ if (D.wx !== "rain" || drag || document.getElementById("ike").classList.contains("hide")) return; var fs = pondEl.querySelectorAll(".frog"); if (!fs.length) return;
+setInterval(function(){ if (D.wx !== "rain" || drag || document.getElementById("ike").classList.contains("hide")) return; var fs = document.querySelectorAll("#ike .frog"); if (!fs.length) return;
   var el = fs[Math.floor(Math.random() * fs.length)]; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
-  if (Math.random() < .35){ var b = document.createElement("div"); b.className = "kero"; b.textContent = "ケロ♪"; b.style.left = el.style.left; b.style.top = "calc(" + el.style.top + " - " + (el.offsetHeight * .9) + "px)"; pondEl.appendChild(b); setTimeout(function(){ b.remove(); }, 1400); } }, 450);
+  if (Math.random() < .35){ var b = document.createElement("div"); b.className = "kero"; b.textContent = "ケロ♪"; b.style.left = el.style.left; b.style.top = "calc(" + el.style.top + " - " + (el.offsetHeight * .9) + "px)"; el.parentNode.appendChild(b); setTimeout(function(){ b.remove(); }, 1400); } }, 450);
 
 // ---- 図鑑 ----
 function zCard(k, opt){
@@ -1773,7 +1815,7 @@ function openHowto(){
     '④ <b>育つ</b>：🍒をあげるたびに 1つ大きくなるよ。<b>🍒' + MAMA_NEED + 'こ</b>で 💕ママカエルに！ 育つたびに、リボンやティアラがついて かわいくなるよ🎀👑<br>' +
     '🐸 💗がなくなると、ごっちゃんのところにカエッちゃう。🍖お肉（' + MEAT + 'ラビ）1つで、カエッた子が みんな もどるよ（育ったぶんは そのまま）<br>' +
     '💕 ママカエルは <b>50ラビ</b>、👑 ごっちゃんガエルは <b>10ラビ</b>に できるよ</div>' +
-    '<h3>😜 いじりぃ</h3>ふつうの金魚が<b>5ひき</b>いると、合体させて <b>いじりぃなまず</b>か <b>いじりぃふぐ</b>に できるよ。できた子は 🫧いじりぃ鉢へ（3日たつと ごっちゃんちに お引越し）。<br>たまたまさんぽで 人の池をのぞいて［😜 おたまを いじる］で 入れられるよ（同じ人には1日1回・1つの池に3びきまで）。<br>なまず：あげたエサを ときどき横取り（おなか3こまで）。池が ときどき ぐらぐら🫨<br>ふぐ：いるあいだ おたまが育たないよ。<br>いじられたら、タップして <b>🎣つりざお</b>で つってね（何回でも無料）。うきが <b>ぐっと しずんだら タップ</b>！ なまずは横取りしたエサを ワンランク上にして、ふぐは取った育ちに ＋1日の福をつけて 返してくれるよ' +
+    '<h3>😜 いじりぃ</h3>ふつうの金魚が<b>5ひき</b>いると、合体させて <b>いじりぃなまず</b>か <b>いじりぃふぐ</b>に できるよ。できた子は 🫧いじりぃ鉢へ（3日たつと ごっちゃんちに お引越し）。<br>たまたまさんぽで 人の池をのぞいて［😜 おたまを いじる］で 入れられるよ（同じ人には1日1回・1つの池に3びきまで）。<br>なまず：あげたエサを ときどき横取り（おなか3こまで）。池が ときどき ぐらぐら🫨<br>ふぐ：いるあいだ おたまが育たないよ。<br>いじられたら、いじりぃが <b>水から顔を出したときに タップ</b>で ポーン！と追い出せるよ（たまに出てくる カエル・おたまを たたくと 1びょう ストップ）。🎣つりざおで つることもできるよ（何回でも無料）。うきが <b>ぐっと しずんだら タップ</b>！ なまずは横取りしたエサを ワンランク上にして、ふぐは取った育ちに ＋1日の福をつけて 返してくれるよ' +
     '<h3>📖 図鑑・👀 みんなの池</h3>来たカエルは図鑑にのるよ。まだ会っていない子は「？」。みんなの池で、ほかの人の池も見られるよ' +
     '<h3>🔍 池を大きく</h3>池を <b>2本指で ひろげる</b>と 大きくなるよ（2倍まで）。大きいときは、水のところを 指でなぞると 池の中を見て回れるよ。［🔍 1倍にもどす］で もとどおり' +
     '<p class="hk" style="margin-top:12px;font-size:11.5px">⚠️ ラビは、ドラパンの中だけで使えるアミューズメントコインです。換金・転売はできません。</p>' +
@@ -1983,11 +2025,12 @@ function ijPlain(){ return (D.fishes || []).filter(function(f){ return formOf(f.
 function ijSync(){
   if (!TW) return; var ids = (D.ijis || []).map(function(x){ return x.id; });
   IJIS = IJIS.filter(function(t){ return t.out || t.tmp || ids.indexOf(t.iid) >= 0; });
-  (D.ijis || []).forEach(function(x){ if (!IJIS.some(function(t){ return t.iid === x.id && !t.out; })){ var t = swimmer(false); t.iid = x.id; t.kind = x.k; t.from = x.from; t.sp = 20; t.next = 3 + Math.random() * 3; IJIS.push(t); } });
+  (D.ijis || []).forEach(function(x){ if (!IJIS.some(function(t){ return t.iid === x.id && !t.out; })){ var t = swimmer(false); t.iid = x.id; t.kind = x.k; t.from = x.from; t.sp = 20; t.next = 3 + Math.random() * 3; t.popT = 1.5 + Math.random() * 9; IJIS.push(t); } });
 }
 var _ijTadInit = tadInit;
 tadInit = function(){ var ow = TW, oh = TH; _ijTadInit(); if (ow && TW && (ow !== TW || oh !== TH)) IJIS.concat(MTADS).forEach(function(t){ t.x *= TW / ow; t.y *= TH / oh; }); ijSync(); };
 function ijMove(t, dt){
+  if (t.up) return;   // ★1211b 顔を出しているあいだは 止まる
   if (t.goal){ var gx = t.goal.x - t.x, gy = t.goal.y - t.y, dd = Math.sqrt(gx * gx + gy * gy), v = Math.min(dd, 140 * dt); t.a = Math.atan2(gy, gx); t.x += Math.cos(t.a) * v; t.y += Math.sin(t.a) * v; t.ph += dt * 18; return; }
   if (t.hold){ t.ph += dt * 6; return; }
   t.turn -= dt; if (t.turn <= 0){ t.ta = t.a + (Math.random() - .5) * 2.2; t.turn = 1 + Math.random() * 2.5; }
@@ -2001,7 +2044,7 @@ function ijDraw(t, lift, T){
   c.save(); c.translate(t.x, t.y - (lift || 0)); c.rotate(Math.sin(T * 1.6 + (t.iid || 0)) * .05); c.scale(s, s); ijKind(c, t.kind, w, fw * .7, T + (t.iid || 0), t.pk, t.sd); c.restore();
 }
 function ijTag(t){   // だれから来たか（名札）
-  if (!t.from || t.out || t.tmp) return; var c = tcx, fs = Math.max(10, TW / 34), tw, ty = Math.max(fs, t.y - TW * .075 * SZ);
+  if (!t.from || t.out || t.tmp || t.up) return; var c = tcx, fs = Math.max(10, TW / 34), tw, ty = Math.max(fs, t.y - TW * .075 * SZ);
   c.save(); c.font = "800 " + fs + "px sans-serif"; tw = c.measureText(t.from).width + 10;
   c.fillStyle = "rgba(255,255,255,.92)"; c.beginPath(); if (c.roundRect) c.roundRect(t.x - tw / 2, ty - fs * .75, tw, fs * 1.35, fs * .6); else c.rect(t.x - tw / 2, ty - fs * .75, tw, fs * 1.35); c.fill();
   c.fillStyle = t.kind === "f" ? "#1F5A40" : "#6A3FB0"; c.textAlign = "center"; c.fillText(t.from, t.x, ty + fs * .35); c.restore();
@@ -2028,18 +2071,113 @@ function ijStep(dt, now){
   });
   FISH.forEach(function(f){ if (f.goal && !f.out){ f.x += (f.goal.x - f.x) * Math.min(1, dt * 4); f.y += (f.goal.y - f.y) * Math.min(1, dt * 4); } });   // 合体する金魚は まんなかへ
   tcx.save(); tcx.clip(WPATH);
-  IJIS.forEach(function(t){ if (t.out) return; ijMove(t, dt); if (t.drop !== undefined){ t.drop = Math.min(1, t.drop + dt * 1.6); t.grow = .3 + t.drop * .7; } ijDraw(t, 0, T); });
+  ijWhackStep(dt);
+  IJIS.forEach(function(t){ if (t.out) return; ijMove(t, dt); if (t.drop !== undefined){ t.drop = Math.min(1, t.drop + dt * 1.6); t.grow = .3 + t.drop * .7; } if (!t.up) ijDraw(t, 0, T); });
+  ijFakeDraw(T, true);
   tcx.restore();
+  IJIS.forEach(function(t){ if (t.up && !t.out) ijUpDraw(t, T); }); ijFakeDraw(T, false);
   IJIS.forEach(ijTag);
   IJIS.forEach(function(t){   // つりあげ・鉢へ とんでいく
     if (!t.out) return; t.out += dt; var k = Math.min(1, t.out / 1.1), lift = Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * TH * .3;
     tcx.save(); tcx.globalAlpha = 1 - Math.max(0, (k - .7) / .3); ijDraw(t, lift, T);
+    if (t.how === "pon"){ t.x += (t.vx || 0) * dt; }
     if (t.how === "rod"){ tcx.strokeStyle = "rgba(255,255,255,.9)"; tcx.lineWidth = 1.2; tcx.beginPath(); tcx.moveTo(t.x, t.y - lift - TW * .05); tcx.lineTo(t.x + TW * .1, -10); tcx.stroke(); }
     tcx.restore();
   });
   IJIS = IJIS.filter(function(t){ return !t.out || t.out < 1.1; });
   ijPics(dt, T); ijFishStep(dt, T);
 }
+
+// ★1211b 😜 いじりぃたたき：池を見ているあいだ、いじりぃが1ぴきずつ だいたい10秒おきに 顔を出す。
+// 顔を出しているときに タップ → ポーン！と池の外へ（ごほうびは つりざおと同じ・係の catch）。
+// ときどき カエル・おたまも ひょこっ。たたくと いじりぃが1びょう ストップ。
+var IJW = { pause: 0, fakeT: 5, fakes: [], hint: 0, draw: 0 };
+var IJ_UP = 2.2, IJ_FK = 1.25;   // 顔を出している時間（びょう）・カエルたちの ひょこっ
+function ijLift(t){ if (!t.up) return 0; var k = Math.min(1, t.up / IJ_UP); return Math.sin(Math.min(1, k * 2.2) * Math.PI / 2) * (k > .78 ? (1 - (k - .78) / .22) : 1) * TH * .085; }
+function ijLive(){ return IJIS.filter(function(t){ return !t.out && !t.tmp && !t.goal && !t.hold; }); }
+function ijCanPop(){ return tcx && document.getElementById("modal").hidden && !document.getElementById("ike").classList.contains("hide") && !document.hidden; }
+function ijSplash(x, y){ var rp = document.createElement("div"); rp.className = "ripple"; rp.style.left = x + "px"; rp.style.top = y + "px"; rp.style.zIndex = 330; pondEl.appendChild(rp); setTimeout(function(){ rp.remove(); }, 1700); }
+function ijWhackStep(dt){
+  var live = ijLive(); if (!live.length){ IJW.fakes.forEach(function(f){ if (f.el) f.el.remove(); }); IJW.fakes = []; return; }
+  var ok = ijCanPop(); if (IJW.pause > 0) IJW.pause -= dt;
+  live.forEach(function(t){
+    if (t.up){ t.up += dt; if (t.up >= IJ_UP){ t.up = 0; t.popT = 7 + Math.random() * 6; ijSplash(t.x, t.y); } return; }
+    if (t.popT === undefined) t.popT = 1.5 + Math.random() * 9;
+    if (!ok || IJW.pause > 0) return; t.popT -= dt;
+    if (t.popT <= 0){ t.up = .001; t.pk = 0; t.hunt = null; ijSplash(t.x, t.y); }
+  });
+  if (!ok) return;
+  IJW.fakeT -= dt;
+  if (IJW.fakeT <= 0){ IJW.fakeT = 6 + Math.random() * 6; ijFakeSpawn(); }
+  IJW.fakes = IJW.fakes.filter(function(f){ f.t += dt; if (f.t >= IJ_FK){ if (f.el) f.el.remove(); return false; } return true; });
+}
+function ijUpDraw(t, T){   // 水の上に ぴょこっ（うしろに 水しぶきの輪）
+  var k = Math.min(1, t.up / IJ_UP), lift = ijLift(t), c = tcx;
+  c.save(); c.globalAlpha = .8 * (1 - k); c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.ellipse(t.x, t.y, TW * (.03 + k * .05), TW * (.012 + k * .02), 0, 0, 6.29); c.stroke(); c.restore();
+  var g0 = t.grow; t.grow = (g0 === undefined ? 1 : g0) * (1 + .25 * Math.sin(Math.min(1, k * 2.2) * Math.PI / 2)); ijDraw(t, lift, T); t.grow = g0;
+  c.save(); c.globalAlpha = Math.min(1, (1 - k) * 4); c.font = "900 " + Math.max(14, TW / 22) + "px sans-serif"; c.textAlign = "center"; c.fillStyle = "#FFD23F"; c.strokeStyle = "#7A3E00"; c.lineWidth = 3;
+  c.strokeText("！", t.x, t.y - lift - TW * .1); c.fillText("！", t.x, t.y - lift - TW * .1); c.restore();
+}
+function ijFakeSpawn(){
+  var sw = swimmer(false), useTad = TADS.length && Math.random() < .45;
+  if (useTad){ var src = TADS[Math.floor(Math.random() * TADS.length)], o = Object.assign({}, src); o.x = sw.x; o.y = sw.y; o.a = -Math.PI / 2; IJW.fakes.push({ tad: o, x: sw.x, y: sw.y, t: 0 }); ijSplash(sw.x, sw.y); return; }
+  var ks = D.frogs.map(function(f){ return f.k; }), k = ks.length ? ks[Math.floor(Math.random() * ks.length)] : 0;
+  var el = document.createElement("div"); el.className = "fakepop"; el.innerHTML = FS(k); el.style.left = (sw.x / TW * 100) + "%"; el.style.top = (sw.y / TH * 100) + "%"; el.style.width = frogW(sw.y / TH * 100) + "%";
+  pondEl.appendChild(el); IJW.fakes.push({ el: el, x: sw.x, y: sw.y, t: 0 }); ijSplash(sw.x, sw.y);
+}
+function ijFakeDraw(T, inWater){
+  IJW.fakes.forEach(function(f){ if (!f.tad) return; var k = Math.min(1, f.t / IJ_FK), lift = Math.sin(Math.min(1, k * 2.2) * Math.PI / 2) * (k > .78 ? (1 - (k - .78) / .22) : 1) * TH * .07;
+    if (inWater) return; var o = f.tad; o.ph = (o.ph || 0) + .3; var y0 = o.y; o.y = f.y - lift; tcx.save(); tcx.globalAlpha = Math.min(1, (1 - k) * 3); drawTad(o, performance.now()); tcx.restore(); o.y = y0; });
+}
+function ijFakeHit(px, py){ var hit = null, hd = Math.pow(TW * .08, 2); IJW.fakes.forEach(function(f){ if (!f.tad) return; var d = Math.pow(f.x - px, 2) + Math.pow(f.y - TH * .05 - py, 2); if (d < hd){ hd = d; hit = f; } }); return hit; }
+function ijMiss(f, px, py){
+  if (f.nodeType){ var ff = IJW.fakes.filter(function(x){ return x.el === f; })[0]; f.remove(); if (ff) IJW.fakes.splice(IJW.fakes.indexOf(ff), 1); }
+  else { IJW.fakes.splice(IJW.fakes.indexOf(f), 1); }
+  IJW.pause = 1; IJIS.forEach(function(t){ if (t.up){ t.up = 0; t.popT = 1.2 + Math.random() * 3; } });
+  pop(px, py - TW * .06, (f.tad ? "おたまだよ〜" : "ケロッ！カエルだよ") + "💦 1びょう ストップ"); DPBGM.sfx("kero");
+}
+function ijUpHit(e){   // 顔を出している いじりぃは、カエルやデコより 先に たたける
+  if (typeof IJW === "undefined" || !tcx || !IJIS.length || (e.target.closest && e.target.closest("button,.fakepop"))) return false;
+  var r = pondEl.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, hit = null, hd = Math.pow(TW * .12 * SZ, 2) / .6;
+  IJIS.forEach(function(t){ if (!t.up || t.out) return; var d = Math.pow(t.x - px, 2) + Math.pow(t.y - ijLift(t) - py, 2); if (d < hd){ hd = d; hit = t; } });
+  if (!hit) return false; e.preventDefault(); IJW.swallow = Date.now(); ijWhack(hit); return true;
+}
+function ijNotUp(t){}   // ★ 池の中の「顔を出したら タップしてね」は出さない（お知らせカードで説明する）
+function ijWhack(t){
+  if (IJW.pause > 0){ pop(t.x, t.y - TW * .08, "⏸ ストップ中…"); return; }
+  var lift = ijLift(t); t.y -= lift; t.up = 0; t.out = .001; t.how = "pon"; t.vx = (t.x < TW / 2 ? -1 : 1) * TW * .55;
+  pop(t.x, t.y - TW * .06, "ポーン！"); DPBGM.sfx("poi");
+  api("catch", { id: t.iid, _q: 1 }).then(function(j){ apply(j); var d = j.did || {}, msg;
+    if (d.caught === "n") msg = (d.st && d.st.length ? "なまずが エサを はき出した！ " + (d.back || []).map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + " ワンランク上で エサばこへ🧺" : "なまずを 追い出した！ おなかは からっぽだったよ");
+    else msg = "🐡 ふく（福）が来た！ おたまが " + (d.days || 1) + "日ぶん 育ったよ🌱";
+    toast("😜 ポーン！ " + msg);
+    clearTimeout(IJW.draw); IJW.draw = setTimeout(function(){ drawAll(); if (d.born && d.born.length) bornShowL(d.born); }, 1400);
+  }, function(e){ toast(e.message); api("ike").then(function(j){ apply(j); drawAll(); }); });
+}
+var IJW_TRY = 0;
+function ijWhackHint(){   // ★1211b お知らせカード（1回だけ）：つりざおから「顔を出したらタップ」に かわったよ
+  try { if (localStorage.getItem("ike-whack2")) return; } catch (e) { return; }
+  if (!(D.ijis || []).length) return;
+  if (!document.getElementById("modal").hidden){ if (IJW_TRY++ < 20) setTimeout(ijWhackHint, 1500); return; }   // ほかのお知らせが出ているときは、とじてから
+  try { localStorage.setItem("ike-whack2", "1"); } catch (e) {}
+  ijModal('<div class="mid"><div style="font-size:13px;font-weight:800;color:#E0407A">📣 おしらせ</div><h2>😜 いじりぃの 追い出し方が<br>かんたんに なったよ！</h2>' +
+    '<div class="pick" style="justify-content:center"><canvas data-pic="f" style="width:84px;height:66px;display:block;margin:0 auto"></canvas><canvas data-pic="n" style="width:84px;height:66px;display:block;margin:0 auto"></canvas></div>' +
+    '<div class="got" style="font-size:12.5px;text-align:left">' +
+    '① 池を見ていると、いじりぃが <b>水から顔を出す</b>よ（頭に <b style="color:#E8A400">！</b> が出るよ）<br>' +
+    '② 顔を出しているあいだに <b>タップ</b>すると、<b>ポーン！</b>と池の外へ🔨<br>' +
+    '③ ときどき <b>カエルや おたま</b>も ひょこっ。たたいちゃうと <b>1びょう ストップ</b>💦<br>' +
+    '🎁 ごほうびは つりざおと同じだよ（なまずは エサを はき出す・ふぐは 育ちが もどる）</div>' +
+    '<p style="font-size:12px">🎣 つりざおで じっくり つりたいときは、池の下の「😜 いじりぃ」の <b>くわしく</b> から つれるよ</p></div>' +
+    '<div class="bot"><button class="btn" onclick="hideModal()">わかった！</button></div>');
+}
+function ijList(){   // くわしく：だれから来たか・つりざおでも つれる
+  var ij = D.ijis || [];
+  ijModal('<div class="mid"><h2>😜 池の いじりぃ ' + ij.length + 'ひき</h2><p style="font-size:12.5px">水から <b>顔を出したら タップ</b>で ポーン！<br>じっくり つりたい子は 🎣でも つれるよ（無料）</p><div class="ijlist">' + ij.map(function(x){
+    return '<div class="row"><canvas data-pic="' + x.k + '"></canvas><div>' + IJ_IC[x.k] + ' ' + IJ_NM[x.k] + '（' + esc(x.from) + 'さんから）<br><small>' +
+      (x.k === "n" ? 'エサを ' + x.st + 'こ 横取り中（おなか ' + x.st + '/' + (V && V.ike && V.ike.belly || 3) + '）' : '育ちを ' + x.days + '日ぶん 取ってる') + '</small></div><button type="button" onclick="ijFishId(' + JSON.stringify(x.id).replace(/"/g, "&quot;") + ')">🎣 つる</button></div>'; }).join("") + '</div></div>' +
+    '<div class="bot"><button class="btnw" onclick="hideModal()">とじる</button></div>');
+}
+function ijFishId(id){ var t = IJIS.filter(function(x){ return x.iid === id && !x.out; })[0]; if (!t){ toast("その子は もう いないみたい"); return; } t.up = 0; ijFish(t); }
 var _ijTadStep = tadStep;
 tadStep = function(dt, now){ _ijTadStep(dt, now); ijStep(dt, now); };
 // 窓の中の 小さい絵（canvas data-pic="n" / "f"）
@@ -2062,14 +2200,14 @@ drawPond = function(){
   _ijDrawPond();
   var cp = ijEl("chips"); if (cp && (D.bowl || []).length) cp.insertAdjacentHTML("beforeend", '<button type="button" class="chip bowl" onclick="ijBowl()">' + BOWL_SVG + '鉢 <b>' + D.bowl.length + '</b> ›</button>');
   var fm = ijEl("fishMsg"), ij = D.ijis || [], pl = ijPlain().length, h = "", orig = fm.hidden ? "" : fm.innerHTML;
-  if (ij.length){
-    h = '<div class="ijmsg">😜 <b>おたまを いじられてるよ！</b><br><small>タップすると 🎣つりざおで つれるよ（無料）</small>' + ij.map(function(x){
-      return '<div class="row"><canvas data-pic="' + x.k + '"></canvas><div>' + IJ_IC[x.k] + ' ' + IJ_NM[x.k] + '（' + esc(x.from) + 'さんから）<br><small>' +
-        (x.k === "n" ? 'エサを ' + x.st + 'こ 横取り中（おなか ' + x.st + '/' + (V && V.ike && V.ike.belly || 3) + '）' : '育ちを ' + x.days + '日ぶん 取ってる（おたまが育たない）') + '</small></div></div>'; }).join("") + '</div>';
+  if (ij.length){   // ★1211b 1行にまとめる（くわしくは タップで）
+    var nf = ij.filter(function(x){ return x.k === "f"; }).length, nn = ij.length - nf;
+    h = '<button type="button" class="ijline" onclick="ijList()"><span>😜 <b>いじりぃ ' + ij.length + 'ひき</b>（' + [nf ? '🐡ふぐ ' + nf : '', nn ? 'なまず ' + nn : ''].filter(Boolean).join('・') + '）</span><u>くわしく ›</u><small>顔を出したら タップで ポーン！と追い出せるよ🔨</small></button>';
   }
   var mk = pl >= 5 ? '<button type="button" class="mkiji" onclick="ijAskFuse()">😜 ふつうの金魚5ひきで いじりぃにする</button>' : pl ? '<div class="mkhint">😜 ふつうの金魚が あと' + (5 - pl) + 'ひきで、いじりぃが作れるよ</div>' : "";
   fm.classList.toggle("ijonly", !orig && !!h && !mk);
   if (h || mk){ fm.innerHTML = h + orig + (mk ? '<div class="fbtns">' + mk + '</div>' : ''); fm.hidden = false; ijPicsIn(fm); }
+  if (ij.length) setTimeout(ijWhackHint, 900);
 };
 // ---- 😜 合体 ----
 function ijAskFuse(){
@@ -2129,8 +2267,12 @@ function ijNotice(n){
 pondEl.addEventListener("click", function(e){
   if (Date.now() - PANNED < 350 || e.target.closest(".frog")) return;
   var r = pondEl.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, hit = null, hd = Math.pow(TW * .1 * SZ, 2);
-  IJIS.forEach(function(t){ if (t.out || t.tmp || t.goal) return; var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py, 2); if (d < hd){ hd = d; hit = t; } });
-  if (hit){ e.stopImmediatePropagation(); ijFish(hit); }
+  if (Date.now() - (IJW.swallow || 0) < 600){ e.stopImmediatePropagation(); return; }
+  if (e.target.closest(".fakepop")){ e.stopImmediatePropagation(); ijMiss(e.target.closest(".fakepop"), px, py); return; }   // ★1211b まちがい！
+  var fk = ijFakeHit(px, py); if (fk){ e.stopImmediatePropagation(); ijMiss(fk, px, py); return; }
+  hd = Math.pow(TW * .12 * SZ, 2);
+  IJIS.forEach(function(t){ if (t.out || t.tmp || t.goal) return; var d = Math.pow(t.x - px, 2) + Math.pow(t.y - py - (t.up ? ijLift(t) : 0), 2) * (t.up ? .6 : 1); if (d < hd){ hd = d; hit = t; } });   // 顔を出している子は 当たりを大きく
+  if (hit){ e.stopImmediatePropagation(); if (hit.up) ijWhack(hit); else ijNotUp(hit); }
 }, true);
 var BOB = '<svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 Q 250 20 210 40" stroke="#8B5A2B" stroke-width="6" fill="none" stroke-linecap="round"/><path class="ln" d="M210 40 L150 80" stroke="#fff" stroke-width="1.5" fill="none"/>' +
   '<ellipse class="ring" cx="150" cy="92" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/>' +
@@ -2253,7 +2395,7 @@ DPBGM.want("ike");   // ★1202 わたしの池の曲（🎵のとき。iPhone�
 boot();
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1205h"></script>
+<script src="sanpo_parts.js?v=1211b"></script>
 <script>
 // ★1205f 🎁 プレゼントを開けたあと（エサ＝わたしの池で すぐ使う・エサばこ／デコ＝たまたまさんぽへ）
 var SP_GF = "";

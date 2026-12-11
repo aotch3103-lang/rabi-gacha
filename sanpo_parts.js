@@ -597,7 +597,7 @@ var SPIKE = (function(){
     G.className = "garden sp-ike th-" + (P.theme || "kusa") + " wx-" + wx + (sc.classList.contains("zoom") ? " sp-zoom" : "");
     $i("spthx").innerHTML = themeHtml(P.theme || "kusa", G.clientWidth, G.clientHeight); sky();
     pond.querySelectorAll(".spd,.prim").forEach(function(e){ e.remove(); });
-    var land = $i("spland"); land.innerHTML = "";
+    var land = $i("spland"); land.querySelectorAll(".dk").forEach(function(e){ e.remove(); });   // ★1211b お庭のカエルは のこす
     // ★1205f さんぽの池と同じ：夜の星と月・雨の水の輪（わたしの池の 天気の色と雨・雪の絵は かくす）
     var ex = document.createElement("div"); ex.className = "stars spd"; ex.innerHTML = [[18,30],[27,46],[36,28],[44,60],[52,36],[60,52],[68,30],[75,62],[82,42],[30,66],[56,70],[40,44],[64,40],[22,56]].map(function(q, i){ return '<i style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:-' + (i * .43).toFixed(2) + 's">✦</i>'; }).join("") + '<b class="moon"></b>'; pond.appendChild(ex);
     if (wx === "rain") [[30, 50], [62, 44], [48, 72], [76, 68], [22, 70]].forEach(function(q, i){ var rp = document.createElement("div"); rp.className = "deco ripple amb spd"; rp.style.cssText = "left:" + q[0] + "%;top:" + q[1] + "%;animation-delay:" + (i * .6) + "s;z-index:340"; pond.appendChild(rp); });
@@ -618,8 +618,15 @@ var SPIKE = (function(){
       else { if (d.pc){ x = (Q.left - Gr.left + q.x / 100 * Q.width) / Gr.width * 100; y = (Q.top - Gr.top + q.y / 100 * Q.height) / Gr.height * 100; }
         e.style.cssText = "left:" + x + "%;top:" + y + "%;z-index:" + (10 + Math.round(y)) + ";font-size:" + (dfsL * b.m * (d.s || 1)).toFixed(1) + "px"; land.appendChild(e); }
     });
-    dot();
+    if (typeof landFrogs === "function") landFrogs();
+    room(); dot();
   }
+  function room(){   // ★1211b デコが上にはみ出したら、そのぶん池を下げる（上のお知らせに かからないように）
+    if (!G) return; G.style.marginTop = ""; if (G.classList.contains("sp-zoom")) return;
+    var top = G.getBoundingClientRect().top, m = top, base = parseFloat(getComputedStyle(G).marginTop) || 0;
+    G.querySelectorAll(".dland > *, .pond .dk").forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && r.top < m) m = r.top; });
+    if (m < top - 1) G.style.marginTop = Math.ceil(base + top - m + 4) + "px";
+    if (!room.n){ room.n = 1; setTimeout(function(){ room(); room.n = 0; }, 400); } }
   function bg(){ return POND_BG2; }
   (function(){ var c = cache(); if (c){ P = c; ok = true; } if (window.SP_LAST){ P = window.SP_LAST; ok = true; } if (ok && mount()) after(); })();
   return { set: set, after: after, bg: bg, on: function(){ return ok; } };

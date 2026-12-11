@@ -475,6 +475,7 @@ body:not(.zm) .zmv{touch-action:pan-y}
 </style>
 </head>
 <body>
+<!-- ★【新1211b】12/11 🐸お庭にいるカエルも お庭に出す（3時間で池にもどる・雨の日はずっと）／「図鑑・カエル…」と天気は 池の下へ／デコが上にはみ出したら、そのぶん池を下げて 上のボタンや字に かからないように（いまの係のままで動く。お庭の時こくは 係【新1211c】で） -->
 <!-- ★【新1209a】12/9 😜いじりぃ：のぞいた池に［😜 おたまを いじる］（いじりぃ鉢から1ぴき・同じ人に1日1回・1つの池に3びきまで）・池に いじりぃが泳ぐ（名札つき）・📬に「いじられた」「いたずら報告」／🔍 どの池でも いきなり2本指で大きく（デコを置く ➖➕の帯は そのまま）（係【新1209a】といっしょに入れてね） -->
 <!-- ★【新1205i】たまたまさんぽ（もっと速く・係【新1205g】）
      ★【新1205h】たまたまさんぽ（🎁 プレゼントを開けて えらぶ）
@@ -492,9 +493,9 @@ body:not(.zm) .zmv{touch-action:pan-y}
   <section id="s-list"><div class="plist" id="plist"></div></section>
   <section id="s-pond" hidden>
     <div class="vhead"><button type="button" class="back" id="vback">‹ もどる</button><h2 id="vname"></h2><span class="lkn" id="vlk"></span></div>
-    <div class="vsub" id="vsub"></div><div class="wxnow"><span>松山の天気：</span><span id="wxnow"></span></div>
     <div id="vshop" hidden><button type="button" class="shopbig" id="bShop"><span class="cart">🛒</span><span class="st"><b>デコのお店</b><small>5ラビから・季節の限定もあるよ</small></span><span class="go">›</span></button></div>
     <div class="zmv" id="zmv"><div class="zmin" id="zmin"><div class="garden" id="garden"><div class="thx" id="thx"></div><div class="pondwrap"><div class="pondscroll"><div class="pond" id="pond"></div></div></div><div class="dland" id="dland"></div><div class="snowf" id="snowf"></div><div class="nightf"></div></div></div></div>
+    <div class="vsub" id="vsub"></div><div class="wxnow"><span>松山の天気：</span><span id="wxnow"></span></div>
     <div class="zmbar" id="zmbar" hidden><button type="button" id="zmm">➖</button><b id="zmlv">1倍</b><button type="button" id="zmp">➕</button><button type="button" class="ok" id="zmok">✅ できた</button></div>
     <div class="wantbar" id="vwant"></div>
     <div id="vacts"><div class="acts"><button type="button" class="b-like" id="bLike">💕 かわいい！</button><button type="button" class="b-gift" id="bGift">🎁 プレゼント</button></div><button type="button" class="b-iji" id="bIji"></button><div class="lim" id="vlim"></div></div>
@@ -664,6 +665,7 @@ var POND_BG = '<svg class="pbg" viewBox="0 0 400 300" preserveAspectRatio="none"
 var POND_FG = '<svg class="pfg" viewBox="0 0 400 300" preserveAspectRatio="none">' + rock(10, 168, 9) + rock(16, 206, 11) + rock(34, 228, 6) + rock(62, 258, 13) + rock(84, 270, 7) + rock(150, 288, 9) + rock(170, 292, 5) + rock(236, 290, 7) + rock(300, 276, 12) + rock(320, 270, 6) + rock(360, 244, 10) + rock(388, 206, 8) + '</svg>';
 // 池の中？（x・y は％。カエルの足もと）
 function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
+function landOK(f){ return !!(f && f.out) && !inPond(f.x, f.y) && (WX === "rain" || Date.now() - f.out < 3 * 3600 * 1000); }   // ★1211b お庭のカエル（3時間で池へ・雨の日はずっと）
 function freeSpot(others, near){
   var best = null, bd = -1;
   for (var t = 0; t < 40; t++){
@@ -911,7 +913,7 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1205h"></script>
+<script src="sanpo_parts.js?v=1211b"></script>
 <script>
 // ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
 // ★1205g うしろの保存は🔄を出さない（画面はもう変わっている。失敗したときだけ知らせて もどす）・係【新1205g】
@@ -963,7 +965,7 @@ function toPond(v, mine){
   var p = { no: v.no, nm: v.nm, me: !!mine, tr: v.tr, likes: v.likes || 0, have: v.have || 0, all: v.all || 0, frogs: (v.frogs || []).slice(), otama: v.otama || [], fishes: v.fishes || [], ijis: v.ijis || [],
     mamas: (v.mamas || []).filter(function(m){ return !m.away; }), theme: v.theme || "kusa", rim: v.rim || "none", deco: JSON.parse(JSON.stringify(v.deco || [])), want: (v.want || []).slice(),
     thDone: v.thDone || {}, gstDone: v.gstDone || 0, box: v.box || [], ownTh: v.ownTh || { kusa: 1 }, ownRim: v.ownRim || { none: 1 }, ownAcc: v.ownAcc || {}, gsave: v.gsave || {} };
-  var placed = []; p.frogs.forEach(function(f){ if (f.x === undefined || !inPond(f.x, f.y)){ var q = freeSpot(placed); f.x = q.x; f.y = q.y; } placed.push(f); });
+  var placed = []; p.frogs.forEach(function(f){ if (f.x === undefined || (!inPond(f.x, f.y) && !landOK(f))){ var q = freeSpot(placed); f.x = q.x; f.y = q.y; f.out = 0; } placed.push(f); });
   flags(p); return p;
 }
 function flags(p){ p.liked = DAY.liked.indexOf(p.no) >= 0; p.gifted = DAY.to.indexOf(p.no) >= 0; }
@@ -1055,6 +1057,12 @@ function gp(){ var G = $("garden").getBoundingClientRect(), Q = pondEl.getBoundi
 function p2g(x, y, L){ return { x: (L.Q.left - L.G.left + x / 100 * L.Q.width) / L.G.width * 100, y: (L.Q.top - L.G.top + y / 100 * L.Q.height) / L.G.height * 100 }; }
 function g2p(x, y, L){ return { x: (L.G.left + x / 100 * L.G.width - L.Q.left) / L.Q.width * 100, y: (L.G.top + y / 100 * L.G.height - L.Q.top) / L.Q.height * 100 }; }
 function inWater(d, L){ var q = g2p(d.x, d.y, L); return q.x > 0 && q.x < 100 && q.y > 0 && q.y < 100 && inPond(q.x, q.y) ? q : null; }
+// ★1211b デコが上にはみ出したら、そのぶん池を下げる（上のボタンや字に かからないように）
+function headroom(){ var G = $("garden"); if (!G) return; G.style.marginTop = ""; if (document.body.classList.contains("zm")) return;
+  var top = G.getBoundingClientRect().top, m = top, base = parseFloat(getComputedStyle(G).marginTop) || 0;
+  G.querySelectorAll(".dland > *, .pond .dk, .pond .frog").forEach(function(e){ var r = e.getBoundingClientRect(); if (r.height && r.top < m) m = r.top; });
+  if (m < top - 1) G.style.marginTop = Math.ceil(base + top - m + 4) + "px";
+  if (!headroom.n){ headroom.n = 1; headroom.t = setTimeout(function(){ headroom(); headroom.n = 0; }, 400); } }
 function placeDecos(){
   var p = CUR, L = gp(); pondEl.querySelectorAll(".dk").forEach(function(e){ e.remove(); }); $("dland").innerHTML = "";
   p.deco.forEach(function(d){ if (d.pc){ var g = p2g(d.x, d.y, L); d.x = Math.round(g.x); d.y = Math.round(g.y); delete d.pc; } });
@@ -1066,6 +1074,10 @@ function placeDecos(){
     else { e.style.left = d.x + "%"; e.style.top = d.y + "%"; e.style.zIndex = 10 + Math.round(d.y); $("dland").appendChild(e); }
     delete d.nw;
   });
+  p.frogs.forEach(function(f, i){ if (!landOK(f)) return; var g = p2g(f.x, f.y, L), e = document.createElement("div");   // ★1211b お庭のカエルは お庭の紙に（デコと同じ重なり）
+    e.className = "frog land"; e.style.cssText = "left:" + g.x + "%;top:" + g.y + "%;width:" + (frogW(f.y) * L.Q.width / L.G.width) + "%;z-index:" + (10 + Math.round(g.y)) + ";cursor:default";
+    e.innerHTML = '<div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div>'; $("dland").appendChild(e); });
+  headroom();
   if (CUR_MINE) syncLay();
 }
 function openPond(p, mine){
@@ -1074,7 +1086,7 @@ function openPond(p, mine){
   TADS = []; FISH = []; MTADS = [];
   calcSZ(p.frogs.length);
   var h = POND_BG2 + rimSvg(p.rim) + '<canvas id="tcv"></canvas>' + ambient();
-  p.frogs.forEach(function(f, i){ h += '<div class="frog" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + ';cursor:default"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>'; });
+  p.frogs.forEach(function(f, i){ if (landOK(f)) return; h += '<div class="frog" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + ';cursor:default"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>'; });
   h += '<div class="stars">' + [[18,30],[27,46],[36,28],[44,60],[52,36],[60,52],[68,30],[75,62],[82,42],[30,66],[56,70],[40,44],[64,40],[22,56]].map(function(q, i){ return '<i style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:-' + (i * .43).toFixed(2) + 's">✦</i>'; }).join("") + '<b class="moon"></b></div>';
   if (WX === "rain") [[30, 50], [62, 44], [48, 72], [76, 68], [22, 70]].forEach(function(q, i){ h += '<div class="deco ripple amb" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + (i * .6) + 's;z-index:340"></div>'; });
   pondEl.innerHTML = h; wxGarden();
