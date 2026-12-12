@@ -1,4 +1,4 @@
-// ===== sanpo_parts.js【新1205h】（わたしの池の天気・夜・雨を さんぽと同じに）たまたまさんぽの デコの表・絵・わたしの池にデコを出すしくみ（sanpo.html と ike.html で分けあう） =====
+// ===== sanpo_parts.js【新1212a】（★1212a 新しいデコ29こ・セット4つ・🏮おまつり／🎡ゆうえんち の棚）【もと1205h】（わたしの池の天気・夜・雨を さんぽと同じに）たまたまさんぽの デコの表・絵・わたしの池にデコを出すしくみ（sanpo.html と ike.html で分けあう） =====
 // 絵を変えたら、sanpo.html・ike.html の ?v= の数字も変えてね（スマホが古いのをおぼえているから）
 var PAI = '<svg viewBox="0 0 90 44" xmlns="http://www.w3.org/2000/svg">' +
   [[6, 14, -8], [34, 8, 4], [62, 15, -3]].map(function(p){
@@ -561,6 +561,415 @@ function spBase(d){   // 大きさ1のときの文字の大きさ（--dfs の何
 // ★1211g ↔ 反転（f:1）。字が入っているデコ（ドラパンの看板）は 反転しない
 // ★1211h ママとごっちゃんは 本体は反転しない（ぼうし・小物だけ 反転できる：hatO.f・accO.f）
 var SP_NOFLIP = { kanban: 1, g_mama: 1, g_gocchan: 1 };
+// ===== ★【新1212a】新しいデコ29こ・セット4つ（🏮おまつり・🎡ゆうえんち の棚を足した）。どれも viewBox 0 0 100 100・下のかげは y=94 くらい =====
+//   ねだんは 係の ねだん表と そろえてね（係【新1212a】）
+// ---- 小さな部品 ----
+function ndFrog(x, y, s, o){   // 前を向いたカエル。(x, y) は おしりの下。o.body:0 で顔だけ・o.top：頭にのせるもの・o.mouth：口
+  o = o || {};
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    (o.body === 0 ? '' : '<ellipse cx="0" cy="-7" rx="11" ry="8" fill="#47A84C"/><ellipse cx="0" cy="-5.5" rx="7" ry="5" fill="#CDEFA6"/><ellipse cx="-9" cy="-1.5" rx="4.5" ry="2.4" fill="#47A84C"/><ellipse cx="9" cy="-1.5" rx="4.5" ry="2.4" fill="#47A84C"/>') +
+    '<ellipse cx="0" cy="-17" rx="12" ry="8.5" fill="#5CC15A"/><circle cx="-6.5" cy="-24" r="5" fill="#5CC15A"/><circle cx="6.5" cy="-24" r="5" fill="#5CC15A"/>' +
+    '<circle cx="-6.5" cy="-24" r="3.4" fill="#fff"/><circle cx="6.5" cy="-24" r="3.4" fill="#fff"/><circle cx="-6" cy="-23.6" r="1.9" fill="#1B2B4A"/><circle cx="7" cy="-23.6" r="1.9" fill="#1B2B4A"/>' +
+    '<circle cx="-5.4" cy="-24.3" r=".6" fill="#fff"/><circle cx="7.6" cy="-24.3" r=".6" fill="#fff"/><ellipse cx="-8.4" cy="-15" rx="2.2" ry="1.4" fill="#F7A8C8"/><ellipse cx="8.4" cy="-15" rx="2.2" ry="1.4" fill="#F7A8C8"/>' +
+    (o.mouth || '<path d="M-3.5 -15.6 Q0 -12.4 3.5 -15.6" stroke="#1B2B4A" stroke-width="1.1" fill="none" stroke-linecap="round"/>') + (o.top || '') + '</g>';
+}
+function ndOta(x, y, s, r, c, cls){   // おたま（頭が左・しっぽが右）
+  c = c || "#1B2B4A";
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ') scale(' + s + ')"><g' + (cls ? ' class="' + cls + '"' : '') + '><path d="M5 -2.2 C10 -5.6 14 1 22 -3.8 C15.6 3.2 10.4 -1 5.4 2.4 Z" fill="' + c + '" opacity=".9"/><circle cx="0" cy="0" r="7" fill="' + c + '" stroke="#fff" stroke-width="1.2"/>' +
+    '<circle cx="-3" cy="-1" r="2.2" fill="#fff"/><circle cx="-3.4" cy="-.6" r="1.2" fill="#1B2B4A"/><circle cx="2.2" cy="-1" r="2.2" fill="#fff"/><circle cx="1.8" cy="-.6" r="1.2" fill="#1B2B4A"/><circle cx="-4.2" cy="3" r="1.2" fill="#F7A8C8"/><circle cx="3.4" cy="3" r="1.2" fill="#F7A8C8"/></g></g>';
+}
+function ndOtaUp(x, y, s, c){   // 顔は前むき・しっぽは うしろの上へ にょろっ（メリーゴーランドで のる おたま）
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M2.4 -5 C7 -9 2 -14 7 -21 C9.6 -14 6.6 -10 5.6 -4 Z" fill="' + c + '" opacity=".9"/><circle cx="0" cy="0" r="7" fill="' + c + '" stroke="#fff" stroke-width="1.2"/>' +
+    '<circle cx="-2.6" cy="-1" r="2.2" fill="#fff"/><circle cx="-2.6" cy="-.6" r="1.2" fill="#1B2B4A"/><circle cx="2.6" cy="-1" r="2.2" fill="#fff"/><circle cx="2.6" cy="-.6" r="1.2" fill="#1B2B4A"/><circle cx="-4" cy="3" r="1.2" fill="#F7A8C8"/><circle cx="4" cy="3" r="1.2" fill="#F7A8C8"/><path d="M-1.6 3 Q0 4.4 1.6 3" stroke="#fff" stroke-width=".7" fill="none"/></g>';
+}
+function ndTx(x, y, t, fs, c, w){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="' + c + '" font-family="sans-serif"' + (w ? ' textLength="' + w + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + t + '</text>'; }
+function ndChochin(x, y, s, c){   // ちょうちん（夜に光る）
+  c = c || "#E8382F";
+  return glow(x, y, 12 * s, "#FFB347", " nw-pulse") + '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><line x1="0" y1="-10" x2="0" y2="-7" stroke="#3A3A3A" stroke-width="1"/><rect x="-3.4" y="-7.6" width="6.8" height="2" rx=".6" fill="#3A3A3A"/><ellipse cx="0" cy="0" rx="5.6" ry="6.6" fill="' + c + '"/>' +
+    '<path d="M-5.4 -2.4 Q0 -1.4 5.4 -2.4 M-5.6 1 Q0 2 5.6 1 M-5 4 Q0 5 5 4" stroke="#000" stroke-width=".5" opacity=".25" fill="none"/><ellipse cx="-2" cy="-2.6" rx="1.4" ry="2.2" fill="#fff" opacity=".35"/><rect x="-3.4" y="5.6" width="6.8" height="2" rx=".6" fill="#3A3A3A"/></g>';
+}
+function ndSteam(x, y){ return '<g fill="#fff" opacity=".85"><circle class="nw-smoke" cx="' + x + '" cy="' + y + '" r="3.4"/><circle class="nw-smoke" style="animation-delay:.9s" cx="' + (x - 5) + '" cy="' + y + '" r="2.6"/><circle class="nw-smoke" style="animation-delay:1.7s" cx="' + (x + 5) + '" cy="' + y + '" r="2.8"/></g>'; }
+function ndTw(x, y, s, d){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path class="nw-twinkle" style="animation-delay:' + (d || 0) + 's" d="M0 -4 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z" fill="#FFE27A"/></g>'; }
+// 屋台（しまの屋根・看板・カウンター）。o.c1 屋根の色・o.sign 看板の字・o.sc 看板の色・o.tc 字の色・o.back 中・o.top カウンターの上・o.front カウンターの前
+function ndStall(o){
+  var s = '<svg viewBox="0 0 100 100">' + GND + (o.under || '') +
+    '<rect x="11" y="24" width="4" height="68" fill="#8A5A34"/><rect x="85" y="24" width="4" height="68" fill="#8A5A34"/>' +
+    '<rect x="15" y="33" width="70" height="30" fill="#5E4129"/><rect x="15" y="33" width="70" height="6" fill="#000" opacity=".18"/>' + (o.back || '');
+  for (var i = 0; i < 7; i++){ var x = 8 + i * 12; s += '<path d="M' + x + ' 21 L' + (x + 12) + ' 21 L' + (x + 12) + ' 32 Q' + (x + 6) + ' 38 ' + x + ' 32 Z" fill="' + (i % 2 ? "#FFFDF5" : o.c1) + '"/>'; }
+  s += '<rect x="6" y="18" width="88" height="4.4" rx="1.5" fill="' + o.c1 + '"/><rect x="6" y="20.6" width="88" height="1.8" fill="#000" opacity=".15"/>' +
+    '<rect x="22" y="3" width="56" height="15.5" rx="3" fill="' + o.sc + '" stroke="#fff" stroke-width="1.4"/>' + ndTx(50, 14.4, o.sign, o.fs || 9, o.tc || "#fff", o.tw) +
+    (o.lamp === 0 ? '' : ndChochin(13, 42, .9) + ndChochin(87, 42, .9)) +
+    (o.top || '') + '<rect x="8" y="61" width="84" height="5" rx="1.5" fill="#B57A45"/><rect x="12" y="66" width="76" height="25" fill="' + (o.fc || "#D9A066") + '"/><rect x="12" y="66" width="76" height="3" fill="#000" opacity=".15"/>' + (o.front || '') + '</svg>';
+  return s;
+}
+// 屋台の車（おでん・ラーメン）：木の屋根・のれん・車輪
+function ndCart(o){
+  return '<svg viewBox="0 0 100 100">' + GND +
+    '<rect x="14" y="16" width="4" height="50" fill="#6E4527"/><rect x="82" y="16" width="4" height="50" fill="#6E4527"/><rect x="18" y="30" width="64" height="30" fill="#5E4129"/>' + (o.back || '') +
+    '<path d="M6 16 L50 6 L94 16 L94 20 L6 20 Z" fill="#7A4A26"/><path d="M6 16 L50 6 L94 16" stroke="#5A3418" stroke-width="2" fill="none"/>' + (o.noren || '') + (o.lamp || '') + (o.top || '') +
+    '<rect x="10" y="58" width="80" height="5" rx="1.5" fill="#B57A45"/><rect x="14" y="63" width="72" height="20" fill="#9A6234"/>' +
+    [20, 32, 44, 56, 68, 80].map(function(x){ return '<line x1="' + x + '" y1="63" x2="' + x + '" y2="83" stroke="#7A4A26" stroke-width="1"/>'; }).join("") + (o.front || '') +
+    [26, 74].map(function(x){ return '<circle cx="' + x + '" cy="85" r="8" fill="#4A2C12"/><circle cx="' + x + '" cy="85" r="5.6" fill="#8A5A34"/><circle cx="' + x + '" cy="85" r="1.8" fill="#4A2C12"/>' + [0, 45, 90, 135].map(function(a){ return '<line x1="' + x + '" y1="85" x2="' + (x + 5.6 * Math.cos(a * Math.PI / 180)).toFixed(1) + '" y2="' + (85 + 5.6 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" stroke="#4A2C12" stroke-width="1"/><line x1="' + x + '" y1="85" x2="' + (x - 5.6 * Math.cos(a * Math.PI / 180)).toFixed(1) + '" y2="' + (85 - 5.6 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" stroke="#4A2C12" stroke-width="1"/>'; }).join(""); }).join("") + '</svg>';
+}
+var ND_HACHI = '<rect x="-12.2" y="-20.2" width="24.4" height="3" rx="1.4" fill="#fff" stroke="#E8382F" stroke-width=".6"/><path d="M10.5 -19 l6 -3.4 l-.6 3.6 Z M10.5 -18.4 l6 1.6 l-2.4 2.4 Z" fill="#fff" stroke="#E8382F" stroke-width=".5"/>';
+var ND_PAPERHAT = '<path d="M-9 -26 L9 -26 L7 -33 Q0 -35 -7 -33 Z" fill="#fff" stroke="#C9C2A8" stroke-width=".6"/>';
+var ND = {};
+
+// 🏮 おたますくいの屋台：水そうで おたまが すいすい・ポイ
+ND.sukuiya = ndStall({ c1: "#E8382F", sign: "おたますくい", sc: "#1A8BA3", fs: 8, tw: 48,
+  back: ndFrog(50, 66, .95),
+  top: '<rect x="14" y="52" width="72" height="11" rx="3" fill="#4FB4F5" stroke="#2A7FB8" stroke-width="1.6"/><path d="M17 55 Q30 53 44 55 T72 55" stroke="#fff" stroke-width=".9" fill="none" opacity=".7"/>' +
+    '<g class="nd-swim">' + ndOta(26, 58, .42, -8) + ndOta(46, 57, .4, 6, "#E8436F") + '</g><g class="nd-swim" style="animation-delay:-1.3s">' + ndOta(62, 59, .42, 4) + ndOta(36, 60, .36, -4) + '</g>' +
+    '<g transform="rotate(-28 80 56)"><rect x="79" y="54" width="2.4" height="13" rx="1" fill="#E8436F"/><circle cx="80.2" cy="49" r="5.4" fill="#fff" fill-opacity=".8" stroke="#E8436F" stroke-width="1.6"/></g>',
+  fc: "#F3E2C0", front: '<g opacity=".9">' + ndOta(50, 79, .9, 0, "#1A8BA3") + '</g><path d="M16 88 L84 88" stroke="#E8382F" stroke-width="2"/>' });
+
+// 🐙 おたまのたこやき屋台：ハチマキのカエル店長・鉄板の たこやきが くるっ
+ND.takoyaki = ndStall({ c1: "#FF8A1E", sign: "たこやき", sc: "#E8382F",
+  back: ndFrog(50, 66, .95, { top: ND_HACHI, mouth: '<path d="M-3.5 -15.4 Q0 -11.6 3.5 -15.4 Z" fill="#C2406A"/>' }),
+  top: '<rect x="20" y="53" width="60" height="9" rx="2" fill="#2B2B2B"/>' +
+    [26, 35.6, 45.2, 54.8, 64.4, 74].map(function(x, i){ return '<circle cx="' + x + '" cy="57.6" r="3.6" fill="#111"/>' + (i === 2 ? '' : '<circle cx="' + x + '" cy="56.8" r="3.3" fill="#E0A050"/><path d="M' + (x - 2.4) + ' 55.6 Q' + x + ' 54.4 ' + (x + 2.4) + ' 55.6" stroke="#7A3A12" stroke-width="1.6" fill="none"/><circle cx="' + (x - 1) + '" cy="55.4" r=".5" fill="#3E9A4A"/><circle cx="' + (x + 1.2) + '" cy="56" r=".5" fill="#3E9A4A"/>'); }).join("") +
+    '<g class="nd-roll" style="transform-origin:45.2px 56.8px"><circle cx="45.2" cy="56.8" r="3.3" fill="#E0A050"/><path d="M42 56.8 Q45.2 54 48.4 56.8" stroke="#C47A2C" stroke-width="1" fill="none"/><line x1="45.2" y1="56" x2="52" y2="46" stroke="#D9B98A" stroke-width=".9"/></g>' + ndSteam(40, 48) + ndSteam(64, 49),
+  fc: "#2B3A67", front: [32, 50, 68].map(function(x){ return '<circle cx="' + x + '" cy="79" r="6" fill="#E0A050"/><path d="M' + (x - 4) + ' 77 Q' + x + ' 74 ' + (x + 4) + ' 77" stroke="#7A3A12" stroke-width="2.2" fill="none"/><path d="M' + (x - 3) + ' 79 l1.4 -1 1.4 1 1.4 -1 1.4 1" stroke="#FFF3DD" stroke-width=".7" fill="none"/>'; }).join("") });
+
+// 🐟 おたま焼き屋台：たい焼きの おたまバージョン（1つは わって しっぽまで あんこ）
+function ndYaki(x, y, s, r, cut){
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ') scale(' + s + ')"><path d="M5 -2.8 C10 -6.6 14 .6 22 -4.4 C15.6 3.6 10.4 -.6 5.4 3 Z" fill="#D9973F" stroke="#A8652A" stroke-width=".8"/><circle cx="0" cy="0" r="7.4" fill="#E0A04A" stroke="#A8652A" stroke-width=".8"/>' +
+    '<path d="M-4 -4 l8 8 M0 -6 l6 6 M-6 0 l6 6" stroke="#B8732E" stroke-width=".7" opacity=".7"/><circle cx="-3" cy="-1.4" r="1.4" fill="#5A3418"/>' +
+    (cut ? '<path d="M1.6 -5 Q6 -4.6 7 -2.6 C11 -4.4 14.6 -.4 20.4 -3.6 C15 1.8 10.6 .2 6.6 1.4 Q4 4 0 3.6 Z" fill="#5A2A3A"/><circle cx="3.6" cy="-.6" r="1" fill="#7A3E52"/><circle cx="12" cy="-.6" r=".6" fill="#7A3E52"/>' : '') + '</g>';
+}
+ND.otamayaki = ndStall({ c1: "#2E7FD6", sign: "おたま焼き", sc: "#8A5A34", fs: 8.4,
+  back: ndFrog(50, 66, .95, { top: ND_PAPERHAT }),
+  top: '<rect x="20" y="57" width="60" height="5" rx="1.5" fill="#C9CED6"/><path d="M20 57 L80 57" stroke="#8D95A3" stroke-width="1"/>' + ndYaki(26, 53, .78, -6) + ndYaki(44, 52, .78, 4) + ndYaki(64, 53, .78, -3, 1) + ndSteam(50, 45),
+  fc: "#FFF3DD", front: ndYaki(42, 80, 1.15, 0) + '<path d="M16 88 L84 88" stroke="#2E7FD6" stroke-width="2"/>' });
+
+// 🎯 射的屋台：いちばん上の景品は おたまキング👑・コルクが ぽん
+var ND_CROWN = '<path d="M-6 -6 L-5 -13 L-2 -9 L0 -15 L2 -9 L5 -13 L6 -6 Q0 -4 -6 -6 Z" fill="#FFD84A" stroke="#E0A21A" stroke-width=".8" stroke-linejoin="round"/><circle cx="0" cy="-7" r="1.1" fill="#FF5FA0"/>';
+ND.shateki = ndStall({ c1: "#2FA05A", sign: "しゃてき", sc: "#FFD54A", tc: "#6B3A12",
+  back: '<rect x="18" y="45" width="64" height="2.4" fill="#B57A45"/><rect x="18" y="54" width="64" height="2.4" fill="#B57A45"/>' +
+    '<g transform="translate(50 42)"><g transform="scale(1.1)">' + ndOta(0, 0, .55, 0, "#5B3FA0") + '<g transform="scale(.55)">' + ND_CROWN + '</g></g></g>' + ndTw(60, 34, .7, 0) + ndTw(40, 36, .55, .8) +
+    '<rect x="24" y="38" width="7" height="7" rx="1" fill="#FF6FA5"/><rect x="24" y="40.5" width="7" height="1.6" fill="#FFD54A"/><rect x="69" y="39" width="7" height="6" rx="1" fill="#4DB2FF"/><rect x="72" y="39" width="1.6" height="6" fill="#fff"/>' +
+    '<ellipse cx="27" cy="52" rx="3.8" ry="2.6" fill="#FFD84A"/><circle cx="29.4" cy="49.6" r="2" fill="#FFD84A"/><path d="M31.2 49.6 l1.6 .5 -1.6 .5 Z" fill="#FF8A1E"/><circle cx="29.8" cy="49.2" r=".5" fill="#1B2B4A"/>' +
+    '<rect x="45" y="48.6" width="10" height="5.4" rx="1" fill="#B57CFF"/><path d="M50 48.6 L50 54" stroke="#fff" stroke-width="1.1"/><path d="M47.6 48.6 Q50 45.6 52.4 48.6" stroke="#fff" stroke-width=".9" fill="none"/>' +
+    '<rect x="66" y="48" width="3.4" height="6" rx="1" fill="#E8382F"/><rect x="72" y="49.6" width="4.4" height="4.4" rx="1" fill="#7CD67C"/>',
+  top: '<g transform="rotate(-4 40 59)"><rect x="22" y="57" width="18" height="4.2" rx="1.6" fill="#8A5A34"/><rect x="38" y="57.8" width="24" height="2.4" rx="1" fill="#333"/></g>' +
+    '<circle class="nd-cork" cx="64" cy="58" r="1.6" fill="#D9B98A"/><circle cx="78" cy="59.6" r="1.6" fill="#D9B98A"/><circle cx="81.6" cy="59.8" r="1.6" fill="#D9B98A"/>',
+  fc: "#2FA05A", front: '<circle cx="50" cy="78.5" r="9" fill="#fff"/><circle cx="50" cy="78.5" r="6.4" fill="#E8382F"/><circle cx="50" cy="78.5" r="3.8" fill="#fff"/><circle cx="50" cy="78.5" r="1.6" fill="#E8382F"/>' });
+
+// 🍭 わたあめ屋台：わたあめが 雲みたいに ぷかぷか
+function ndCloud(x, y, s, c, d){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="nd-bob" style="animation-delay:' + (d || 0) + 's"><line x1="0" y1="2" x2="0" y2="18" stroke="#F3E2C0" stroke-width="1.6"/><circle cx="-5" cy="-1" r="6" fill="' + c + '"/><circle cx="5" cy="-1" r="6" fill="' + c + '"/><circle cx="0" cy="-6" r="7" fill="' + c + '"/><circle cx="0" cy="1" r="6" fill="' + c + '"/><circle cx="-2" cy="-7" r="2.4" fill="#fff" opacity=".55"/></g></g>'; }
+ND.wataame = ndStall({ c1: "#FF7FB0", sign: "わたあめ", sc: "#fff", tc: "#E8436F",
+  under: ndCloud(10, 10, .75, "#FFC2DE", 0) + ndCloud(90, 8, .75, "#BFE4FF", 1.1),
+  back: ndFrog(36, 66, .9) + [62, 70, 78].map(function(x, i){ return '<path d="M' + (x - 4) + ' 38 L' + (x + 4) + ' 38 L' + (x + 3.4) + ' 52 L' + (x - 3.4) + ' 52 Z" fill="#fff" opacity=".85"/><circle cx="' + x + '" cy="44" r="2.6" fill="' + ["#FF7FB0", "#4DB2FF", "#FFD54A"][i] + '"/><circle cx="' + (x - .8) + '" cy="43.6" r=".5" fill="#1B2B4A"/><circle cx="' + (x + .8) + '" cy="43.6" r=".5" fill="#1B2B4A"/>'; }).join(""),
+  top: '<ellipse cx="56" cy="59" rx="16" ry="4" fill="#C9CED6"/><path d="M40 59 Q40 52 56 52 Q72 52 72 59" fill="#E6E9EE" opacity=".6"/><g class="nd-bob"><circle cx="52" cy="53" r="5" fill="#FFC2DE"/><circle cx="59" cy="52" r="5.4" fill="#FFC2DE"/><circle cx="56" cy="48" r="5" fill="#FFD3E6"/></g>',
+  fc: "#FFE3EE", front: ndCloud(50, 77, .85, "#FF9CC4", .5) });
+
+// 🍢 おでん屋台：ちくわから カエルが ひょっこり
+ND.oden = ndCart({
+  noren: [24, 42, 60].map(function(x, i){ return '<rect x="' + x + '" y="20" width="16" height="16" fill="#C2312A"/>' + ndTx(x + 8, 31.6, ["お", "で", "ん"][i], 10, "#fff"); }).join(""),
+  lamp: ndChochin(88, 30, 1.1),
+  back: '',
+  top: '<rect x="22" y="48" width="56" height="11" rx="1.5" fill="#B5BCC8" stroke="#8D95A3" stroke-width="1"/><rect x="24" y="49.5" width="52" height="6" fill="#C98A3C"/><line x1="41" y1="49" x2="41" y2="56" stroke="#8D95A3" stroke-width="1"/><line x1="59" y1="49" x2="59" y2="56" stroke="#8D95A3" stroke-width="1"/>' +
+    '<path d="M27 51 L33 48 L35 53 Z" fill="#7C7C7C"/><ellipse cx="36" cy="51" rx="3" ry="2.4" fill="#fff"/><ellipse cx="36" cy="51" rx="1.4" ry="1.2" fill="#FFD54A"/>' +
+    '<rect x="62" y="47" width="9" height="6" rx="1" fill="#FFF8E8"/><rect x="62" y="47" width="9" height="1.6" fill="#E8E0CC"/>' +
+    '<ellipse cx="50" cy="38" rx="5.5" ry="1.8" fill="#3A220E"/><g class="nd-peek">' + ndFrog(50, 46, .5, { body: 0 }) + '</g><rect x="44.5" y="38" width="11" height="15" rx="4" fill="#C98A3C"/><rect x="44.5" y="40" width="11" height="2" fill="#E0B070" opacity=".6"/><path d="M44.5 38 A5.5 1.8 0 0 0 55.5 38" fill="#8A5A34"/>' +
+    '<path d="M44.5 44 h11 M44.5 48 h11" stroke="#A8652A" stroke-width=".7"/>' + ndSteam(32, 42) + ndSteam(68, 43),
+  front: '' });
+
+// 🍜 ケロ麺ラーメン屋台：のれんに「ケロ麺」・湯気もくもく
+ND.ramen = ndCart({
+  noren: [24, 42, 60].map(function(x, i){ return '<rect x="' + x + '" y="20" width="16" height="16" fill="#2B3A67"/>' + ndTx(x + 8, 31.6, ["ケ", "ロ", "麺"][i], 10, "#fff"); }).join(""),
+  lamp: ndChochin(88, 30, 1.1),
+  back: ndFrog(36, 60, .8, { top: ND_HACHI }),
+  top: '<path d="M48 50 L72 50 Q71 59 60 59 Q49 59 48 50 Z" fill="#E8382F"/><path d="M50 52 Q60 54 70 52" stroke="#FFD54A" stroke-width="1" fill="none"/><ellipse cx="60" cy="50" rx="12" ry="2.6" fill="#F2D28A"/>' +
+    '<path d="M51 50 q2 -1.4 4 0 t4 0 t4 0 t4 0" stroke="#E0B85A" stroke-width="1" fill="none"/><circle cx="56" cy="49.6" r="2.4" fill="#fff"/><path d="M56 49.6 m-1.4 0 a1.4 1.4 0 1 1 1.4 1.4" stroke="#FF6FA5" stroke-width=".7" fill="none"/><rect x="62" y="47" width="4" height="3" fill="#1E3A2A"/><rect x="66" y="48.6" width="3.4" height="1.6" fill="#B57A45"/>' +
+    '<line x1="70" y1="44" x2="58" y2="50" stroke="#D9B98A" stroke-width="1.1"/><line x1="71" y1="45.6" x2="59" y2="50.4" stroke="#D9B98A" stroke-width="1.1"/>' + ndSteam(58, 42) + ndSteam(64, 40),
+  front: '' });
+
+// 🎈 ふうせん売り：おたまの形の ふうせん
+ND.fuusen = '<svg viewBox="0 0 100 100">' + GND +
+  [[30, 22, "#FF5A7A", 0], [48, 12, "#FFD54A", .5], [66, 20, "#4DB2FF", 1], [40, 34, "#7CD67C", 1.4], [60, 36, "#FF8FE0", .8]].map(function(b){
+    return '<line x1="56" y1="70" x2="' + (b[0] + 2) + '" y2="' + (b[1] + 8) + '" stroke="#888" stroke-width=".7"/>'; }).join("") +
+  [[30, 22, "#FF5A7A", 0], [48, 12, "#FFD54A", .5], [66, 20, "#4DB2FF", 1], [40, 34, "#7CD67C", 1.4], [60, 36, "#FF8FE0", .8]].map(function(b){
+    return '<g class="nd-bob" style="animation-delay:' + b[3] + 's"><g transform="translate(' + b[0] + ' ' + b[1] + ') rotate(-70)"><path d="M5 -2.4 C10 -6 13.6 .6 21 -4 C15 3 10 -1.2 5.6 2.6 Z" fill="' + b[2] + '" opacity=".9"/><ellipse cx="0" cy="0" rx="8" ry="8.6" fill="' + b[2] + '"/><ellipse cx="-3" cy="-3" rx="2" ry="3" fill="#fff" opacity=".5"/>' +
+      '<circle cx="-2.4" cy="2" r="1.2" fill="#1B2B4A"/><circle cx="2.4" cy="2" r="1.2" fill="#1B2B4A"/></g><path d="M' + (b[0] + 1) + ' ' + (b[1] + 8.4) + ' l1.2 1.6 l1.2 -1.6 Z" fill="' + b[2] + '"/></g>'; }).join("") +
+  '<ellipse cx="57" cy="72" rx="3" ry="2.4" fill="#47A84C" transform="rotate(-30 57 72)"/>' + ndFrog(48, 93, 1.35, { mouth: '<path d="M-3.5 -15.4 Q0 -11.6 3.5 -15.4 Z" fill="#C2406A"/>' }) + '</svg>';
+
+// 🎡 ミニ観覧車：ゴンドラに おたまが1ぴきずつ（ゆっくり回る）
+ND.kanransha = (function(){
+  var g = '', C = ["#FF5A7A", "#FFD54A", "#4DB2FF", "#7CD67C", "#B57CFF", "#FF8A3C", "#FF8FE0", "#2EC4B6"];
+  for (var i = 0; i < 8; i++){ var a = i * 45 * Math.PI / 180, x = (50 + 33 * Math.cos(a)).toFixed(1), y = (44 + 33 * Math.sin(a)).toFixed(1);
+    g += '<line x1="50" y1="44" x2="' + x + '" y2="' + y + '" stroke="#E6E9EE" stroke-width="1.2"/>';
+    g += '<g transform="translate(' + x + ' ' + y + ')"><g class="nd-unspin"><line x1="0" y1="0" x2="0" y2="2" stroke="#777" stroke-width=".8"/><rect x="-5.6" y="2" width="11.2" height="10" rx="3" fill="' + C[i] + '"/><rect x="-4" y="3.6" width="8" height="4.4" rx="1.4" fill="#E8F7FF"/>' + ndOta(-.6, 6.6, .3, 0) + '</g></g>'; }
+  return '<svg viewBox="0 0 100 100">' + GND +
+    '<path d="M50 44 L30 92 M50 44 L70 92" stroke="#8D95A3" stroke-width="3.4" stroke-linecap="round"/><path d="M36 78 L64 78" stroke="#8D95A3" stroke-width="2"/>' +
+    '<g class="nd-spin" style="transform-origin:50px 44px">' + '<circle cx="50" cy="44" r="33" fill="none" stroke="#FF6FA5" stroke-width="2.6"/><circle cx="50" cy="44" r="29" fill="none" stroke="#FFC2DE" stroke-width="1"/>' + g + '</g>' +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function(i){ var a = i * 30 * Math.PI / 180; return '<circle class="nw-blink" style="animation-delay:' + (i % 3 * .5) + 's" cx="' + (50 + 33 * Math.cos(a)).toFixed(1) + '" cy="' + (44 + 33 * Math.sin(a)).toFixed(1) + '" r=".9" fill="#FFF3B0"/>'; }).join("") +
+    '<circle cx="50" cy="44" r="4.4" fill="#FFD54A" stroke="#E0A21A" stroke-width="1"/>' + '<rect x="22" y="88" width="56" height="5" rx="2" fill="#B5BCC8"/></svg>';
+})();
+
+// 🎠 カエルのメリーゴーランド：お馬さんのかわりに カエルが ぴょこぴょこ
+ND.merry = (function(){
+  var roof = '', i;
+  for (i = 0; i < 8; i++){ var x0 = 12 + i * 9.5; roof += '<path d="M50 8 L' + x0 + ' 34 L' + (x0 + 9.5) + ' 34 Z" fill="' + (i % 2 ? "#FFFDF5" : "#E8382F") + '"/>'; }
+  for (i = 0; i < 8; i++){ var x1 = 12 + i * 9.5; roof += '<path d="M' + x1 + ' 34 Q' + (x1 + 4.75) + ' 40 ' + (x1 + 9.5) + ' 34 Z" fill="' + (i % 2 ? "#FFFDF5" : "#E8382F") + '"/>'; }
+  return '<svg viewBox="0 0 100 100">' + GND +
+    '<ellipse cx="50" cy="86" rx="40" ry="7" fill="#E0A21A"/><ellipse cx="50" cy="83" rx="40" ry="7" fill="#FFD54A"/><rect x="47" y="34" width="6" height="50" fill="#FFC2DE"/><rect x="46" y="34" width="8" height="50" fill="#FFF3B0" opacity=".5"/>' +
+    [[26, 0, 0], [42, 0, .7, "#1B2B4A"], [58, 0, .35], [74, 0, 1.05, "#E8436F"]].map(function(p){ return '<line x1="' + p[0] + '" y1="36" x2="' + p[0] + '" y2="84" stroke="#E0A21A" stroke-width="1.6"/><g class="nd-hop" style="animation-delay:' + p[2] + 's">' + (p[3] ? ndOtaUp(p[0], 67, .95, p[3]) + '<path d="M' + (p[0] - 6) + ' 74 Q' + p[0] + ' 71 ' + (p[0] + 6) + ' 74 Z" fill="#FFD54A"/>' : ndFrog(p[0], 74, .78)) + '<rect x="' + (p[0] - 6) + '" y="73" width="12" height="3" rx="1.4" fill="#FF6FA5"/></g>'; }).join("") +
+    roof + '<path d="M12 34 L88 34" stroke="#C2312A" stroke-width="1.4"/>' +
+    [16, 26, 36, 46, 56, 66, 76, 86].map(function(x, j){ return '<circle class="nw-blink" style="animation-delay:' + (j % 2 * .7) + 's" cx="' + x + '" cy="36" r="1.2" fill="#FFF3B0"/>'; }).join("") +
+    '<line x1="50" y1="8" x2="50" y2="1" stroke="#6E4527" stroke-width="1.2"/><path d="M50 1 L60 3.4 L50 6 Z" fill="#FFD54A" class="nw-flag"/></svg>';
+})();
+
+// 🎤 カラオケステージ：マイクで うたうカエル・ミラーボール・♪
+function ndNote(x, y, c, d){ return '<g class="nd-note" style="animation-delay:' + d + 's"><g transform="translate(' + x + ' ' + y + ')"><ellipse cx="0" cy="0" rx="2.6" ry="2" fill="' + c + '" transform="rotate(-20)"/><path d="M2.2 -.6 L2.2 -10 Q6 -8 6.6 -5" stroke="' + c + '" stroke-width="1.2" fill="none"/></g></g>'; }
+ND.karaoke = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M8 20 Q14 50 10 76 L26 76 Q22 50 26 20 Z" fill="#C2312A"/><path d="M92 20 Q86 50 90 76 L74 76 Q78 50 74 20 Z" fill="#C2312A"/><path d="M14 24 Q18 50 15 74 M86 24 Q82 50 85 74" stroke="#8E1F1A" stroke-width="1.4" fill="none"/>' +
+  '<rect x="6" y="14" width="88" height="7" rx="2" fill="#8E1F1A"/><path d="M6 21 Q17 26 28 21 Q39 26 50 21 Q61 26 72 21 Q83 26 94 21 Z" fill="#E8382F"/>' +
+  glow(30, 60, 22, "#7FD0FF", " nw-pulse") + glow(70, 60, 22, "#FF8FE0", " nw-pulse") +
+  '<rect x="8" y="76" width="84" height="6" fill="#B57A45"/><rect x="10" y="82" width="80" height="10" fill="#8A5A34"/><path d="M10 86 h80" stroke="#6E4527" stroke-width=".8"/>' +
+  '<line x1="50" y1="21" x2="50" y2="27" stroke="#777" stroke-width=".8"/><g class="nd-spin" style="transform-origin:50px 32px;animation-duration:6s"><circle cx="50" cy="32" r="5.4" fill="#C9CED6"/><path d="M45 30 h10 M44.8 33 h10.4 M48 27 v10 M52 27 v10" stroke="#fff" stroke-width=".8"/></g>' + ndTw(41, 30, .7, 0) + ndTw(59, 35, .6, .6) + ndTw(56, 26, .5, 1.1) +
+  ndFrog(46, 76, 1.15, { mouth: '<ellipse cx="0" cy="-14.6" rx="2.6" ry="2.4" fill="#C2406A"/>' }) +
+  '<line x1="54.4" y1="69" x2="50.6" y2="63.6" stroke="#333" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="62.6" r="2.4" fill="#555"/><path d="M48.4 61.6 h3.2 M48 63 h4" stroke="#999" stroke-width=".5"/><ellipse cx="55.4" cy="69.6" rx="3.2" ry="2.4" fill="#47A84C" transform="rotate(-30 55.4 69.6)"/>' +
+  ndNote(66, 46, "#FF5FA0", 0) + ndNote(74, 54, "#4DB2FF", .9) + ndNote(30, 50, "#FFD54A", 1.6) + '</svg>';
+
+// 🛸 UFO：光で おたまを 1ぴき すいこみ中
+ND.ufo = '<svg viewBox="0 0 100 100"><defs><linearGradient id="ndBeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF3A0" stop-opacity=".85"/><stop offset="1" stop-color="#FFF3A0" stop-opacity=".1"/></linearGradient></defs>' + GND +
+  '<path d="M40 38 L24 92 L76 92 L60 38 Z" fill="url(#ndBeam)" class="nd-beam"/>' + ndOta(50, 82, .7, 80, "#1B2B4A", "nd-abduct") +
+  '<g class="nd-hover"><path d="M36 26 Q36 12 50 12 Q64 12 64 26 Z" fill="#9FE0FF" opacity=".85"/>' + ndFrog(50, 30, .52, { body: 0 }) + '<path d="M39 18 Q42 14 47 13.6" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round"/>' +
+  '<ellipse cx="50" cy="31" rx="34" ry="9" fill="#A8AFBB"/><ellipse cx="50" cy="28.6" rx="34" ry="7" fill="#C9CED6"/><ellipse cx="50" cy="26" rx="18" ry="3" fill="#E6E9EE"/>' +
+  [22, 34, 50, 66, 78].map(function(x, i){ return '<circle class="nw-blink" style="animation-delay:' + (i % 2 * .6) + 's" cx="' + x + '" cy="' + (31 + (x === 50 ? 2.4 : x === 34 || x === 66 ? 1.8 : 0)) + '" r="1.8" fill="' + ["#FF5A7A", "#FFD54A", "#7CFF7C", "#4DB2FF", "#FF8FE0"][i] + '"/>'; }).join("") +
+  '<ellipse cx="50" cy="38" rx="10" ry="2" fill="#8D95A3"/></g></svg>';
+
+// 📸 カエルの顔ハメパネル（ケロケロ王国の王さま）
+ND.kaohame = '<svg viewBox="0 0 100 100">' + GND +
+  '<rect x="26" y="70" width="4" height="22" fill="#6E4527"/><rect x="70" y="70" width="4" height="22" fill="#6E4527"/><path d="M30 76 L40 92 M70 76 L60 92" stroke="#6E4527" stroke-width="2"/>' +
+  '<rect x="14" y="8" width="72" height="72" rx="6" fill="#F3E2C0" stroke="#B57A45" stroke-width="2.4"/><rect x="17" y="11" width="66" height="44" rx="4" fill="#9FD8F5"/><path d="M17 44 Q32 38 50 44 T83 42 L83 55 L17 55 Z" fill="#7CC36A"/>' +
+  '<path d="M30 78 Q26 54 40 48 L60 48 Q74 54 70 78 Z" fill="#C2312A"/><path d="M36 78 Q36 58 44 50 L56 50 Q64 58 64 78 Z" fill="#5CC15A"/><ellipse cx="50" cy="66" rx="8" ry="9" fill="#CDEFA6"/>' +
+  '<path d="M40 48 Q50 54 60 48 L58 52 Q50 57 42 52 Z" fill="#fff"/><circle cx="44" cy="52" r=".9" fill="#1B2B4A"/><circle cx="56" cy="52" r=".9" fill="#1B2B4A"/>' +
+  '<line x1="68" y1="62" x2="78" y2="36" stroke="#E0A21A" stroke-width="2"/><circle cx="78.6" cy="34.4" r="3" fill="#FF5FA0" stroke="#E0A21A" stroke-width="1"/><ellipse cx="68" cy="62" rx="3.4" ry="2.6" fill="#5CC15A"/>' +
+  '<path d="M38 30 L39 18 L44 24 L50 14 L56 24 L61 18 L62 30 Q50 33 38 30 Z" fill="#FFD84A" stroke="#E0A21A" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="27" r="1.6" fill="#FF5FA0"/>' +
+  '<ellipse cx="50" cy="39" rx="9" ry="8.4" fill="#3A2A1A"/><ellipse cx="50" cy="40" rx="7.4" ry="6.6" fill="#1E140C"/>' +
+  '<rect x="22" y="70" width="56" height="8" rx="2" fill="#FFD54A"/>' + ndTx(50, 76.4, "ケロケロ王国", 6, "#8E1F1A", 40) + ndTw(24, 18, .8, 0) + ndTw(76, 16, .7, .9) + '</svg>';
+
+// 🐌 カタツムリのレース場：ゴールテープつき・ぜんぜん進まない
+function ndSnail(x, y, c, d){ return '<g class="nd-crawl" style="animation-delay:' + d + 's"><g transform="translate(' + x + ' ' + y + ')"><path d="M-8 0 Q-9 -3 -6 -3 L4 -3 Q8 -3 9 0 Z" fill="#E9D7A8"/><path d="M7 -3 L9 -8 M5 -3 L6 -8" stroke="#C9B37A" stroke-width=".8"/><circle cx="9" cy="-8.4" r=".9" fill="#1B2B4A"/><circle cx="6" cy="-8.4" r=".9" fill="#1B2B4A"/>' +
+  '<circle cx="-1" cy="-6" r="5.4" fill="' + c + '"/><path d="M-1 -6 m-3 0 a3 3 0 1 1 3 3 a1.6 1.6 0 1 1 -1.4 -2" stroke="#fff" stroke-width=".9" fill="none" opacity=".8"/></g></g>'; }
+ND.kataturi = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M4 58 L96 58 L96 92 L4 92 Z" fill="#D9B98A"/>' + [58, 69.5, 81, 92].map(function(y){ return '<line x1="4" y1="' + y + '" x2="96" y2="' + y + '" stroke="#fff" stroke-width="1.4"/>'; }).join("") +
+  '<line x1="14" y1="58" x2="14" y2="92" stroke="#fff" stroke-width="1.6"/>' +
+  (function(){ var s = ''; for (var r = 0; r < 6; r++) for (var c = 0; c < 2; c++) s += '<rect x="' + (84 + c * 3) + '" y="' + (58 + r * 5.67).toFixed(1) + '" width="3" height="5.67" fill="' + ((r + c) % 2 ? "#fff" : "#222") + '"/>'; return s; })() +
+  '<rect x="80" y="30" width="2.4" height="62" fill="#8D95A3"/><rect x="92" y="30" width="2.4" height="62" fill="#8D95A3"/><path d="M82 40 Q87 44 92 40" stroke="#E8382F" stroke-width="1.8" fill="none"/>' +
+  '<path d="M82 30 L94 30 L94 36 L82 36 Z" fill="#222"/>' + [0, 1, 2, 3].map(function(i){ return '<rect x="' + (82 + i * 3) + '" y="' + (i % 2 ? 33 : 30) + '" width="3" height="3" fill="#fff"/>'; }).join("") +
+  ndSnail(24, 68, "#FF8A3C", 0) + ndSnail(22, 79.5, "#4DB2FF", .8) + ndSnail(27, 91, "#FF5FA0", 1.6) +
+  ndFrog(14, 50, .78, { top: '<g transform="translate(9 -12) rotate(20)"><line x1="0" y1="0" x2="0" y2="-12" stroke="#6E4527" stroke-width="1.2"/><path d="M0 -12 L8 -10 L0 -8 Z" fill="#E8382F" class="nw-flag"/></g>' }) + '</svg>';
+
+// 🦢 スワンボート：カエルが こいでる
+ND.swan = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="44" ry="9" fill="#9BD3F5" opacity=".55"/><ellipse cx="50" cy="86" rx="40" ry="7" fill="none" stroke="#fff" stroke-width="1.2" opacity=".6" class="nw-ripple" style="transform-origin:50% 86%"/>' +
+  '<g class="nd-bob">' +
+  '<path d="M14 66 Q12 86 40 88 L70 88 Q86 86 86 70 Q80 76 70 74 L30 74 Q20 74 14 66 Z" fill="#fff" stroke="#D6DCE4" stroke-width="1"/><path d="M22 72 Q30 80 44 80 Q36 74 30 70 Z" fill="#E6E9EE"/>' +
+  '<path d="M74 76 Q86 70 80 52 Q76 40 82 30 Q86 24 92 28" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M74 76 Q86 70 80 52 Q76 40 82 30 Q86 24 92 28" stroke="#D6DCE4" stroke-width="1" fill="none" transform="translate(3 0)" opacity=".6"/>' +
+  '<path d="M93 26 L99 30 L93 31 Z" fill="#FF8A1E"/><path d="M91 26 L94 25 L94 31 Z" fill="#222"/><circle cx="88.6" cy="27" r="1.2" fill="#1B2B4A"/><ellipse cx="88" cy="30.4" rx="1.6" ry="1" fill="#F7A8C8"/>' +
+  '<path d="M18 64 Q26 56 30 66" fill="#fff" stroke="#D6DCE4" stroke-width="1"/></g></svg>';
+
+// ♨️ カエルの露天風呂：頭にタオル・湯気
+ND.roten = '<svg viewBox="0 0 100 100">' + GND +
+  '<rect x="78" y="34" width="3" height="40" fill="#6E4527"/><rect x="70" y="24" width="20" height="16" rx="2" fill="#B57A45" stroke="#6E4527" stroke-width="1.4"/><circle cx="80" cy="36" r="2.4" fill="none" stroke="#C2312A" stroke-width="1.6"/>' +
+  '<path d="M76 32 q-1.4 -2 0 -4 q1.4 -2 0 -4 M80 32 q-1.4 -2 0 -4 q1.4 -2 0 -4 M84 32 q-1.4 -2 0 -4 q1.4 -2 0 -4" stroke="#C2312A" stroke-width="1.3" fill="none"/>' +
+  '<ellipse cx="46" cy="78" rx="38" ry="13" fill="#7C7C7C"/><ellipse cx="46" cy="76" rx="32" ry="9.6" fill="#7FD0FF"/><ellipse cx="46" cy="76" rx="32" ry="9.6" fill="none" stroke="#fff" stroke-width="1" opacity=".6" class="nw-ripple" style="transform-origin:46px 76px"/>' +
+  ndFrog(46, 82, 1.05, { top: '<path d="M-8 -27 Q0 -31 8 -27 L7 -24.5 Q0 -27 -7 -24.5 Z" fill="#fff" stroke="#C9CED6" stroke-width=".6"/>', mouth: '<path d="M-3.5 -15 Q0 -12.4 3.5 -15" stroke="#1B2B4A" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-9 -15.4 q1.6 1 3.2 0 M5.8 -15.4 q1.6 1 3.2 0" stroke="#FF6FA5" stroke-width=".8" fill="none"/>' }) +
+  '<path d="M14 76 Q14 86 46 87 Q78 86 78 76 Q78 82 46 83 Q14 82 14 76 Z" fill="#7FD0FF" opacity=".9"/>' +
+  [[12, 74, 7], [22, 84, 6], [36, 89, 7], [56, 89, 7], [70, 84, 6], [80, 74, 7], [18, 68, 5], [76, 67, 5]].map(function(r){ return '<ellipse cx="' + r[0] + '" cy="' + r[1] + '" rx="' + r[2] + '" ry="' + (r[2] * .7) + '" fill="#9AA2AE"/><ellipse cx="' + (r[0] - 1.4) + '" cy="' + (r[1] - 1.4) + '" rx="' + (r[2] * .5) + '" ry="' + (r[2] * .3) + '" fill="#C9CED6"/>'; }).join("") +
+  '<path d="M62 72 L70 72 L69 78 L63 78 Z" fill="#D9B98A" stroke="#8A5A34" stroke-width=".8"/>' +
+  '<g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">' + [[21, 0], [30, 1.2], [67, .6]].map(function(w){ return '<path class="nd-yuge" style="animation-delay:' + w[1] + 's" d="M' + w[0] + ' 66 q-4 -5 0 -10 q4 -5 0 -10"/>'; }).join("") + '</g>' +
+  '<g fill="#fff" opacity=".9"><circle class="nw-smoke" cx="30" cy="64" r="4"/><circle class="nw-smoke" style="animation-delay:.8s" cx="70" cy="62" r="4.4"/><circle class="nw-smoke" style="animation-delay:1.6s" cx="24" cy="58" r="3.6"/><circle class="nw-smoke" style="animation-delay:2.2s" cx="66" cy="66" r="3"/></g></svg>';
+
+// 👻 いじりぃおばけ：シーツをかぶってるけど、なまずの ひげと しっぽが 出てる
+ND.ijiobake = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="20" ry="4" fill="#000" opacity=".12" class="nd-shadow"/>' +
+  '<g class="nd-hover"><path d="M66 70 Q80 66 84 54 Q90 58 88 66 Q86 74 70 76 Z" fill="#8E5BD0"/><ellipse cx="86" cy="56" rx="5" ry="3.6" fill="#B38AF0" transform="rotate(-40 86 56)"/>' +
+  '<path d="M24 74 Q20 40 30 24 Q40 10 54 12 Q72 14 76 36 Q80 56 78 74 Q74 70 70 76 Q66 70 61 77 Q56 71 51 78 Q46 71 41 77 Q36 70 31 76 Q27 70 24 74 Z" fill="#FBF8FF" stroke="#D9C8F3" stroke-width="1.2"/>' +
+  '<path d="M30 30 Q36 18 48 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 30 Q70 42 72 60" stroke="#E3D3FF" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>' +
+  '<ellipse cx="42" cy="38" rx="4.4" ry="5.4" fill="#2A1650"/><ellipse cx="60" cy="38" rx="4.4" ry="5.4" fill="#2A1650"/><path d="M36.6 34.4 L47 36.6 L47 32 Z M65.4 34.4 L55 36.6 L55 32 Z" fill="#FBF8FF"/><circle cx="43" cy="40" r="1.2" fill="#fff"/><circle cx="61" cy="40" r="1.2" fill="#fff"/>' +
+  '<path d="M45 49 Q51 53 57 48" stroke="#2A1650" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53 51 Q55 55 57.4 51.4" fill="#FF6FA5"/>' +
+  '<path d="M30 50 Q16 48 10 56 Q8 60 12 60" stroke="#7444B8" stroke-width="2" fill="none" stroke-linecap="round" class="nd-whisk"/><path d="M72 50 Q86 46 92 52" stroke="#7444B8" stroke-width="2" fill="none" stroke-linecap="round" class="nd-whisk" style="animation-delay:.5s"/>' +
+  '<ellipse cx="36" cy="46" rx="3" ry="1.8" fill="#F7A8C8" opacity=".7"/><ellipse cx="66" cy="46" rx="3" ry="1.8" fill="#F7A8C8" opacity=".7"/></g></svg>';
+
+// 🚏 おたまバス停「いけまえ」：ベンチで おたまが まってる
+ND.busstop = '<svg viewBox="0 0 100 100">' + GND +
+  '<ellipse cx="34" cy="91" rx="10" ry="3" fill="#9AA2AE"/><rect x="32" y="22" width="4" height="69" fill="#8D95A3"/><rect x="32" y="22" width="1.4" height="69" fill="#C9CED6"/>' +
+  '<circle cx="34" cy="20" r="15" fill="#E8382F"/><circle cx="34" cy="20" r="12" fill="#fff"/>' + ndTx(34, 16.4, "バス", 5.4, "#E8382F") + ndTx(34, 25.6, "いけまえ", 6.6, "#1B2B4A", 20) +
+  '<rect x="26" y="40" width="16" height="20" rx="1.4" fill="#fff" stroke="#8D95A3" stroke-width="1"/>' + [44, 47.4, 50.8, 54.2].map(function(y){ return '<line x1="29" y1="' + y + '" x2="39" y2="' + y + '" stroke="#9AA2AE" stroke-width="1"/>'; }).join("") + '<rect x="28" y="41.6" width="12" height="1.8" fill="#4DB2FF"/>' +
+  '<rect x="50" y="78" width="40" height="4" rx="1.4" fill="#4DB2FF"/><rect x="50" y="68" width="40" height="4" rx="1.4" fill="#4DB2FF"/><rect x="54" y="82" width="3" height="10" fill="#555"/><rect x="83" y="82" width="3" height="10" fill="#555"/><rect x="54" y="72" width="2" height="6" fill="#555"/><rect x="84" y="72" width="2" height="6" fill="#555"/>' +
+  ndFrog(64, 79, .8) + ndOta(78, 74, .55, 0) +
+  '<g class="nd-note" style="animation-delay:.4s"><text x="74" y="60" font-size="6" font-weight="900" fill="#8D95A3" font-family="sans-serif">まだかな〜</text></g></svg>';
+
+// 🎰 ラビのガチャガチャ機：ハンドルが くるっ・うさぎのシール
+ND.gacha = '<svg viewBox="0 0 100 100">' + GND +
+  '<circle cx="50" cy="34" r="19" fill="#E8F7FF" opacity=".7" stroke="#B5D9EE" stroke-width="1.4"/>' +
+  [[42, 40, "#FF5A7A"], [52, 44, "#FFD54A"], [58, 36, "#4DB2FF"], [46, 30, "#7CD67C"], [38, 32, "#FF8FE0"], [55, 27, "#B57CFF"], [62, 44, "#FF8A3C"], [36, 44, "#4DB2FF"]].map(function(c){ return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4.4" fill="#fff"/><path d="M' + (c[0] - 4.4) + ' ' + c[1] + ' A4.4 4.4 0 0 1 ' + (c[0] + 4.4) + ' ' + c[1] + ' Z" fill="' + c[2] + '"/>'; }).join("") +
+  '<path d="M38 22 Q42 18 48 17" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>' +
+  '<rect x="30" y="52" width="40" height="38" rx="4" fill="#E8382F"/><rect x="30" y="52" width="40" height="4" rx="2" fill="#C2312A"/>' +
+  '<circle cx="50" cy="66" r="7" fill="#fff"/><g class="nd-turn" style="transform-origin:50px 66px"><rect x="43" y="64.4" width="14" height="3.2" rx="1.6" fill="#C9CED6"/></g><circle cx="50" cy="66" r="2" fill="#8D95A3"/>' +
+  '<rect x="60" y="58" width="6" height="2.4" rx="1" fill="#333"/><rect x="38" y="78" width="14" height="8" rx="2" fill="#5A1A16"/>' +
+  '<circle cx="62" cy="80" r="4.4" fill="#fff"/><ellipse cx="60.4" cy="75.6" rx="1.2" ry="2.6" fill="#fff"/><ellipse cx="63.6" cy="75.6" rx="1.2" ry="2.6" fill="#fff"/><circle cx="60.8" cy="80" r=".6" fill="#1B2B4A"/><circle cx="63.2" cy="80" r=".6" fill="#1B2B4A"/><circle cx="62" cy="81.4" r=".6" fill="#FF8FB8"/></svg>';
+
+// 🧺 ピクニックシート：赤いチェック・バスケット・サンドイッチ
+ND.picnic = '<svg viewBox="0 0 100 100"><defs><pattern id="ndChk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#E8382F" opacity=".75"/><rect width="8" height="4" fill="#E8382F" opacity=".55"/></pattern></defs>' +
+  '<path d="M6 90 L94 90 L82 62 L18 62 Z" fill="url(#ndChk)" stroke="#C2312A" stroke-width="1"/><path d="M6 90 L94 90 L94 92 L6 92 Z" fill="#C2312A" opacity=".5"/>' +
+  '<path d="M24 58 Q32 44 40 58" stroke="#8A5A34" stroke-width="2" fill="none"/><path d="M20 58 L44 58 L41 74 L23 74 Z" fill="#D9A066"/><path d="M21 62 h22 M22 66 h20 M22.6 70 h19" stroke="#A8652A" stroke-width=".9"/><path d="M30 58 L38 52 L42 58 Z" fill="#E8382F" opacity=".9"/>' +
+  '<ellipse cx="60" cy="78" rx="12" ry="4" fill="#fff" stroke="#C9CED6" stroke-width="1"/><path d="M52 77 L60 70 L62 78 Z" fill="#FFE9A8" stroke="#E0B85A" stroke-width=".6"/><path d="M58 76 L66 69 L68 77 Z" fill="#FFE9A8" stroke="#E0B85A" stroke-width=".6"/><path d="M54.6 75 L60.4 70.6 M60.6 74 L66.4 69.6" stroke="#7CD67C" stroke-width="1.2"/>' +
+  '<rect x="74" y="70" width="6" height="7" rx="1" fill="#4DB2FF"/><rect x="82" y="72" width="6" height="7" rx="1" fill="#FF8FE0"/><circle cx="36" cy="84" r="4" fill="#E8382F"/><path d="M36 80 q1 -2 2.6 -2.4" stroke="#3E7A2A" stroke-width="1" fill="none"/><ellipse cx="34.8" cy="83" rx="1" ry="1.4" fill="#fff" opacity=".5"/></svg>';
+
+// 🀄 牌のドミノ：たおれかけの牌が ずらっと
+ND.domino = (function(){
+  var s = '<svg viewBox="0 0 100 100">' + GND.replace('rx="30"', 'rx="44"'), A = [-90, -72, -52, -32, -14, 0, 0, 0];
+  for (var i = A.length - 1; i >= 0; i--){ var x = 22 + i * 9.4;
+    s += '<g transform="rotate(' + A[i] + ' ' + x + ' 92)"><g' + (i === 4 ? ' class="nd-wob" style="transform-origin:' + x + 'px 92px"' : '') + '><g transform="translate(' + x + ' 92)"><rect x="0" y="-22" width="11" height="22" rx="1.8" fill="#2E8B57"/><rect x="-1.6" y="-22" width="11" height="22" rx="1.8" fill="#FFFDF5" stroke="#C9C2A8" stroke-width=".7"/>' +
+      [[-1.6 + 5.5, -16], [-1.6 + 5.5, -11], [-1.6 + 5.5, -6]].slice(0, 1 + i % 3).map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.8" fill="none" stroke="' + (i % 2 ? "#E8382F" : "#1A8BA3") + '" stroke-width="1"/>'; }).join("") + '</g></g></g>';
+  }
+  return s + '</svg>';
+})();
+
+// 🏆 役満トロフィー：金ぴか
+ND.yakuman = '<svg viewBox="0 0 100 100"><defs><linearGradient id="ndGold" x1="0" x2="1"><stop offset="0" stop-color="#E0A21A"/><stop offset=".45" stop-color="#FFE27A"/><stop offset="1" stop-color="#D08A12"/></linearGradient></defs>' + GND +
+  glow(50, 36, 30, "#FFE27A", " nw-pulse") +
+  '<path d="M30 20 Q14 20 16 32 Q18 44 34 44" stroke="url(#ndGold)" stroke-width="4" fill="none"/><path d="M70 20 Q86 20 84 32 Q82 44 66 44" stroke="url(#ndGold)" stroke-width="4" fill="none"/>' +
+  '<path d="M28 14 L72 14 Q72 46 50 52 Q28 46 28 14 Z" fill="url(#ndGold)"/><ellipse cx="50" cy="14" rx="22" ry="4" fill="#FFF3B0"/><path d="M34 20 Q34 36 42 44" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>' +
+  '<rect x="43" y="22" width="14" height="18" rx="2" fill="#FFFDF5" stroke="#C9C2A8" stroke-width=".8"/>' + ndTx(50, 35.6, "中", 11, "#E8382F") +
+  '<rect x="46" y="52" width="8" height="10" fill="url(#ndGold)"/><path d="M38 62 L62 62 L64 68 L36 68 Z" fill="url(#ndGold)"/>' +
+  '<rect x="30" y="68" width="40" height="24" rx="2" fill="#4A2C12"/><rect x="36" y="73" width="28" height="13" rx="1.4" fill="url(#ndGold)"/>' + ndTx(50, 83.4, "役満", 9, "#6B3A12") +
+  ndTw(24, 14, 1, 0) + ndTw(78, 10, .8, .7) + ndTw(80, 52, .7, 1.3) + '</svg>';
+
+// 🌷 チューリップ：赤・黄・ピンク
+function ndTulip(x, y, c1, c2){   // まるい つぼみ形・上が ふわっと3つ山
+  return '<path d="M' + (x - 8) + ' ' + (y - 4) + ' Q' + (x - 9) + ' ' + (y + 8) + ' ' + x + ' ' + (y + 8) + ' Q' + (x + 9) + ' ' + (y + 8) + ' ' + (x + 8) + ' ' + (y - 4) + ' Q' + (x + 7) + ' ' + (y - 10) + ' ' + (x + 3.4) + ' ' + (y - 7) + ' Q' + x + ' ' + (y - 12) + ' ' + (x - 3.4) + ' ' + (y - 7) + ' Q' + (x - 7) + ' ' + (y - 10) + ' ' + (x - 8) + ' ' + (y - 4) + ' Z" fill="' + c1 + '"/>' +
+    '<path d="M' + (x - 3.4) + ' ' + (y - 7) + ' Q' + x + ' ' + (y - 12) + ' ' + (x + 3.4) + ' ' + (y - 7) + ' Q' + (x + 5) + ' ' + (y + 2) + ' ' + x + ' ' + (y + 7) + ' Q' + (x - 5) + ' ' + (y + 2) + ' ' + (x - 3.4) + ' ' + (y - 7) + ' Z" fill="' + c2 + '"/>' +
+    '<ellipse cx="' + (x - 4.4) + '" cy="' + (y - 1) + '" rx="1.4" ry="3.4" fill="#fff" opacity=".45"/>'; }
+ND.tulip = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M32 92 Q30 70 30 48 M50 92 Q50 60 50 34 M68 92 Q70 72 70 52" stroke="#3E9A4A" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+  '<path d="M30 90 Q16 76 20 58 Q30 72 32 88 Z M50 90 Q36 70 42 50 Q50 66 52 86 Z M70 90 Q86 74 82 56 Q72 70 68 88 Z M52 92 Q64 76 60 62 Q52 76 50 90 Z" fill="#5CB85C"/>' +
+  '<g class="nw-sway">' + ndTulip(30, 46, "#E8382F", "#FF5A5A") + ndTulip(50, 32, "#FFC93C", "#FFE27A") + ndTulip(70, 50, "#FF7FB0", "#FFA8CB") + '</g></svg>';
+
+// 🍀 クローバー：みつばの中に 四つ葉が1つ（きらっ）
+function ndLeaf(x, y, s, n, c){ var h = ''; for (var i = 0; i < n; i++){ var a = i * 360 / n - 90; h += '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ')"><path d="M0 0 C-2 -3 -7 -4 -7 -8 C-7 -11 -3 -12 0 -9 C3 -12 7 -11 7 -8 C7 -4 2 -3 0 0 Z" fill="' + c + '" transform="rotate(90)"/><path d="M0 0 L7 0" stroke="#fff" stroke-width=".5" opacity=".4"/></g>'; } return h; }
+ND.clover = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M30 92 Q28 80 26 72 M44 92 Q44 76 42 62 M58 92 Q60 72 62 52 M72 92 Q74 82 76 74" stroke="#3E9A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+  '<g class="nw-sway">' + ndLeaf(26, 70, 1, 3, "#4DB052") + ndLeaf(42, 60, 1.1, 3, "#5CC15A") + ndLeaf(76, 72, .95, 3, "#4DB052") + ndLeaf(62, 48, 1.2, 4, "#3FAF5A") +
+  '<path d="M34 92 Q33 86 34 82" stroke="#3E9A4A" stroke-width="1.6" fill="none"/>' + (function(){ var h = '<circle cx="34" cy="79" r="4.6" fill="#E8F5E0"/>'; for (var a = 0; a < 360; a += 30){ var r = a % 60 ? 2.8 : 4.2, x = 34 + Math.cos(a * Math.PI / 180) * r, y = 79 + Math.sin(a * Math.PI / 180) * r * .9; h += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="1.5" ry="1" fill="#fff" stroke="#DDE8D6" stroke-width=".4" transform="rotate(' + a + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>'; } return h + '<circle cx="34" cy="79" r="1.2" fill="#F7E3EE"/>'; })() + '</g>' + ndTw(72, 36, .9, 0) + ndTw(52, 40, .6, .9) + '</svg>';
+
+// ⛄ 雪だるま（12〜2月）：バケツのぼうし・赤いマフラー
+ND.snowman = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M30 58 L14 46 M16 48 L12 44 M18 50 L14 52 M70 58 L86 46 M84 48 L88 44 M82 50 L86 52" stroke="#6E4527" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="50" cy="72" r="21" fill="#fff"/><path d="M34 82 Q50 92 66 82" stroke="#D6E4F0" stroke-width="5" fill="none" opacity=".7"/><circle cx="50" cy="40" r="15" fill="#fff"/><path d="M38 46 Q50 54 62 46" stroke="#D6E4F0" stroke-width="4" fill="none" opacity=".7"/>' +
+  '<circle cx="50" cy="66" r="2" fill="#333"/><circle cx="50" cy="74" r="2" fill="#333"/><circle cx="50" cy="82" r="2" fill="#333"/>' +
+  '<path d="M36 51 Q50 58 64 51 L64 56 Q50 62 36 56 Z" fill="#E8382F"/><path d="M58 55 L60 70 L66 69 L63 55 Z" fill="#C2312A"/><path d="M59 66 h6 M59.4 63 h5.4" stroke="#FFD54A" stroke-width="1"/>' +
+  '<circle cx="44" cy="37" r="2" fill="#222"/><circle cx="56" cy="37" r="2" fill="#222"/><circle cx="44.6" cy="36.4" r=".6" fill="#fff"/><circle cx="56.6" cy="36.4" r=".6" fill="#fff"/><path d="M49 41 L60 43 L49 44 Z" fill="#FF8A1E"/>' +
+  '<ellipse cx="40" cy="43" rx="2.4" ry="1.4" fill="#F7A8C8"/><ellipse cx="60" cy="45" rx="2.4" ry="1.4" fill="#F7A8C8"/>' +
+  '<path d="M38 28 L41 14 L59 14 L62 28 Z" fill="#4DB2FF" transform="rotate(-8 50 26)"/><ellipse cx="50" cy="28" rx="13" ry="2.6" fill="#2E8FD6" transform="rotate(-8 50 26)"/>' +
+  '<g fill="#fff"><circle class="nd-snow" cx="20" cy="20" r="1.6"/><circle class="nd-snow" style="animation-delay:1.2s" cx="82" cy="24" r="1.4"/><circle class="nd-snow" style="animation-delay:2.1s" cx="74" cy="10" r="1.2"/></g></svg>';
+
+
+// 🍎 りんごあめ屋台：つやつや・1こだけ みどりの おたまあめ
+function ndApple(x, y, s, c, hi){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><line x1="0" y1="2" x2="0" y2="12" stroke="#F3E2C0" stroke-width="1.4"/><circle cx="0" cy="0" r="5" fill="' + c + '"/><path d="M-5 0 A5 5 0 0 0 5 0" fill="#000" opacity=".12"/><ellipse cx="-1.8" cy="-1.8" rx="1.4" ry="2" fill="#fff" opacity=".75"/><path d="M0 -5 q1 -2.4 2.6 -2.8" stroke="#6E4527" stroke-width=".8" fill="none"/>' + (hi || '') + '</g>'; }
+ND.ringoame = ndStall({ c1: "#8E5BD0", sign: "りんごあめ", sc: "#E8382F", fs: 8.4,
+  back: ndFrog(36, 66, .9),
+  top: '<rect x="50" y="52" width="32" height="9" rx="1.5" fill="#FFFDF5" stroke="#D9D2BC" stroke-width=".8"/>' +
+    [[54, 44, "#E8382F"], [61, 42, "#E8382F"], [68, 44, "#5CC15A"], [75, 42, "#E8382F"], [57.5, 48, "#E8382F"], [71.5, 48, "#E8382F"]].map(function(a){ return ndApple(a[0], a[1], .82, a[2], a[2] === "#5CC15A" ? '<circle cx="-1.6" cy=".4" r=".8" fill="#1B2B4A"/><circle cx="1.6" cy=".4" r=".8" fill="#1B2B4A"/>' : ''); }).join("") + ndTw(66, 36, .6, 0) + ndTw(80, 40, .5, .8),
+  fc: "#F3E9FF", front: ndApple(50, 76, 1.6, "#E8382F") + '<path d="M16 88 L84 88" stroke="#8E5BD0" stroke-width="2"/>' });
+
+// ⭕ わなげ屋台：けいひんに わっかが ひゅーん
+ND.wanage = ndStall({ c1: "#F2B92A", sign: "わなげ", sc: "#2E7FD6",
+  back: '<path d="M18 63 L18 56 L82 56 L82 63 Z M24 56 L24 49 L76 49 L76 56 Z" fill="#B57A45"/><path d="M18 56 h64 M24 49 h52" stroke="#8A5A34" stroke-width="1"/>' +
+    '<rect x="28" y="42" width="5" height="7" rx="1" fill="#4DB2FF"/><rect x="29.4" y="39.6" width="2.2" height="2.6" fill="#4DB2FF"/>' + ndOta(50, 45, .38, 0, "#5B3FA0") + '<g transform="translate(50 45) scale(.38)">' + ND_CROWN.replace('M-6 -6', 'M-6 -7') + '</g>' +
+    '<rect x="66" y="43" width="6" height="6" rx="1" fill="#FF6FA5"/><rect x="66" y="45.4" width="6" height="1.4" fill="#FFD54A"/>' +
+    '<rect x="24" y="50" width="4" height="6" rx="1" fill="#E8382F"/><ellipse cx="40" cy="53" rx="3.6" ry="3" fill="#FFD84A"/><rect x="58" y="50" width="5" height="6" rx="1" fill="#7CD67C"/><rect x="72" y="51" width="4" height="5" rx="1" fill="#FF8A3C"/>' +
+    '<ellipse cx="60.5" cy="54.6" rx="5" ry="1.6" fill="none" stroke="#E8382F" stroke-width="1.4"/>',
+  top: [[26, "#E8382F"], [27, "#2E7FD6"], [26.5, "#F2B92A"]].map(function(r, i){ return '<ellipse cx="' + r[0] + '" cy="' + (59.6 - i * 1.6) + '" rx="6" ry="2" fill="none" stroke="' + r[1] + '" stroke-width="1.6"/>'; }).join("") +
+    '<g class="nd-toss"><ellipse cx="34" cy="50" rx="4.4" ry="1.6" fill="none" stroke="#7CD67C" stroke-width="1.6"/></g>',
+  fc: "#2E7FD6", tc: "#fff", front: [[36, "#E8382F"], [50, "#FFD54A"], [64, "#7CD67C"]].map(function(r){ return '<circle cx="' + r[0] + '" cy="78.5" r="6" fill="none" stroke="' + r[1] + '" stroke-width="2.6"/>'; }).join("") });
+
+
+// 🐸⛄ カエルの雪だるま（12〜2月）：頭がカエルの形・はっぱの ぼうし
+ND.snowfrog = '<svg viewBox="0 0 100 100">' + GND +
+  '<path d="M32 66 L16 56 M18 58 L14 54 M20 60 L16 62 M68 66 L84 56 M82 58 L86 54 M80 60 L84 62" stroke="#6E4527" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="50" cy="74" r="20" fill="#fff"/><path d="M35 84 Q50 93 65 84" stroke="#D6E4F0" stroke-width="5" fill="none" opacity=".7"/>' +
+  '<circle cx="39" cy="34" r="8" fill="#fff"/><circle cx="61" cy="34" r="8" fill="#fff"/><ellipse cx="50" cy="46" rx="19" ry="13" fill="#fff"/><path d="M34 52 Q50 60 66 52" stroke="#D6E4F0" stroke-width="4" fill="none" opacity=".7"/>' +
+  '<circle cx="39" cy="34" r="3.2" fill="#222"/><circle cx="61" cy="34" r="3.2" fill="#222"/><circle cx="40" cy="33" r="1" fill="#fff"/><circle cx="62" cy="33" r="1" fill="#fff"/>' +
+  '<ellipse cx="35" cy="45" rx="3" ry="1.8" fill="#F7A8C8"/><ellipse cx="65" cy="45" rx="3" ry="1.8" fill="#F7A8C8"/>' +
+  '<path d="M33 56 Q50 63 67 56 L67 61 Q50 67 33 61 Z" fill="#3E9A4A"/><path d="M58 60 L60 74 L66 73 L63 60 Z" fill="#2F7D3A"/><path d="M59 70 h6 M59.4 67 h5.4" stroke="#FFD54A" stroke-width="1"/>' +
+  '<circle cx="50" cy="70" r="2" fill="#333"/><circle cx="50" cy="78" r="2" fill="#333"/>' +
+  '<path d="M50 30 Q42 22 46 16 Q52 20 50 30 Z" fill="#5CB85C"/><path d="M50 30 Q56 22 60 22 Q58 30 50 30 Z" fill="#4DB052"/><path d="M50 30 L50 26" stroke="#3E7A2A" stroke-width="1.2"/>' +
+  '<g fill="#fff"><circle class="nd-snow" cx="18" cy="18" r="1.6"/><circle class="nd-snow" style="animation-delay:1.2s" cx="84" cy="22" r="1.4"/><circle class="nd-snow" style="animation-delay:2.1s" cx="76" cy="8" r="1.2"/></g></svg>';
+
+// 🌀⛄ おたまの雪だるま（12〜2月）：雪の しっぽが にょろっと
+ND.snowotama = '<svg viewBox="0 0 100 100">' + GND.replace('cx="50"', 'cx="56"').replace('rx="30"', 'rx="38"') +
+  '<path d="M52 64 C64 56 72 72 82 62 Q88 56 94 58 C90 70 78 80 66 80 C60 80 56 82 52 84 Z" fill="#fff"/><path d="M58 80 C70 80 82 74 90 64" stroke="#D6E4F0" stroke-width="3" fill="none" opacity=".8"/>' +
+  '<circle cx="38" cy="68" r="22" fill="#fff"/><path d="M22 78 Q38 92 54 78" stroke="#D6E4F0" stroke-width="5" fill="none" opacity=".7"/>' +
+  '<circle cx="30" cy="64" r="3.4" fill="#222"/><circle cx="46" cy="64" r="3.4" fill="#222"/><circle cx="31" cy="63" r="1.1" fill="#fff"/><circle cx="47" cy="63" r="1.1" fill="#fff"/>' +
+  '<ellipse cx="24" cy="72" rx="3.2" ry="2" fill="#F7A8C8"/><ellipse cx="52" cy="72" rx="3.2" ry="2" fill="#F7A8C8"/>' +
+  '' +
+  '<g transform="rotate(-14 38 46)"><path d="M28 50 L31 36 L45 36 L48 50 Z" fill="#E8382F"/><ellipse cx="38" cy="50" rx="12" ry="2.6" fill="#C2312A"/><circle cx="38" cy="34.4" r="2.6" fill="#fff"/></g>' +
+  ndTw(70, 40, .8, 0) + '<g fill="#fff"><circle class="nd-snow" cx="16" cy="20" r="1.6"/><circle class="nd-snow" style="animation-delay:1.4s" cx="84" cy="26" r="1.4"/><circle class="nd-snow" style="animation-delay:2.3s" cx="62" cy="10" r="1.2"/></g></svg>';
+
+// ---- 表に入れる ----
+var ND_DEC = {
+  sukuiya:   { n: "おたますくいの屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  takoyaki:  { n: "おたまのたこやき屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  otamayaki: { n: "おたま焼き屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  shateki:   { n: "射的屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  wataame:   { n: "わたあめ屋台", p: 25, c: "fes", land: 1, bm: 1.45 },
+  ringoame:  { n: "りんごあめ屋台", p: 25, c: "fes", land: 1, bm: 1.45 },
+  wanage:    { n: "わなげ屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  oden:      { n: "おでん屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  ramen:     { n: "ケロ麺ラーメン屋台", p: 30, c: "fes", land: 1, bm: 1.45 },
+  fuusen:    { n: "ふうせん売り", p: 20, c: "fes", land: 1, bm: 1.3 },
+  kanransha: { n: "ミニ観覧車", p: 30, c: "park", land: 1, bm: 1.75 },
+  merry:     { n: "メリーゴーランド", p: 30, c: "park", land: 1, bm: 1.55 },
+  karaoke:   { n: "カラオケステージ", p: 30, c: "park", land: 1, bm: 1.5 },
+  ufo:       { n: "UFO", p: 25, c: "park", bm: 1.35 },
+  kaohame:   { n: "カエルの顔ハメパネル", p: 15, c: "park", land: 1, bm: 1.3 },
+  kataturi:  { n: "カタツムリのレース場", p: 20, c: "park", land: 1, bm: 1.4 },
+  swan:      { n: "スワンボート", p: 25, c: "park", bm: 1.25 },
+  roten:     { n: "カエルの露天風呂", p: 30, c: "frog", land: 1, bm: 1.45 },
+  ijiobake:  { n: "いじりぃおばけ", p: 15, c: "frog", bm: 1 },
+  busstop:   { n: "おたまバス停", p: 15, c: "tool", land: 1, bm: 1.3 },
+  gacha:     { n: "ラビのガチャガチャ機", p: 20, c: "tool", land: 1, bm: 1.05 },
+  picnic:    { n: "ピクニックシート", p: 15, c: "tool", land: 1, bm: 1.3 },
+  domino:    { n: "牌のドミノ", p: 20, c: "dp", land: 1, bm: 1.2 },
+  yakuman:   { n: "役満トロフィー", p: 25, c: "dp", land: 1, bm: .95 },
+  tulip:     { n: "チューリップ", p: 10, c: "nat", bm: .9 },
+  clover:    { n: "クローバー", p: 5, c: "nat", bm: .75 },
+  snowman:   { n: "雪だるま", p: 20, c: "sea", season: "12〜2月", land: 1, bm: 1.15 },
+  snowfrog:  { n: "カエルの雪だるま", p: 20, c: "sea", season: "12〜2月", land: 1, bm: 1.15 },
+  snowotama: { n: "おたまの雪だるま", p: 20, c: "sea", season: "12〜2月", land: 1, bm: 1.15 }
+};
+(function(){ for (var k in ND_DEC){ ND_DEC[k].svg = ND[k]; DEC[k] = ND_DEC[k]; } })();
+CATS.splice(4, 0, ["fes", "🏮 おまつり"], ["park", "🎡 ゆうえんち"]);
+SETS.fesfood = { n: "たべもの屋台セット", p: 60, w: 5.2, h: 2.1, parts: [["takoyaki", -1.65, 0, .95], ["oden", 0, 0, .95], ["ramen", 1.65, 0, .95]] };
+SETS.fessweet = { n: "スイーツ屋台セット", p: 60, w: 5.2, h: 2.1, parts: [["wataame", -1.65, 0, .95], ["otamayaki", 0, 0, .95], ["ringoame", 1.65, 0, .95]] };
+SETS.fesplay = { n: "あそび屋台セット", p: 60, w: 5.2, h: 2.1, parts: [["sukuiya", -1.65, 0, .95], ["shateki", 0, 0, .95], ["wanage", 1.65, 0, .95]] };
+SETS.yuenchi = { n: "ゆうえんちセット", p: 50, w: 6.2, h: 3.4, parts: [["kanransha", -1.4, 0, 1.4], ["merry", 1.2, 0, 1.15], ["fuusen", 3.2, 0, .7]] };
+SETS.fesfood.e = "🐙"; SETS.fessweet.e = "🍭"; SETS.fesplay.e = "🎯"; SETS.yuenchi.e = "🎡";
+// 字が入っているデコは 反転しない
+["sukuiya", "takoyaki", "otamayaki", "shateki", "wataame", "ringoame", "wanage", "oden", "ramen", "kaohame", "busstop", "yakuman"].forEach(function(k){ SP_NOFLIP[k] = 1; });
+NEW_CSS += '.nd-swim{animation:ndSwim 3.2s ease-in-out infinite alternate}@keyframes ndSwim{from{transform:translateX(-3px)}to{transform:translateX(3px)}}' +
+  '.nd-roll{animation:ndRoll 1.6s ease-in-out infinite}@keyframes ndRoll{0%,40%{transform:rotate(0)}70%,100%{transform:rotate(180deg)}}' +
+  '.nd-bob{animation:ndBob 2.8s ease-in-out infinite}@keyframes ndBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}' +
+  '.nd-hover{animation:ndHov 3s ease-in-out infinite}@keyframes ndHov{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+  '.nd-hop{animation:ndHop 1.6s ease-in-out infinite}@keyframes ndHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
+  '.nd-peek{animation:ndPeek 3.4s ease-in-out infinite}@keyframes ndPeek{0%,30%{transform:translateY(7px)}45%,80%{transform:translateY(0)}100%{transform:translateY(7px)}}' +
+  '.nd-cork{animation:ndCork 2.4s ease-in infinite;opacity:0}@keyframes ndCork{0%{transform:translate(0,0);opacity:0}8%{opacity:1}45%{transform:translate(-12px,-14px);opacity:1}55%,100%{transform:translate(-13px,-15px);opacity:0}}' +
+  '.nd-spin{animation:ndSpin 24s linear infinite}@keyframes ndSpin{to{transform:rotate(360deg)}}' +
+  '.nd-unspin{transform-box:fill-box;transform-origin:50% 0;animation:ndUnspin 24s linear infinite}@keyframes ndUnspin{to{transform:rotate(-360deg)}}' +
+  '.nd-turn{animation:ndTurn 3s ease-in-out infinite}@keyframes ndTurn{0%,50%{transform:rotate(0)}80%,100%{transform:rotate(180deg)}}' +
+  '.nd-note{animation:ndNote 2.6s ease-out infinite;opacity:0}@keyframes ndNote{0%{transform:translateY(4px);opacity:0}25%{opacity:1}100%{transform:translateY(-10px);opacity:0}}' +
+  '.nd-abduct{animation:ndAbd 3.6s ease-in infinite}@keyframes ndAbd{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(-38px);opacity:0}}' +
+  '.nd-beam{animation:ndBeam 1.8s ease-in-out infinite alternate}@keyframes ndBeam{from{opacity:.7}to{opacity:1}}' +
+  '.nd-crawl{animation:ndCrawl 9s ease-in-out infinite alternate}@keyframes ndCrawl{from{transform:translateX(0)}to{transform:translateX(2px)}}' +
+  '.nd-whisk{transform-box:fill-box;transform-origin:100% 0;animation:ndWhisk 1.2s ease-in-out infinite alternate}@keyframes ndWhisk{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}' +
+  '.nd-wob{animation:ndWob 2.2s ease-in-out infinite}@keyframes ndWob{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}' +
+  '.nd-yuge{animation:ndYuge 2.8s ease-in-out infinite}@keyframes ndYuge{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-4px);opacity:.95}}' +
+  '.nd-toss{animation:ndToss 2.6s ease-in-out infinite;opacity:0}@keyframes ndToss{0%{transform:translate(-6px,8px);opacity:0}10%{opacity:1}50%{transform:translate(12px,-6px)}85%{transform:translate(26px,4px);opacity:1}100%{transform:translate(26px,4px);opacity:0}}' +
+  '.nd-snow{animation:ndSnow 4s linear infinite;opacity:0}@keyframes ndSnow{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}';
 function spCanFlip(d){ return !!d && !d.gst && !SP_NOFLIP[d.d]; }
 function spInner(d){ var b = spBase(d), t = (d.r ? "rotate(" + d.r + "deg)" : "") + (d.f && spCanFlip(d) ? " scaleX(-1)" : ""); return t ? '<span class="rot" style="transform:' + t + '">' + b.art + '</span>' : b.art; }
 (function(){ try { var s = document.createElement("style"); s.textContent = ".dk .rot{display:block;transform-origin:50% 85%}"; document.head.appendChild(s); } catch (e) {} })();
