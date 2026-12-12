@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1212g】12/12 📲 新しい版が出ていたら 自分で読みなおす（ver.txt を見る・アイフォン対策）。係は【新1212f】のままでOK */
 /* ★【新1212e】12/12 🚀 さんぽから来たとき、動かしたばかりの並べ方を すぐ出す（sanpo_parts.js【新1212e】・係【新1212e】） */
 /* ★【新1212d】12/12 🐸 お庭に出したカエルは 3時間たっても 池にもどらない（ずっとお庭・池にもどすのは ドラッグで）。係【新1212d】といっしょに入れてね */
 /* ★【新1212c】12/12 ♨️ 露天風呂のデコの中のカエルを なくした（わたしの池のカエルを 入れて遊べる・sanpo_parts.js【新1212c】）。係は【新1212b】のままでOK */
@@ -948,6 +949,17 @@ var MAMA_HP = 10, MAMA_NEED = 8, MEAT = 30;   // ★1202 💗は10こ
 var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX = 125, PLAY_MAX = 25;   // ★ 池で遊べるのは25ひき・おうちとあわせて125ひきまで（★1211l 99→125）
 
 // ---- 係（GAS）とつながる ----
+// ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
+var APPV = "1212g";
+(function(){ try {
+  var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
+  fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+    t = String(t || "").trim(); if (!/^[0-9a-z]{3,12}$/.test(t) || t === APPV) return;
+    var k = "appv_try_" + t; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) { return; }
+    var u = location.pathname + (s ? s.replace(/([?&])v=[^&]*&?/, "$1").replace(/[?&]$/, "") : ""); u += (u.indexOf("?") < 0 ? "?" : "&") + "v=" + t + location.hash;
+    location.replace(u);
+  }).catch(function(){});
+} catch (e) {} })();
 var LIFF_ID = "2012536500-bI5c4W5M";
 var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
 var V = null, D = null, token = "", Q = Promise.resolve(), NEED = 1000, OTHERS = null;
