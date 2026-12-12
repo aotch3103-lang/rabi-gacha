@@ -7,6 +7,10 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1212e】12/12 🚀 さんぽから来たとき、動かしたばかりの並べ方を すぐ出す（sanpo_parts.js【新1212e】・係【新1212e】） */
+/* ★【新1212d】12/12 🐸 お庭に出したカエルは 3時間たっても 池にもどらない（ずっとお庭・池にもどすのは ドラッグで）。係【新1212d】といっしょに入れてね */
+/* ★【新1212c】12/12 ♨️ 露天風呂のデコの中のカエルを なくした（わたしの池のカエルを 入れて遊べる・sanpo_parts.js【新1212c】）。係は【新1212b】のままでOK */
+/* ★【新1212b】12/12 わたしの池：池の中に置いたデコ（スワンボート・ママ・ごっちゃんなど）の上を おたまが泳がないように（sanpo_parts.js【新1212b】）。係は【新1212b】 */
 /* ★【新1212a】12/12 新しいデコ29こ・セット4つ（🏮おまつり・🎡ゆうえんち の棚）。絵と表は sanpo_parts.js【新1212a】・ねだんは 係【新1212a】 */
 /* ★【新1211l】12/12 🪙「ラビにする」ボタン（🐸1ぴき・🧺まとめて・💮コンビ）・💮 なかよし手帳（図鑑）・おうち100ぴき（ぜんぶで125）・係【新1211l】といっしょに
    ★ 図鑑のならび：みやガエルを ササッチの前に（No.09）。図鑑のバー・コンプも13種で数える */
@@ -297,7 +301,7 @@ button.chip{cursor:pointer}
     <div class="more" id="more"></div>
     <div class="box detail"><div class="dtl">📋 くわしく</div><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
       <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 13</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
-    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは 顔を出したら タップ🔨<br>🌳 カエルは お庭にも置けるよ（3時間で 池にもどる）<br>🔍 池は 2本指で ひろげると 大きくなるよ</div>
+    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは 顔を出したら タップ🔨<br>🌳 カエルは お庭にも置けるよ（池の中へドラッグで もどる）<br>🔍 池は 2本指で ひろげると 大きくなるよ</div>
   </section>
 
   <!-- 図鑑 -->
@@ -1080,7 +1084,7 @@ var POND_FG = '';   // ★1205d 手前の石もはずした
 // 池の中？（x・y は％。カエルの足もと）
 function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
 // ★1211b お庭のカエル：f.out＝お庭に出した時こく。3時間で 自分で池にもどる（雨の日は ずっとお庭でOK）
-var LAND_MS = 3 * 3600 * 1000;
+var LAND_MS = 1e15;   // ★1212d お庭に出したカエルは ずっとお庭（自分で池にもどらない）
 function landOK(f){ return !!(f && f.out) && !inPond(f.x, f.y) && ((D && D.wx === "rain") || Date.now() - f.out < LAND_MS); }
 function landLayer(){ return (typeof ZOOM === "undefined" || !ZOOM) ? document.getElementById("spland") : null; }
 function landBox(){ var g = document.getElementById("spg"), Q = pondEl.getBoundingClientRect(); if (!g || !landLayer() || !Q.width) return null; var G = g.getBoundingClientRect();
@@ -1458,7 +1462,7 @@ function endDrag(){ if (!drag) return; var d = drag; drag = null; d.el.classList
   if (land && f.y > 0 && inPond(f.x, f.y)){ f.out = 0; }
   placeFrogEl(d.el, f);
   d.el.classList.remove("hop"); void d.el.offsetWidth; d.el.classList.add("hop");
-  if (land){ var r0 = pondEl.getBoundingClientRect(); try { if (!localStorage.getItem("ike-land1")){ localStorage.setItem("ike-land1", "1"); toast("🌳 お庭に出たよ！ 3時間くらいで かわいて、池にもどるよ（☔雨の日は ずっとお庭でOK）"); } } catch (er) {} }
+  if (land){ var r0 = pondEl.getBoundingClientRect(); try { if (!localStorage.getItem("ike-land1")){ localStorage.setItem("ike-land1", "1"); toast("🌳 お庭に出たよ！ 池にもどすときは、池の中へ ドラッグしてね"); } } catch (er) {} }
   act("place", { id: f.id, x: f.x, y: f.y, out: f.out }, true).catch(function(){}); }
 IKE_SEC.addEventListener("pointerup", endDrag); IKE_SEC.addEventListener("pointercancel", endDrag);
 function frogTap(fr){
@@ -2509,7 +2513,7 @@ DPBGM.want("ike");   // ★1202 わたしの池の曲（🎵のとき。iPhone�
 boot();
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1212a"></script>
+<script src="sanpo_parts.js?v=1212e"></script>
 <script>
 // ★1205f 🎁 プレゼントを開けたあと（エサ＝わたしの池で すぐ使う・エサばこ／デコ＝たまたまさんぽへ）
 var SP_GF = "";

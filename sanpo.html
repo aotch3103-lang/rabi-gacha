@@ -8,6 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 
+/* ★【新1212e】12/12 🚀 わたしの池へ移るとき、たまっている通信を ぜんぶは待たない（いまの並べ方は sendBeacon で送る・待つのは長くて1.5びょう）（sanpo_parts.js【新1212e】・係【新1212e】） */
+/* ★【新1212d】12/12 🐸 お庭に出したカエルは 3時間たっても 池にもどらない（みんなの池でも お庭のまま見える）。係【新1212d】 */
+/* ★【新1212c】12/12 ♨️ 露天風呂のデコの中のカエルを なくした（わたしの池のカエルを 入れて遊べる・sanpo_parts.js【新1212c】）。係は【新1212b】のままでOK */
+/* ★【新1212b】12/12 わたしの池：池の中に置いたデコ（スワンボート・ママ・ごっちゃんなど）の上を おたまが泳がないように（sanpo_parts.js【新1212b】）／デコを動かしたら すぐ スマホにも おぼえる（わたしの池に もどったとき すぐ新しい並べ方が出る）。係は【新1212b】 */
 /* ★【新1212a】12/12 新しいデコ29こ・セット4つ（🏮おまつり・🎡ゆうえんち の棚）。絵と表は sanpo_parts.js【新1212a】・ねだんは 係【新1212a】 */
 /* ★【新1209h】12/10 「📬 とどいた」タブに赤い●（まだ見ていないものがあるとき。開くと消える）。わたしの池・ポイ活のボタンの●はなくした（係【新1209h】の seen を使う） */
 /* ★【新1209e】12/9 💕ママおたまを ひとまわり大きく（ふつうのおたまの1.1倍→🍒で1.3倍）・😜いじりぃは上限なし（同じ人にも何びきでも）・のぞいた池を スマホにおぼえて すぐ出す（係【新1209e】といっしょに入れてね） */
@@ -674,7 +678,7 @@ var POND_BG = '<svg class="pbg" viewBox="0 0 400 300" preserveAspectRatio="none"
 var POND_FG = '<svg class="pfg" viewBox="0 0 400 300" preserveAspectRatio="none">' + rock(10, 168, 9) + rock(16, 206, 11) + rock(34, 228, 6) + rock(62, 258, 13) + rock(84, 270, 7) + rock(150, 288, 9) + rock(170, 292, 5) + rock(236, 290, 7) + rock(300, 276, 12) + rock(320, 270, 6) + rock(360, 244, 10) + rock(388, 206, 8) + '</svg>';
 // 池の中？（x・y は％。カエルの足もと）
 function inPond(x, y){ return Math.pow((x - 51) / 40, 2) + Math.pow((y - 61) / 29, 2) < 1; }
-function landOK(f){ return !!(f && f.out) && !inPond(f.x, f.y) && (WX === "rain" || Date.now() - f.out < 3 * 3600 * 1000); }   // ★1211b お庭のカエル（3時間で池へ・雨の日はずっと）
+function landOK(f){ return !!(f && f.out) && !inPond(f.x, f.y); }   // ★1212d お庭に出したカエルは ずっとお庭   // ★1211b お庭のカエル（3時間で池へ・雨の日はずっと）
 function freeSpot(others, near){
   var best = null, bd = -1;
   for (var t = 0; t < 40; t++){
@@ -922,7 +926,7 @@ var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 
 </script>
 <script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1212a"></script>
+<script src="sanpo_parts.js?v=1212e"></script>
 <script>
 // ===== たまたまさんぽ【新1205f】本番：係（ドラパンゲームの係【新1205f】の apiSanpo）とつながる =====
 // ★1205g うしろの保存は🔄を出さない（画面はもう変わっている。失敗したときだけ知らせて もどす）・係【新1205g】
@@ -1003,10 +1007,10 @@ function layOf(){ var p = MEP; return { deco: p.deco, gsave: p.gsave || {}, thDo
 function laySig(){ return MEP ? JSON.stringify(layOf()) : ""; }
 function syncLay(){ if (!MEP) return; clearTimeout(LT); LT = setTimeout(flushLay, 2000); }
 function layNow(){ clearTimeout(LT); LT = 0; var lay = layOf(); LASTLAY = JSON.stringify(lay); lay = JSON.parse(LASTLAY); lay.ls = ++LSEQ; return lay; }
-function flushLay(){ LT = 0; if (!MEP) return; var sig = laySig(); if (sig === LASTLAY) return; var lay = layNow(); LF++;
-  api("lay", { lay: lay, _q: 1, _lay: 1 }).then(function(j){ LF--; apply(j); }, function(e){ LF--; toast2(e.message); LASTLAY = ""; }); }
+function flushLay(){ LT = 0; if (!MEP) return; var sig = laySig(); if (sig === LASTLAY) return; var lay = layNow(); LF++; saveCache();   // ★1212b スマホにも すぐ おぼえる
+  api("lay", { lay: lay, _q: 1, _lay: 1 }).then(function(j){ LF--; apply(j); saveCache(); }, function(e){ LF--; toast2(e.message); LASTLAY = ""; }); }
 // とじるときは、のこっている並べ方を すぐ送る（sendBeacon）
-function beacon(){ if (!MEP) return; clearTimeout(LT); LT = 0; var sig = laySig(); if (sig === LASTLAY) return; LASTLAY = sig;
+function beacon(force){ if (!MEP) return; clearTimeout(LT); LT = 0; var sig = laySig(); if (!force && sig === LASTLAY) return; LASTLAY = sig;   // ★1212e force：送ったつもりでも まだ順番待ちのときは、もう一度 いまの並べ方を送る
   var lay = JSON.parse(sig); lay.ls = ++LSEQ; try { navigator.sendBeacon(GAS_URL, JSON.stringify({ a: "sanpo", t: token, op: "lay", r: rid(), lay: lay })); } catch (e) {} }
 window.addEventListener("pagehide", beacon);
 document.addEventListener("visibilitychange", function(){ if (document.hidden) beacon(); });
@@ -1445,9 +1449,13 @@ $("bShop").onclick = openShop; $("bWant").onclick = openWant; $("bBox").onclick 
 $("again").onclick = function(){ gag(true); };
 $("ttlBtn").onclick = function(){ gag(true); };
 // ★ ポイ活おたま・わたしの池へ（並べ方をのこしてから移る）
-document.querySelectorAll(".homebar a").forEach(function(a){ a.addEventListener("click", function(e){ var ch = MEP && laySig() !== LASTLAY; if (!ch && !LF && !WANT_T) return; e.preventDefault(); if (ch){ clearTimeout(LT); flushLay(); } setTimeout(function(){ Promise.all([Q, LQ]).then(function(){ location.href = a.getAttribute("href"); }); }, WANT_T ? 700 : 0); }); });
+// ★1212e たまっている通信を ぜんぶは待たない：いまの並べ方を スマホに おぼえて、係へは ページを出ても とどく送り方（sendBeacon）で送る。待つのは 長くて1.5びょう
+document.querySelectorAll(".homebar a").forEach(function(a){ a.addEventListener("click", function(e){ var ch = MEP && (LT || laySig() !== LASTLAY); if (!ch && !LF && !WANT_T) return; e.preventDefault();
+  if (ch || LF) beacon(true); saveCache();
+  var go = function(){ if (go.d) return; go.d = 1; location.href = a.getAttribute("href"); };
+  setTimeout(function(){ Promise.all([Q, LQ]).then(go, go); setTimeout(go, 1500); }, WANT_T ? 700 : 0); }); });
 var CKEY = "sanpo_cache_v1", START = /^#mine/.test(location.hash) ? "mine" : "look", OPENBOX = /box/.test(location.hash);
-function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, seen: SEENIB, list: LIST, month: MONTH, wx: WX, me: MEP, bowl: BOWL })); } catch (e) {} }
+function saveCache(){ try { if (!MEP) return; localStorage.setItem(CKEY, JSON.stringify({ ls: LSEQ, at: Date.now(), nick: NICK, trial: TRIAL, admin: ADMIN, gama: ME.gama, day: DAY, inbox: INBOX, seen: SEENIB, list: LIST, month: MONTH, wx: WX, me: MEP, bowl: BOWL })); } catch (e) {} }
 function showApp(){ $("wxsw").hidden = !TRIAL; $("again").hidden = true; $("gate").hidden = true; $("app").hidden = false; }
 // ===== ★【新1209a】😜 いじりぃ（なまず・ふぐ）を池に出す・［😜 おたまを いじる］・🔍 いきなり2本指で 大きく =====
 // ★ 😜 いじりぃなまず（前から見た形）。v：1 まんまる目／2 小さい目。w：しっぽのゆれ・fw：ひれ・pk：ちょんちょん（0〜1）・sd：ちょんちょんする ひげ（-1 左／1 右）

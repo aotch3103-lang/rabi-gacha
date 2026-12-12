@@ -1,4 +1,4 @@
-// ===== sanpo_parts.js【新1212a】（★1212a 新しいデコ29こ・セット4つ・🏮おまつり／🎡ゆうえんち の棚）【もと1205h】（わたしの池の天気・夜・雨を さんぽと同じに）たまたまさんぽの デコの表・絵・わたしの池にデコを出すしくみ（sanpo.html と ike.html で分けあう） =====
+// ===== sanpo_parts.js【新1212e】（★1212e わたしの池：さんぽで動かしたばかりの並べ方を すぐ出す／★1212c ★1212c 露天風呂の中のカエルを なくした／★1212b わたしの池：池の中のデコを おたま・いじりぃより上に／★1212a 新しいデコ29こ・セット4つ・🏮おまつり／🎡ゆうえんち の棚）【もと1205h】（わたしの池の天気・夜・雨を さんぽと同じに）たまたまさんぽの デコの表・絵・わたしの池にデコを出すしくみ（sanpo.html と ike.html で分けあう） =====
 // 絵を変えたら、sanpo.html・ike.html の ?v= の数字も変えてね（スマホが古いのをおぼえているから）
 var PAI = '<svg viewBox="0 0 90 44" xmlns="http://www.w3.org/2000/svg">' +
   [[6, 14, -8], [34, 8, 4], [62, 15, -3]].map(function(p){
@@ -771,17 +771,16 @@ ND.swan = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="44" ry="9" fi
   '<path d="M93 26 L99 30 L93 31 Z" fill="#FF8A1E"/><path d="M91 26 L94 25 L94 31 Z" fill="#222"/><circle cx="88.6" cy="27" r="1.2" fill="#1B2B4A"/><ellipse cx="88" cy="30.4" rx="1.6" ry="1" fill="#F7A8C8"/>' +
   '<path d="M18 64 Q26 56 30 66" fill="#fff" stroke="#D6DCE4" stroke-width="1"/></g></svg>';
 
-// ♨️ カエルの露天風呂：頭にタオル・湯気
+// ♨️ カエルの露天風呂：湯気だけ（★1212c わたしの池のカエルを 入れて遊べるように、中のカエルは なし）
 ND.roten = '<svg viewBox="0 0 100 100">' + GND +
   '<rect x="78" y="34" width="3" height="40" fill="#6E4527"/><rect x="70" y="24" width="20" height="16" rx="2" fill="#B57A45" stroke="#6E4527" stroke-width="1.4"/><circle cx="80" cy="36" r="2.4" fill="none" stroke="#C2312A" stroke-width="1.6"/>' +
   '<path d="M76 32 q-1.4 -2 0 -4 q1.4 -2 0 -4 M80 32 q-1.4 -2 0 -4 q1.4 -2 0 -4 M84 32 q-1.4 -2 0 -4 q1.4 -2 0 -4" stroke="#C2312A" stroke-width="1.3" fill="none"/>' +
   '<ellipse cx="46" cy="78" rx="38" ry="13" fill="#7C7C7C"/><ellipse cx="46" cy="76" rx="32" ry="9.6" fill="#7FD0FF"/><ellipse cx="46" cy="76" rx="32" ry="9.6" fill="none" stroke="#fff" stroke-width="1" opacity=".6" class="nw-ripple" style="transform-origin:46px 76px"/>' +
-  ndFrog(46, 82, 1.05, { top: '<path d="M-8 -27 Q0 -31 8 -27 L7 -24.5 Q0 -27 -7 -24.5 Z" fill="#fff" stroke="#C9CED6" stroke-width=".6"/>', mouth: '<path d="M-3.5 -15 Q0 -12.4 3.5 -15" stroke="#1B2B4A" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-9 -15.4 q1.6 1 3.2 0 M5.8 -15.4 q1.6 1 3.2 0" stroke="#FF6FA5" stroke-width=".8" fill="none"/>' }) +
   '<path d="M14 76 Q14 86 46 87 Q78 86 78 76 Q78 82 46 83 Q14 82 14 76 Z" fill="#7FD0FF" opacity=".9"/>' +
   [[12, 74, 7], [22, 84, 6], [36, 89, 7], [56, 89, 7], [70, 84, 6], [80, 74, 7], [18, 68, 5], [76, 67, 5]].map(function(r){ return '<ellipse cx="' + r[0] + '" cy="' + r[1] + '" rx="' + r[2] + '" ry="' + (r[2] * .7) + '" fill="#9AA2AE"/><ellipse cx="' + (r[0] - 1.4) + '" cy="' + (r[1] - 1.4) + '" rx="' + (r[2] * .5) + '" ry="' + (r[2] * .3) + '" fill="#C9CED6"/>'; }).join("") +
   '<path d="M62 72 L70 72 L69 78 L63 78 Z" fill="#D9B98A" stroke="#8A5A34" stroke-width=".8"/>' +
-  '<g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">' + [[21, 0], [30, 1.2], [67, .6]].map(function(w){ return '<path class="nd-yuge" style="animation-delay:' + w[1] + 's" d="M' + w[0] + ' 66 q-4 -5 0 -10 q4 -5 0 -10"/>'; }).join("") + '</g>' +
-  '<g fill="#fff" opacity=".9"><circle class="nw-smoke" cx="30" cy="64" r="4"/><circle class="nw-smoke" style="animation-delay:.8s" cx="70" cy="62" r="4.4"/><circle class="nw-smoke" style="animation-delay:1.6s" cx="24" cy="58" r="3.6"/><circle class="nw-smoke" style="animation-delay:2.2s" cx="66" cy="66" r="3"/></g></svg>';
+  '<g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">' + [[30, 0], [46, 1.2], [62, .6]].map(function(w){ return '<path class="nd-yuge" style="animation-delay:' + w[1] + 's" d="M' + w[0] + ' 66 q-4 -5 0 -10 q4 -5 0 -10"/>'; }).join("") + '</g>' +
+  '<g fill="#fff" opacity=".9"><circle class="nw-smoke" cx="30" cy="64" r="4"/><circle class="nw-smoke" style="animation-delay:.8s" cx="56" cy="62" r="4.4"/><circle class="nw-smoke" style="animation-delay:1.6s" cx="40" cy="58" r="3.6"/><circle class="nw-smoke" style="animation-delay:2.2s" cx="66" cy="66" r="3"/></g></svg>';
 
 // 👻 いじりぃおばけ：シーツをかぶってるけど、なまずの ひげと しっぽが 出てる
 ND.ijiobake = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="20" ry="4" fill="#000" opacity=".12" class="nd-shadow"/>' +
@@ -1006,7 +1005,10 @@ function spTod(g, k, wx){
 var SPIKE = (function(){
   var G = null, P = null, ok = false, built = false;
   function $i(id){ return document.getElementById(id); }
-  function cache(){ try { var C = JSON.parse(localStorage.getItem("sanpo_cache_v1") || "null"); if (C && C.me) return { theme: C.me.theme, rim: C.me.rim, deco: C.me.deco, likes: C.me.likes, un: 0 }; } catch (e) {} return null; }
+  function cache(){ try { var C = JSON.parse(localStorage.getItem("sanpo_cache_v1") || "null"); if (C && C.me) return { theme: C.me.theme, rim: C.me.rim, deco: C.me.deco, likes: C.me.likes, un: 0, ls: C.ls || 0, at: C.at || 0 }; } catch (e) {} return null; }
+  // ★1212e さんぽで いま動かしたばかり（2分以内）で、係の答えが それより古いときは、スマホに おぼえた並べ方を出す（係に とどくまでの あいだ）
+  function fresh(sp){ var C = cache(); if (!sp || !C || !C.ls || !C.at || Date.now() - C.at > 120000 || (sp.ls || 0) >= C.ls) return sp;
+    var o = {}; for (var k in sp) o[k] = sp[k]; o.theme = C.theme; o.rim = C.rim; o.deco = C.deco; return o; }
   function mount(){
     if (built) return !!G; var sc = $i("pscroll"); if (!sc) return false; built = true;
     var st = document.createElement("style"); st.textContent = SP_GARDEN_CSS + SP_IKE_CSS; document.head.appendChild(st);
@@ -1019,7 +1021,7 @@ var SPIKE = (function(){
     setInterval(sky, 60000);
     return true;
   }
-  function set(sp){ if (!sp) return; P = sp; ok = true; if (mount()) after(); dot(); }
+  function set(sp){ if (!sp) return; P = fresh(sp); ok = true; if (mount()) after(); dot(); }
   function dot(){ var n = P && P.un || 0;
     document.querySelectorAll('[data-t="mise"],.sanpo-go').forEach(function(b){ b.classList.toggle("sp-dot", n > 0); });
     var lk = $i("splk"); if (lk) lk.textContent = P ? "💕 " + (P.likes || 0) : ""; }
@@ -1050,7 +1052,8 @@ var SPIKE = (function(){
       if (SETS[d.d] && d.pi === undefined) return;   // ばらしていないセットは さんぽで開いたときに ならぶ
       var b = spBase(d), e = document.createElement("div"); e.className = "dk spd d-" + d.d;
       e.innerHTML = spInner(d);
-      if (wet){ e.style.cssText = "left:" + q.x + "%;top:" + q.y + "%;font-size:" + (dfsP * b.m * (d.s || 1)).toFixed(1) + "px"; if (anchor) pond.insertBefore(e, anchor); else pond.appendChild(e); }
+      // ★1212b 池の中のデコも、たまたまさんぽと同じく おたま・いじりぃ（池の絵）より上へ。カエルとは 下にあるほど手前（10＋たての位置）
+      if (wet){ e.style.cssText = "left:" + q.x + "%;top:" + q.y + "%;z-index:" + (10 + Math.round(q.y)) + ";font-size:" + (dfsP * b.m * (d.s || 1)).toFixed(1) + "px"; pond.appendChild(e); }
       else { if (d.pc){ x = (Q.left - Gr.left + q.x / 100 * Q.width) / Gr.width * 100; y = (Q.top - Gr.top + q.y / 100 * Q.height) / Gr.height * 100; }
         e.style.cssText = "left:" + x + "%;top:" + y + "%;z-index:" + (10 + Math.round(y)) + ";font-size:" + (dfsL * b.m * (d.s || 1)).toFixed(1) + "px"; land.appendChild(e); }
     });
@@ -1064,6 +1067,6 @@ var SPIKE = (function(){
     if (m < top - 1) G.style.marginTop = Math.ceil(base + top - m + 4) + "px";
     if (!room.n){ room.n = 1; setTimeout(function(){ room(); room.n = 0; }, 400); } }
   function bg(){ return POND_BG2; }
-  (function(){ var c = cache(); if (c){ P = c; ok = true; } if (window.SP_LAST){ P = window.SP_LAST; ok = true; } if (ok && mount()) after(); })();
+  (function(){ var c = cache(); if (c){ P = c; ok = true; } if (window.SP_LAST){ P = fresh(window.SP_LAST); ok = true; } if (ok && mount()) after(); })();
   return { set: set, after: after, bg: bg, on: function(){ return ok; } };
 })();
