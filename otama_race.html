@@ -16,6 +16,7 @@
   ・LINEの外で開いたときや、池を読めなかったときは、見本のおたま・見本のいじりぃで遊べる
   ★1213b 4つの力（スタート・スピード・スタミナ・テクニック）／レース用エサ5種×3ランク（3回まで）
          装備は 足もと・からだ・もちもの に1個ずつ（各5種・10ラビ）／いじりぃは いじりぃ鉢からつれていく（無料）
+  ★1213c 3本の長さ（小川8秒・池12秒・3本目10秒）／追い上げ・後半のハプニング・ゴール前のデッドヒート／ママのスタート合図・レースのあいだの中間発表・優勝発表
   ・本番では、エントリー・エサ・装備を係に送り、レースの計算と結果も係で記録する予定
 -->
 <style>
@@ -121,6 +122,24 @@ p{margin:0}
 .tline{border-top:1px solid #EDF2F0;padding:5px 0}
 .tline small{display:block;font-size:10px;color:#55626B;padding-left:26px}
 .final{padding:10px 12px;background:#FFF4E5;border-radius:12px;font-size:13px;font-weight:700;color:#7A3410}
+.show{position:absolute;inset:0;z-index:5;background:rgba(14,42,51,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px}
+.show .sign{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#FFF4E5;color:#7A3410;border:3px solid #fff;border-radius:14px;padding:6px 14px;font-weight:800;font-size:17px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15);animation:pop .35s ease-out}
+.show .sign small{display:block;font-size:11px;text-align:center;color:#9A5A2A}
+.show .mama{position:absolute;left:10px;bottom:-4px;height:150px;animation:hopin .45s ease-out}
+.show .flag{position:absolute;left:66px;bottom:92px;font-size:30px;transform-origin:bottom left;transition:transform .2s}
+.show .flag.up{transform:rotate(-35deg) translateY(-14px)}
+.show .say{position:absolute;left:96px;bottom:98px;background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:18px;color:#1F2A33;max-width:calc(100% - 110px)}
+.show .say:before{content:"";position:absolute;left:-8px;bottom:10px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.show .say.don{font-size:30px;color:#C2410C}
+.show .res{position:absolute;right:10px;top:62px;left:96px;background:#fff;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.6}
+.show .res b{font-size:13px}
+.show .skip{position:absolute;right:8px;bottom:8px;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.9);font-size:12px;font-weight:800;color:#1F4E5F}
+.cf{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(360px) rotate(540deg)}}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes hopin{from{transform:translateY(60px)}60%{transform:translateY(-8px)}to{transform:translateY(0)}}
+.ready .ota .fx{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translateX(-1px)}50%{transform:translateX(1px)}100%{transform:translateX(-1px)}}
 .back{font-size:13px;color:#1F4E5F;font-weight:700;text-decoration:none}
 </style>
 </head>
@@ -218,7 +237,7 @@ p{margin:0}
         <div><h2 id="rTitle"></h2><p class="small" id="rCond"></p></div>
         <span class="clock" id="clock">0.00秒</span>
       </div>
-      <div id="trackBox"></div>
+      <div id="trackBox" style="position:relative"></div>
       <p class="small" id="rDesc"></p>
       <div style="display:flex;gap:8px">
         <button type="button" class="big" style="flex:1;min-height:46px;font-size:15px" id="play"></button>
@@ -258,7 +277,7 @@ var FOODS = [
 ];
 var RANKS = [{ n: "ふつう", p: 5, v: 1 }, { n: "じょう", p: 10, v: 2 }, { n: "とくじょう", p: 20, v: 3 }];
 var BENTO_V = [1, 1, 2];   // とくせいべんとうは ぜんぶの力が少しずつ（ふつう・じょう＋1、とくじょう＋2）
-var K = { sp: .011, st: .022, sm: .018, luck: .21 };   // 力の効きめ（バランス調整はここ）
+var K = { sp: .011, st: .012, sm: .028, luck: .21, rb: .3, heat: 2 };   // rb＝追い上げ・heat＝ゴール前のゆらぎ   // 力の効きめ（バランス調整はここ）
 var GEARS = {
   foot: { n: "🦶 足もと", list: [
     ["skate", "🛼", "ローラースケート", "スタートが速い・後半つかれる・はれが得意"],
@@ -294,7 +313,8 @@ var S = { rabi: START_RABI, day: nextDay(), cond: "sun", pickId: "s1", feeds: []
 try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv) for (var k in sv) S[k] = sv[k]; } catch (e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 var tab = S.entry ? "table" : "entry", showAll = false;
-var R = { ri: 0, t: 0, running: false, seen: [false, false, false], next: null, raf: 0, last: 0, cache: {} };
+var R = { ri: 0, t: 0, running: false, seen: [false, false, false], next: null, raf: 0, last: 0, cache: {}, tm: [], intro: [false, false, false], phase: "" };
+var MAMA_IMG = "data:image/webp;base64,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";   // たまたまさんぽの ママの絵（sanpo_parts.js の GUEST.g_mama と同じ）
 
 var SAMPLE = [
   { id: "s1", name: "黄緑のおたま", sub: "育ち3・足2本", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 4 },
@@ -379,10 +399,10 @@ function roster(){
   ];
 }
 function courses(){ return [
-  { name: "小川コース", short: "小川", kind: "straight", obs: null, len: 5, desc: "まっすぐのスピード勝負！⚡スタートとスケートのダッシュが目立つよ" },
-  { name: "池ぐるっとコース", short: "池", kind: "pond", obs: null, len: 8, desc: "陸上トラックみたいな形。外側の子ほど前からスタート。💪スタミナとカーブのうまさが大事" },
-  S.day === "wed" ? { name: "岩場コース", short: "岩場", kind: "straight", obs: "rock", len: 6, desc: "岩をよけながら泳ぐよ。🌀テクニック・カエルキック・岩よけゴーグルが強い" }
-                  : { name: "牌の島コース", short: "牌の島", kind: "straight", obs: "tile", len: 6, desc: "ぷかぷかうく牌の間をすりぬけるよ。🌀テクニック・牌のお守りで牌サーフィン！" }]; }
+  { name: "小川コース", short: "小川", kind: "straight", obs: null, len: 8, desc: "まっすぐのスピード勝負！⚡スタートとスケートのダッシュが目立つよ" },
+  { name: "池ぐるっとコース", short: "池", kind: "pond", obs: null, len: 12, desc: "陸上トラックみたいな形。外側の子ほど前からスタート。💪スタミナとカーブのうまさが大事" },
+  S.day === "wed" ? { name: "岩場コース", short: "岩場", kind: "straight", obs: "rock", len: 10, desc: "岩をよけながら泳ぐよ。🌀テクニック・カエルキック・岩よけゴーグルが強い" }
+                  : { name: "牌の島コース", short: "牌の島", kind: "straight", obs: "tile", len: 10, desc: "ぷかぷかうく牌の間をすりぬけるよ。🌀テクニック・牌のお守りで牌サーフィン！" }]; }
 
 // ===== 池ぐるっと（陸上トラック形） =====
 var PCX = 0, PCY = 125;
@@ -404,7 +424,7 @@ function stad(i, p){ var g = geo(i); return pathAt(i, g.u0 + p * g.D); }
 function curves(i){ var g = geo(i); return [[g.L, g.L + g.C], [3 * g.L + g.C, 3 * g.L + 2 * g.C]].map(function(c){ return [(c[0] - g.u0) / g.D * 100, (c[1] - g.u0) / g.D * 100]; }).filter(function(c){ return c[1] > 0; }).map(function(c){ return [Math.max(0, c[0]), c[1]]; }); }
 
 // ===== レースの計算（係がやる計算の おためし版） =====
-function simOne(o, i, ri, course, inj){
+function simOne(o, i, ri, course, inj, lead){
   var cond = S.cond, dt = .1, cc = cond === "sun" ? 1 : cond === "rain" ? 2 : 3, G = o.gear || {};
   var has = function(x){ return G.foot === x || G.body === x || G.item === x; };
   var amp = cond === "wind" ? .13 : cond === "rain" ? .09 : .05;
@@ -412,12 +432,12 @@ function simOne(o, i, ri, course, inj){
   var r = rng(S.seed * 97 + i * 13 + ri * 7919 + cc * 1000);
   var luck = 1 - K.luck + 2 * K.luck * r();
   var slip = has("banana") && r() < (cond === "wind" ? .12 : .3) * (has("clover") ? .5 : 1);
-  var jetAt = 8 + r() * 10, jetBad = r() < .2;
+  var jetAt = 10 + r() * 12, jetBad = r() < .2;
   var full = o.oen && r() < .25;
   var base = 3 * luck * (cond === "rain" ? 1.1 : 1);
   var lr = rng(S.seed * 31 + i * 5 + ri * 101);
   var cv = curves(i), events = [];
-  if (course.obs) events = [{ at: 100 * (.28 + .1 * lr()), type: course.obs }, { at: 100 * (.6 + .12 * lr()), type: course.obs }];
+  if (course.obs) events = [{ at: 100 * (.22 + .1 * lr()), type: course.obs }, { at: 100 * (.5 + .1 * lr()), type: course.obs }, { at: 100 * (.76 + .1 * lr()), type: course.obs }];
   if (course.kind === "pond") events = cv.map(function(c){ return { at: c[0] + 2, type: "curve" }; });
   var obs = course.obs ? events.map(function(e){ return e.at; }) : [];
   var luckBad = has("clover") ? .5 : 1, softHit = has("float") ? .5 : 1;
@@ -439,7 +459,8 @@ function simOne(o, i, ri, course, inj){
     if (ri === 2 && o.oen && d >= 80){ if (full){ if (d < 88) tag = "full"; } else { m *= 1.3; tag = "spurt"; } }
     if (pen > 0){ m = (penTag === "surf" || penTag === "hop" || penTag === "curl" ? m * penM : penM) * (tag === "slip" ? .5 : 1); tag = tag === "slip" ? "slip" : penTag; pen -= dt; }
     if (inj) inj.forEach(function(q){ if (st >= q.at && st < q.at + q.dur){ m *= q.m; tag = q.tag; } });
-    var v = base * m * (1 + (r() * 2 - 1) * amp), d0 = d;
+    if (lead){ var L0 = lead[Math.min(lead.length - 1, Math.round(st / dt))]; if (L0 > d) m *= 1 + K.rb * Math.min(.15, (L0 - d) / 100); }   // 追い上げ：うしろの子ほど少しだけ速い
+    var v = base * m * (1 + (r() * 2 - 1) * amp * (d >= 80 ? K.heat : 1)), d0 = d;   // ゴール前はデッドヒート
     d += v * dt; st += dt;
     events.forEach(function(e){
       if (d0 < e.at && d >= e.at){
@@ -468,12 +489,15 @@ function race(ri){
   var key = [S.day, S.cond, S.seed, ri, JSON.stringify(myEntry()), BOWL.length].join("|");
   if (R.cache[key]) return R.cache[key];
   var course = courses()[ri], ros = roster();
-  var res = ros.map(function(o, i){ return simOne(o, i, ri, course, null); });
+  var res = ros.map(function(o, i){ return simOne(o, i, ri, course, null, null); });
+  function leadOf(rs){ var n = Math.max.apply(null, rs.map(function(x){ return x.pts.length; })), a = []; for (var k = 0; k < n; k++) a.push(Math.max.apply(null, rs.map(function(x){ return x.pts[Math.min(k, x.pts.length - 1)]; }))); return a; }
+  var lead = leadOf(res);
+  res = ros.map(function(o, i){ return simOne(o, i, ri, course, null, lead); });
   // 😜 いじりぃ：1本に1回だけ、きまった時間にじゃまする
   var inj = ros.map(function(){ return []; }), any = false;
   ros.forEach(function(o, i){
     if (o.gear.item !== "ijiri" || !o.ij) return;
-    var at = 10 + rng(S.seed * 13 + ri * 7 + i)() * 8, now = res.map(function(x){ return posAt(x, at); }), tgt = -1, best = -1;
+    var at = 12 + rng(S.seed * 13 + ri * 7 + i)() * 10, now = res.map(function(x){ return posAt(x, at); }), tgt = -1, best = -1;
     res.forEach(function(x, j){
       if (j === i || now[j] >= 100) return;
       if (o.ij === "f" && now[j] > now[i]) return;   // ふぐ：自分のすぐ後ろの子／なまず：トップの子
@@ -486,7 +510,7 @@ function race(ri){
     inj[i].push({ at: at, dur: 1, m: 1, tag: "go", k: o.ij, tg: tgt });
     any = true;
   });
-  if (any) res = ros.map(function(o, i){ return inj[i].length ? simOne(o, i, ri, course, inj[i]) : res[i]; });
+  if (any) res = ros.map(function(o, i){ return inj[i].length ? simOne(o, i, ri, course, inj[i], lead) : res[i]; });
   res.forEach(function(x, i){ x.inj = inj[i]; });
   var maxFin = Math.max.apply(null, res.map(function(x){ return x.ft; }));
   var end = course.len - .4 + rng(S.seed * 7 + ri * 3 + 3)() * .8, scale = end / maxFin;
@@ -611,6 +635,7 @@ function buildTrack(){
   }
   Rc.res.forEach(function(o, i){ html += '<span class="ijk" style="opacity:0"></span>'; });
   html += "</div>";
+  html += '<div class="show" id="show" hidden></div>';
   $("trackBox").innerHTML = html;
   lanesEl = Array.prototype.slice.call($("trackBox").querySelectorAll(".ota"));
   ijEl = Array.prototype.slice.call($("trackBox").querySelectorAll(".ijk"));
@@ -671,7 +696,7 @@ function frame(){
   st.sort(function(a, b){ if (a.fin && b.fin) return a.o.time - b.o.time; if (a.fin) return -1; if (b.fin) return 1; return b.d - a.d; });
   $("ordTitle").textContent = done ? (R.ri + 1) + "本目のけっか" : "いまの順位";
   $("ord").innerHTML = st.map(function(x, i){ return '<div class="ord"><span class="rk">' + (i + 1) + '位</span><span class="cdot" style="width:10px;height:10px;background:' + x.o.body + '"></span><span class="nm">' + esc(x.o.name) + (x.o.you ? "（あなた）" : "") + '</span><span class="st">' + (x.fin ? x.o.time.toFixed(2) + "秒" + (done ? "（" + (6 - i) + "点）" : "") : (t === 0 ? "スタートまち" : x.q ? esc(x.q.by) + "の" + IJN[x.q.k][1].replace("いじりぃ", "") + "に" + BUB[x.tag] : (BUB[x.tag] || "およいでる"))) + '</span></div>'; }).join("");
-  $("play").textContent = R.running ? "一時停止" : (done ? (R.ri === 2 ? "もう一度見る" : "このレースをもう一度") : (t > 0 ? "つづきから" : (R.ri === 0 ? "3本勝負スタート！" : (R.ri + 1) + "本目スタート！")));
+  $("play").textContent = R.phase === "inter" ? "つぎのレースへ" : R.running ? "一時停止" : (done ? (R.ri === 2 ? "もう一度見る" : "このレースをもう一度") : (t > 0 ? "つづきから" : (R.ri === 0 ? "3本勝負スタート！" : (R.ri + 1) + "本目スタート！")));
 }
 function totals(){
   var all = [0, 1, 2].map(race), ros = roster();
@@ -708,27 +733,79 @@ function drawResult(){
 }
 
 // ===== 再生 =====
-function halt(){ if (R.raf) cancelAnimationFrame(R.raf); R.raf = 0; if (R.next){ clearTimeout(R.next); R.next = null; } }
+function halt(){ if (R.raf) cancelAnimationFrame(R.raf); R.raf = 0; R.tm.forEach(clearTimeout); R.tm = []; }
+function later(ms, fn){ R.tm.push(setTimeout(fn, ms)); }
+function showBox(html){ var b = $("show"); if (!b) return; b.innerHTML = html; b.hidden = !html; }
+function mamaHtml(say, cls, flagUp){ return '<img class="mama" src="' + MAMA_IMG + '" alt="ママ"><span class="flag' + (flagUp ? " up" : "") + '">🚩</span>' + (say ? '<span class="say' + (cls ? " " + cls : "") + '">' + say + '</span>' : ""); }
+function signHtml(ri){ var c = courses()[ri]; return '<div class="sign">第' + (ri + 1) + 'レース　' + c.name + '<small>' + CONDS[S.cond][0] + "・" + CONDS[S.cond][1] + '</small></div>'; }
+var SKIP = '<button type="button" class="skip" id="skip">とばす ▶</button>';
+// 🏁 スタートの合図（ママ）
+function intro(){
+  halt(); R.running = true; R.phase = "intro"; var ri = R.ri, trk = $("trk");
+  showBox(signHtml(ri) + SKIP); frame();
+  later(700, function(){ showBox(signHtml(ri) + mamaHtml("位置について…") + SKIP); });
+  later(2000, function(){ showBox(signHtml(ri) + mamaHtml("よーい…") + SKIP); if (trk) trk.classList.add("ready"); });
+  later(3300, function(){ showBox(signHtml(ri) + mamaHtml("ドン！", "don", true)); });
+  later(3900, function(){ if (trk) trk.classList.remove("ready"); startRun(); });
+}
+function startRun(){ halt(); showBox(""); R.intro[R.ri] = true; R.phase = "run"; run(); }
 function play(){
   halt();
   var Rc = race(R.ri); if (R.t >= Rc.end) R.t = 0;
+  if (R.t === 0 && !R.intro[R.ri]) return intro();
+  R.phase = "run"; run();
+}
+function run(){
   R.running = true; R.last = performance.now();
   function step(now){
     var dt = Math.min(.1, (now - R.last) / 1000); R.last = now;
     var end = race(R.ri).end;
     R.t = Math.min(end, R.t + dt);
     if (R.t < end){ frame(); R.raf = requestAnimationFrame(step); return; }
-    R.raf = 0; R.seen[R.ri] = true;
-    if (R.ri < 2){ frame(); drawRaceSide(); R.next = setTimeout(function(){ R.next = null; R.ri++; R.t = 0; buildTrack(); drawRaceSide(); play(); }, 1600); }
-    else { R.running = false; frame(); drawRaceSide(); }
+    R.raf = 0; R.seen[R.ri] = true; frame(); drawRaceSide();
+    if (R.ri < 2) inter(); else fin();
   }
   frame(); R.raf = requestAnimationFrame(step);
 }
-function pause(){ halt(); R.running = false; frame(); }
-function resetRace(){ halt(); R.ri = 0; R.t = 0; R.running = false; R.seen = [false, false, false]; R.cache = {}; }
+// ⏸️ レースのあいだ：この1本のけっかと、いまの合計
+function inter(){
+  R.phase = "inter"; R.running = true; var ri = R.ri, Rc = race(ri);
+  var top = Rc.res.slice().sort(function(a, b){ return a.time - b.time; }).slice(0, 3);
+  var tot = totals().slice(0, 3), nx = courses()[ri + 1];
+  showBox('<div class="sign">第' + (ri + 1) + 'レース　おわり！</div>' + mamaHtml("") +
+    '<div class="res"><b>' + (ri + 1) + '本目のけっか</b><br>' + top.map(function(x, i){ return (i + 1) + "位 " + esc(x.name) + (x.you ? "（あなた）" : ""); }).join("<br>") +
+    '<br><b>いまの合計</b><br>' + tot.map(function(x, i){ return (i + 1) + "位 " + esc(x.o.name) + "　" + x.pts + "点"; }).join("<br>") + '<br><b style="color:#C2410C">つぎは ' + nx.name + '！</b></div>' + SKIP);
+  later(4200, nextRace);
+}
+function nextRace(){ halt(); R.ri++; R.t = 0; R.intro[R.ri] = false; buildTrack(); drawRaceSide(); intro(); }
+// 🏆 優勝発表
+function fin(){
+  R.phase = "fin"; R.running = false; var w = totals()[0];
+  showBox('<div class="sign">3本勝負　けっか発表！</div>' + mamaHtml("ゆうしょうは…") + SKIP.replace("とばす ▶", "とじる"));
+  later(1500, function(){
+    var cf = ""; for (var i = 0; i < 26; i++) cf += '<span class="cf" style="left:' + (i * 4 % 100) + '%;background:' + ["#FF5FA0", "#FFD84A", "#5DB3E6", "#8CC63F", "#E8741C"][i % 5] + ';animation-delay:' + (i % 7 * .3).toFixed(1) + 's"></span>';
+    showBox(cf + '<div class="sign">🏆 ゆうしょう 🏆</div>' + mamaHtml(esc(w.o.name) + "！" + (w.o.you ? "<br>おめでとう！" : ""), "don") + SKIP.replace("とばす ▶", "とじる"));
+  });
+  frame();
+}
+function pause(){
+  var ph = R.phase; halt(); R.running = false;
+  if (ph === "intro"){ showBox(""); var trk = $("trk"); if (trk) trk.classList.remove("ready"); }
+  if (ph === "inter"){ nextRaceReady(); return; }
+  if (ph === "fin") showBox("");
+  R.phase = ""; frame();
+}
+function nextRaceReady(){ R.ri++; R.t = 0; R.intro[R.ri] = false; R.phase = ""; buildTrack(); drawRaceSide(); frame(); }
+function skip(){
+  var ph = R.phase;
+  if (ph === "intro"){ var trk = $("trk"); if (trk) trk.classList.remove("ready"); return startRun(); }
+  if (ph === "inter") return nextRace();
+  if (ph === "fin"){ halt(); showBox(""); R.phase = ""; frame(); }
+}
+function resetRace(){ halt(); R.ri = 0; R.t = 0; R.running = false; R.seen = [false, false, false]; R.cache = {}; R.intro = [false, false, false]; R.phase = ""; }
 function showRace(){ buildTrack(); drawRaceSide(); frame(); }
 function draw(){ drawTop(); if (tab === "entry") drawEntry(); if (tab === "table") drawTable(); if (tab === "race") showRace(); if (tab === "result") drawResult(); }
-function go(t){ if (tab === "race" && t !== "race") pause(); tab = t; draw(); window.scrollTo(0, 0); }
+function go(t){ if (tab === "race" && t !== "race"){ halt(); R.running = false; R.phase = ""; } tab = t; draw(); window.scrollTo(0, 0); }
 
 document.addEventListener("click", function(ev){
   var b = ev.target.closest("button"); if (!b || b.disabled) return;
@@ -744,7 +821,7 @@ document.addEventListener("click", function(ev){
   if (ds.unfeed !== undefined){ S.feeds.splice(+ds.unfeed, 1); save(); return drawEntry(); }
   if (ds.gear){ var p = ds.gear.split(":"); S.gear[p[0]] = p[1]; if (p[1] === "ijiri" && !S.ijiri && BOWL[0]) S.ijiri = BOWL[0].id; save(); return drawEntry(); }
   if (ds.ij){ S.ijiri = ds.ij; save(); return drawEntry(); }
-  if (ds.ri !== undefined){ halt(); R.ri = +ds.ri; R.t = 0; R.running = false; return showRace(); }
+  if (ds.ri !== undefined){ halt(); R.ri = +ds.ri; R.t = 0; R.running = false; R.phase = ""; R.intro[R.ri] = false; return showRace(); }
   switch (b.id){
     case "moreBtn": showAll = !showAll; return drawEntry();
     case "feed": if (S.feeds.length < MAX_FEED){ S.feeds.push({ k: S.selFood, r: S.selRank }); save(); } return drawEntry();
@@ -758,7 +835,8 @@ document.addEventListener("click", function(ev){
     case "resetRabi":
       S.rabi = START_RABI; S.entry = null; S.feeds = []; S.gear = { foot: "", body: "", item: "" }; S.ijiri = ""; S.oen = false; resetRace(); save(); return go("entry");
     case "toRace": return go("race");
-    case "play": return R.running ? pause() : play();
+    case "play": if (R.phase === "inter") return nextRace(); return R.running ? pause() : play();
+    case "skip": return skip();
     case "replay": resetRace(); showRace(); return play();
     case "reroll": S.seed++; save(); resetRace(); showRace(); return play();
   }
