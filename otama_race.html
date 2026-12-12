@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>おたまレース おためし版</title>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <!--
   おたまレース おためし版 ★【新1212】12/12
   ・GitHub rabi-gacha に otama_race.html として置いて、LINE（LIFF）で開く
       https://liff.line.me/2012536500-bI5c4W5M/otama_race.html
-  ・おためし版なので、係（GAS）にもラビ残高表にもつながない。スクリプトプロパティも使わない
+  ★【新1213】12/13 エントリーするおたまは、わたしの池のおたまから選ぶ（係に「ike」で池を見せてもらうだけ。池やラビは変えない）
+  ・おためし版なので、ラビは使わない（ラビ残高表にさわらない）。スクリプトプロパティも使わない
+  ・LINEの外で開いたときや、池を読めなかったときは、見本のおたまで遊べる
   ・おためしラビ50は、このスマホの中だけに覚える（localStorage）。「おためしラビを50にもどす」でやりなおせる
   ・出走表のほかのお客さま（たまこ・ぴょこ）は見本。空いたレーンにお店のおたまが入る
   ・本番では、エントリー・エサ・装備を係に送り、レースの計算と結果も係で記録する予定
@@ -147,8 +150,8 @@ p{margin:0}
     </div>
     <div class="sec">
       <h2>1　どのおたまで出る？</h2>
-      <div class="g3" id="mine"></div>
-      <p class="small">育っているおたまほど速いよ。出られるのは1匹だけ。（おためし用のおたまだよ）</p>
+      <div class="g3" id="mine" style="max-height:372px;overflow-y:auto;padding:2px"></div>
+      <p class="small" id="mineNote">池のおたまを読みこみ中だよ…</p>
     </div>
     <div class="sec">
       <h2>2　エサをあげる（3回まで・1回2ラビ）</h2>
@@ -232,18 +235,56 @@ p{margin:0}
 <script>
 // ===== おためしデータ（このスマホの中だけ） =====
 var KEY = "otamaRaceTrial1";
-var S = { rabi: 50, day: nextDay(), cond: "sun", pick: 0, esa: 1, gear: "skate", oen: false, entry: null, seed: 7 };
+var S = { rabi: 50, day: nextDay(), cond: "sun", pickId: "s1", esa: 1, gear: "skate", oen: false, entry: null, seed: 7 };
 try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv) for (var k in sv) S[k] = sv[k]; } catch (e) {}
+if (S.entry && !S.entry.o) S.entry = null;   // 前の形のデータは使わない
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 var ESA = 2, GEAR = 3;
 var tab = S.entry ? "table" : "entry";
 var R = { ri: 0, t: 0, running: false, seen: [false, false, false], next: null, raf: 0, last: 0, cache: {} };
 
-var MINE = [
-  { name: "黄緑のおたま", sub: "育ち3・足あり", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 3 },
-  { name: "水色のおたま", sub: "育ち2", body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1, grow: 2 },
-  { name: "ピンクのおたま", sub: "育ち1", body: "#F28DB8", fin: "#F28DB8", finOp: .55, legs: 0, cheek: 1, grow: 1 }
+var SAMPLE = [
+  { id: "s1", name: "黄緑のおたま", sub: "育ち3・足あり", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 3 },
+  { id: "s2", name: "水色のおたま", sub: "育ち2", body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1, grow: 2 },
+  { id: "s3", name: "ピンクのおたま", sub: "育ち1", body: "#F28DB8", fin: "#F28DB8", finOp: .55, legs: 0, cheek: 1, grow: 1 }
 ];
+var MINE = SAMPLE, POND = "load";   // load：読みこみ中／live：池のおたま／sample：見本のおたま／none：池におたまがいない
+// わたしの池と同じ色（なりそうなカエルの色）と名前
+var KCOL = ["#8CC63F", "#F4F4EF", "#F6C945", "#5DB3E6", "#B07A4A", "#E8504A", "#F28DB8", "#3A4A9A", "#E0B020", "rainbow", "#7E57C2", "#FF5FA0"];
+var BOYS_NM = ["ワタビィ", "たくみ", "陽斗P", "ヨンソン", "かんちゃん", "カニカニ", "めぐ", "けん", "ササッチ", "古山", "ごっちゃん"];
+var LIFF_ID = "2012536500-bI5c4W5M";
+var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
+function fromPond(list){
+  return list.slice().sort(function(a, b){ return (b.age || 0) - (a.age || 0) || a.id - b.id; }).map(function(o, n){
+    var col = KCOL[o.hint] || "#1B2B4A", rb = col === "rainbow", age = o.age || 0;
+    if (rb) col = "#E8504A";
+    var hint = o.hint === 11 ? "ママかも…？" : (BOYS_NM[o.hint] ? BOYS_NM[o.hint] + "かも？" : "なにガエル？");
+    return { id: "p" + o.id, name: "おたま" + (n + 1), sub: "育ち" + age + (age >= 4 ? "・足4本" : age >= 2 ? "・足2本" : "") + "<br>" + hint,
+      body: col, fin: rb ? "#FFD84A" : col, finOp: rb ? 1 : .55, legs: age >= 4 ? 2 : age >= 2 ? 1 : 0, cheek: 1, grow: Math.min(5, 1 + age), white: o.hint === 1 };
+  });
+}
+function loadPond(){
+  function fail(msg){ POND = "sample"; MINE = SAMPLE; if (!curPick()) S.pickId = "s1"; pondNote(msg); if (tab === "entry") drawEntry(); }
+  if (!window.liff) return fail("LINEの外で開いているので、見本のおたまで遊べるよ");
+  liff.init({ liffId: LIFF_ID }).then(function(){
+    if (!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
+    var body = JSON.stringify({ a: "sukui", t: liff.getIDToken(), op: "ike", r: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) });
+    return fetch(GAS_URL, { method: "POST", body: body }).then(function(r){ return r.json(); }).then(function(j){
+      if (j && j.login){ try { liff.logout(); } catch (e) {} liff.login({ redirectUri: location.href }); return; }
+      if (!j || !j.ok || !j.ike) return fail("池を読めなかったので、見本のおたまで遊べるよ");
+      if (!j.member) return fail("公式LINEに登録すると、池のおたまで出られるよ（今は見本のおたま）");
+      var list = j.ike.otama || [];
+      if (!list.length){ POND = "none"; MINE = []; pondNote(); if (tab === "entry") drawEntry(); return; }
+      POND = "live"; MINE = fromPond(list);
+      var keep = S.entry && MINE.some(function(o){ return o.id === S.entry.o.id; });
+      if (S.entry && !keep){ S.rabi += S.entry.cost || 0; S.entry = null; resetRace(); save(); }   // 池にいないおたまのエントリーは取り消し（おためしラビはもどす）
+      S.pickId = MINE.some(function(o){ return o.id === S.pickId; }) ? S.pickId : MINE[0].id;
+      pondNote(); draw();
+    });
+  }).catch(function(){ fail("池を読めなかったので、見本のおたまで遊べるよ"); });
+}
+var PNOTE = "";
+function pondNote(msg){ PNOTE = msg || ""; }
 var GEARS = [["none", "つけない", "装備なし。そのままの力で勝負"],
   ["skate", "🛼 ローラースケート", "スタートが速い・後半つかれる・カーブでふくらみやすい・はれの日が得意"],
   ["suit", "🩱 水着", "ずっと少し速い・カーブでも安定・あめの日が得意"],
@@ -268,12 +309,12 @@ function rng(seed){ var a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2
 
 // ===== 出走表（あなた＋見本のお客さま＋お店のおたま） =====
 function roster(){
-  var e = S.entry || { pick: S.pick, esa: S.esa, gear: S.gear, oen: S.oen };
-  var me = MINE[e.pick];
+  var e = S.entry || { o: curPick() || SAMPLE[0], esa: S.esa, gear: S.gear, oen: S.oen };
+  var me = e.o;
   var r = rng(Math.imul(S.seed + 11, 2654435761)); r(); r();
   function auto(){ return ["skate", "suit", "banana", "none"][Math.floor(r() * 4)]; }
   return [
-    { name: me.name, you: 1, shop: 0, grow: me.grow, gear: e.gear, esa: e.esa, oen: e.oen, body: me.body, fin: me.fin, finOp: me.finOp, legs: me.legs, cheek: 1 },
+    { name: me.name, you: 1, shop: 0, grow: me.grow, white: me.white, gear: e.gear, esa: e.esa, oen: e.oen, body: me.body, fin: me.fin, finOp: me.finOp, legs: me.legs, cheek: 1 },
     { name: "たまこ", shop: 0, grow: 4, gear: "suit", esa: 1, oen: true, body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1 },
     { name: "ぴょこ", shop: 0, grow: 3, gear: "banana", esa: 3, oen: false, body: "#F6C945", fin: "#F6C945", finOp: .55, legs: 0, cheek: 1 },
     { name: "BOYS", shop: 1, grow: 3, gear: auto(), esa: 2, body: "#1B2B4A", fin: "#8FA3C4", finOp: 1, legs: 0, cheek: 1 },
@@ -353,8 +394,8 @@ function race(ri){
 function otaSvg(o){
   return '<svg width="44" height="30" viewBox="-14 -15 44 30" aria-hidden="true"><g transform="scale(-1 1) translate(-16 0)"><g class="tail">' +
     '<path d="M6 -5 Q18 -6 30 0 Q18 6 6 5 Z" fill="' + o.fin + '" fill-opacity="' + o.finOp + '"/><path d="M6 -2.5 Q17 -2 27 0 Q17 2 6 2.5 Z" fill="' + o.body + '"/></g>' +
-    (o.legs ? '<path d="M7 -5 L11 -11 M7 5 L11 11 M4 -7 L4 -13 M4 7 L4 13" stroke="' + o.body + '" stroke-width="3" stroke-linecap="round" fill="none"/>' : '') +
-    '<circle cx="-3" cy="0" r="11" fill="' + o.body + '" stroke="#fff" stroke-width="2"/>' +
+    (o.legs ? '<path d="M7 -5 L11 -11 M7 5 L11 11' + (o.legs > 1 ? ' M4 -7 L4 -13 M4 7 L4 13' : '') + '" stroke="' + o.body + '" stroke-width="3" stroke-linecap="round" fill="none"/>' : '') +
+    '<circle cx="-3" cy="0" r="11" fill="' + o.body + '" stroke="' + (o.white ? '#B9B9AE' : '#fff') + '" stroke-width="2"/>' +
     '<circle cx="-8" cy="-5" r="3.6" fill="#fff"/><circle cx="-8" cy="5" r="3.6" fill="#fff"/><circle cx="-8.8" cy="-5" r="2" fill="#1B2B4A"/><circle cx="-8.8" cy="5" r="2" fill="#1B2B4A"/>' +
     (o.cheek ? '<circle cx="-4" cy="-8" r="1.8" fill="#F7A8C8"/><circle cx="-4" cy="8" r="1.8" fill="#F7A8C8"/>' : '') +
     (o.mama ? '<g fill="rgba(255,235,210,.22)" stroke="#7A4A26" stroke-width="1.5"><rect x="-10.6" y="-9.8" width="5.2" height="8.8" rx="1.2"/><rect x="-10.6" y="1" width="5.2" height="8.8" rx="1.2"/><path d="M-8.4 -1 L-8.4 1 M-6.5 -9.8 L-1.5 -10.6 M-6.5 9.8 L-1.5 10.6" fill="none"/></g>' : '') +
@@ -362,6 +403,7 @@ function otaSvg(o){
 }
 
 // ===== 画面 =====
+function curPick(){ for (var i = 0; i < MINE.length; i++) if (MINE[i].id === S.pickId) return MINE[i]; return null; }
 function chip(on){ return "chip" + (on ? " on" : ""); }
 function drawTop(){
   var cs = courses(), d = raceDate(), pre = new Date(d); pre.setDate(d.getDate() - 1);
@@ -379,7 +421,10 @@ function drawEntry(){
   $("days").innerHTML = '<button type="button" class="' + chip(S.day === "wed") + '" data-day="wed">水曜（3本目 岩場）</button><button type="button" class="' + chip(S.day === "sat") + '" data-day="sat">土曜（3本目 牌の島）</button>';
   $("conds").innerHTML = ["sun", "rain", "wind"].map(function(c){ return '<button type="button" class="' + chip(S.cond === c) + '" data-cond="' + c + '" style="flex-direction:column;min-height:64px">' + CONDS[c][0] + '<br><small>' + CONDS[c][1] + '</small></button>'; }).join("");
   $("condDesc").textContent = CONDS[S.cond][2] + "（本番は松山の天気で決まるよ）";
-  $("mine").innerHTML = MINE.map(function(o, i){ return '<button type="button" class="' + chip(S.pick === i) + ' mine" data-pick="' + i + '">' + otaSvg(o).replace('width="44" height="30"', 'width="56" height="38"') + '<b>' + o.name + '</b><small>' + o.sub + '</small></button>'; }).join("");
+  $("mine").innerHTML = POND === "load" ? '<p class="small" style="grid-column:1/-1;text-align:center;padding:20px 0">🌿 わたしの池を見に行ってるよ…</p>'
+    : POND === "none" ? '<p class="small" style="grid-column:1/-1;text-align:center;padding:16px 0">わたしの池に、おたまがいないよ。<br>ポイ活おたまで すくってから来てね🐸</p>'
+    : MINE.map(function(o){ return '<button type="button" class="' + chip(S.pickId === o.id) + ' mine" data-pick="' + o.id + '">' + otaSvg(o).replace('width="44" height="30"', 'width="56" height="38"') + '<b>' + o.name + '</b><small>' + o.sub + '</small></button>'; }).join("");
+  $("mineNote").textContent = POND === "live" ? "わたしの池のおたま（" + MINE.length + "ひき）から選べるよ。育っているおたまほど速いよ。出られるのは1匹だけ。" : POND === "load" ? "池のおたまを読みこみ中だよ…" : POND === "none" ? "" : PNOTE;
   $("dots").innerHTML = [0, 1, 2].map(function(k){ return '<span class="dot' + (k < S.esa ? " on" : "") + '"></span>'; }).join("");
   $("esaLine").textContent = S.esa ? "エサ" + S.esa + "回：" + ["", "ちょっと元気", "けっこう元気", "いちばん元気"][S.esa] : "エサなしでも出られるよ";
   $("gears").innerHTML = GEARS.map(function(g){ return '<button type="button" class="' + chip(S.gear === g[0]) + ' gear" data-gear="' + g[0] + '"><span class="row"><span>' + g[1] + '</span><span>' + (g[0] === "none" ? "0ラビ" : GEAR + "ラビ") + '</span></span><small>' + g[2] + '</small></button>'; }).join("");
@@ -389,11 +434,12 @@ function drawEntry(){
   $("cGear").textContent = S.gear === "none" ? "0ラビ" : GEAR + "ラビ（" + GNAME[S.gear] + "）";
   $("cTot").textContent = cost + "ラビ";
   $("cBal").textContent = S.entry ? ("はらい済み " + paid + "ラビ ／ 変えると " + (need >= 0 ? "あと" + need + "ラビ" : (-need) + "ラビもどる") + "（のこり " + (S.rabi - need) + "）") : ("いまのおためしラビ " + S.rabi + " → のこり " + (S.rabi - cost));
-  $("enter").textContent = S.rabi - need < 0 ? "おためしラビが足りないよ" : (S.entry ? "この内容で更新する" : "この内容でエントリーする");
-  $("enter").disabled = S.rabi - need < 0;
+  var nop = !curPick();
+  $("enter").textContent = nop ? (POND === "load" ? "池を読みこみ中…" : "出られるおたまがいないよ") : S.rabi - need < 0 ? "おためしラビが足りないよ" : (S.entry ? "この内容で更新する" : "この内容でエントリーする");
+  $("enter").disabled = nop || S.rabi - need < 0;
   var ok = $("okBox");
   ok.hidden = !S.entry;
-  if (S.entry) ok.innerHTML = '<b>エントリーしたよ！</b>' + MINE[S.entry.pick].name + "・" + GNAME[S.entry.gear] + "・エサ" + S.entry.esa + "回" + (S.entry.oen ? "・おうえんエサ" : "") + 'でエントリー中<br>レースが終わるまで、このおたまはカエルにならないよ（本番）。<br>しめきり（18:00）までは、エサや装備を変えられるよ。';
+  if (S.entry) ok.innerHTML = '<b>エントリーしたよ！</b>' + S.entry.o.name + "・" + GNAME[S.entry.gear] + "・エサ" + S.entry.esa + "回" + (S.entry.oen ? "・おうえんエサ" : "") + 'でエントリー中<br>レースが終わるまで、このおたまはカエルにならないよ（本番）。<br>しめきり（18:00）までは、エサや装備を変えられるよ。';
 }
 function drawTable(){
   var d = raceDate();
@@ -536,7 +582,7 @@ document.addEventListener("click", function(ev){
   if (ds.go === "replay"){ resetRace(); go("race"); return play(); }
   if (ds.day){ S.day = ds.day; resetRace(); save(); return draw(); }
   if (ds.cond){ S.cond = ds.cond; resetRace(); save(); return draw(); }
-  if (ds.pick !== undefined){ S.pick = +ds.pick; save(); return drawEntry(); }
+  if (ds.pick !== undefined){ S.pickId = ds.pick; save(); return drawEntry(); }
   if (ds.gear){ S.gear = ds.gear; save(); return drawEntry(); }
   if (ds.ri !== undefined){ halt(); R.ri = +ds.ri; R.t = 0; R.running = false; return showRace(); }
   switch (b.id){
@@ -545,8 +591,8 @@ document.addEventListener("click", function(ev){
     case "oen": S.oen = !S.oen; save(); return drawEntry();
     case "enter":
       var cost = S.esa * ESA + (S.gear === "none" ? 0 : GEAR), paid = S.entry ? S.entry.cost : 0;
-      if (S.rabi - (cost - paid) < 0) return;
-      S.rabi -= cost - paid; S.entry = { pick: S.pick, esa: S.esa, gear: S.gear, oen: S.oen, cost: cost };
+      if (!curPick() || S.rabi - (cost - paid) < 0) return;
+      S.rabi -= cost - paid; S.entry = { o: curPick(), esa: S.esa, gear: S.gear, oen: S.oen, cost: cost };
       S.seed = (Date.now() % 100000) | 0; resetRace(); save(); return go("table");
     case "resetRabi":
       S.rabi = 50; S.entry = null; resetRace(); save(); return go("entry");
@@ -556,6 +602,7 @@ document.addEventListener("click", function(ev){
     case "reroll": S.seed++; save(); resetRace(); showRace(); return play();
   }
 });
+loadPond();
 window.addEventListener("resize", function(){ if (tab === "race"){ if (race(R.ri).course.kind === "pond") layoutPond(); frame(); } });
 draw();
 </script>
