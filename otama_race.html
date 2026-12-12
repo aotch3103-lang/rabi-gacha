@@ -7,14 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <!--
-  おたまレース おためし版 ★【新1212】12/12
+  おたまレース おためし版 ★【新1213b】12/13
   ・GitHub rabi-gacha に otama_race.html として置いて、LINE（LIFF）で開く
       https://liff.line.me/2012536500-bI5c4W5M/otama_race.html
-  ★【新1213】12/13 エントリーするおたまは、わたしの池のおたまから選ぶ（係に「ike」で池を見せてもらうだけ。池やラビは変えない）
+  ・エントリーするおたまは、わたしの池のおたまから選ぶ（係に「ike」で池を見せてもらうだけ。池・鉢・ラビは変えない）
   ・おためし版なので、ラビは使わない（ラビ残高表にさわらない）。スクリプトプロパティも使わない
-  ・LINEの外で開いたときや、池を読めなかったときは、見本のおたまで遊べる
-  ・おためしラビ50は、このスマホの中だけに覚える（localStorage）。「おためしラビを50にもどす」でやりなおせる
-  ・出走表のほかのお客さま（たまこ・ぴょこ）は見本。空いたレーンにお店のおたまが入る
+  ・おためしラビ150は、このスマホの中だけに覚える（localStorage）。「おためしラビを150にもどす」でやりなおせる
+  ・LINEの外で開いたときや、池を読めなかったときは、見本のおたま・見本のいじりぃで遊べる
+  ★1213b 4つの力（スタート・スピード・スタミナ・テクニック）／レース用エサ5種×3ランク（3回まで）
+         装備は 足もと・からだ・もちもの に1個ずつ（各5種・10ラビ）／いじりぃは いじりぃ鉢からつれていく（無料）
   ・本番では、エントリー・エサ・装備を係に送り、レースの計算と結果も係で記録する予定
 -->
 <style>
@@ -22,7 +23,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:#F2F8F6;color:#1F2A33;font:15px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer;color:inherit}
-button:disabled{cursor:not-allowed}
+button:disabled{cursor:not-allowed;opacity:.55}
 .wrap{max-width:460px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:14px}
 h1{margin:0;font-size:24px;font-weight:800;line-height:1.25}
 h2{margin:0;font-size:15px;font-weight:800}
@@ -44,21 +45,26 @@ p{margin:0}
 .sec{display:flex;flex-direction:column;gap:8px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .g2b{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.g5{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mine{flex-direction:column;min-height:112px;padding:8px 4px}
 .mine b{font-size:12px}.mine small{font-size:10px;opacity:.9}
-.gear{flex-direction:column;align-items:flex-start;padding:10px 12px}
-.gear .row{display:flex;justify-content:space-between;width:100%;font-size:14px;font-weight:800}
-.gear small{font-size:11px;opacity:.9;text-align:left}
-.esa{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #C9D6D2;border-radius:14px;padding:8px}
-.esa button{width:46px;height:46px;border-radius:12px;font-size:22px;font-weight:800;border:1px solid #C9D6D2;background:#F2F8F6}
-.esa button.plus{background:#1F4E5F;color:#fff;border:0}
-.dots{flex:1;display:flex;justify-content:center;gap:8px}
-.dot{width:30px;height:30px;border-radius:50%;border:2px dashed #C9D6D2}
-.dot.on{background:#E8741C;border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.more{min-height:44px;border:1px dashed #1F4E5F;border-radius:12px;background:#fff;color:#1F4E5F;font-size:13px;font-weight:700}
+.it{flex-direction:column;min-height:64px;padding:6px 4px;font-size:11px;gap:2px}
+.it .ic{font-size:20px;line-height:1}
+.desc{background:#F6F8F7;border-radius:10px;padding:8px 10px;font-size:12px;color:#33424A}
+.slot{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #C9D6D2;border-radius:12px;padding:6px 8px;min-height:48px;font-size:13px;font-weight:700}
+.slot.empty{border-style:dashed;color:#8A969C;font-weight:500}
+.slot .x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #C9D6D2;background:#F2F8F6;font-size:16px}
+.ocard{display:flex;gap:12px;align-items:center}
+.bars{flex:1;display:flex;flex-direction:column;gap:5px}
+.bar{display:grid;grid-template-columns:78px 1fr 24px;gap:6px;align-items:center;font-size:11px;font-weight:700}
+.bar .tr{height:10px;border-radius:999px;background:#E8EEEC;overflow:hidden;display:flex}
+.bar .b0{background:#9FB4BC}.bar .b1{background:#E8741C}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
 .sum div{display:flex;justify-content:space-between;font-size:13px}
 .sum .tot{font-size:15px;font-weight:800;border-top:1px solid #EDF2F0;padding-top:8px}
 .big{min-height:52px;border:0;border-radius:14px;background:#C2410C;color:#fff;font-size:16px;font-weight:800}
-.big:disabled{background:#B9C3C0}
+.big:disabled{background:#B9C3C0;opacity:1}
 .sub{min-height:46px;border:1px solid #C9D6D2;border-radius:12px;background:#fff;font-size:13px;font-weight:700;padding:0 14px}
 .dash{min-height:44px;border:1px dashed #1F4E5F;border-radius:12px;background:#F2F8F6;color:#1F4E5F;font-size:13px;font-weight:700}
 .ok{background:#E8F6E4;border:2px solid #8CC63F;border-radius:18px;padding:12px 14px;color:#2E5A22;font-size:12px;line-height:1.7}
@@ -71,7 +77,6 @@ p{margin:0}
 .tname{flex:1;display:flex;flex-direction:column}.tname b{font-size:13px}.tname span{font-size:11px;color:#55626B}
 .reward{background:#FFF4E5;border-radius:18px;padding:12px 14px;color:#7A3410;display:flex;flex-direction:column;gap:4px}
 .reward b{font-size:13px}
-/* レース場 */
 .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .clock{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .track{position:relative;border-radius:12px;overflow:hidden}
@@ -87,15 +92,18 @@ p{margin:0}
 .ota{position:absolute;left:0;top:0;width:44px;height:30px;will-change:transform}
 .ota .bub{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;background:#fff;color:#7A3410;border:1px solid #F0C9A8;border-radius:8px;padding:0 5px;opacity:0;z-index:2}
 .ota .bub.on{opacity:1}
+.ota .bub.bad{background:#FDECEC;color:#9B1C1C;border-color:#F2B8B8}
 .ota .fx{transition:transform .2s}
 .ota svg{display:block;overflow:visible}
 .tail{transform-box:fill-box;transform-origin:left center;animation:wig .45s ease-in-out infinite alternate}
 .run .tail{animation-duration:.12s}
 @keyframes wig{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
-.slip .fx{transform:rotate(-40deg)}.rock .fx{transform:translateX(-4px) rotate(8deg)}
-.boost .fx,.surf .fx,.spurt .fx{filter:drop-shadow(0 0 4px #FFE066) drop-shadow(0 0 2px #FFD000)}
+.slip .fx{transform:rotate(-40deg)}.rock .fx,.nuru .fx,.puku .fx{transform:translateX(-4px) rotate(8deg)}
+.hop .fx{transform:translateY(-12px) rotate(-12deg)}
+.boost .fx,.surf .fx,.spurt .fx,.jet .fx,.cape .fx{filter:drop-shadow(0 0 4px #FFE066) drop-shadow(0 0 2px #FFD000)}
 .dashg .fx{filter:drop-shadow(-3px 0 0 rgba(255,255,255,.8))}
 .mama .fx{filter:drop-shadow(0 0 5px rgba(255,140,180,.9))}
+.ijk{position:absolute;font-size:20px;line-height:1;transition:opacity .2s;pointer-events:none;z-index:3}
 .obs{position:absolute;animation:bob 1.2s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 .rock-o{top:22px;width:24px;height:17px;border-radius:50% 45% 40% 50%;background:radial-gradient(circle at 35% 30%,#B9BEC2,#7D848A 70%);box-shadow:0 2px 0 rgba(0,0,0,.15)}
@@ -123,9 +131,9 @@ p{margin:0}
       <p class="small" style="font-weight:700">ポイ活おたま ／ レース</p>
       <h1>おたまレース</h1>
     </div>
-    <span class="rabi" id="rabi">おためしラビ 50</span>
+    <span class="rabi" id="rabi"></span>
   </div>
-  <p class="trial">🧪 おためし版だよ。本物のラビは使わないし、ラビ残高にもさわらないよ。動きを見て、気づいたことをママに教えてね！</p>
+  <p class="trial">🧪 おためし版だよ。本物のラビは使わないし、ラビ残高にも池にもさわらないよ。動きを見て、気づいたことをママに教えてね！</p>
 
   <section class="next">
     <p style="font-size:12px;font-weight:700;opacity:.85">つぎのレース</p>
@@ -140,7 +148,7 @@ p{margin:0}
   <nav class="tabs" id="tabs"></nav>
 
   <!-- エントリー -->
-  <div id="pEntry" class="sec" style="gap:14px">
+  <div id="pEntry" class="sec" style="gap:16px">
     <div class="ok" id="okBox" hidden></div>
     <div class="sec">
       <h2>🧪 おためし用：レースの日と状態</h2>
@@ -150,21 +158,26 @@ p{margin:0}
     </div>
     <div class="sec">
       <h2>1　どのおたまで出る？</h2>
-      <div class="g3" id="mine" style="max-height:372px;overflow-y:auto;padding:2px"></div>
+      <div class="g3" id="mine"></div>
+      <button type="button" class="more" id="moreBtn" hidden></button>
       <p class="small" id="mineNote">池のおたまを読みこみ中だよ…</p>
     </div>
-    <div class="sec">
-      <h2>2　エサをあげる（3回まで・1回2ラビ）</h2>
-      <div class="esa">
-        <button type="button" id="esaM" aria-label="エサをへらす">−</button>
-        <div class="dots" id="dots"></div>
-        <button type="button" class="plus" id="esaP" aria-label="エサをふやす">＋</button>
-      </div>
-      <p class="small" id="esaLine"></p>
+    <div class="card">
+      <h2>おたまカード</h2>
+      <div class="ocard"><div id="ocPic"></div><div class="bars" id="bars"></div></div>
+      <p class="small" style="font-size:11px">グレーは育ちの力、オレンジはエサでのびた力だよ。<br>⚡スタート＝小川で強い／💪スタミナ＝池ぐるっとで強い／🌀テクニック＝カーブ・岩・牌に強い</p>
+      <p class="small" id="ocGear" style="font-size:12px;font-weight:700;color:#1F4E5F"></p>
     </div>
     <div class="sec">
-      <h2>3　ごっちゃんの装備屋（1個まで・3ラビ）</h2>
-      <div class="sec" id="gears"></div>
+      <h2>2　レース用エサ（3回まで）</h2>
+      <div class="sec" style="gap:6px" id="slots"></div>
+      <div class="g5" id="foods"></div>
+      <div class="g3" id="ranks"></div>
+      <button type="button" class="big" id="feed" style="min-height:48px;font-size:15px;background:#1F4E5F"></button>
+    </div>
+    <div class="sec">
+      <h2>3　ごっちゃんの装備屋（1か所に1個・10ラビ）</h2>
+      <div id="gearBox" class="sec" style="gap:12px"></div>
     </div>
     <div class="sec">
       <h2>4　おうえんエサ（無料）</h2>
@@ -179,7 +192,7 @@ p{margin:0}
       <p class="small" style="text-align:right" id="cBal"></p>
       <button type="button" class="big" id="enter"></button>
     </div>
-    <button type="button" class="dash" id="resetRabi">おためしラビを50にもどす</button>
+    <button type="button" class="dash" id="resetRabi">おためしラビを150にもどす</button>
   </div>
 
   <!-- 出走表 -->
@@ -192,7 +205,7 @@ p{margin:0}
     <div class="reward">
       <h2>🏆 優勝のご褒美</h2>
       <b>ドリンク1杯（200円）無料券＋デコ箱に優勝カップ</b>
-      <p style="font-size:11px;margin-top:4px">優勝は3本の合計で決まるよ。1位6点〜6位1点。同じ点なら3本のタイムの合計が短い子が上。お店のおたまが優勝したときは、ご褒美はありません。</p>
+      <p style="font-size:11px;margin-top:4px">優勝は3本の合計で決まるよ。1位6点〜6位1点。同じ点なら3本のタイムの合計が短い子が上。お店のおたまが優勝したときは、ご褒美はありません。レースのあと、出走したおたまはカエルになるよ（本番）。</p>
     </div>
     <button type="button" class="big" id="toRace">🏁 レースを見る</button>
   </div>
@@ -233,27 +246,77 @@ p{margin:0}
 </div>
 
 <script>
+// ===== ねだん・決まりごと =====
+var START_RABI = 150, GEAR_P = 10, MAX_FEED = 3;
+var STATS = [["st", "⚡スタート"], ["sp", "💨スピード"], ["sm", "💪スタミナ"], ["tc", "🌀テクニック"]];
+var FOODS = [
+  { k: "ebi", ic: "🦐", n: "エビ", s: "st", d: "スタート" },
+  { k: "mimizu", ic: "🐛", n: "ミミズ", s: "sp", d: "スピード" },
+  { k: "imo", ic: "🍠", n: "おいも", s: "sm", d: "スタミナ" },
+  { k: "salad", ic: "🌿", n: "水草サラダ", s: "tc", d: "テクニック" },
+  { k: "bento", ic: "🍱", n: "とくせいべんとう", s: "all", d: "ぜんぶ" }
+];
+var RANKS = [{ n: "ふつう", p: 5, v: 1 }, { n: "じょう", p: 10, v: 2 }, { n: "とくじょう", p: 20, v: 3 }];
+var BENTO_V = [1, 1, 2];   // とくせいべんとうは ぜんぶの力が少しずつ（ふつう・じょう＋1、とくじょう＋2）
+var K = { sp: .011, st: .022, sm: .018, luck: .21 };   // 力の効きめ（バランス調整はここ）
+var GEARS = {
+  foot: { n: "🦶 足もと", list: [
+    ["skate", "🛼", "ローラースケート", "スタートが速い・後半つかれる・はれが得意"],
+    ["fin", "🦆", "水かきフィン", "ずっとスピードが少し上がる・あめが得意"],
+    ["jet", "👟", "ジェットくつ", "とちゅうで1回だけ「ジェット！」で大加速・たまに不発"],
+    ["ballet", "🩰", "バレエシューズ", "カーブがとってもうまい（池ぐるっとで強い）"],
+    ["kick", "🐸", "カエルキック", "岩や牌を「ぴょーん！」と飛びこえる（3本目で強い）"]] },
+  body: { n: "👕 からだ", list: [
+    ["suit", "🩱", "水着", "ずっと少し速い・カーブでも安定・あめが得意"],
+    ["float", "🛟", "うきわ", "岩や牌にぶつかっても、すぐもどれる・じゃまに強い・かぜが得意"],
+    ["happi", "🧥", "ハチマキ＆はっぴ", "後半のスタミナが強い（最後までバテない）"],
+    ["cape", "🦸", "マント", "かぜの日だけ大活躍。ほかの日はちょっとじゃま"],
+    ["shark", "🦈", "サメのきぐるみ", "まわりの子が道をあけてくれる・いじりぃにねらわれにくい"]] },
+  item: { n: "🎒 もちもの", list: [
+    ["banana", "🍌", "バナナ", "途中で加速・たまにすべる・かぜが得意"],
+    ["clover", "🍀", "よつばのお守り", "ハプニングが起きにくい・じゃまに強い"],
+    ["pai", "🀄", "牌のお守り", "牌の島で牌サーフィンしやすい（土曜だけ大活躍）"],
+    ["goggle", "🥽", "岩よけゴーグル", "岩場で岩をよけやすい（水曜だけ大活躍）"],
+    ["ijiri", "😜", "いじりぃ", "いじりぃ鉢からつれていく（無料）。ほかの子をじゃまする"]] }
+};
+var GI = {}; Object.keys(GEARS).forEach(function(sl){ GEARS[sl].list.forEach(function(g){ GI[g[0]] = { ic: g[1], n: g[2], d: g[3], slot: sl }; }); });
+var CONDS = { sun: ["☀️ はれ", "おだやか", "おだやか：みんないつもどおり。スケートが得意な日", "#7CC9E2"],
+  rain: ["🌧 あめ", "流れが速い", "流れが速い：みんな速くなるけど、ぶれやすい。水着・水かきフィンが得意な日", "#5E9DB8"],
+  wind: ["🌬 かぜ", "風が強い", "風が強い：ゆらゆら、ぶれが大きい。バナナ・うきわ・マントが得意な日", "#6FBFB5"] };
+var BUB = { dash: "ダッシュ！", tired: "ハァハァ…", swim: "スイスイ〜", boost: "加速！", slip: "ツルッ！", rock: "ゴツン！", dodge: "ひょいっ", surf: "牌サーフィン！", bump: "ぶつかった！", wide: "ふくらんだ〜",
+  spurt: "ラストスパート！", full: "おなかいっぱい…", jet: "ジェット！", fizzle: "プスン…", hop: "ぴょーん！", curl: "くるっ", cape: "ばさっ！", go: "いけっ！", nuru: "ぬるっ！", puku: "ぷくっ！" };
+var BAD = { slip: 1, rock: 1, bump: 1, wide: 1, fizzle: 1, full: 1, tired: 1, nuru: 1, puku: 1 };
+var IJN = { n: ["🐟", "いじりぃなまず", "トップの子のレーンに入って、ぬるっとじゃま"], f: ["🐡", "いじりぃふぐ", "すぐ後ろの子の前でぷくーっと通せんぼ"] };
+
 // ===== おためしデータ（このスマホの中だけ） =====
-var KEY = "otamaRaceTrial1";
-var S = { rabi: 50, day: nextDay(), cond: "sun", pickId: "s1", esa: 1, gear: "skate", oen: false, entry: null, seed: 7 };
+var KEY = "otamaRaceTrial2";
+var S = { rabi: START_RABI, day: nextDay(), cond: "sun", pickId: "s1", feeds: [], selFood: "mimizu", selRank: 0, gear: { foot: "", body: "", item: "" }, ijiri: "", oen: false, entry: null, seed: 7 };
 try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv) for (var k in sv) S[k] = sv[k]; } catch (e) {}
-if (S.entry && !S.entry.o) S.entry = null;   // 前の形のデータは使わない
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-var ESA = 2, GEAR = 3;
-var tab = S.entry ? "table" : "entry";
+var tab = S.entry ? "table" : "entry", showAll = false;
 var R = { ri: 0, t: 0, running: false, seen: [false, false, false], next: null, raf: 0, last: 0, cache: {} };
 
 var SAMPLE = [
-  { id: "s1", name: "黄緑のおたま", sub: "育ち3・足あり", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 3 },
-  { id: "s2", name: "水色のおたま", sub: "育ち2", body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1, grow: 2 },
-  { id: "s3", name: "ピンクのおたま", sub: "育ち1", body: "#F28DB8", fin: "#F28DB8", finOp: .55, legs: 0, cheek: 1, grow: 1 }
+  { id: "s1", name: "黄緑のおたま", sub: "育ち3・足2本", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 4 },
+  { id: "s2", name: "水色のおたま", sub: "育ち2・足2本", body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 1, cheek: 1, grow: 3 },
+  { id: "s3", name: "ピンクのおたま", sub: "育ち1", body: "#F28DB8", fin: "#F28DB8", finOp: .55, legs: 0, cheek: 1, grow: 2 }
 ];
-var MINE = SAMPLE, POND = "load";   // load：読みこみ中／live：池のおたま／sample：見本のおたま／none：池におたまがいない
-// わたしの池と同じ色（なりそうなカエルの色）と名前
+var SAMPLE_BOWL = [{ id: "b1", k: "n" }, { id: "b2", k: "f" }];
+var MINE = SAMPLE, BOWL = SAMPLE_BOWL, POND = "load", PNOTE = "";
 var KCOL = ["#8CC63F", "#F4F4EF", "#F6C945", "#5DB3E6", "#B07A4A", "#E8504A", "#F28DB8", "#3A4A9A", "#E0B020", "rainbow", "#7E57C2", "#FF5FA0"];
 var BOYS_NM = ["ワタビィ", "たくみ", "陽斗P", "ヨンソン", "かんちゃん", "カニカニ", "めぐ", "けん", "ササッチ", "古山", "ごっちゃん"];
 var LIFF_ID = "2012536500-bI5c4W5M";
 var GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
+
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function dateFor(day){ var d = new Date(), want = day === "wed" ? 3 : 6, add = (want - d.getDay() + 7) % 7; if (add === 0 && d.getHours() >= 20) add = 7; d.setDate(d.getDate() + add); d.setHours(20, 0, 0, 0); return d; }
+function nextDay(){ return dateFor("wed") <= dateFor("sat") ? "wed" : "sat"; }
+function raceDate(){ return dateFor(S.day); }
+function md(d){ return (d.getMonth() + 1) + "/" + d.getDate() + "（" + "日月火水木金土"[d.getDay()] + "）"; }
+function rng(seed){ var a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ===== わたしの池を見せてもらう（見るだけ） =====
 function fromPond(list){
   return list.slice().sort(function(a, b){ return (b.age || 0) - (a.age || 0) || a.id - b.id; }).map(function(o, n){
     var col = KCOL[o.hint] || "#1B2B4A", rb = col === "rainbow", age = o.age || 0;
@@ -264,7 +327,7 @@ function fromPond(list){
   });
 }
 function loadPond(){
-  function fail(msg){ POND = "sample"; MINE = SAMPLE; if (!curPick()) S.pickId = "s1"; pondNote(msg); if (tab === "entry") drawEntry(); }
+  function fail(msg){ POND = "sample"; MINE = SAMPLE; BOWL = SAMPLE_BOWL; if (!curPick()) S.pickId = "s1"; PNOTE = msg; if (tab === "entry") drawEntry(); }
   if (!window.liff) return fail("LINEの外で開いているので、見本のおたまで遊べるよ");
   liff.init({ liffId: LIFF_ID }).then(function(){
     if (!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
@@ -273,55 +336,53 @@ function loadPond(){
       if (j && j.login){ try { liff.logout(); } catch (e) {} liff.login({ redirectUri: location.href }); return; }
       if (!j || !j.ok || !j.ike) return fail("池を読めなかったので、見本のおたまで遊べるよ");
       if (!j.member) return fail("公式LINEに登録すると、池のおたまで出られるよ（今は見本のおたま）");
+      BOWL = (j.ike.bowl || []).map(function(b, i){ return { id: "b" + (b.id || i), k: b.k === "f" ? "f" : "n", left: b.left }; });
+      if (S.ijiri && !BOWL.some(function(b){ return b.id === S.ijiri; })){ S.ijiri = ""; if (S.gear.item === "ijiri") S.gear.item = ""; }
       var list = j.ike.otama || [];
-      if (!list.length){ POND = "none"; MINE = []; pondNote(); if (tab === "entry") drawEntry(); return; }
+      if (!list.length){ POND = "none"; MINE = []; draw(); return; }
       POND = "live"; MINE = fromPond(list);
       var keep = S.entry && MINE.some(function(o){ return o.id === S.entry.o.id; });
-      if (S.entry && !keep){ S.rabi += S.entry.cost || 0; S.entry = null; resetRace(); save(); }   // 池にいないおたまのエントリーは取り消し（おためしラビはもどす）
-      S.pickId = MINE.some(function(o){ return o.id === S.pickId; }) ? S.pickId : MINE[0].id;
-      pondNote(); draw();
+      if (S.entry && !keep){ S.rabi += S.entry.cost || 0; S.entry = null; resetRace(); }   // 池にいないおたまのエントリーは取り消し（おためしラビはもどす）
+      if (!curPick()) S.pickId = MINE[0].id;
+      save(); draw();
     });
   }).catch(function(){ fail("池を読めなかったので、見本のおたまで遊べるよ"); });
 }
-var PNOTE = "";
-function pondNote(msg){ PNOTE = msg || ""; }
-var GEARS = [["none", "つけない", "装備なし。そのままの力で勝負"],
-  ["skate", "🛼 ローラースケート", "スタートが速い・後半つかれる・カーブでふくらみやすい・はれの日が得意"],
-  ["suit", "🩱 水着", "ずっと少し速い・カーブでも安定・あめの日が得意"],
-  ["banana", "🍌 バナナ", "途中で加速・たまにすべる・岩にぶつかりやすい・かぜの日が得意"]];
-var GNAME = { none: "装備なし", skate: "スケート", suit: "水着", banana: "バナナ" };
-var CONDS = { sun: ["☀️ はれ", "おだやか", "おだやか：みんないつもどおり。ローラースケートが得意な日", "#7CC9E2"],
-  rain: ["🌧 あめ", "流れが速い", "流れが速い：みんな速くなるけど、ぶれやすい。水着が得意な日", "#5E9DB8"],
-  wind: ["🌬 かぜ", "風が強い", "風が強い：ゆらゆら、ぶれが大きい。バナナが得意な日", "#6FBFB5"] };
-var BUB = { dash: "ダッシュ！", tired: "ハァハァ…", swim: "スイスイ〜", boost: "加速！", slip: "ツルッ！", rock: "ゴツン！", dodge: "ひょいっ", surf: "牌サーフィン！", bump: "ぶつかった！", wide: "ふくらんだ〜", spurt: "ラストスパート！", full: "おなかいっぱい…" };
 
-function $(id){ return document.getElementById(id); }
-function dateFor(day){ var d = new Date(), want = day === "wed" ? 3 : 6, add = (want - d.getDay() + 7) % 7; if (add === 0 && d.getHours() >= 20) add = 7; d.setDate(d.getDate() + add); d.setHours(20, 0, 0, 0); return d; }
-function nextDay(){ return dateFor("wed") <= dateFor("sat") ? "wed" : "sat"; }
-function raceDate(){ return dateFor(S.day); }
-function md(d){ return (d.getMonth() + 1) + "/" + d.getDate() + "（" + "日月火水木金土"[d.getDay()] + "）"; }
-function courses(){ return [
-  { name: "小川コース", short: "小川", kind: "straight", obs: null, len: 5, desc: "まっすぐのスピード勝負！スケートのダッシュが目立つよ" },
-  { name: "池ぐるっとコース", short: "池", kind: "pond", obs: null, len: 8, desc: "陸上トラックみたいな形。外側の子ほど前からスタートして、みんな同じ長さを泳ぐよ" },
-  S.day === "wed" ? { name: "岩場コース", short: "岩場", kind: "straight", obs: "rock", len: 6, desc: "岩をよけながら泳ぐよ。たまにゴツン！" }
-                  : { name: "牌の島コース", short: "牌の島", kind: "straight", obs: "tile", len: 6, desc: "ぷかぷかうく牌の間をすりぬけるよ。のれたら牌サーフィン！" }]; }
-function rng(seed){ var a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// ===== 力の計算 =====
+function baseStat(grow){ return Math.round(grow * .6); }
+function statsOf(grow, feeds){
+  var b = baseStat(grow), s = { st: b, sp: b, sm: b, tc: b }, add = { st: 0, sp: 0, sm: 0, tc: 0 };
+  (feeds || []).forEach(function(f){ var F = FOODS.find(function(x){ return x.k === f.k; }), v = RANKS[f.r].v; if (!F) return; if (F.s === "all") STATS.forEach(function(x){ add[x[0]] += BENTO_V[f.r]; }); else add[F.s] += v; });
+  return { base: s, add: add, tot: { st: s.st + add.st, sp: s.sp + add.sp, sm: s.sm + add.sm, tc: s.tc + add.tc } };
+}
+function feedCost(feeds){ return (feeds || []).reduce(function(a, f){ return a + RANKS[f.r].p; }, 0); }
+function gearCost(g){ return ["foot", "body", "item"].reduce(function(a, sl){ return a + (g[sl] && g[sl] !== "ijiri" ? GEAR_P : 0); }, 0); }
+function gearIcons(g){ return ["foot", "body", "item"].map(function(sl){ return g[sl] ? GI[g[sl]].ic : ""; }).join("") || "装備なし"; }
 
 // ===== 出走表（あなた＋見本のお客さま＋お店のおたま） =====
+function myEntry(){ return S.entry || { o: curPick() || SAMPLE[0], feeds: S.feeds, gear: S.gear, ijiri: S.ijiri, oen: S.oen }; }
 function roster(){
-  var e = S.entry || { o: curPick() || SAMPLE[0], esa: S.esa, gear: S.gear, oen: S.oen };
-  var me = e.o;
+  var e = myEntry(), me = e.o;
   var r = rng(Math.imul(S.seed + 11, 2654435761)); r(); r();
-  function auto(){ return ["skate", "suit", "banana", "none"][Math.floor(r() * 4)]; }
+  function pick(list){ return list[Math.floor(r() * list.length)][0]; }
+  function shopGear(){ return { foot: pick(GEARS.foot.list), body: pick(GEARS.body.list), item: pick(GEARS.item.list.slice(0, 4)) }; }
+  function shopFeeds(){ var f = []; for (var i = 0; i < 3; i++) f.push({ k: FOODS[Math.floor(r() * 4)].k, r: r() < .6 ? 1 : 0 }); return f; }
+  var ij = e.gear.item === "ijiri" ? (BOWL.find(function(b){ return b.id === e.ijiri; }) || BOWL[0] || { k: "n" }).k : "";
   return [
-    { name: me.name, you: 1, shop: 0, grow: me.grow, white: me.white, gear: e.gear, esa: e.esa, oen: e.oen, body: me.body, fin: me.fin, finOp: me.finOp, legs: me.legs, cheek: 1 },
-    { name: "たまこ", shop: 0, grow: 4, gear: "suit", esa: 1, oen: true, body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1 },
-    { name: "ぴょこ", shop: 0, grow: 3, gear: "banana", esa: 3, oen: false, body: "#F6C945", fin: "#F6C945", finOp: .55, legs: 0, cheek: 1 },
-    { name: "BOYS", shop: 1, grow: 3, gear: auto(), esa: 2, body: "#1B2B4A", fin: "#8FA3C4", finOp: 1, legs: 0, cheek: 1 },
-    { name: "ごっちゃん", shop: 1, grow: 4, gear: auto(), esa: 1, body: "#5B3FA0", fin: "#C9B4F2", finOp: 1, legs: 0, cheek: 1 },
-    { name: "ママおたま", shop: 1, grow: 5, gear: auto(), esa: 0, body: "#EE3F79", fin: "#F9A7C4", finOp: 1, legs: 0, cheek: 0, mama: 1 }
+    { name: me.name, you: 1, shop: 0, grow: me.grow, feeds: e.feeds, gear: e.gear, ij: ij, oen: e.oen, body: me.body, fin: me.fin, finOp: me.finOp, legs: me.legs, cheek: 1, white: me.white },
+    { name: "たまこ", shop: 0, grow: 4, feeds: [{ k: "bento", r: 1 }, { k: "mimizu", r: 1 }, { k: "salad", r: 0 }], gear: { foot: "fin", body: "suit", item: "clover" }, oen: true, body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 1, cheek: 1 },
+    { name: "ぴょこ", shop: 0, grow: 3, feeds: [{ k: "ebi", r: 2 }, { k: "ebi", r: 1 }], gear: { foot: "skate", body: "shark", item: "ijiri" }, ij: "n", oen: false, body: "#F6C945", fin: "#F6C945", finOp: .55, legs: 0, cheek: 1 },
+    { name: "BOYS", shop: 1, grow: 3, feeds: shopFeeds(), gear: shopGear(), body: "#1B2B4A", fin: "#8FA3C4", finOp: 1, legs: 0, cheek: 1 },
+    { name: "ごっちゃん", shop: 1, grow: 4, feeds: shopFeeds(), gear: shopGear(), body: "#5B3FA0", fin: "#C9B4F2", finOp: 1, legs: 0, cheek: 1 },
+    { name: "ママおたま", shop: 1, grow: 5, feeds: shopFeeds(), gear: shopGear(), body: "#EE3F79", fin: "#F9A7C4", finOp: 1, legs: 0, cheek: 0, mama: 1 }
   ];
 }
+function courses(){ return [
+  { name: "小川コース", short: "小川", kind: "straight", obs: null, len: 5, desc: "まっすぐのスピード勝負！⚡スタートとスケートのダッシュが目立つよ" },
+  { name: "池ぐるっとコース", short: "池", kind: "pond", obs: null, len: 8, desc: "陸上トラックみたいな形。外側の子ほど前からスタート。💪スタミナとカーブのうまさが大事" },
+  S.day === "wed" ? { name: "岩場コース", short: "岩場", kind: "straight", obs: "rock", len: 6, desc: "岩をよけながら泳ぐよ。🌀テクニック・カエルキック・岩よけゴーグルが強い" }
+                  : { name: "牌の島コース", short: "牌の島", kind: "straight", obs: "tile", len: 6, desc: "ぷかぷかうく牌の間をすりぬけるよ。🌀テクニック・牌のお守りで牌サーフィン！" }]; }
 
 // ===== 池ぐるっと（陸上トラック形） =====
 var PCX = 0, PCY = 125;
@@ -343,46 +404,90 @@ function stad(i, p){ var g = geo(i); return pathAt(i, g.u0 + p * g.D); }
 function curves(i){ var g = geo(i); return [[g.L, g.L + g.C], [3 * g.L + g.C, 3 * g.L + 2 * g.C]].map(function(c){ return [(c[0] - g.u0) / g.D * 100, (c[1] - g.u0) / g.D * 100]; }).filter(function(c){ return c[1] > 0; }).map(function(c){ return [Math.max(0, c[0]), c[1]]; }); }
 
 // ===== レースの計算（係がやる計算の おためし版） =====
-function race(ri){
-  var key = [S.day, S.cond, S.seed, ri, JSON.stringify(S.entry)].join("|");
-  if (R.cache[key]) return R.cache[key];
-  var course = courses()[ri], cond = S.cond, dt = .1, cc = cond === "sun" ? 1 : cond === "rain" ? 2 : 3;
+function simOne(o, i, ri, course, inj){
+  var cond = S.cond, dt = .1, cc = cond === "sun" ? 1 : cond === "rain" ? 2 : 3, G = o.gear || {};
+  var has = function(x){ return G.foot === x || G.body === x || G.item === x; };
   var amp = cond === "wind" ? .13 : cond === "rain" ? .09 : .05;
-  var res = roster().map(function(o, i){
-    var r = rng(S.seed * 97 + i * 13 + ri * 7919 + cc * 1000);
-    var luck = .93 + .14 * r();
-    var slip = o.gear === "banana" && r() < (cond === "wind" ? .12 : .3);
-    var base = (3.05 + o.grow * .09 + o.esa * .07) * luck * (cond === "rain" ? 1.1 : 1);
-    var lr = rng(S.seed * 31 + i * 5 + ri * 101);
-    var cv = curves(i), events = [];
-    if (course.obs) events = [{ at: 100 * (.28 + .1 * lr()), type: course.obs }, { at: 100 * (.6 + .12 * lr()), type: course.obs }];
-    if (course.kind === "pond") events = cv.map(function(c){ return { at: c[0] + 2, type: "curve" }; });
-    var obs = course.obs ? events.map(function(e){ return e.at; }) : [];
-    var full = o.oen && r() < .25;
-    var d = 0, st = 0, ft = null, pen = 0, penM = 1, penTag = "", pts = [0], tags = [""];
-    while (ft === null && st < 90){
-      var m = 1, tag = "";
-      if (o.gear === "skate"){ if (st < 9){ m = cond === "sun" ? 1.38 : 1.28; tag = "dash"; } else if (st > 16){ m = cond === "sun" ? .95 : .86; tag = "tired"; } }
-      else if (o.gear === "suit"){ m = cond === "rain" ? 1.12 : 1.05; if (cond === "rain" && st >= 3 && st < 10) tag = "swim"; }
-      else if (o.gear === "banana"){ if (slip && st >= 13 && st < 15.5){ m = .12; tag = "slip"; } else if (!slip && st >= 12 && st < 17){ m = cond === "wind" ? 1.55 : 1.42; tag = "boost"; } }
-      if (course.kind === "pond" && o.gear !== "suit" && cv.some(function(c){ return d >= c[0] && d < c[1]; })) m *= .93;
-      if (ri === 2 && o.oen && d >= 80){ if (full){ if (d < 88) tag = "full"; } else { m *= 1.3; tag = "spurt"; } }
-      if (pen > 0){ m = penM * (tag === "slip" ? .5 : 1); tag = tag === "slip" ? "slip" : penTag; pen -= dt; }
-      var v = base * m * (1 + (r() * 2 - 1) * amp), d0 = d;
-      d += v * dt; st += dt;
-      events.forEach(function(e){
-        if (d0 < e.at && d >= e.at){
-          var x = r();
-          if (e.type === "rock"){ if (x < .3 + (o.gear === "banana" ? .2 : 0)){ pen = 2.6; penM = .15; penTag = "rock"; } else { pen = 1.4; penM = .95; penTag = "dodge"; } }
-          else if (e.type === "tile"){ if (x < .3){ pen = 2.6; penM = 1.6; penTag = "surf"; } else if (x < .5){ pen = 1.8; penM = .3; penTag = "bump"; } }
-          else if (e.type === "curve" && o.gear !== "suit"){ if (x < (o.gear === "skate" ? .4 : .25)){ pen = 1.8; penM = .6; penTag = "wide"; } }
+  var T = statsOf(o.grow, o.feeds).tot;
+  var r = rng(S.seed * 97 + i * 13 + ri * 7919 + cc * 1000);
+  var luck = 1 - K.luck + 2 * K.luck * r();
+  var slip = has("banana") && r() < (cond === "wind" ? .12 : .3) * (has("clover") ? .5 : 1);
+  var jetAt = 8 + r() * 10, jetBad = r() < .2;
+  var full = o.oen && r() < .25;
+  var base = 3 * luck * (cond === "rain" ? 1.1 : 1);
+  var lr = rng(S.seed * 31 + i * 5 + ri * 101);
+  var cv = curves(i), events = [];
+  if (course.obs) events = [{ at: 100 * (.28 + .1 * lr()), type: course.obs }, { at: 100 * (.6 + .12 * lr()), type: course.obs }];
+  if (course.kind === "pond") events = cv.map(function(c){ return { at: c[0] + 2, type: "curve" }; });
+  var obs = course.obs ? events.map(function(e){ return e.at; }) : [];
+  var luckBad = has("clover") ? .5 : 1, softHit = has("float") ? .5 : 1;
+  var d = 0, st = 0, ft = null, pen = 0, penM = 1, penTag = "", pts = [0], tags = [""], jetDone = false;
+  while (ft === null && st < 90){
+    var m = 1 + K.sp * T.sp, tag = "";
+    if (st < 9) m *= 1 + K.st * T.st;
+    if (st > 16) m *= 1 + K.sm * T.sm;
+    if (has("skate")){ if (st < 9){ m *= cond === "sun" ? 1.3 : 1.2; tag = "dash"; } else if (st > 16){ m *= (cond === "sun" ? .95 : .86) + (has("happi") ? .06 : 0); tag = "tired"; } }
+    if (has("fin")) m *= cond === "rain" ? 1.08 : 1.04;
+    if (has("suit")){ m *= cond === "rain" ? 1.1 : 1.04; if (cond === "rain" && st >= 3 && st < 10 && !tag) tag = "swim"; }
+    if (has("happi") && st > 16) m *= 1.07;
+    if (has("cape")){ if (cond === "wind"){ m *= 1.1; if (st >= 6 && st < 12 && !tag) tag = "cape"; } else m *= .97; }
+    if (has("float") && cond === "wind") m *= 1.03;
+    if (has("shark")) m *= 1.025;
+    if (has("jet") && !jetDone && st >= jetAt){ if (st < jetAt + 2.5){ if (jetBad) tag = "fizzle"; else { m *= 1.7; tag = "jet"; } } else jetDone = true; }
+    if (has("banana")){ if (slip && st >= 13 && st < 15.5){ m = .12; tag = "slip"; } else if (!slip && st >= 12 && st < 17){ m *= cond === "wind" ? 1.5 : 1.38; tag = "boost"; } }
+    if (course.kind === "pond" && !has("suit") && !has("ballet") && cv.some(function(c){ return d >= c[0] && d < c[1]; })) m *= 1 - .07 * Math.max(0, 1 - T.tc / 10);
+    if (ri === 2 && o.oen && d >= 80){ if (full){ if (d < 88) tag = "full"; } else { m *= 1.3; tag = "spurt"; } }
+    if (pen > 0){ m = (penTag === "surf" || penTag === "hop" || penTag === "curl" ? m * penM : penM) * (tag === "slip" ? .5 : 1); tag = tag === "slip" ? "slip" : penTag; pen -= dt; }
+    if (inj) inj.forEach(function(q){ if (st >= q.at && st < q.at + q.dur){ m *= q.m; tag = q.tag; } });
+    var v = base * m * (1 + (r() * 2 - 1) * amp), d0 = d;
+    d += v * dt; st += dt;
+    events.forEach(function(e){
+      if (d0 < e.at && d >= e.at){
+        var x = r(), tcK = Math.max(.2, 1 - .06 * T.tc);
+        if ((e.type === "rock" || e.type === "tile") && has("kick") && x < .65){ pen = 1; penM = 1.15; penTag = "hop"; return; }
+        if (e.type === "rock"){
+          var hit = (.35 + (has("banana") ? .15 : 0)) * tcK * luckBad * (has("goggle") ? .3 : 1);
+          if (x < hit){ pen = 2.6 * softHit; penM = .15; penTag = "rock"; } else { pen = 1.4; penM = .95; penTag = "dodge"; }
+        } else if (e.type === "tile"){
+          var surf = .25 + .03 * T.tc + (has("pai") ? .35 : 0), bump = .25 * tcK * luckBad * (has("pai") ? .4 : 1);
+          if (x < surf){ pen = 2.6; penM = 1.45; penTag = "surf"; } else if (x < surf + bump){ pen = 1.8 * softHit; penM = .3; penTag = "bump"; }
+        } else if (e.type === "curve"){
+          if (has("ballet")){ pen = 1; penM = 1.08; penTag = "curl"; return; }
+          if (has("suit")) return;
+          if (x < (has("skate") ? .4 : .25) * tcK * luckBad){ pen = 1.8; penM = .6; penTag = "wide"; }
         }
-      });
-      pts.push(Math.min(d, 100)); tags.push(tag);
-      if (d >= 100) ft = st - (d - 100) / Math.max(v, .01);
-    }
-    return Object.assign({}, o, { pts: pts, tags: tags, ft: ft, obs: obs });
+      }
+    });
+    pts.push(Math.min(d, 100)); tags.push(tag);
+    if (d >= 100) ft = st - (d - 100) / Math.max(v, .01);
+  }
+  return Object.assign({}, o, { pts: pts, tags: tags, ft: ft, obs: obs });
+}
+function posAt(x, st){ var k = Math.min(x.pts.length - 1, Math.round(st / .1)); return x.pts[k]; }
+function race(ri){
+  var key = [S.day, S.cond, S.seed, ri, JSON.stringify(myEntry()), BOWL.length].join("|");
+  if (R.cache[key]) return R.cache[key];
+  var course = courses()[ri], ros = roster();
+  var res = ros.map(function(o, i){ return simOne(o, i, ri, course, null); });
+  // 😜 いじりぃ：1本に1回だけ、きまった時間にじゃまする
+  var inj = ros.map(function(){ return []; }), any = false;
+  ros.forEach(function(o, i){
+    if (o.gear.item !== "ijiri" || !o.ij) return;
+    var at = 10 + rng(S.seed * 13 + ri * 7 + i)() * 8, now = res.map(function(x){ return posAt(x, at); }), tgt = -1, best = -1;
+    res.forEach(function(x, j){
+      if (j === i || now[j] >= 100) return;
+      if (o.ij === "f" && now[j] > now[i]) return;   // ふぐ：自分のすぐ後ろの子／なまず：トップの子
+      var sc = now[j] - (x.gear.body === "shark" ? 6 : 0);   // サメのきぐるみの子は ねらいにくい
+      if (sc > best){ best = sc; tgt = j; }
+    });
+    if (tgt < 0) return;
+    var g = ros[tgt].gear, soft = (g.body === "float" ? .5 : 1) * (g.item === "clover" ? .5 : 1);
+    inj[tgt].push({ at: at, dur: 2.2 * soft, m: .35, tag: o.ij === "n" ? "nuru" : "puku", by: o.name, k: o.ij });
+    inj[i].push({ at: at, dur: 1, m: 1, tag: "go", k: o.ij, tg: tgt });
+    any = true;
   });
+  if (any) res = ros.map(function(o, i){ return inj[i].length ? simOne(o, i, ri, course, inj[i]) : res[i]; });
+  res.forEach(function(x, i){ x.inj = inj[i]; });
   var maxFin = Math.max.apply(null, res.map(function(x){ return x.ft; }));
   var end = course.len - .4 + rng(S.seed * 7 + ri * 3 + 3)() * .8, scale = end / maxFin;
   res.forEach(function(x){ x.time = x.ft * scale; });
@@ -391,8 +496,8 @@ function race(ri){
 }
 
 // ===== おたまの絵（ポイ活おたまと同じ形・頭が右） =====
-function otaSvg(o){
-  return '<svg width="44" height="30" viewBox="-14 -15 44 30" aria-hidden="true"><g transform="scale(-1 1) translate(-16 0)"><g class="tail">' +
+function otaSvg(o, w, h){
+  return '<svg width="' + (w || 44) + '" height="' + (h || 30) + '" viewBox="-14 -15 44 30" aria-hidden="true"><g transform="scale(-1 1) translate(-16 0)"><g class="tail">' +
     '<path d="M6 -5 Q18 -6 30 0 Q18 6 6 5 Z" fill="' + o.fin + '" fill-opacity="' + o.finOp + '"/><path d="M6 -2.5 Q17 -2 27 0 Q17 2 6 2.5 Z" fill="' + o.body + '"/></g>' +
     (o.legs ? '<path d="M7 -5 L11 -11 M7 5 L11 11' + (o.legs > 1 ? ' M4 -7 L4 -13 M4 7 L4 13' : '') + '" stroke="' + o.body + '" stroke-width="3" stroke-linecap="round" fill="none"/>' : '') +
     '<circle cx="-3" cy="0" r="11" fill="' + o.body + '" stroke="' + (o.white ? '#B9B9AE' : '#fff') + '" stroke-width="2"/>' +
@@ -405,6 +510,7 @@ function otaSvg(o){
 // ===== 画面 =====
 function curPick(){ for (var i = 0; i < MINE.length; i++) if (MINE[i].id === S.pickId) return MINE[i]; return null; }
 function chip(on){ return "chip" + (on ? " on" : ""); }
+function costNow(){ return feedCost(S.feeds) + gearCost(S.gear); }
 function drawTop(){
   var cs = courses(), d = raceDate(), pre = new Date(d); pre.setDate(d.getDate() - 1);
   $("rabi").textContent = "おためしラビ " + S.rabi;
@@ -421,58 +527,93 @@ function drawEntry(){
   $("days").innerHTML = '<button type="button" class="' + chip(S.day === "wed") + '" data-day="wed">水曜（3本目 岩場）</button><button type="button" class="' + chip(S.day === "sat") + '" data-day="sat">土曜（3本目 牌の島）</button>';
   $("conds").innerHTML = ["sun", "rain", "wind"].map(function(c){ return '<button type="button" class="' + chip(S.cond === c) + '" data-cond="' + c + '" style="flex-direction:column;min-height:64px">' + CONDS[c][0] + '<br><small>' + CONDS[c][1] + '</small></button>'; }).join("");
   $("condDesc").textContent = CONDS[S.cond][2] + "（本番は松山の天気で決まるよ）";
+  // 1 おたま（はじめは上位6匹）
+  var list = MINE, cur = curPick(), shown = showAll ? list : list.slice(0, 6);
+  if (!showAll && cur && shown.indexOf(cur) < 0) shown = shown.slice(0, 5).concat([cur]);
   $("mine").innerHTML = POND === "load" ? '<p class="small" style="grid-column:1/-1;text-align:center;padding:20px 0">🌿 わたしの池を見に行ってるよ…</p>'
     : POND === "none" ? '<p class="small" style="grid-column:1/-1;text-align:center;padding:16px 0">わたしの池に、おたまがいないよ。<br>ポイ活おたまで すくってから来てね🐸</p>'
-    : MINE.map(function(o){ return '<button type="button" class="' + chip(S.pickId === o.id) + ' mine" data-pick="' + o.id + '">' + otaSvg(o).replace('width="44" height="30"', 'width="56" height="38"') + '<b>' + o.name + '</b><small>' + o.sub + '</small></button>'; }).join("");
-  $("mineNote").textContent = POND === "live" ? "わたしの池のおたま（" + MINE.length + "ひき）から選べるよ。育っているおたまほど速いよ。出られるのは1匹だけ。" : POND === "load" ? "池のおたまを読みこみ中だよ…" : POND === "none" ? "" : PNOTE;
-  $("dots").innerHTML = [0, 1, 2].map(function(k){ return '<span class="dot' + (k < S.esa ? " on" : "") + '"></span>'; }).join("");
-  $("esaLine").textContent = S.esa ? "エサ" + S.esa + "回：" + ["", "ちょっと元気", "けっこう元気", "いちばん元気"][S.esa] : "エサなしでも出られるよ";
-  $("gears").innerHTML = GEARS.map(function(g){ return '<button type="button" class="' + chip(S.gear === g[0]) + ' gear" data-gear="' + g[0] + '"><span class="row"><span>' + g[1] + '</span><span>' + (g[0] === "none" ? "0ラビ" : GEAR + "ラビ") + '</span></span><small>' + g[2] + '</small></button>'; }).join("");
+    : shown.map(function(o){ return '<button type="button" class="' + chip(S.pickId === o.id) + ' mine" data-pick="' + o.id + '">' + otaSvg(o, 56, 38) + '<b>' + o.name + '</b><small>' + o.sub + '</small></button>'; }).join("");
+  var mb = $("moreBtn"); mb.hidden = list.length <= 6 || POND !== "live";
+  mb.textContent = showAll ? "上位6ひきだけ見る" : "ほかのおたまも見る（あと" + (list.length - 6) + "ひき）";
+  $("mineNote").textContent = POND === "live" ? "わたしの池のおたま（" + list.length + "ひき）。育っている子から順にならんでいるよ。出られるのは1匹だけ。" : POND === "load" ? "池のおたまを読みこみ中だよ…" : POND === "none" ? "" : PNOTE;
+  // おたまカード
+  var me = cur || SAMPLE[0], ST = statsOf(me.grow, S.feeds);
+  $("ocPic").innerHTML = otaSvg(me, 84, 57);
+  $("bars").innerHTML = STATS.map(function(x){ var b = ST.base[x[0]], a = ST.add[x[0]], mx = 14; return '<div class="bar"><span>' + x[1] + '</span><span class="tr"><span class="b0" style="width:' + (b / mx * 100) + '%"></span><span class="b1" style="width:' + (a / mx * 100) + '%"></span></span><b>' + (b + a) + '</b></div>'; }).join("");
+  $("ocGear").textContent = "装備：" + (["foot", "body", "item"].filter(function(sl){ return S.gear[sl]; }).map(function(sl){ var g = GI[S.gear[sl]]; return g.ic + (S.gear[sl] === "ijiri" ? (IJN[(BOWL.find(function(b){ return b.id === S.ijiri; }) || {}).k || "n"][1]) : g.n); }).join("・") || "なし");
+  // 2 エサ
+  var sl = "";
+  for (var i = 0; i < MAX_FEED; i++){
+    var f = S.feeds[i];
+    if (f){ var F = FOODS.find(function(x){ return x.k === f.k; }); sl += '<div class="slot"><span style="font-size:20px">' + F.ic + '</span><span>' + F.n + '（' + RANKS[f.r].n + '）<br><small style="font-weight:500;color:#55626B">' + F.d + '＋' + (F.s === "all" ? BENTO_V[f.r] : RANKS[f.r].v) + '・' + RANKS[f.r].p + 'ラビ</small></span><button type="button" class="x" data-unfeed="' + i + '" aria-label="このエサをやめる">✕</button></div>'; }
+    else sl += '<div class="slot empty">' + (i + 1) + '回目：まだあげてないよ</div>';
+  }
+  $("slots").innerHTML = sl;
+  $("foods").innerHTML = FOODS.map(function(F){ return '<button type="button" class="' + chip(S.selFood === F.k) + ' it" data-food="' + F.k + '"><span class="ic">' + F.ic + '</span>' + F.n + '<small>' + F.d + '</small></button>'; }).join("");
+  $("ranks").innerHTML = RANKS.map(function(Rk, k){ return '<button type="button" class="' + chip(S.selRank === k) + '" data-rank="' + k + '" style="flex-direction:column;min-height:52px">' + Rk.n + '<small>' + (S.selFood === "bento" ? "ぜんぶ＋" + BENTO_V[k] : "＋" + Rk.v) + '・' + Rk.p + 'ラビ</small></button>'; }).join("");
+  var SF = FOODS.find(function(x){ return x.k === S.selFood; }), full3 = S.feeds.length >= MAX_FEED;
+  $("feed").disabled = full3;
+  $("feed").textContent = full3 ? "エサは3回あげたよ（✕でやめるとかえられるよ）" : SF.ic + " " + SF.n + "（" + RANKS[S.selRank].n + "）をあげる　" + RANKS[S.selRank].p + "ラビ";
+  // 3 装備
+  $("gearBox").innerHTML = ["foot", "body", "item"].map(function(slt){
+    var G = GEARS[slt], sel = S.gear[slt];
+    var h = '<div class="sec" style="gap:6px"><p style="font-size:13px;font-weight:800">' + G.n + '</p><div class="g3">';
+    h += '<button type="button" class="' + chip(!sel) + ' it" data-gear="' + slt + ':"><span class="ic">－</span>つけない<small>0ラビ</small></button>';
+    h += G.list.map(function(g){ var dis = g[0] === "ijiri" && !BOWL.length; return '<button type="button" class="' + chip(sel === g[0]) + ' it" data-gear="' + slt + ':' + g[0] + '"' + (dis ? " disabled" : "") + '><span class="ic">' + g[1] + '</span>' + g[2] + '<small>' + (g[0] === "ijiri" ? "無料" : GEAR_P + "ラビ") + '</small></button>'; }).join("");
+    h += '</div>';
+    if (sel === "ijiri"){
+      h += '<div class="g2b">' + BOWL.map(function(b){ var I = IJN[b.k]; return '<button type="button" class="' + chip(S.ijiri === b.id) + '" data-ij="' + b.id + '" style="flex-direction:column;min-height:56px">' + I[0] + " " + I[1] + (b.left ? '<small>鉢にいられるのは あと' + b.left + '日</small>' : '') + '</button>'; }).join("") + '</div>';
+      var IB = BOWL.find(function(b){ return b.id === S.ijiri; });
+      h += '<p class="desc">' + (IB ? IJN[IB.k][0] + " " + IJN[IB.k][2] + "。1本のレースで1回だけ。うきわ・よつばの子には半分しか効かないよ" : "つれていくいじりぃを選んでね") + '</p>';
+    } else if (slt === "item" && !BOWL.length) h += '<p class="desc">' + (sel ? GI[sel].ic + " " + GI[sel].d : "😜 いじりぃは、いじりぃ鉢にいる子をつれていけるよ（いまは鉢がからっぽ）") + '</p>';
+    else h += '<p class="desc">' + (sel ? GI[sel].ic + " " + GI[sel].d : "つけないで出ることもできるよ") + '</p>';
+    return h + '</div>';
+  }).join("");
+  // 4 おうえんエサ
   $("oen").className = chip(S.oen); $("oen").textContent = S.oen ? "🍙 おうえんエサをあげたよ（もう一度押すとやめる）" : "🍙 おうえんエサをあげる（無料）";
-  var cost = S.esa * ESA + (S.gear === "none" ? 0 : GEAR), paid = S.entry ? S.entry.cost : 0, need = cost - paid;
-  $("cEsa").textContent = S.esa ? S.esa * ESA + "ラビ（" + S.esa + "回）" : "0ラビ";
-  $("cGear").textContent = S.gear === "none" ? "0ラビ" : GEAR + "ラビ（" + GNAME[S.gear] + "）";
+  // まとめ
+  var cost = costNow(), paid = S.entry ? S.entry.cost : 0, need = cost - paid, nop = !cur, noIj = S.gear.item === "ijiri" && !S.ijiri;
+  $("cEsa").textContent = feedCost(S.feeds) + "ラビ（" + S.feeds.length + "回）";
+  $("cGear").textContent = gearCost(S.gear) + "ラビ（" + gearIcons(S.gear) + "）";
   $("cTot").textContent = cost + "ラビ";
   $("cBal").textContent = S.entry ? ("はらい済み " + paid + "ラビ ／ 変えると " + (need >= 0 ? "あと" + need + "ラビ" : (-need) + "ラビもどる") + "（のこり " + (S.rabi - need) + "）") : ("いまのおためしラビ " + S.rabi + " → のこり " + (S.rabi - cost));
-  var nop = !curPick();
-  $("enter").textContent = nop ? (POND === "load" ? "池を読みこみ中…" : "出られるおたまがいないよ") : S.rabi - need < 0 ? "おためしラビが足りないよ" : (S.entry ? "この内容で更新する" : "この内容でエントリーする");
-  $("enter").disabled = nop || S.rabi - need < 0;
-  var ok = $("okBox");
-  ok.hidden = !S.entry;
-  if (S.entry) ok.innerHTML = '<b>エントリーしたよ！</b>' + S.entry.o.name + "・" + GNAME[S.entry.gear] + "・エサ" + S.entry.esa + "回" + (S.entry.oen ? "・おうえんエサ" : "") + 'でエントリー中<br>レースが終わるまで、このおたまはカエルにならないよ（本番）。<br>しめきり（18:00）までは、エサや装備を変えられるよ。';
+  $("enter").textContent = nop ? (POND === "load" ? "池を読みこみ中…" : "出られるおたまがいないよ") : noIj ? "つれていくいじりぃを選んでね" : S.rabi - need < 0 ? "おためしラビが足りないよ" : (S.entry ? "この内容で更新する" : "この内容でエントリーする");
+  $("enter").disabled = nop || noIj || S.rabi - need < 0;
+  var ok = $("okBox"); ok.hidden = !S.entry;
+  if (S.entry) ok.innerHTML = '<b>エントリーしたよ！</b>' + esc(S.entry.o.name) + "・エサ" + S.entry.feeds.length + "回・" + gearIcons(S.entry.gear) + (S.entry.oen ? "・おうえんエサ" : "") + 'でエントリー中<br>エントリーしたおたまは、レースまで育たないし、カエルにもならないよ（本番）。<br>レースが終わったら、カエルになるよ（本番）。<br>しめきり（18:00）までは、エサや装備を変えられるよ。';
 }
+function statLine(o){ var t = statsOf(o.grow, o.feeds).tot; return "⚡" + t.st + " 💨" + t.sp + " 💪" + t.sm + " 🌀" + t.tc; }
 function drawTable(){
-  var d = raceDate();
-  $("tTitle").textContent = "出走表　" + md(d);
-  var rows = roster(), html = "";
-  rows.forEach(function(o, i){
-    if (o.shop) { html += '<div class="trow empty"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:#D5DDDA"></span><div class="tname"><b>あき</b><span>しめきり後、お店のおたまが入るよ</span></div></div>'; return; }
-    if (o.you && !S.entry) { html += '<div class="trow empty"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:#D5DDDA"></span><div class="tname"><b>あき</b><span>エントリーすると、ここに入るよ</span></div></div>'; return; }
-    html += '<div class="trow' + (o.you ? " you" : "") + '"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:' + o.body + '"></span><div class="tname"><b>' + o.name + (o.you ? "（あなた）" : "") + '</b><span>' + (o.you ? "あなたのおたま" : "お客さまのおたま") + "・" + GNAME[o.gear] + (o.oen ? "・おうえんエサ" : "") + '</span></div><span style="font-size:11px;font-weight:700;color:#7A3410">エサ ' + "●●●".slice(0, o.esa) + "○○○".slice(0, 3 - o.esa) + '</span></div>';
+  $("tTitle").textContent = "出走表　" + md(raceDate());
+  var html = "";
+  roster().forEach(function(o, i){
+    if (o.shop || (o.you && !S.entry)){ html += '<div class="trow empty"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:#D5DDDA"></span><div class="tname"><b>あき</b><span>' + (o.shop ? "しめきり後、お店のおたまが入るよ" : "エントリーすると、ここに入るよ") + '</span></div></div>'; return; }
+    html += '<div class="trow' + (o.you ? " you" : "") + '"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:' + o.body + '"></span><div class="tname"><b>' + esc(o.name) + (o.you ? "（あなた）" : "") + '</b><span>' + gearIcons(o.gear) + (o.oen ? "・🍙" : "") + "　" + statLine(o) + '</span></div></div>';
   });
   $("table").innerHTML = html;
   $("toRace").textContent = S.entry ? "🏁 レースを見る（しめきり後のつもりで）" : "🏁 エントリーしないでレースを見る";
 }
 
 // ===== レース場 =====
-var lanesEl = [];
+var lanesEl = [], ijEl = [];
 function buildTrack(){
   var Rc = race(R.ri), c = Rc.course, html = "", cls = "track c-" + S.cond;
   if (c.kind === "straight"){
     html = '<div class="' + cls + '" id="trk" style="background:' + CONDS[S.cond][3] + '"><div class="water"></div><div class="startl"></div><div class="goal"></div>';
     Rc.res.forEach(function(o, i){
-      html += '<div class="lanebox"><p class="llabel">' + (i + 1) + "  " + o.name + "・" + GNAME[o.gear] + (o.shop ? "（お店）" : "") + '</p>' +
+      html += '<div class="lanebox"><p class="llabel">' + (i + 1) + "  " + esc(o.name) + "・" + gearIcons(o.gear) + (o.shop ? "（お店）" : "") + '</p>' +
         o.obs.map(function(p){ return '<div class="obs ' + (c.obs === "rock" ? "rock-o" : "tile-o") + '" style="left:calc(54px + (100% - 90px) * ' + (p / 100).toFixed(3) + ')"></div>'; }).join("") +
         '<div class="ota" data-i="' + i + '"><span class="bub"></span><div class="fx">' + otaSvg(o) + '</div></div></div>';
     });
-    html += "</div>";
   } else {
     html = '<div class="pond ' + cls + '" id="trk"><div class="pw" id="pw" style="background:' + CONDS[S.cond][3] + '"><div class="water"></div></div><div id="pdeco"></div>';
     Rc.res.forEach(function(o, i){ html += '<div class="ota" data-i="' + i + '"><span class="bub"></span><div class="rot"><div class="fx">' + otaSvg(o) + '</div></div></div>'; });
-    html += "</div>";
   }
+  Rc.res.forEach(function(o, i){ html += '<span class="ijk" style="opacity:0"></span>'; });
+  html += "</div>";
   $("trackBox").innerHTML = html;
   lanesEl = Array.prototype.slice.call($("trackBox").querySelectorAll(".ota"));
+  ijEl = Array.prototype.slice.call($("trackBox").querySelectorAll(".ijk"));
   if (c.kind === "pond") layoutPond();
 }
 function layoutPond(){
@@ -491,30 +632,46 @@ function frame(){
   var wobAmp = S.cond === "wind" ? 5 : S.cond === "rain" ? 2.5 : 1.2;
   var trk = $("trk"); if (!trk) return;
   trk.classList.toggle("run", R.running);
-  var W = trk.clientWidth, st = [];
+  var W = trk.clientWidth, st = [], pos = [];
   Rc.res.forEach(function(o, i){
     var k = Math.min(o.pts.length - 1, simT / .1), k0 = Math.floor(k), k1 = Math.min(o.pts.length - 1, k0 + 1), f = k - k0;
     var d = o.pts[k0] + (o.pts[k1] - o.pts[k0]) * f, fin = d >= 99.9 || done;
     var tag = (t > 0 && !fin) ? (o.tags[k0] || "") : "";
     var el = lanesEl[i]; if (!el) return;
+    var x, y;
     if (c.kind === "straight"){
       var wob = fin ? 0 : Math.sin(t * 12 + i * 1.7) * wobAmp + (tag === "dodge" ? -10 : 0);
-      el.style.transform = "translate(" + (32 + (W - 90) * d / 100).toFixed(1) + "px," + (15 + wob).toFixed(1) + "px)";
+      x = 32 + (W - 90) * d / 100; y = 52 * i + 15 + wob;
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + (15 + wob).toFixed(1) + "px)";
     } else {
       var sp = stad(i, Math.min(d, 99.99) / 100), wb = fin ? 0 : Math.sin(t * 12 + i) * wobAmp * .5;
-      el.style.transform = "translate(" + (sp.x - 22).toFixed(1) + "px," + (sp.y - 15 + wb).toFixed(1) + "px)";
+      x = sp.x - 22; y = sp.y - 15 + wb;
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       el.querySelector(".rot").style.transform = "rotate(" + sp.a.toFixed(1) + "deg) scale(.7)";
     }
+    pos[i] = { x: x, y: y };
     el.className = "ota " + (tag === "dash" ? "dashg" : tag) + (o.mama ? " mama" : "");
-    var b = el.querySelector(".bub"); b.textContent = BUB[tag] || ""; b.classList.toggle("on", !!BUB[tag]);
-    st.push({ o: o, d: d, fin: fin, tag: tag });
+    var b = el.querySelector(".bub"), q = (o.inj || []).find(function(z){ return z.tag === tag && z.by; });
+    b.textContent = q ? IJN[q.k][0] + (BUB[tag] || "") : (BUB[tag] || ""); b.classList.toggle("on", !!BUB[tag]); b.classList.toggle("bad", !!BAD[tag]);
+    st.push({ o: o, d: d, fin: fin, tag: tag, q: q });
+  });
+  // 😜 いじりぃの絵：ねらった子のところに出る
+  Rc.res.forEach(function(o, i){
+    var e = ijEl[i]; if (!e) return; var go = (o.inj || []).find(function(z){ return z.tag === "go"; }), on = false;
+    if (go && !done){
+      var s0 = go.at * Rc.scale, s1 = s0 + 2.2 * Rc.scale, P = pos[go.tg];
+      if (t >= s0 && t < s1 && P){ on = true; e.textContent = IJN[go.k][0];
+        e.style.left = (P.x + (go.k === "n" ? 8 : 46)).toFixed(1) + "px";
+        e.style.top = (P.y + (go.k === "f" ? 0 : 6)).toFixed(1) + "px";
+        e.style.fontSize = go.k === "f" ? (16 + 12 * Math.min(1, (t - s0) / (.4 * Rc.scale))).toFixed(0) + "px" : "20px"; }
+    }
+    e.style.opacity = on ? 1 : 0;
   });
   $("clock").textContent = t.toFixed(2) + "秒";
   st.sort(function(a, b){ if (a.fin && b.fin) return a.o.time - b.o.time; if (a.fin) return -1; if (b.fin) return 1; return b.d - a.d; });
   $("ordTitle").textContent = done ? (R.ri + 1) + "本目のけっか" : "いまの順位";
-  $("ord").innerHTML = st.map(function(x, i){ return '<div class="ord"><span class="rk">' + (i + 1) + '位</span><span class="cdot" style="width:10px;height:10px;background:' + x.o.body + '"></span><span class="nm">' + x.o.name + (x.o.you ? "（あなた）" : "") + '</span><span class="st">' + (x.fin ? x.o.time.toFixed(2) + "秒" + (done ? "（" + (6 - i) + "点）" : "") : (t === 0 ? "スタートまち" : (BUB[x.tag] || "およいでる"))) + '</span></div>'; }).join("");
-  var pl = $("play");
-  pl.textContent = R.running ? "一時停止" : (done ? (R.ri === 2 ? "もう一度見る" : "このレースをもう一度") : (t > 0 ? "つづきから" : (R.ri === 0 ? "3本勝負スタート！" : (R.ri + 1) + "本目スタート！")));
+  $("ord").innerHTML = st.map(function(x, i){ return '<div class="ord"><span class="rk">' + (i + 1) + '位</span><span class="cdot" style="width:10px;height:10px;background:' + x.o.body + '"></span><span class="nm">' + esc(x.o.name) + (x.o.you ? "（あなた）" : "") + '</span><span class="st">' + (x.fin ? x.o.time.toFixed(2) + "秒" + (done ? "（" + (6 - i) + "点）" : "") : (t === 0 ? "スタートまち" : x.q ? esc(x.q.by) + "の" + IJN[x.q.k][1].replace("いじりぃ", "") + "に" + BUB[x.tag] : (BUB[x.tag] || "およいでる"))) + '</span></div>'; }).join("");
+  $("play").textContent = R.running ? "一時停止" : (done ? (R.ri === 2 ? "もう一度見る" : "このレースをもう一度") : (t > 0 ? "つづきから" : (R.ri === 0 ? "3本勝負スタート！" : (R.ri + 1) + "本目スタート！")));
 }
 function totals(){
   var all = [0, 1, 2].map(race), ros = roster();
@@ -534,7 +691,7 @@ function drawRaceSide(){
   $("th3").textContent = cs[2].short;
   var rows = totals(), any = R.seen.some(Boolean), all = R.seen.every(Boolean);
   $("totals").innerHTML = rows.map(function(x, i){
-    return '<div class="tline"><div class="tt"><span style="font-weight:800;font-size:12px">' + (any ? i + 1 : "") + '</span><span style="font-weight:700;display:flex;align-items:center;gap:5px"><span class="cdot" style="width:9px;height:9px;background:' + x.o.body + '"></span>' + x.o.name + '</span><span>' + x.cells[0] + '</span><span>' + x.cells[1] + '</span><span>' + x.cells[2] + '</span><span style="font-weight:800;font-size:13px">' + (any ? x.pts : "ー") + '</span></div>' +
+    return '<div class="tline"><div class="tt"><span style="font-weight:800;font-size:12px">' + (any ? i + 1 : "") + '</span><span style="font-weight:700;display:flex;align-items:center;gap:5px"><span class="cdot" style="width:9px;height:9px;background:' + x.o.body + '"></span>' + esc(x.o.name) + '</span><span>' + x.cells[0] + '</span><span>' + x.cells[1] + '</span><span>' + x.cells[2] + '</span><span style="font-weight:800;font-size:13px">' + (any ? x.pts : "ー") + '</span></div>' +
       (any ? '<small>合計 ' + x.time.toFixed(2) + '秒' + (all && i === 0 ? (x.o.shop ? "　お店のおたまなのでご褒美なし" : "　🏆 ドリンク1杯（200円）無料券＋優勝カップ") : "") + '</small>' : "") + '</div>';
   }).join("");
   var me = rows.findIndex(function(x){ return x.o.you; }) + 1;
@@ -545,8 +702,8 @@ function drawResult(){
   if (!all){ box.innerHTML = '<h2>けっか</h2><p class="small">レースを3本目まで見ると、ここに結果が出るよ。本番では「たまたまさんぽ」の 📬とどいた にも届くよ。</p><button type="button" class="big" data-go="race">🏁 レースを見る</button>'; return; }
   var rows = totals(), me = rows.findIndex(function(x){ return x.o.you; }) + 1, cs = courses();
   box.innerHTML = '<h2>' + md(raceDate()) + ' のけっか</h2><p class="small" style="font-size:11px">' + cs.map(function(c){ return c.name; }).join(" → ") + "　／　" + CONDS[S.cond][0] + '</p>' +
-    rows.slice(0, 3).map(function(x, i){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:' + ["#FFF4E5", "#F6F8F7", "#F6F8F7"][i] + '"><span style="font-size:18px;font-weight:800;width:34px">' + (i + 1) + '位</span><span class="cdot" style="background:' + x.o.body + '"></span><div class="tname"><b style="font-size:14px">' + x.o.name + (x.o.you ? "（あなた）" : "") + '</b><span>' + x.pts + "点・合計" + x.time.toFixed(2) + "秒" + (i === 0 ? (x.o.shop ? "　お店のおたまなのでご褒美なし" : "　🏆 ご褒美") : "") + '</span></div></div>'; }).join("") +
-    (S.entry ? '<p class="final" style="background:' + (me === 1 ? "#FFF4E5" : "#E8F6E4") + ';color:' + (me === 1 ? "#7A3410" : "#2E5A22") + '">' + (me === 1 ? "🏆 あなたのおたまが優勝！ ドリンク1杯（200円）無料券と優勝カップ（本番）" : "あなたのおたまは" + me + "位！ 次は優勝をめざそう") + '</p>' : "") +
+    rows.slice(0, 3).map(function(x, i){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:' + ["#FFF4E5", "#F6F8F7", "#F6F8F7"][i] + '"><span style="font-size:18px;font-weight:800;width:34px">' + (i + 1) + '位</span><span class="cdot" style="background:' + x.o.body + '"></span><div class="tname"><b style="font-size:14px">' + esc(x.o.name) + (x.o.you ? "（あなた）" : "") + '</b><span>' + x.pts + "点・合計" + x.time.toFixed(2) + "秒" + (i === 0 ? (x.o.shop ? "　お店のおたまなのでご褒美なし" : "　🏆 ご褒美") : "") + '</span></div></div>'; }).join("") +
+    (S.entry ? '<p class="final" style="background:' + (me === 1 ? "#FFF4E5" : "#E8F6E4") + ';color:' + (me === 1 ? "#7A3410" : "#2E5A22") + '">' + (me === 1 ? "🏆 あなたのおたまが優勝！ ドリンク1杯（200円）無料券と優勝カップ（本番）" : "あなたのおたまは" + me + "位！ 次は優勝をめざそう") + '<br><small style="font-weight:500">🐸 本番では、走りきったおたまはカエルになるよ</small></p>' : "") +
     '<button type="button" class="big" data-go="replay">このレースを最初から再生する</button><p class="small" style="font-size:11px">本番では、結果は「たまたまさんぽ」の 📬とどいた にも届くよ。</p>';
 }
 
@@ -570,12 +727,11 @@ function play(){
 function pause(){ halt(); R.running = false; frame(); }
 function resetRace(){ halt(); R.ri = 0; R.t = 0; R.running = false; R.seen = [false, false, false]; R.cache = {}; }
 function showRace(){ buildTrack(); drawRaceSide(); frame(); }
-
 function draw(){ drawTop(); if (tab === "entry") drawEntry(); if (tab === "table") drawTable(); if (tab === "race") showRace(); if (tab === "result") drawResult(); }
 function go(t){ if (tab === "race" && t !== "race") pause(); tab = t; draw(); window.scrollTo(0, 0); }
 
 document.addEventListener("click", function(ev){
-  var b = ev.target.closest("button"); if (!b) return;
+  var b = ev.target.closest("button"); if (!b || b.disabled) return;
   var ds = b.dataset;
   if (ds.tab) return go(ds.tab);
   if (ds.go === "race") return go("race");
@@ -583,28 +739,33 @@ document.addEventListener("click", function(ev){
   if (ds.day){ S.day = ds.day; resetRace(); save(); return draw(); }
   if (ds.cond){ S.cond = ds.cond; resetRace(); save(); return draw(); }
   if (ds.pick !== undefined){ S.pickId = ds.pick; save(); return drawEntry(); }
-  if (ds.gear){ S.gear = ds.gear; save(); return drawEntry(); }
+  if (ds.food){ S.selFood = ds.food; save(); return drawEntry(); }
+  if (ds.rank !== undefined){ S.selRank = +ds.rank; save(); return drawEntry(); }
+  if (ds.unfeed !== undefined){ S.feeds.splice(+ds.unfeed, 1); save(); return drawEntry(); }
+  if (ds.gear){ var p = ds.gear.split(":"); S.gear[p[0]] = p[1]; if (p[1] === "ijiri" && !S.ijiri && BOWL[0]) S.ijiri = BOWL[0].id; save(); return drawEntry(); }
+  if (ds.ij){ S.ijiri = ds.ij; save(); return drawEntry(); }
   if (ds.ri !== undefined){ halt(); R.ri = +ds.ri; R.t = 0; R.running = false; return showRace(); }
   switch (b.id){
-    case "esaM": S.esa = Math.max(0, S.esa - 1); save(); return drawEntry();
-    case "esaP": S.esa = Math.min(3, S.esa + 1); save(); return drawEntry();
+    case "moreBtn": showAll = !showAll; return drawEntry();
+    case "feed": if (S.feeds.length < MAX_FEED){ S.feeds.push({ k: S.selFood, r: S.selRank }); save(); } return drawEntry();
     case "oen": S.oen = !S.oen; save(); return drawEntry();
     case "enter":
-      var cost = S.esa * ESA + (S.gear === "none" ? 0 : GEAR), paid = S.entry ? S.entry.cost : 0;
-      if (!curPick() || S.rabi - (cost - paid) < 0) return;
-      S.rabi -= cost - paid; S.entry = { o: curPick(), esa: S.esa, gear: S.gear, oen: S.oen, cost: cost };
+      var cost = costNow(), paid = S.entry ? S.entry.cost : 0, cur = curPick();
+      if (!cur || S.rabi - (cost - paid) < 0) return;
+      S.rabi -= cost - paid;
+      S.entry = { o: cur, feeds: S.feeds.slice(), gear: { foot: S.gear.foot, body: S.gear.body, item: S.gear.item }, ijiri: S.gear.item === "ijiri" ? S.ijiri : "", oen: S.oen, cost: cost };
       S.seed = (Date.now() % 100000) | 0; resetRace(); save(); return go("table");
     case "resetRabi":
-      S.rabi = 50; S.entry = null; resetRace(); save(); return go("entry");
+      S.rabi = START_RABI; S.entry = null; S.feeds = []; S.gear = { foot: "", body: "", item: "" }; S.ijiri = ""; S.oen = false; resetRace(); save(); return go("entry");
     case "toRace": return go("race");
     case "play": return R.running ? pause() : play();
     case "replay": resetRace(); showRace(); return play();
     case "reroll": S.seed++; save(); resetRace(); showRace(); return play();
   }
 });
+draw();
 loadPond();
 window.addEventListener("resize", function(){ if (tab === "race"){ if (race(R.ri).course.kind === "pond") layoutPond(); frame(); } });
-draw();
 </script>
 </body>
 </html>
