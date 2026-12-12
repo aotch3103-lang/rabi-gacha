@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 
+/* ★【新1212f】12/12 👀 よその池：前に見た池を出したあと、係から新しい池がとどいたら かならず入れかえる（💕を押していても）。とどかなかったら お知らせ。係【新1212f】 */
 /* ★【新1212e】12/12 🚀 わたしの池へ移るとき、たまっている通信を ぜんぶは待たない（いまの並べ方は sendBeacon で送る・待つのは長くて1.5びょう）（sanpo_parts.js【新1212e】・係【新1212e】） */
 /* ★【新1212d】12/12 🐸 お庭に出したカエルは 3時間たっても 池にもどらない（みんなの池でも お庭のまま見える）。係【新1212d】 */
 /* ★【新1212c】12/12 ♨️ 露天風呂のデコの中のカエルを なくした（わたしの池のカエルを 入れて遊べる・sanpo_parts.js【新1212c】）。係は【新1212b】のままでOK */
@@ -1034,10 +1035,16 @@ function openOther(no){
   var ce = pcAll()[no], cv = ce && ce.v, cs = cv ? JSON.stringify(cv) : "", shown = null;
   function show(v){ var p = toPond(v, false); VIEW = true; $("s-list").hidden = true; $("s-pond").hidden = false; openPond(p, false); TT.hidden = true; return p; }
   if (cv && !!cv.tr === TRIAL) shown = show(cv); else toast2("👀 のぞいているよ…");
+  // ★1212f 係から新しい池がとどいたら、ちがうときは かならず入れかえる（💕を押していても・🎁の画面をひらいていたら とじるのを待つ）
+  function swap(v, n){ if (CUR !== shown || !VIEW || $("s-pond").hidden) return;
+    if ((document.querySelector(".sh-bg") || (shown.touched && n < 4)) && n < 60){ setTimeout(function(){ swap(v, n + 1); }, 1000); return; }
+    var t0 = shown.touched, lk = shown.liked, cnt = shown.likes, p = show(v);
+    if (t0){ p.touched = t0; if (lk){ p.liked = true; p.likes = Math.max(p.likes || 0, cnt || 0); if ($("vlk")) $("vlk").textContent = "💕 " + p.likes; } }
+    shown = p; }
   api("pond", { no: no, _par: 1 }).then(function(j){ pcPut(no, j.pond);
     if (!shown) show(j.pond);
-    else if (JSON.stringify(j.pond) !== cs && CUR === shown && !shown.touched && VIEW && !$("s-pond").hidden && !document.querySelector(".sh-bg")) show(j.pond);
-  }, function(e){ if (!shown) toast2(e.message); });
+    else if (JSON.stringify(j.pond) !== cs) swap(j.pond, 0);
+  }, function(e){ if (!shown) toast2(e.message); else if (CUR === shown && VIEW) toast2("📶 新しい池が とどかなかったよ（前に見た池を出しているよ）"); });
 }
 function drawList(){
   var myNo = MEP ? MEP.no : 0, others = LIST.filter(function(p){ return p.no !== myNo; });
