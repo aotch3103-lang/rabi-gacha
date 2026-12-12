@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>おたまレース おためし版</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<!--
+  おたまレース おためし版 ★【新1212】12/12
+  ・GitHub rabi-gacha に otama_race.html として置いて、LINE（LIFF）で開く
+      https://liff.line.me/2012536500-bI5c4W5M/otama_race.html
+  ・おためし版なので、係（GAS）にもラビ残高表にもつながない。スクリプトプロパティも使わない
+  ・おためしラビ50は、このスマホの中だけに覚える（localStorage）。「おためしラビを50にもどす」でやりなおせる
+  ・出走表のほかのお客さま（たまこ・ぴょこ）は見本。空いたレーンにお店のおたまが入る
+  ・本番では、エントリー・エサ・装備を係に送り、レースの計算と結果も係で記録する予定
+-->
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#F2F8F6;color:#1F2A33;font:15px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed}
+.wrap{max-width:460px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:24px;font-weight:800;line-height:1.25}
+h2{margin:0;font-size:15px;font-weight:800}
+p{margin:0}
+.small{font-size:12px;color:#55626B}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.rabi{background:#FFF4E5;color:#7A3410;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.trial{background:#FFFBE6;border:1px dashed #E3B341;border-radius:12px;padding:8px 12px;font-size:12px;color:#6B4E00}
+.next{background:#1F4E5F;color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.next .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.next .box{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+.next .box.o{background:#FFF4E5;color:#7A3410}
+.next .box b{display:block;font-size:15px}
+.next .box span{font-size:11px;opacity:.9}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chip{min-height:44px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;line-height:1.3;padding:8px 8px;background:#fff;color:#1F2A33;border:1px solid #C9D6D2}
+.chip.on{background:#1F4E5F;color:#fff;border-color:#1F4E5F}
+.card{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 #DCE7E3}
+.sec{display:flex;flex-direction:column;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g2b{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mine{flex-direction:column;min-height:112px;padding:8px 4px}
+.mine b{font-size:12px}.mine small{font-size:10px;opacity:.9}
+.gear{flex-direction:column;align-items:flex-start;padding:10px 12px}
+.gear .row{display:flex;justify-content:space-between;width:100%;font-size:14px;font-weight:800}
+.gear small{font-size:11px;opacity:.9;text-align:left}
+.esa{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #C9D6D2;border-radius:14px;padding:8px}
+.esa button{width:46px;height:46px;border-radius:12px;font-size:22px;font-weight:800;border:1px solid #C9D6D2;background:#F2F8F6}
+.esa button.plus{background:#1F4E5F;color:#fff;border:0}
+.dots{flex:1;display:flex;justify-content:center;gap:8px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px dashed #C9D6D2}
+.dot.on{background:#E8741C;border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.sum div{display:flex;justify-content:space-between;font-size:13px}
+.sum .tot{font-size:15px;font-weight:800;border-top:1px solid #EDF2F0;padding-top:8px}
+.big{min-height:52px;border:0;border-radius:14px;background:#C2410C;color:#fff;font-size:16px;font-weight:800}
+.big:disabled{background:#B9C3C0}
+.sub{min-height:46px;border:1px solid #C9D6D2;border-radius:12px;background:#fff;font-size:13px;font-weight:700;padding:0 14px}
+.dash{min-height:44px;border:1px dashed #1F4E5F;border-radius:12px;background:#F2F8F6;color:#1F4E5F;font-size:13px;font-weight:700}
+.ok{background:#E8F6E4;border:2px solid #8CC63F;border-radius:18px;padding:12px 14px;color:#2E5A22;font-size:12px;line-height:1.7}
+.ok b{font-size:16px;display:block}
+.trow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:12px;background:#fff;border:1px solid #EDF2F0}
+.trow.you{background:#E8F6E4;border:2px solid #8CC63F}
+.trow.empty{background:#F6F8F7;border-color:#F6F8F7}
+.lane{width:28px;height:28px;border-radius:50%;background:#1F4E5F;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.cdot{width:12px;height:12px;border-radius:50%;flex:none}
+.tname{flex:1;display:flex;flex-direction:column}.tname b{font-size:13px}.tname span{font-size:11px;color:#55626B}
+.reward{background:#FFF4E5;border-radius:18px;padding:12px 14px;color:#7A3410;display:flex;flex-direction:column;gap:4px}
+.reward b{font-size:13px}
+/* レース場 */
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.clock{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.track{position:relative;border-radius:12px;overflow:hidden}
+.water{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 46px);animation:flow 3s linear infinite}
+.c-rain .water{animation-duration:.9s;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 3px,transparent 3px 30px)}
+.c-wind .water{animation-duration:1.4s;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.25) 0 2px,transparent 2px 22px)}
+@keyframes flow{from{background-position:0 0}to{background-position:46px 0}}
+.lanebox{position:relative;height:52px;border-bottom:2px dashed rgba(255,255,255,.55)}
+.lanebox:last-child{border-bottom:0}
+.llabel{position:absolute;left:6px;top:3px;font-size:10px;font-weight:700;color:#0E2A33;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.startl{position:absolute;top:0;bottom:0;left:76px;width:3px;background:rgba(255,255,255,.9)}
+.goal{position:absolute;top:0;bottom:0;right:14px;width:8px;background:repeating-linear-gradient(180deg,#1F2A33 0 8px,#fff 8px 16px)}
+.ota{position:absolute;left:0;top:0;width:44px;height:30px;will-change:transform}
+.ota .bub{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;background:#fff;color:#7A3410;border:1px solid #F0C9A8;border-radius:8px;padding:0 5px;opacity:0;z-index:2}
+.ota .bub.on{opacity:1}
+.ota .fx{transition:transform .2s}
+.ota svg{display:block;overflow:visible}
+.tail{transform-box:fill-box;transform-origin:left center;animation:wig .45s ease-in-out infinite alternate}
+.run .tail{animation-duration:.12s}
+@keyframes wig{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.slip .fx{transform:rotate(-40deg)}.rock .fx{transform:translateX(-4px) rotate(8deg)}
+.boost .fx,.surf .fx,.spurt .fx{filter:drop-shadow(0 0 4px #FFE066) drop-shadow(0 0 2px #FFD000)}
+.dashg .fx{filter:drop-shadow(-3px 0 0 rgba(255,255,255,.8))}
+.mama .fx{filter:drop-shadow(0 0 5px rgba(255,140,180,.9))}
+.obs{position:absolute;animation:bob 1.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.rock-o{top:22px;width:24px;height:17px;border-radius:50% 45% 40% 50%;background:radial-gradient(circle at 35% 30%,#B9BEC2,#7D848A 70%);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tile-o{top:18px;width:15px;height:20px;border-radius:3px;background:#FFFDF6 radial-gradient(circle,#E04A3A 0 2.5px,transparent 3px);border:1px solid #D9C9A8;box-shadow:0 2px 0 #3FA061}
+.pond{position:relative;height:250px;border-radius:12px;overflow:hidden;background:#BFE0B0}
+.pw{position:absolute;border-radius:999px;overflow:hidden}
+.ring{position:absolute;border-radius:999px;border:2px dashed rgba(255,255,255,.5)}
+.island{position:absolute;border-radius:999px;background:#9BD08A;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#2E5A22}
+.ord{display:flex;align-items:center;gap:8px;padding:4px 2px;border-top:1px solid #EDF2F0;font-size:12px}
+.ord .rk{width:26px;text-align:center;font-weight:800;font-size:13px}
+.ord .nm{flex:1;font-weight:700}.ord .st{font-size:11px;color:#55626B;text-align:right}
+.tt{display:grid;grid-template-columns:22px 1fr 40px 40px 40px 34px;gap:4px;align-items:center;font-size:11px;font-variant-numeric:tabular-nums}
+.tt.h{font-size:10px;font-weight:700;color:#55626B}
+.tt span:nth-child(n+3){text-align:right}
+.tline{border-top:1px solid #EDF2F0;padding:5px 0}
+.tline small{display:block;font-size:10px;color:#55626B;padding-left:26px}
+.final{padding:10px 12px;background:#FFF4E5;border-radius:12px;font-size:13px;font-weight:700;color:#7A3410}
+.back{font-size:13px;color:#1F4E5F;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="small" style="font-weight:700">ポイ活おたま ／ レース</p>
+      <h1>おたまレース</h1>
+    </div>
+    <span class="rabi" id="rabi">おためしラビ 50</span>
+  </div>
+  <p class="trial">🧪 おためし版だよ。本物のラビは使わないし、ラビ残高にもさわらないよ。動きを見て、気づいたことをママに教えてね！</p>
+
+  <section class="next">
+    <p style="font-size:12px;font-weight:700;opacity:.85">つぎのレース</p>
+    <p style="font-size:20px;font-weight:800" id="nTitle"></p>
+    <p style="font-size:12px" id="nCourse"></p>
+    <div class="g2">
+      <div class="box"><span id="nCondAt"></span><b id="nCond"></b></div>
+      <div class="box o"><span id="nDeadAt"></span><b id="nDead"></b></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- エントリー -->
+  <div id="pEntry" class="sec" style="gap:14px">
+    <div class="ok" id="okBox" hidden></div>
+    <div class="sec">
+      <h2>🧪 おためし用：レースの日と状態</h2>
+      <div class="g2b" id="days"></div>
+      <div class="g3" id="conds"></div>
+      <p class="small" id="condDesc"></p>
+    </div>
+    <div class="sec">
+      <h2>1　どのおたまで出る？</h2>
+      <div class="g3" id="mine"></div>
+      <p class="small">育っているおたまほど速いよ。出られるのは1匹だけ。（おためし用のおたまだよ）</p>
+    </div>
+    <div class="sec">
+      <h2>2　エサをあげる（3回まで・1回2ラビ）</h2>
+      <div class="esa">
+        <button type="button" id="esaM" aria-label="エサをへらす">−</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="plus" id="esaP" aria-label="エサをふやす">＋</button>
+      </div>
+      <p class="small" id="esaLine"></p>
+    </div>
+    <div class="sec">
+      <h2>3　ごっちゃんの装備屋（1個まで・3ラビ）</h2>
+      <div class="sec" id="gears"></div>
+    </div>
+    <div class="sec">
+      <h2>4　おうえんエサ（無料）</h2>
+      <button type="button" class="chip" id="oen" style="min-height:48px"></button>
+      <p class="small">本番は17:00〜18:00だけ。3本目のゴール前で「ラストスパート！」。ときどき「おなかいっぱい…」で効かないことも。</p>
+    </div>
+    <div class="card sum">
+      <div><span>エサ</span><b id="cEsa"></b></div>
+      <div><span>装備</span><b id="cGear"></b></div>
+      <div><span>出場</span><b>無料</b></div>
+      <div class="tot"><span>つかうおためしラビ</span><span id="cTot"></span></div>
+      <p class="small" style="text-align:right" id="cBal"></p>
+      <button type="button" class="big" id="enter"></button>
+    </div>
+    <button type="button" class="dash" id="resetRabi">おためしラビを50にもどす</button>
+  </div>
+
+  <!-- 出走表 -->
+  <div id="pTable" class="sec" hidden>
+    <div class="card" style="gap:6px">
+      <h2 id="tTitle"></h2>
+      <p class="small">しめきりのあと、空いているレーンにお店のおたまが入るよ。お店のおたまの装備は自動でつくよ。</p>
+      <div id="table" class="sec" style="gap:4px"></div>
+    </div>
+    <div class="reward">
+      <h2>🏆 優勝のご褒美</h2>
+      <b>ドリンク1杯（200円）無料券＋デコ箱に優勝カップ</b>
+      <p style="font-size:11px;margin-top:4px">優勝は3本の合計で決まるよ。1位6点〜6位1点。同じ点なら3本のタイムの合計が短い子が上。お店のおたまが優勝したときは、ご褒美はありません。</p>
+    </div>
+    <button type="button" class="big" id="toRace">🏁 レースを見る</button>
+  </div>
+
+  <!-- レース -->
+  <div id="pRace" class="sec" hidden>
+    <div class="g3" id="rtabs"></div>
+    <div class="card" style="gap:10px">
+      <div class="rhead">
+        <div><h2 id="rTitle"></h2><p class="small" id="rCond"></p></div>
+        <span class="clock" id="clock">0.00秒</span>
+      </div>
+      <div id="trackBox"></div>
+      <p class="small" id="rDesc"></p>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="big" style="flex:1;min-height:46px;font-size:15px" id="play"></button>
+        <button type="button" class="sub" id="replay">1本目から再生</button>
+      </div>
+      <button type="button" class="dash" id="reroll">ちがう運でもう一回（新しい3本勝負）</button>
+      <p style="font-weight:800;font-size:13px;margin-top:4px" id="ordTitle">いまの順位</p>
+      <div id="ord"></div>
+    </div>
+    <div class="card" style="gap:4px">
+      <h2>3本の合計</h2>
+      <p class="small" style="font-size:11px;margin-bottom:6px">1位6点・2位5点…6位1点。合計点がいちばん多い子が優勝。同じ点なら、3本のタイムの合計が短い子が上。</p>
+      <div class="tt h"><span></span><span>おたま</span><span>小川</span><span>池</span><span id="th3"></span><span>点</span></div>
+      <div id="totals"></div>
+      <p class="final" id="final"></p>
+    </div>
+  </div>
+
+  <!-- 結果 -->
+  <div id="pResult" class="sec" hidden>
+    <div class="card" id="resBox"></div>
+  </div>
+
+  <a class="back" href="sukui.html">← ポイ活おたまにもどる</a>
+</div>
+
+<script>
+// ===== おためしデータ（このスマホの中だけ） =====
+var KEY = "otamaRaceTrial1";
+var S = { rabi: 50, day: nextDay(), cond: "sun", pick: 0, esa: 1, gear: "skate", oen: false, entry: null, seed: 7 };
+try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv) for (var k in sv) S[k] = sv[k]; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var ESA = 2, GEAR = 3;
+var tab = S.entry ? "table" : "entry";
+var R = { ri: 0, t: 0, running: false, seen: [false, false, false], next: null, raf: 0, last: 0, cache: {} };
+
+var MINE = [
+  { name: "黄緑のおたま", sub: "育ち3・足あり", body: "#8CC63F", fin: "#8CC63F", finOp: .55, legs: 1, cheek: 1, grow: 3 },
+  { name: "水色のおたま", sub: "育ち2", body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1, grow: 2 },
+  { name: "ピンクのおたま", sub: "育ち1", body: "#F28DB8", fin: "#F28DB8", finOp: .55, legs: 0, cheek: 1, grow: 1 }
+];
+var GEARS = [["none", "つけない", "装備なし。そのままの力で勝負"],
+  ["skate", "🛼 ローラースケート", "スタートが速い・後半つかれる・カーブでふくらみやすい・はれの日が得意"],
+  ["suit", "🩱 水着", "ずっと少し速い・カーブでも安定・あめの日が得意"],
+  ["banana", "🍌 バナナ", "途中で加速・たまにすべる・岩にぶつかりやすい・かぜの日が得意"]];
+var GNAME = { none: "装備なし", skate: "スケート", suit: "水着", banana: "バナナ" };
+var CONDS = { sun: ["☀️ はれ", "おだやか", "おだやか：みんないつもどおり。ローラースケートが得意な日", "#7CC9E2"],
+  rain: ["🌧 あめ", "流れが速い", "流れが速い：みんな速くなるけど、ぶれやすい。水着が得意な日", "#5E9DB8"],
+  wind: ["🌬 かぜ", "風が強い", "風が強い：ゆらゆら、ぶれが大きい。バナナが得意な日", "#6FBFB5"] };
+var BUB = { dash: "ダッシュ！", tired: "ハァハァ…", swim: "スイスイ〜", boost: "加速！", slip: "ツルッ！", rock: "ゴツン！", dodge: "ひょいっ", surf: "牌サーフィン！", bump: "ぶつかった！", wide: "ふくらんだ〜", spurt: "ラストスパート！", full: "おなかいっぱい…" };
+
+function $(id){ return document.getElementById(id); }
+function dateFor(day){ var d = new Date(), want = day === "wed" ? 3 : 6, add = (want - d.getDay() + 7) % 7; if (add === 0 && d.getHours() >= 20) add = 7; d.setDate(d.getDate() + add); d.setHours(20, 0, 0, 0); return d; }
+function nextDay(){ return dateFor("wed") <= dateFor("sat") ? "wed" : "sat"; }
+function raceDate(){ return dateFor(S.day); }
+function md(d){ return (d.getMonth() + 1) + "/" + d.getDate() + "（" + "日月火水木金土"[d.getDay()] + "）"; }
+function courses(){ return [
+  { name: "小川コース", short: "小川", kind: "straight", obs: null, len: 5, desc: "まっすぐのスピード勝負！スケートのダッシュが目立つよ" },
+  { name: "池ぐるっとコース", short: "池", kind: "pond", obs: null, len: 8, desc: "陸上トラックみたいな形。外側の子ほど前からスタートして、みんな同じ長さを泳ぐよ" },
+  S.day === "wed" ? { name: "岩場コース", short: "岩場", kind: "straight", obs: "rock", len: 6, desc: "岩をよけながら泳ぐよ。たまにゴツン！" }
+                  : { name: "牌の島コース", short: "牌の島", kind: "straight", obs: "tile", len: 6, desc: "ぷかぷかうく牌の間をすりぬけるよ。のれたら牌サーフィン！" }]; }
+function rng(seed){ var a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ===== 出走表（あなた＋見本のお客さま＋お店のおたま） =====
+function roster(){
+  var e = S.entry || { pick: S.pick, esa: S.esa, gear: S.gear, oen: S.oen };
+  var me = MINE[e.pick];
+  var r = rng(Math.imul(S.seed + 11, 2654435761)); r(); r();
+  function auto(){ return ["skate", "suit", "banana", "none"][Math.floor(r() * 4)]; }
+  return [
+    { name: me.name, you: 1, shop: 0, grow: me.grow, gear: e.gear, esa: e.esa, oen: e.oen, body: me.body, fin: me.fin, finOp: me.finOp, legs: me.legs, cheek: 1 },
+    { name: "たまこ", shop: 0, grow: 4, gear: "suit", esa: 1, oen: true, body: "#5DB3E6", fin: "#5DB3E6", finOp: .55, legs: 0, cheek: 1 },
+    { name: "ぴょこ", shop: 0, grow: 3, gear: "banana", esa: 3, oen: false, body: "#F6C945", fin: "#F6C945", finOp: .55, legs: 0, cheek: 1 },
+    { name: "BOYS", shop: 1, grow: 3, gear: auto(), esa: 2, body: "#1B2B4A", fin: "#8FA3C4", finOp: 1, legs: 0, cheek: 1 },
+    { name: "ごっちゃん", shop: 1, grow: 4, gear: auto(), esa: 1, body: "#5B3FA0", fin: "#C9B4F2", finOp: 1, legs: 0, cheek: 1 },
+    { name: "ママおたま", shop: 1, grow: 5, gear: auto(), esa: 0, body: "#EE3F79", fin: "#F9A7C4", finOp: 1, legs: 0, cheek: 0, mama: 1 }
+  ];
+}
+
+// ===== 池ぐるっと（陸上トラック形） =====
+var PCX = 0, PCY = 125;
+function geo(i){ var L = 50, Rr = 108 - 12 * i, C = Math.PI * Rr, P = 4 * L + 2 * C, D = 4 * L + 2 * Math.PI * 48; return { L: L, R: Rr, C: C, P: P, D: D, u0: P - D }; }
+function pathAt(i, u){
+  var g = geo(i), L = g.L, Rr = g.R, cx = PCX, cy = PCY, th;
+  u = ((u % g.P) + g.P) % g.P;
+  if (u < L) return { x: cx - u, y: cy + Rr, a: 180 };
+  u -= L;
+  if (u < g.C){ th = Math.PI / 2 + u / Rr; return { x: cx - L + Rr * Math.cos(th), y: cy + Rr * Math.sin(th), a: Math.atan2(Math.cos(th), -Math.sin(th)) * 180 / Math.PI }; }
+  u -= g.C;
+  if (u < 2 * L) return { x: cx - L + u, y: cy - Rr, a: 0 };
+  u -= 2 * L;
+  if (u < g.C){ th = -Math.PI / 2 + u / Rr; return { x: cx + L + Rr * Math.cos(th), y: cy + Rr * Math.sin(th), a: Math.atan2(Math.cos(th), -Math.sin(th)) * 180 / Math.PI }; }
+  u -= g.C;
+  return { x: cx + L - u, y: cy + Rr, a: 180 };
+}
+function stad(i, p){ var g = geo(i); return pathAt(i, g.u0 + p * g.D); }
+function curves(i){ var g = geo(i); return [[g.L, g.L + g.C], [3 * g.L + g.C, 3 * g.L + 2 * g.C]].map(function(c){ return [(c[0] - g.u0) / g.D * 100, (c[1] - g.u0) / g.D * 100]; }).filter(function(c){ return c[1] > 0; }).map(function(c){ return [Math.max(0, c[0]), c[1]]; }); }
+
+// ===== レースの計算（係がやる計算の おためし版） =====
+function race(ri){
+  var key = [S.day, S.cond, S.seed, ri, JSON.stringify(S.entry)].join("|");
+  if (R.cache[key]) return R.cache[key];
+  var course = courses()[ri], cond = S.cond, dt = .1, cc = cond === "sun" ? 1 : cond === "rain" ? 2 : 3;
+  var amp = cond === "wind" ? .13 : cond === "rain" ? .09 : .05;
+  var res = roster().map(function(o, i){
+    var r = rng(S.seed * 97 + i * 13 + ri * 7919 + cc * 1000);
+    var luck = .93 + .14 * r();
+    var slip = o.gear === "banana" && r() < (cond === "wind" ? .12 : .3);
+    var base = (3.05 + o.grow * .09 + o.esa * .07) * luck * (cond === "rain" ? 1.1 : 1);
+    var lr = rng(S.seed * 31 + i * 5 + ri * 101);
+    var cv = curves(i), events = [];
+    if (course.obs) events = [{ at: 100 * (.28 + .1 * lr()), type: course.obs }, { at: 100 * (.6 + .12 * lr()), type: course.obs }];
+    if (course.kind === "pond") events = cv.map(function(c){ return { at: c[0] + 2, type: "curve" }; });
+    var obs = course.obs ? events.map(function(e){ return e.at; }) : [];
+    var full = o.oen && r() < .25;
+    var d = 0, st = 0, ft = null, pen = 0, penM = 1, penTag = "", pts = [0], tags = [""];
+    while (ft === null && st < 90){
+      var m = 1, tag = "";
+      if (o.gear === "skate"){ if (st < 9){ m = cond === "sun" ? 1.38 : 1.28; tag = "dash"; } else if (st > 16){ m = cond === "sun" ? .95 : .86; tag = "tired"; } }
+      else if (o.gear === "suit"){ m = cond === "rain" ? 1.12 : 1.05; if (cond === "rain" && st >= 3 && st < 10) tag = "swim"; }
+      else if (o.gear === "banana"){ if (slip && st >= 13 && st < 15.5){ m = .12; tag = "slip"; } else if (!slip && st >= 12 && st < 17){ m = cond === "wind" ? 1.55 : 1.42; tag = "boost"; } }
+      if (course.kind === "pond" && o.gear !== "suit" && cv.some(function(c){ return d >= c[0] && d < c[1]; })) m *= .93;
+      if (ri === 2 && o.oen && d >= 80){ if (full){ if (d < 88) tag = "full"; } else { m *= 1.3; tag = "spurt"; } }
+      if (pen > 0){ m = penM * (tag === "slip" ? .5 : 1); tag = tag === "slip" ? "slip" : penTag; pen -= dt; }
+      var v = base * m * (1 + (r() * 2 - 1) * amp), d0 = d;
+      d += v * dt; st += dt;
+      events.forEach(function(e){
+        if (d0 < e.at && d >= e.at){
+          var x = r();
+          if (e.type === "rock"){ if (x < .3 + (o.gear === "banana" ? .2 : 0)){ pen = 2.6; penM = .15; penTag = "rock"; } else { pen = 1.4; penM = .95; penTag = "dodge"; } }
+          else if (e.type === "tile"){ if (x < .3){ pen = 2.6; penM = 1.6; penTag = "surf"; } else if (x < .5){ pen = 1.8; penM = .3; penTag = "bump"; } }
+          else if (e.type === "curve" && o.gear !== "suit"){ if (x < (o.gear === "skate" ? .4 : .25)){ pen = 1.8; penM = .6; penTag = "wide"; } }
+        }
+      });
+      pts.push(Math.min(d, 100)); tags.push(tag);
+      if (d >= 100) ft = st - (d - 100) / Math.max(v, .01);
+    }
+    return Object.assign({}, o, { pts: pts, tags: tags, ft: ft, obs: obs });
+  });
+  var maxFin = Math.max.apply(null, res.map(function(x){ return x.ft; }));
+  var end = course.len - .4 + rng(S.seed * 7 + ri * 3 + 3)() * .8, scale = end / maxFin;
+  res.forEach(function(x){ x.time = x.ft * scale; });
+  res.map(function(x, i){ return i; }).sort(function(a, b){ return res[a].time - res[b].time; }).forEach(function(idx, k){ res[idx].place = k + 1; res[idx].point = 6 - k; });
+  return (R.cache[key] = { res: res, scale: scale, end: end, course: course });
+}
+
+// ===== おたまの絵（ポイ活おたまと同じ形・頭が右） =====
+function otaSvg(o){
+  return '<svg width="44" height="30" viewBox="-14 -15 44 30" aria-hidden="true"><g transform="scale(-1 1) translate(-16 0)"><g class="tail">' +
+    '<path d="M6 -5 Q18 -6 30 0 Q18 6 6 5 Z" fill="' + o.fin + '" fill-opacity="' + o.finOp + '"/><path d="M6 -2.5 Q17 -2 27 0 Q17 2 6 2.5 Z" fill="' + o.body + '"/></g>' +
+    (o.legs ? '<path d="M7 -5 L11 -11 M7 5 L11 11 M4 -7 L4 -13 M4 7 L4 13" stroke="' + o.body + '" stroke-width="3" stroke-linecap="round" fill="none"/>' : '') +
+    '<circle cx="-3" cy="0" r="11" fill="' + o.body + '" stroke="#fff" stroke-width="2"/>' +
+    '<circle cx="-8" cy="-5" r="3.6" fill="#fff"/><circle cx="-8" cy="5" r="3.6" fill="#fff"/><circle cx="-8.8" cy="-5" r="2" fill="#1B2B4A"/><circle cx="-8.8" cy="5" r="2" fill="#1B2B4A"/>' +
+    (o.cheek ? '<circle cx="-4" cy="-8" r="1.8" fill="#F7A8C8"/><circle cx="-4" cy="8" r="1.8" fill="#F7A8C8"/>' : '') +
+    (o.mama ? '<g fill="rgba(255,235,210,.22)" stroke="#7A4A26" stroke-width="1.5"><rect x="-10.6" y="-9.8" width="5.2" height="8.8" rx="1.2"/><rect x="-10.6" y="1" width="5.2" height="8.8" rx="1.2"/><path d="M-8.4 -1 L-8.4 1 M-6.5 -9.8 L-1.5 -10.6 M-6.5 9.8 L-1.5 10.6" fill="none"/></g>' : '') +
+    '</g></svg>';
+}
+
+// ===== 画面 =====
+function chip(on){ return "chip" + (on ? " on" : ""); }
+function drawTop(){
+  var cs = courses(), d = raceDate(), pre = new Date(d); pre.setDate(d.getDate() - 1);
+  $("rabi").textContent = "おためしラビ " + S.rabi;
+  $("nTitle").textContent = md(d) + " 20:00 3本勝負";
+  $("nCourse").textContent = cs.map(function(c){ return c.name; }).join(" → ");
+  $("nCondAt").textContent = "コースの状態（" + md(pre) + " 5:00発表）";
+  $("nCond").textContent = CONDS[S.cond][0] + "・" + CONDS[S.cond][1];
+  $("nDeadAt").textContent = "しめきり " + md(d) + " 18:00";
+  $("nDead").textContent = S.entry ? "エントリー済み！" : "まだエントリーしてないよ";
+  $("tabs").innerHTML = [["entry", "エントリー"], ["table", "出走表"], ["race", "レース"], ["result", "結果"]].map(function(t){ return '<button type="button" class="' + chip(tab === t[0]) + '" data-tab="' + t[0] + '" style="font-size:12px;padding:6px 2px">' + t[1] + '</button>'; }).join("");
+  $("pEntry").hidden = tab !== "entry"; $("pTable").hidden = tab !== "table"; $("pRace").hidden = tab !== "race"; $("pResult").hidden = tab !== "result";
+}
+function drawEntry(){
+  $("days").innerHTML = '<button type="button" class="' + chip(S.day === "wed") + '" data-day="wed">水曜（3本目 岩場）</button><button type="button" class="' + chip(S.day === "sat") + '" data-day="sat">土曜（3本目 牌の島）</button>';
+  $("conds").innerHTML = ["sun", "rain", "wind"].map(function(c){ return '<button type="button" class="' + chip(S.cond === c) + '" data-cond="' + c + '" style="flex-direction:column;min-height:64px">' + CONDS[c][0] + '<br><small>' + CONDS[c][1] + '</small></button>'; }).join("");
+  $("condDesc").textContent = CONDS[S.cond][2] + "（本番は松山の天気で決まるよ）";
+  $("mine").innerHTML = MINE.map(function(o, i){ return '<button type="button" class="' + chip(S.pick === i) + ' mine" data-pick="' + i + '">' + otaSvg(o).replace('width="44" height="30"', 'width="56" height="38"') + '<b>' + o.name + '</b><small>' + o.sub + '</small></button>'; }).join("");
+  $("dots").innerHTML = [0, 1, 2].map(function(k){ return '<span class="dot' + (k < S.esa ? " on" : "") + '"></span>'; }).join("");
+  $("esaLine").textContent = S.esa ? "エサ" + S.esa + "回：" + ["", "ちょっと元気", "けっこう元気", "いちばん元気"][S.esa] : "エサなしでも出られるよ";
+  $("gears").innerHTML = GEARS.map(function(g){ return '<button type="button" class="' + chip(S.gear === g[0]) + ' gear" data-gear="' + g[0] + '"><span class="row"><span>' + g[1] + '</span><span>' + (g[0] === "none" ? "0ラビ" : GEAR + "ラビ") + '</span></span><small>' + g[2] + '</small></button>'; }).join("");
+  $("oen").className = chip(S.oen); $("oen").textContent = S.oen ? "🍙 おうえんエサをあげたよ（もう一度押すとやめる）" : "🍙 おうえんエサをあげる（無料）";
+  var cost = S.esa * ESA + (S.gear === "none" ? 0 : GEAR), paid = S.entry ? S.entry.cost : 0, need = cost - paid;
+  $("cEsa").textContent = S.esa ? S.esa * ESA + "ラビ（" + S.esa + "回）" : "0ラビ";
+  $("cGear").textContent = S.gear === "none" ? "0ラビ" : GEAR + "ラビ（" + GNAME[S.gear] + "）";
+  $("cTot").textContent = cost + "ラビ";
+  $("cBal").textContent = S.entry ? ("はらい済み " + paid + "ラビ ／ 変えると " + (need >= 0 ? "あと" + need + "ラビ" : (-need) + "ラビもどる") + "（のこり " + (S.rabi - need) + "）") : ("いまのおためしラビ " + S.rabi + " → のこり " + (S.rabi - cost));
+  $("enter").textContent = S.rabi - need < 0 ? "おためしラビが足りないよ" : (S.entry ? "この内容で更新する" : "この内容でエントリーする");
+  $("enter").disabled = S.rabi - need < 0;
+  var ok = $("okBox");
+  ok.hidden = !S.entry;
+  if (S.entry) ok.innerHTML = '<b>エントリーしたよ！</b>' + MINE[S.entry.pick].name + "・" + GNAME[S.entry.gear] + "・エサ" + S.entry.esa + "回" + (S.entry.oen ? "・おうえんエサ" : "") + 'でエントリー中<br>レースが終わるまで、このおたまはカエルにならないよ（本番）。<br>しめきり（18:00）までは、エサや装備を変えられるよ。';
+}
+function drawTable(){
+  var d = raceDate();
+  $("tTitle").textContent = "出走表　" + md(d);
+  var rows = roster(), html = "";
+  rows.forEach(function(o, i){
+    if (o.shop) { html += '<div class="trow empty"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:#D5DDDA"></span><div class="tname"><b>あき</b><span>しめきり後、お店のおたまが入るよ</span></div></div>'; return; }
+    if (o.you && !S.entry) { html += '<div class="trow empty"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:#D5DDDA"></span><div class="tname"><b>あき</b><span>エントリーすると、ここに入るよ</span></div></div>'; return; }
+    html += '<div class="trow' + (o.you ? " you" : "") + '"><span class="lane">' + (i + 1) + '</span><span class="cdot" style="background:' + o.body + '"></span><div class="tname"><b>' + o.name + (o.you ? "（あなた）" : "") + '</b><span>' + (o.you ? "あなたのおたま" : "お客さまのおたま") + "・" + GNAME[o.gear] + (o.oen ? "・おうえんエサ" : "") + '</span></div><span style="font-size:11px;font-weight:700;color:#7A3410">エサ ' + "●●●".slice(0, o.esa) + "○○○".slice(0, 3 - o.esa) + '</span></div>';
+  });
+  $("table").innerHTML = html;
+  $("toRace").textContent = S.entry ? "🏁 レースを見る（しめきり後のつもりで）" : "🏁 エントリーしないでレースを見る";
+}
+
+// ===== レース場 =====
+var lanesEl = [];
+function buildTrack(){
+  var Rc = race(R.ri), c = Rc.course, html = "", cls = "track c-" + S.cond;
+  if (c.kind === "straight"){
+    html = '<div class="' + cls + '" id="trk" style="background:' + CONDS[S.cond][3] + '"><div class="water"></div><div class="startl"></div><div class="goal"></div>';
+    Rc.res.forEach(function(o, i){
+      html += '<div class="lanebox"><p class="llabel">' + (i + 1) + "  " + o.name + "・" + GNAME[o.gear] + (o.shop ? "（お店）" : "") + '</p>' +
+        o.obs.map(function(p){ return '<div class="obs ' + (c.obs === "rock" ? "rock-o" : "tile-o") + '" style="left:calc(54px + (100% - 90px) * ' + (p / 100).toFixed(3) + ')"></div>'; }).join("") +
+        '<div class="ota" data-i="' + i + '"><span class="bub"></span><div class="fx">' + otaSvg(o) + '</div></div></div>';
+    });
+    html += "</div>";
+  } else {
+    html = '<div class="pond ' + cls + '" id="trk"><div class="pw" id="pw" style="background:' + CONDS[S.cond][3] + '"><div class="water"></div></div><div id="pdeco"></div>';
+    Rc.res.forEach(function(o, i){ html += '<div class="ota" data-i="' + i + '"><span class="bub"></span><div class="rot"><div class="fx">' + otaSvg(o) + '</div></div></div>'; });
+    html += "</div>";
+  }
+  $("trackBox").innerHTML = html;
+  lanesEl = Array.prototype.slice.call($("trackBox").querySelectorAll(".ota"));
+  if (c.kind === "pond") layoutPond();
+}
+function layoutPond(){
+  var trk = $("trk"); if (!trk) return;
+  PCX = trk.clientWidth / 2;
+  var pw = $("pw"); pw.style.left = (PCX - 166) + "px"; pw.style.top = "9px"; pw.style.width = "332px"; pw.style.height = "232px";
+  var h = "";
+  for (var j = 0; j < 5; j++){ var r = 102 - j * 12; h += '<div class="ring" style="left:' + (PCX - 50 - r) + 'px;top:' + (125 - r) + 'px;width:' + (100 + 2 * r) + 'px;height:' + (2 * r) + 'px"></div>'; }
+  h += '<div class="island" style="left:' + (PCX - 84) + 'px;top:91px;width:168px;height:68px">池ぐるっと</div>';
+  h += '<div style="position:absolute;left:' + (PCX - 3) + 'px;top:165px;width:6px;height:76px;background:repeating-linear-gradient(180deg,#1F2A33 0 6px,#fff 6px 12px)"></div>';
+  for (j = 0; j < 5; j++){ var q = pathAt(j, geo(j).u0); h += '<div style="position:absolute;left:' + (q.x - 2).toFixed(1) + 'px;top:' + (q.y - 7).toFixed(1) + 'px;width:4px;height:14px;border-radius:2px;background:#fff;transform:rotate(' + (q.a + 90).toFixed(1) + 'deg)"></div>'; }
+  $("pdeco").innerHTML = h;
+}
+function frame(){
+  var Rc = race(R.ri), c = Rc.course, t = R.t, simT = t / Rc.scale, done = t >= Rc.end;
+  var wobAmp = S.cond === "wind" ? 5 : S.cond === "rain" ? 2.5 : 1.2;
+  var trk = $("trk"); if (!trk) return;
+  trk.classList.toggle("run", R.running);
+  var W = trk.clientWidth, st = [];
+  Rc.res.forEach(function(o, i){
+    var k = Math.min(o.pts.length - 1, simT / .1), k0 = Math.floor(k), k1 = Math.min(o.pts.length - 1, k0 + 1), f = k - k0;
+    var d = o.pts[k0] + (o.pts[k1] - o.pts[k0]) * f, fin = d >= 99.9 || done;
+    var tag = (t > 0 && !fin) ? (o.tags[k0] || "") : "";
+    var el = lanesEl[i]; if (!el) return;
+    if (c.kind === "straight"){
+      var wob = fin ? 0 : Math.sin(t * 12 + i * 1.7) * wobAmp + (tag === "dodge" ? -10 : 0);
+      el.style.transform = "translate(" + (32 + (W - 90) * d / 100).toFixed(1) + "px," + (15 + wob).toFixed(1) + "px)";
+    } else {
+      var sp = stad(i, Math.min(d, 99.99) / 100), wb = fin ? 0 : Math.sin(t * 12 + i) * wobAmp * .5;
+      el.style.transform = "translate(" + (sp.x - 22).toFixed(1) + "px," + (sp.y - 15 + wb).toFixed(1) + "px)";
+      el.querySelector(".rot").style.transform = "rotate(" + sp.a.toFixed(1) + "deg) scale(.7)";
+    }
+    el.className = "ota " + (tag === "dash" ? "dashg" : tag) + (o.mama ? " mama" : "");
+    var b = el.querySelector(".bub"); b.textContent = BUB[tag] || ""; b.classList.toggle("on", !!BUB[tag]);
+    st.push({ o: o, d: d, fin: fin, tag: tag });
+  });
+  $("clock").textContent = t.toFixed(2) + "秒";
+  st.sort(function(a, b){ if (a.fin && b.fin) return a.o.time - b.o.time; if (a.fin) return -1; if (b.fin) return 1; return b.d - a.d; });
+  $("ordTitle").textContent = done ? (R.ri + 1) + "本目のけっか" : "いまの順位";
+  $("ord").innerHTML = st.map(function(x, i){ return '<div class="ord"><span class="rk">' + (i + 1) + '位</span><span class="cdot" style="width:10px;height:10px;background:' + x.o.body + '"></span><span class="nm">' + x.o.name + (x.o.you ? "（あなた）" : "") + '</span><span class="st">' + (x.fin ? x.o.time.toFixed(2) + "秒" + (done ? "（" + (6 - i) + "点）" : "") : (t === 0 ? "スタートまち" : (BUB[x.tag] || "およいでる"))) + '</span></div>'; }).join("");
+  var pl = $("play");
+  pl.textContent = R.running ? "一時停止" : (done ? (R.ri === 2 ? "もう一度見る" : "このレースをもう一度") : (t > 0 ? "つづきから" : (R.ri === 0 ? "3本勝負スタート！" : (R.ri + 1) + "本目スタート！")));
+}
+function totals(){
+  var all = [0, 1, 2].map(race), ros = roster();
+  var rows = ros.map(function(o, i){
+    var pts = 0, time = 0, cells = all.map(function(Rk, k){ if (!R.seen[k]) return "ー"; var x = Rk.res[i]; pts += x.point; time += x.time; return x.time.toFixed(2); });
+    return { o: o, pts: pts, time: time, cells: cells };
+  });
+  rows.sort(function(a, b){ return (b.pts - a.pts) || (a.time - b.time); });
+  return rows;
+}
+function drawRaceSide(){
+  var cs = courses(), Rc = race(R.ri);
+  $("rtabs").innerHTML = cs.map(function(c, k){ return '<button type="button" class="' + chip(R.ri === k) + '" data-ri="' + k + '" style="font-size:12px;padding:6px 4px">' + (k + 1) + "本目 " + c.short + (R.seen[k] ? " ✓" : "") + '</button>'; }).join("");
+  $("rTitle").textContent = (R.ri + 1) + "本目　" + Rc.course.name;
+  $("rCond").textContent = "状態：" + CONDS[S.cond][0] + "・" + CONDS[S.cond][1];
+  $("rDesc").textContent = Rc.course.desc;
+  $("th3").textContent = cs[2].short;
+  var rows = totals(), any = R.seen.some(Boolean), all = R.seen.every(Boolean);
+  $("totals").innerHTML = rows.map(function(x, i){
+    return '<div class="tline"><div class="tt"><span style="font-weight:800;font-size:12px">' + (any ? i + 1 : "") + '</span><span style="font-weight:700;display:flex;align-items:center;gap:5px"><span class="cdot" style="width:9px;height:9px;background:' + x.o.body + '"></span>' + x.o.name + '</span><span>' + x.cells[0] + '</span><span>' + x.cells[1] + '</span><span>' + x.cells[2] + '</span><span style="font-weight:800;font-size:13px">' + (any ? x.pts : "ー") + '</span></div>' +
+      (any ? '<small>合計 ' + x.time.toFixed(2) + '秒' + (all && i === 0 ? (x.o.shop ? "　お店のおたまなのでご褒美なし" : "　🏆 ドリンク1杯（200円）無料券＋優勝カップ") : "") + '</small>' : "") + '</div>';
+  }).join("");
+  var me = rows.findIndex(function(x){ return x.o.you; }) + 1;
+  $("final").textContent = all ? ("優勝は " + rows[0].o.name + "！ " + (S.entry ? "あなたのおたまは" + me + "位" + (me === 1 ? "（ご褒美ゲット！）" : "。次はエサや装備を変えてみよう") : "")) : "3本目がおわると、優勝が決まるよ";
+}
+function drawResult(){
+  var all = R.seen.every(Boolean), box = $("resBox");
+  if (!all){ box.innerHTML = '<h2>けっか</h2><p class="small">レースを3本目まで見ると、ここに結果が出るよ。本番では「たまたまさんぽ」の 📬とどいた にも届くよ。</p><button type="button" class="big" data-go="race">🏁 レースを見る</button>'; return; }
+  var rows = totals(), me = rows.findIndex(function(x){ return x.o.you; }) + 1, cs = courses();
+  box.innerHTML = '<h2>' + md(raceDate()) + ' のけっか</h2><p class="small" style="font-size:11px">' + cs.map(function(c){ return c.name; }).join(" → ") + "　／　" + CONDS[S.cond][0] + '</p>' +
+    rows.slice(0, 3).map(function(x, i){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:' + ["#FFF4E5", "#F6F8F7", "#F6F8F7"][i] + '"><span style="font-size:18px;font-weight:800;width:34px">' + (i + 1) + '位</span><span class="cdot" style="background:' + x.o.body + '"></span><div class="tname"><b style="font-size:14px">' + x.o.name + (x.o.you ? "（あなた）" : "") + '</b><span>' + x.pts + "点・合計" + x.time.toFixed(2) + "秒" + (i === 0 ? (x.o.shop ? "　お店のおたまなのでご褒美なし" : "　🏆 ご褒美") : "") + '</span></div></div>'; }).join("") +
+    (S.entry ? '<p class="final" style="background:' + (me === 1 ? "#FFF4E5" : "#E8F6E4") + ';color:' + (me === 1 ? "#7A3410" : "#2E5A22") + '">' + (me === 1 ? "🏆 あなたのおたまが優勝！ ドリンク1杯（200円）無料券と優勝カップ（本番）" : "あなたのおたまは" + me + "位！ 次は優勝をめざそう") + '</p>' : "") +
+    '<button type="button" class="big" data-go="replay">このレースを最初から再生する</button><p class="small" style="font-size:11px">本番では、結果は「たまたまさんぽ」の 📬とどいた にも届くよ。</p>';
+}
+
+// ===== 再生 =====
+function halt(){ if (R.raf) cancelAnimationFrame(R.raf); R.raf = 0; if (R.next){ clearTimeout(R.next); R.next = null; } }
+function play(){
+  halt();
+  var Rc = race(R.ri); if (R.t >= Rc.end) R.t = 0;
+  R.running = true; R.last = performance.now();
+  function step(now){
+    var dt = Math.min(.1, (now - R.last) / 1000); R.last = now;
+    var end = race(R.ri).end;
+    R.t = Math.min(end, R.t + dt);
+    if (R.t < end){ frame(); R.raf = requestAnimationFrame(step); return; }
+    R.raf = 0; R.seen[R.ri] = true;
+    if (R.ri < 2){ frame(); drawRaceSide(); R.next = setTimeout(function(){ R.next = null; R.ri++; R.t = 0; buildTrack(); drawRaceSide(); play(); }, 1600); }
+    else { R.running = false; frame(); drawRaceSide(); }
+  }
+  frame(); R.raf = requestAnimationFrame(step);
+}
+function pause(){ halt(); R.running = false; frame(); }
+function resetRace(){ halt(); R.ri = 0; R.t = 0; R.running = false; R.seen = [false, false, false]; R.cache = {}; }
+function showRace(){ buildTrack(); drawRaceSide(); frame(); }
+
+function draw(){ drawTop(); if (tab === "entry") drawEntry(); if (tab === "table") drawTable(); if (tab === "race") showRace(); if (tab === "result") drawResult(); }
+function go(t){ if (tab === "race" && t !== "race") pause(); tab = t; draw(); window.scrollTo(0, 0); }
+
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if (!b) return;
+  var ds = b.dataset;
+  if (ds.tab) return go(ds.tab);
+  if (ds.go === "race") return go("race");
+  if (ds.go === "replay"){ resetRace(); go("race"); return play(); }
+  if (ds.day){ S.day = ds.day; resetRace(); save(); return draw(); }
+  if (ds.cond){ S.cond = ds.cond; resetRace(); save(); return draw(); }
+  if (ds.pick !== undefined){ S.pick = +ds.pick; save(); return drawEntry(); }
+  if (ds.gear){ S.gear = ds.gear; save(); return drawEntry(); }
+  if (ds.ri !== undefined){ halt(); R.ri = +ds.ri; R.t = 0; R.running = false; return showRace(); }
+  switch (b.id){
+    case "esaM": S.esa = Math.max(0, S.esa - 1); save(); return drawEntry();
+    case "esaP": S.esa = Math.min(3, S.esa + 1); save(); return drawEntry();
+    case "oen": S.oen = !S.oen; save(); return drawEntry();
+    case "enter":
+      var cost = S.esa * ESA + (S.gear === "none" ? 0 : GEAR), paid = S.entry ? S.entry.cost : 0;
+      if (S.rabi - (cost - paid) < 0) return;
+      S.rabi -= cost - paid; S.entry = { pick: S.pick, esa: S.esa, gear: S.gear, oen: S.oen, cost: cost };
+      S.seed = (Date.now() % 100000) | 0; resetRace(); save(); return go("table");
+    case "resetRabi":
+      S.rabi = 50; S.entry = null; resetRace(); save(); return go("entry");
+    case "toRace": return go("race");
+    case "play": return R.running ? pause() : play();
+    case "replay": resetRace(); showRace(); return play();
+    case "reroll": S.seed++; save(); resetRace(); showRace(); return play();
+  }
+});
+window.addEventListener("resize", function(){ if (tab === "race"){ if (race(R.ri).course.kind === "pond") layoutPond(); frame(); } });
+draw();
+</script>
+</body>
+</html>
