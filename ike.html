@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1211i】12/12 はやくした係【新1211i】に合わせて：がま口のラビが答えに入っていないときは、前の数のまま出す */
 /* ★【新1211g】12/11 デコの反転を わたしの池でも見せる（sanpo_parts.js【新1211g】） */
 /* ★【新1211f】12/11 なおし：お庭に出して3時間たったカエルがいると、ひらいたとき（LINEの合言葉をもらう前）に係へ送ってしまい「LINEのログインをやりなおすね」がくり返していた → 合言葉をもらう前は 係に送らない（池にもどすのは 見せ方だけ。係も同じように もどして見せる） */
 /* ★【新1211e】12/11 夕方・夜・天気の色を デコとお庭のカエルにも つけた（sanpo_parts.js【新1211e】） */
@@ -953,10 +954,11 @@ function api(op, extra){
   Q = p.catch(function(){});
   return p;
 }
+var LASTG = 0;   // ★1211i さいごに係から来た がま口のラビ
 function apply(j){
   if (!j || !j.ike) return; V = j; var I = j.ike; if (j.sp){ window.SP_LAST = j.sp; if (window.SPIKE) SPIKE.set(j.sp); if (window.SPGIFT) SPGIFT.set(j.sp.pend); }   // ★1205e・1205f
   try { var c = Object.assign({}, j); delete c.did; delete c.stages; delete c.courses; localStorage.setItem("ike-cache", JSON.stringify(c)); } catch (e) {}   // つぎに開いたとき、すぐ出せるように
-  D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }), fish: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }).length, feed: "", tad: j.pond, gama: Math.round(((j.gama || 0) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
+  D = { frogs: I.frogs, house: I.house, hist: I.hist, seen: SEEN, fishes: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }), fish: (I.fishes || []).filter(function(f){ return PEND.indexOf(f.id) < 0; }).length, feed: "", tad: j.pond, gama: Math.round((((j.gama !== undefined && j.gama !== null) ? (LASTG = j.gama) : LASTG) + (I.frac || 0)) * 100) / 100, frac: I.frac || 0,
         rabi: I.rabi, rabiN: I.rabiN, otama: I.otama || [], stock: I.stock || {}, mamas: I.mamas, tickets: [], ijis: I.ijis || [], bowl: I.bowl || [], gone: I.gone || 0, wx: I.wx, visit: !!j.visited, cherryDay: I.cherry, trial: !!j.trial };
   NEED = I.need || 1000; OTAMA_MAX = I.otamaMax || 30; GROW_DAYS = I.grow || 5; PLAY_MAX = I.play || 25; POND_MAX = I.max || 99; MAMA_HP = I.mamaHp || 7; MAMA_NEED = I.mamaNeed || 8; MEAT = I.meat || 30;
 }
