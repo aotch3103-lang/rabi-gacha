@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【新1212h】12/12 版の番号だけ上げた（ver.txt と そろえる） */
 /* ★【新1212g】12/12 📲 新しい版が出ていたら 自分で読みなおす（ver.txt を見る・アイフォン対策）。係は【新1212f】のままでOK */
 /* ★【新1212e】12/12 🚀 さんぽから来たとき、動かしたばかりの並べ方を すぐ出す（sanpo_parts.js【新1212e】・係【新1212e】） */
 /* ★【新1212d】12/12 🐸 お庭に出したカエルは 3時間たっても 池にもどらない（ずっとお庭・池にもどすのは ドラッグで）。係【新1212d】といっしょに入れてね */
@@ -950,7 +951,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1212g";
+var APPV = "1212h";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
