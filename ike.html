@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1271b】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
 /* ★【新1217c】12/17 😜 いじりぃ：［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す（笛が鳴って1列で行進・3秒）］・🎣つりざおと「くわしく」はなくした・3日たつと お土産をおいて ごっちゃんちに遊びに行く・1つの池に10ぴきまで（係【新1217c】といっしょに入れてね） */
 /* ★【新1212h】12/12 版の番号だけ上げた（ver.txt と そろえる） */
 /* ★【新1212g】12/12 📲 新しい版が出ていたら 自分で読みなおす（ver.txt を見る・アイフォン対策）。係は【新1212f】のままでOK */
@@ -291,7 +292,7 @@ button.chip{cursor:pointer}
 <body>
 <div class="wrap">
   <header><div class="s"><a href="sukui.html" class="back">← ポイ活おたまへ</a></div><h1>🐸 わたしの池</h1></header>
-  <div class="gate" id="gate">🐸 よみこみ中…</div>
+  <div class="gate" id="gate">🐸 読み込み中…</div>
   <div id="app" hidden>
   <div class="tabs" id="tabs"><button data-t="ike" class="on">🐸 池</button><button data-t="zukan">📖 図鑑</button><button data-t="mise">👀 みんなの池</button></div>
 
@@ -299,13 +300,13 @@ button.chip{cursor:pointer}
   <section id="ike">
     <div class="visbar" id="visBar" hidden></div>
     <div class="chips" id="chips"></div>
-    <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="zback" id="zbtn" hidden>🔍 1倍にもどす</button></div>
-    <div class="pbtns pb4"><button type="button" class="hbtn" id="hbtn"><span>🏠 おうち</span><b id="hN">0ひき</b></button><button type="button" class="hbtn rbtn" id="rbtn"><span>🪙 ラビ</span><b>にする</b></button><button type="button" class="hbtn fbtn" id="fbtn"><span>🍽 エサ</span><b id="fN">🧺 0こ</b></button><a class="hbtn dbtn" id="dbtn" href="sanpo.html#mine"><span>🎨 デコる</span><b>さんぽ</b></a><div class="lkq"><span id="lk2">💕 0</span><button type="button" class="qbtn3" id="qbtn" aria-label="あそびかた">？</button></div></div>
+    <div class="pondwrap"><div class="pondscroll" id="pscroll"><div class="pond" id="pond"></div></div><button type="button" class="zback" id="zbtn" hidden>🔍 1倍に戻す</button></div>
+    <div class="pbtns pb4"><button type="button" class="hbtn" id="hbtn"><span>🏠 おうち</span><b id="hN">0匹</b></button><button type="button" class="hbtn rbtn" id="rbtn"><span>🪙 ラビ</span><b>にする</b></button><button type="button" class="hbtn fbtn" id="fbtn"><span>🍽 エサ</span><b id="fN">🧺 0個</b></button><a class="hbtn dbtn" id="dbtn" href="sanpo.html#mine"><span>🎨 デコる</span><b>さんぽ</b></a><div class="lkq"><span id="lk2">💕 0</span><button type="button" class="qbtn3" id="qbtn" aria-label="遊び方">？</button></div></div>
     <div class="fishmsg" id="fishMsg" hidden></div>
     <div class="more" id="more"></div>
-    <div class="box detail"><div class="dtl">📋 くわしく</div><div class="stat"><span>🌿 つぎのおたままで <b id="nTad">0</b> / <span id="nNeed">1,000</span>ぴき</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30ぴき</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
-      <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>ひき</span><span>🪙 ラビになった <b id="nRabi">0</b>ひき・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 13</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
-    <div class="more">🐸 カエル・🌿おたまはタップで ようすを見る<br>カエルはドラッグで すきな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは 顔を出したら タップ🔨<br>🌳 カエルは お庭にも置けるよ（池の中へドラッグで もどる）<br>🔍 池は 2本指で ひろげると 大きくなるよ</div>
+    <div class="box detail"><div class="dtl">📋 詳しく</div><div class="stat"><span>🌿 次のおたままで <b id="nTad">0</b> / <span id="nNeed">1,500</span>匹</span><span style="font-size:12px">👛 <b id="gV" style="font-size:14px">0</b>ラビ</span></div><div class="bar"><i id="tBar" style="width:0;background:linear-gradient(90deg,#5BB8E8,#2E8FC4)"></i></div><div class="stat" style="margin-top:4px"><span>🐸 池のおたま <b id="nOt">0</b> / 30匹</span><span style="font-size:11px">5日でカエルになるよ</span></div><div class="wxbar" id="wxBar"></div><div class="mamabar" id="mamaBar" hidden></div><div class="tkbar" id="tkBar" hidden></div><div class="feedmsg" id="feedMsg" hidden></div>
+      <div class="stat" style="margin-top:6px"><span>おたまからカエルになった <b id="nAll">0</b>匹</span><span>🪙 ラビになった <b id="nRabi">0</b>匹・<b id="vRabi">0</b>ラビ</span></div><div class="stat"><span></span><span>図鑑 <b id="nKind">0</b> / 13</span></div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
+    <div class="more">🐸 カエル・🌿おたまはタップで 様子を見る<br>カエルはドラッグで 好きな場所へ<br>🐟 金魚はタップでポイっ！　😜 いじりぃは 顔を出したら タップ🔨<br>🌳 カエルは お庭にも置けるよ（池の中へドラッグで 戻る）<br>🔍 池は 2本指で 広げると 大きくなるよ</div>
   </section>
 
   <!-- 図鑑 -->
@@ -320,13 +321,13 @@ button.chip{cursor:pointer}
   </section>
 
   <div class="test" id="testbox" hidden>
-    <div class="tt">🧪 ためしボタン（お試しの人だけに出るよ）</div>
-    <button data-x="ttad">🎮 ＋100ぴき（1,000で おたまが池へ）</button><button data-x="totama">🌿 おたまを1ぴき入れる</button><button data-x="tage">🌿 おたまを ぜんぶ4日目に</button><br>
-    <button data-x="tfish">🐟 金魚</button><button data-x="f1">⚫ 出目金</button><button data-x="f2">🔴 琉金</button><button data-x="f3">🎏 錦鯉</button><button data-x="tfrog">🐸 カエルを1ぴき入れる</button><br>
-    <button data-x="tmama">💕 ママおたまを入れる</button><button data-x="tday">⏩ 1日すすめる</button><button data-x="tgrow">🌱 ママおたまを あと1回まで育てる</button><br>
+    <div class="tt">🧪 お試しボタン（お試しの人だけに出るよ）</div>
+    <button data-x="ttad">🎮 ＋100匹（1,500で おたまが池へ）</button><button data-x="totama">🌿 おたまを1匹入れる</button><button data-x="tage">🌿 おたまを 全部4日目に</button><br>
+    <button data-x="tfish">🐟 金魚</button><button data-x="f1">⚫ 出目金</button><button data-x="f2">🔴 琉金</button><button data-x="f3">🎏 錦鯉</button><button data-x="tfrog">🐸 カエルを1匹入れる</button><br>
+    <button data-x="tmama">💕 ママおたまを入れる</button><button data-x="tday">⏩ 1日進める</button><button data-x="tgrow">🌱 ママおたまを あと1回まで育てる</button><br>
     <button data-x="tking">👑 キングガエルを入れる</button><button data-x="tmk">💕 ママカエルを入れる</button><button data-x="tvisit" id="visitB">🏪 お店に来た日にする</button><br>
-    <button data-x="tfuse">🐟 ふつうの金魚＋5</button><button data-x="tijin">😜 なまずに いじられる</button><button data-x="tijif">🐡 ふぐに いじられる</button><button data-x="ttut">🎣 つり方の説明を もう一回</button>
-    <div class="info">☔ 天気は、係のスクリプト プロパティ IKE_WEATHER（sun / cloud / rain / snow）で ためせるよ。消すと松山の天気にもどるよ</div>
+    <button data-x="tfuse">🐟 普通の金魚＋5</button><button data-x="tijin">😜 なまずに いじられる</button><button data-x="tijif">🐡 ふぐに いじられる</button><button data-x="ttut">🎣 釣り方の説明を もう一回</button>
+    <div class="info">☔ 天気は、係のスクリプト プロパティ IKE_WEATHER（sun / cloud / rain / snow）で 試せるよ。消すと松山の天気に戻るよ</div>
   </div>
   </div>
 </div>
@@ -932,8 +933,8 @@ SVG[12] = "<svg viewBox=\"0 0 120 124\" xmlns=\"http://www.w3.org/2000/svg\"><de
 var UID = 0; function FS(k){ return k === 9 ? SVG[9].replace(/(id="|url\(#)rb/g, "$1rb" + (++UID)) : SVG[k]; }
 // 図鑑 第1弾 12種（ランク・出やすさ）
 var RK = {
-  f: { n: "ふつう",     c: "#8FA3C4" },
-  m: { n: "めずらしい", c: "#2E9B48" },
+  f: { n: "普通",     c: "#8FA3C4" },
+  m: { n: "珍しい", c: "#2E9B48" },
   r: { n: "レア",       c: "#E0A21A" },
   k: { n: "めちゃレア", c: "#8A5CD6" },
   l: { n: "伝説",       c: "#FF5FA0" }
@@ -954,7 +955,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1217c";
+var APPV = "1271b";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
@@ -973,7 +974,7 @@ function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return { "&":
 function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 // お願いは1つずつ順番に送る。答えが来なかったときは、同じお願いの番号でもう1回だけ送る（2回動くことはないよ）
 function api(op, extra){
-  if (!token) return Promise.reject(new Error("つながる じゅんび中だよ🐰 少し待ってね"));   // ★1211f 合言葉をもらう前は 係に送らない（ログインのくり返しを ふせぐ）
+  if (!token) return Promise.reject(new Error("つながる 準備中だよ🐰 少し待ってね"));   // ★1211f 合言葉をもらう前は 係に送らない（ログインのくり返しを ふせぐ）
   var body = { a: "sukui", t: token, op: op, r: rid() }, quiet = !!(extra && extra._q), bt = null;
   if (extra) for (var k in extra) if (k !== "_q") body[k] = extra[k];
   var payload = JSON.stringify(body);
@@ -983,7 +984,7 @@ function api(op, extra){
     return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); });
   }).then(function(j){
     clearTimeout(bt); document.body.classList.remove("busy");
-    if (j && j.login){ relogin(); throw new Error("LINEのログインをやりなおすね🐰"); }
+    if (j && j.login){ relogin(); throw new Error("LINEのログインをやり直すね🐰"); }
     if (!j || !j.ok) throw new Error((j && j.error) || "うまくつながらなかったよ🐰");
     return j;
   }, function(e){ clearTimeout(bt); document.body.classList.remove("busy"); throw e; });
@@ -1011,10 +1012,10 @@ function total(){ var n = 0; for (var k in D.hist) n += D.hist[k]; return n; }
 // ★ エサ：池のおたまにあげると、次に生まれるカエル1ぴきが めずらしい子になりやすい（キングとママも）
 var FOODS = [
   { k: "none",   icon: "",   name: "エサなし",       cost: 0,  rate: { f: 75.5, m: 18, r: 5,  k: 1.5, l: 0 } },
-  { k: "plain",  icon: "🌿", name: "ふつうのエサ",   cost: 0,  rate: null, note: "おたまが あつまってくるよ<br>（ききめはないよ）" },
-  { k: "tasty",  icon: "🍓", name: "おいしいエサ",   cost: 2,  rate: { f: 63.5, m: 30, r: 5,  k: 1.5, l: 0 }, note: "めずらしい子が出やすくなる<br>⭐" },
+  { k: "plain",  icon: "🌿", name: "普通のエサ",   cost: 0,  rate: null, note: "おたまが 集まってくるよ<br>（効き目はないよ）" },
+  { k: "tasty",  icon: "🍓", name: "美味しいエサ",   cost: 2,  rate: { f: 63.5, m: 30, r: 5,  k: 1.5, l: 0 }, note: "珍しい子が出やすくなる<br>⭐" },
   { k: "feast",  icon: "🍰", name: "ごちそう",       cost: 5, rate: { f: 57, m: 25, r: 15, k: 3, l: 0 }, note: "レア・👑キングが出やすくなる<br>⭐⭐" },
-  { k: "dinner", icon: "👑", name: "ごうかディナー", cost: 10, rate: { f: 47, m: 25, r: 20, k: 8, l: 0 }, note: "👑キングが もっと出やすくなる<br>⭐⭐⭐" }
+  { k: "dinner", icon: "👑", name: "豪華ディナー", cost: 10, rate: { f: 47, m: 25, r: 20, k: 8, l: 0 }, note: "👑キングが もっと出やすくなる<br>⭐⭐⭐" }
 ];
 function food(k){ for (var i = 0; i < FOODS.length; i++) if (FOODS[i].k === k) return FOODS[i]; return FOODS[0]; }
 function pick(rate){
@@ -1034,7 +1035,7 @@ var BOYS_NM = ["ワタビィ", "たくみ", "陽斗P", "ヨンソン", "かん�
 var KCOL = ["#8CC63F", "#F4F4EF", "#F6C945", "#5DB3E6", "#B07A4A", "#E8504A", "#F28DB8", "#3A4A9A", "#E0B020", "rainbow", "#7E57C2", "#FF5FA0"];
 var RRANK = { f: 0, m: 1, r: 2, k: 3, l: 4 };
 // ★ 早く育つエサ（育つのが早くなるだけ。なるカエルはかわらない）
-var GROWF = [{ k: "milk", icon: "🍼", name: "ママミルク", cost: 3, days: 1, note: "1日ぶん 早く育つよ" }, { k: "pudding", icon: "🍮", name: "ぐんぐんプリン", cost: 5, days: 2, note: "2日ぶん 早く育つよ" }];
+var GROWF = [{ k: "milk", icon: "🍼", name: "ママミルク", cost: 3, days: 1, note: "1日分 早く育つよ" }, { k: "pudding", icon: "🍮", name: "ぐんぐんプリン", cost: 5, days: 2, note: "2日分 早く育つよ" }];
 function hintOf(k){ if (Math.random() < HINT_OK) return k; return pick(); }   // 色のヒントは 3びきに1ぴきくらい当たる
 function newOtama(){ var k = pick(); D.otama.push({ id: ++D.oseq, k: k, hint: hintOf(k), food: "", age: 0, at: Date.now() }); }
 function arrivals(){ var n = 0; while (D.tad >= NEED && D.otama.length < OTAMA_MAX){ D.tad -= NEED; newOtama(); n++; } return n; }
@@ -1053,7 +1054,7 @@ function feedOtama(id, fk){
   var old = o.hint; o.hint = hintOf(o.k); return old !== o.hint;
 }
 // ---- 🐟 金魚：エサを横取りするたびに変身（3回 出目金・6回 琉金・10回 錦鯉）。変身した子は、ふつうのポイではすくえない ----
-var POI = [null, { name: "がんじょうポイ", cost: 1.5, col: "#3A7BD5", icon: "🔵" }, { name: "ぶあつポイ", cost: 3.5, col: "#E0A21A", icon: "🟡" }, { name: "たもあみ", cost: 10, col: "#2E9B48", icon: "🟢" }];
+var POI = [null, { name: "頑丈ポイ", cost: 1.5, col: "#3A7BD5", icon: "🔵" }, { name: "分厚ポイ", cost: 3.5, col: "#E0A21A", icon: "🟡" }, { name: "たも網", cost: 10, col: "#2E9B48", icon: "🟢" }];
 function formOf(eat){ return eat >= 10 ? 3 : eat >= 6 ? 2 : eat >= 3 ? 1 : 0; }
 function fishById(id){ for (var i = 0; i < D.fishes.length; i++) if (D.fishes[i].id === id) return D.fishes[i]; return null; }
 function addFish(n, eat){ for (var i = 0; i < n; i++) D.fishes.push({ id: ++D.fseq, eat: eat || 0 }); D.fish = D.fishes.length; }
@@ -1153,21 +1154,21 @@ var PBN = 0; function pondBg(){ if (window.SPIKE && SPIKE.on()) return SPIKE.bg(
 function drawPond(){
   var all = D.frogs, vis = visibleIdx(); calcSZ(vis.length); var h = pondBg() + '<canvas id="tcv"></canvas>' + deco(), placed = [];
   vis.forEach(function(i){ var f = all[i]; if (f.x === undefined || (!inPond(f.x, f.y) && !landOK(f))){ var p = freeSpot(placed); f.x = p.x; f.y = p.y; if (f.out) f.out = 0; } placed.push(f); });   // ★1211b お庭の子は そのまま
-  if (!all.length && !D.otama.length && !D.mamas.some(function(m){ return !m.away; }) && !(D.fishes || []).length) h += '<div class="empty">まだだれもいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + 'ぴきすくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
+  if (!all.length && !D.otama.length && !D.mamas.some(function(m){ return !m.away; }) && !(D.fishes || []).length) h += '<div class="empty">まだ誰もいないよ🐸<br>ポイ活おたまで ' + NEED.toLocaleString() + '匹すくうと、<br>おたまが池に来るよ（5日でカエルに）</div>';
   vis.forEach(function(i){ var f = all[i];
     h += '<div class="frog' + (i === lastCome ? " come" : "") + '" data-i="' + i + '" style="left:' + f.x + '%;top:' + f.y + '%;width:' + frogW(f.y) + '%;z-index:' + (10 + Math.round(f.y)) + '"><div class="in" style="animation-delay:-' + ((i * .37) % 2.6).toFixed(2) + 's">' + FS(f.k) + '</div></div>';
   });
   h += POND_FG + '<canvas id="wcv" class="wcv"></canvas><div class="wtint wt-' + D.wx + '"></div>';
   document.querySelectorAll("#spland .frog").forEach(function(e){ e.remove(); }); pondEl.innerHTML = h; lastCome = -1; save(); tadInit(); if (window.SPIKE) SPIKE.after(); landFrogs();   // ★1205e・★1211b お庭のカエル
   document.getElementById("nAll").textContent = total();
-  document.getElementById("hN").textContent = D.house.length + "ひき";
+  document.getElementById("hN").textContent = D.house.length + "匹";
   document.getElementById("gV").textContent = Math.round(D.gama * 10) / 10; document.getElementById("nOt").textContent = D.otama.length;
   var inP = D.mamas.filter(function(m){ return !m.away; }).length, aw = D.mamas.length - inP, mb = document.getElementById("mamaBar");
   var tkLive = D.tickets.filter(function(t){ var st = tkState(t); return st === "new" || st === "today"; }), tb = document.getElementById("tkBar");
-  tb.hidden = !D.tickets.length; tb.innerHTML = "<span>🎫 わたしの券：" + tkLive.length + "まい</span><u>見る ›</u>";
-  mb.hidden = !D.mamas.length; mb.innerHTML = "<span>💕 ママおたま：池に " + inP + "ひき" + (aw ? "<br>🐸 ごっちゃんのところに " + aw + "ひき" : "") + "</span><u>ようすを見る ›</u>";
+  tb.hidden = !D.tickets.length; tb.innerHTML = "<span>🎫 わたしの券：" + tkLive.length + "枚</span><u>見る ›</u>";
+  mb.hidden = !D.mamas.length; mb.innerHTML = "<span>💕 ママおたま：池に " + inP + "匹" + (aw ? "<br>🐸 ごっちゃんのところに " + aw + "匹" : "") + "</span><u>様子を見る ›</u>";
   var wb = document.getElementById("wxBar"), w0 = WX[D.wx]; wb.className = "wxbar " + D.wx;
-  wb.innerHTML = '<span>' + w0.icon + ' 松山はいま「' + w0.name + '」</span><span>' + (D.wx === "rain" ? "カエルが元気！<br>ラビにすると＋50%" : D.wx === "sun" ? "カエルがひなたぼっこ中" : D.wx === "snow" ? "カエルはさむそう…" : "") + '</span>';
+  wb.innerHTML = '<span>' + w0.icon + ' 松山は今「' + w0.name + '」</span><span>' + (D.wx === "rain" ? "カエルが元気！<br>ラビにすると＋50%" : D.wx === "sun" ? "カエルが日向ぼっこ中" : D.wx === "snow" ? "カエルは寒そう…" : "") + '</span>';
   wxInit();
   document.getElementById("visitB").classList.toggle("on", !!D.visit);
   (function(){ var vb = document.getElementById("visBar"); if (!vb) return;   // ★1203e 来店日の帯
@@ -1181,20 +1182,20 @@ function drawPond(){
     if (D.mamas.length) c += '<button type="button" class="chip mama" onclick="openMama()">💕 ママ ' + D.mamas.length + ' ›</button>';
     if (D.tickets.length) c += '<button type="button" class="chip tk" onclick="openTickets()">🎫 券 ' + tkLive.length + ' ›</button>';
     cp.innerHTML = c; })();
-  document.getElementById("fN").textContent = "🧺 " + stockN() + "こ";   // ★1209d エサばこの数
+  document.getElementById("fN").textContent = "🧺 " + stockN() + "個";   // ★1209d エサばこの数
   lkUp();
-  var fmm = document.getElementById("feedMsg"); fdn = null; fmm.hidden = true; if (fdn) fmm.innerHTML = "🍽 いまのエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに きくよ</small>";
+  var fmm = document.getElementById("feedMsg"); fdn = null; fmm.hidden = true; if (fdn) fmm.innerHTML = "🍽 今のエサ：" + fdn.icon + " " + fdn.name + "<br><small>次に生まれるカエルに 効くよ</small>";
   document.getElementById("nRabi").textContent = D.rabiN; document.getElementById("vRabi").textContent = D.rabi;
-  document.getElementById("more").innerHTML = "池で遊んでいるカエル " + all.length + " / " + PLAY_MAX + "ひき" + (D.house.length ? "<br>🏠 おうちで待っている " + D.house.length + "ひき" : "");
+  document.getElementById("more").innerHTML = "池で遊んでいるカエル " + all.length + " / " + PLAY_MAX + "匹" + (D.house.length ? "<br>🏠 おうちで待っている " + D.house.length + "匹" : "");
   document.getElementById("nKind").textContent = kinds();
   document.getElementById("kBar").style.width = kinds() / FROGS.length * 100 + "%";
   document.getElementById("nTad").textContent = D.tad.toLocaleString(); document.getElementById("nNeed").textContent = NEED.toLocaleString();
   document.getElementById("tBar").style.width = Math.min(100, D.tad / NEED * 100) + "%";
   document.getElementById("tBar").classList.toggle("stop", D.fish > 0 && D.tad >= NEED);
   var fm = document.getElementById("fishMsg");
-  fm.innerHTML = D.fish > 0 ? (true ? '🐟 金魚が <b>' + D.fish + 'ひき</b> いて、<br>おたまのごはんを食べちゃう！ おたまが育たないよ<br><small>金魚をタップして、池から出してあげてね</small>' + (plainFish().length >= 2 ? '<button type="button" class="fishall" onclick="scoopAll()">🐟 ふつうの金魚を まとめてポイっ（' + plainFish().length + 'ひき）</button>' : '') : '🐟 池に金魚が <b>' + D.fish + 'ひき</b> まぎれこんでるよ<br><small>金魚がいると、カエルになれないよ（タップで出せるよ）</small>') : "";
-  if (!D.fish && D.otama.length >= OTAMA_MAX) fm.innerHTML = '🌿 池のおたまが いっぱい（30ぴき）！<br><small>おたまがカエルになったら、また来られるよ</small>';
-  if (!D.fish && owned() >= POND_MAX) fm.innerHTML = '🐸 池とおうちがカエルでいっぱい（' + POND_MAX + 'ひき）！<br><small>「🪙 ラビにする」でカエルをラビにすると、<br>あたらしいカエルが生まれるよ</small>';
+  fm.innerHTML = D.fish > 0 ? (true ? '🐟 金魚が <b>' + D.fish + '匹</b> いて、<br>おたまのご飯を食べちゃう！ おたまが育たないよ<br><small>金魚をタップして、池から出してあげてね</small>' + (plainFish().length >= 2 ? '<button type="button" class="fishall" onclick="scoopAll()">🐟 普通の金魚を まとめてポイっ（' + plainFish().length + '匹）</button>' : '') : '🐟 池に金魚が <b>' + D.fish + '匹</b> 紛れ込んでるよ<br><small>金魚がいると、カエルになれないよ（タップで出せるよ）</small>') : "";
+  if (!D.fish && D.otama.length >= OTAMA_MAX) fm.innerHTML = '🌿 池のおたまが いっぱい（30匹）！<br><small>おたまがカエルになったら、また来られるよ</small>';
+  if (!D.fish && owned() >= POND_MAX) fm.innerHTML = '🐸 池とおうちがカエルでいっぱい（' + POND_MAX + '匹）！<br><small>「🪙 ラビにする」でカエルをラビにすると、<br>新しいカエルが生まれるよ</small>';
   fm.hidden = !fm.innerHTML;
 }
 // ---- 池のおたま（すくってためたおたまが泳ぐ）：50ぴきで1ぴき見える・いちばん多くて20ぴき ----
@@ -1282,9 +1283,9 @@ function drawTad(t){
   });
   c.restore();
 }
-// 💕 ママおたま（ピンク・茶色の細いスクエアメガネ・ほっぺなし・ふんわり光る）
+// 💕 ママおたま（ピンク・左右で色ちがいの特注メガネ・ほっぺなし・ふんわり光る）
 // ★1202 ママおたま：🍒で育つたびに、かざり・メガネ・足・しっぽが かわる（g＝育った回数 0〜7）
-var MAMA_STAGE = ["", "🎀 ちいさいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花・まえあし", "🌼 お花のかんむり", "💗 ハートのカチューシャ・うしろあし", "👑 キラキラティアラ", "💎 ハートのティアラ・ハートのしっぽ"];
+var MAMA_STAGE = ["", "🎀 小さいリボン", "🎀 水玉の大きいリボン", "🌸 リボンとお花・前足", "🌼 お花の冠", "💗 ハートのカチューシャ・後ろ足", "👑 キラキラティアラ", "💎 ハートのティアラ・ハートのしっぽ"];
 // ★1209d 🍒5こでママカエルなので、ママおたまの姿は🍒0〜4この5段（最後の🍒4こで いちばん豪華な💎ハートのティアラ）
 var MAMA_LOOK5 = [0, 2, 3, 5, 7];
 function mamaLook(g){ g = Math.max(0, g || 0); var st = Math.max(1, (typeof MAMA_NEED === "number" ? MAMA_NEED : 5) - 1); return st === 4 ? MAMA_LOOK5[Math.min(4, g)] : Math.min(7, Math.round(g / st * 7)); }
@@ -1308,15 +1309,13 @@ function mmTiara(c, gem, now){
   c.restore();
 }
 function mmRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
-function mmGlasses(c, g, now){
-  var col = g >= 6 ? "#E0A800" : g >= 4 ? "#FF2E86" : "#7A4A22", lw = g >= 4 ? 1.9 : 1.4, r = g >= 4 ? 2.2 : 0;
-  [[-12.5, -9], [-12.5, 1.5]].forEach(function(p){
-    mmRect(c, p[0], p[1], 8, 7.5, r);
-    if (g >= 2){ c.fillStyle = g >= 6 ? "rgba(255,230,140,.28)" : "rgba(255,150,200,.25)"; c.fill(); }
-    c.strokeStyle = col; c.lineWidth = lw; c.stroke();
-  });
-  c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(-8.5, -1.5); c.lineTo(-8.5, 1.5); c.stroke();
-  if (g >= 7){ mmHeart(c, -8.5, 0, .55, "#FF2E86"); c.fillStyle = "rgba(255,255,255," + (.6 + .4 * Math.sin(now / 170)) + ")"; c.font = "4px sans-serif"; c.fillText("✦", -14.5, -8); c.fillText("✦", -5, 10.5); }
+function mmGlasses(c, g, now){   // ★1270 ママの 特注メガネ（写真から）：ボストン・左＝ショッキングピンク・右＝グレー・まん中は 金具の色
+  c.save(); c.rotate(Math.PI / 2); c.lineCap = c.lineJoin = "round";
+  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.6); c.bezierCurveTo(u - 4.4, 2.6, u + 4.4, 2.6, u + 4.3, 6.6); c.bezierCurveTo(u + 4.6, 10.6, u + 2.6, 13.2, u, 13.2); c.bezierCurveTo(u - 2.6, 13.2, u - 4.6, 10.6, u - 4.3, 6.6); c.closePath(); };
+  var br = function(w, k){ c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(-1.4, 7); c.quadraticCurveTo(0, 4.7, 1.4, 7); c.stroke(); };
+  br(2.1, "rgba(255,255,255,.9)"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.fillStyle = "rgba(255,255,255,.16)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); });
+  br(1.05, "#8F7E4E"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.strokeStyle = q[1]; c.lineWidth = 1.15; c.stroke(); }); c.restore();
+  if (g >= 7){ c.fillStyle = "rgba(255,255,255," + (.6 + .4 * Math.sin(now / 170)) + ")"; c.font = "4px sans-serif"; c.fillText("✦", -15.5, -9); c.fillText("✦", -5, 12); }
 }
 function mmDeco(c, g, now){   // メガネから少しはなして、メガネとならべる
   if (!g) return;
@@ -1443,7 +1442,7 @@ var lastT = 0; (function loop(now){ var dt = Math.min(.05, (now - lastT) / 1000 
 window.addEventListener("resize", function(){ var o = TADS.concat(FISH).map(function(t){ return [t.x / TW, t.y / TH]; }); var ot = TADS.length; tadInit(); TADS.concat(FISH).forEach(function(t, i){ if (o[i]){ t.x = o[i][0] * TW; t.y = o[i][1] * TH; } }); });
 function scoopFish(f){
   f.out = .001;
-  pop(f.x, f.y - TH * .12, D.fish > 1 ? "ポイっ！ あと" + (D.fish - 1) + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
+  pop(f.x, f.y - TH * .12, D.fish > 1 ? "ポイっ！ あと" + (D.fish - 1) + "匹" : "ポイっ！ 金魚がいなくなったよ✨");
   act("scoop", null, true).then(function(j){ setTimeout(function(){ drawAll(); bornShow(j.did && j.did.born); }, 1150); });
 }
 function pop(x, y, m){ var b = document.createElement("div"); b.className = "bub"; b.textContent = m; b.style.left = x + "px"; b.style.top = y + "px"; pondEl.appendChild(b); setTimeout(function(){ b.remove(); }, 2500); }
@@ -1478,22 +1477,22 @@ function endDrag(){ if (!drag) return; var d = drag; drag = null; d.el.classList
   if (land && f.y > 0 && inPond(f.x, f.y)){ f.out = 0; }
   placeFrogEl(d.el, f);
   d.el.classList.remove("hop"); void d.el.offsetWidth; d.el.classList.add("hop");
-  if (land){ var r0 = pondEl.getBoundingClientRect(); try { if (!localStorage.getItem("ike-land1")){ localStorage.setItem("ike-land1", "1"); toast("🌳 お庭に出たよ！ 池にもどすときは、池の中へ ドラッグしてね"); } } catch (er) {} }
+  if (land){ var r0 = pondEl.getBoundingClientRect(); try { if (!localStorage.getItem("ike-land1")){ localStorage.setItem("ike-land1", "1"); toast("🌳 お庭に出たよ！ 池に戻すときは、池の中へ ドラッグしてね"); } } catch (er) {} }
   act("place", { id: f.id, x: f.x, y: f.y, out: f.out }, true).catch(function(){}); }
 IKE_SEC.addEventListener("pointerup", endDrag); IKE_SEC.addEventListener("pointercancel", endDrag);
 function frogTap(fr){
   fr.classList.remove("hop"); void fr.offsetWidth; fr.classList.add("hop");
   var i = +fr.dataset.i, f = D.frogs[i], fk = FROGS[f.k], rk = RK[fk.r], rb = RABI[fk.r];
   showModal('<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big" style="width:60%;margin:0 auto">' + FS(f.k) + '</div><h2>' + fk.name + '</h2><p>' + md(f.at) + ' にカエルになったよ</p>' +
-    (rb ? '<button class="btn" onclick="toRabi(' + i + ')">🐸 → ' + fmtR(calcRabi([f]).v) + 'にする</button>' + (rainPct() ? '<p style="font-size:12px;color:#1C6FC4;font-weight:800">☔ 雨の日だから＋50%！</p>' : '') + '<p style="font-size:12px">ラビにすると、このカエルは旅に出るよ👋<br>（図鑑には のこるよ）</p>'
-        : f.k === 11 ? '<button class="btn tk" onclick="toTicket(' + i + ')">🎫 5ゲーム無料券にする</button><p style="font-size:12px">券にすると、ママカエルは お店にカエるよ💕<br>（図鑑には のこるよ）</p>'
-        : '<p style="color:' + rk.c + ';font-weight:800">✨ とってもめずらしいカエル！<br>池で大切に飼っておいてね💕</p>') +
-    '<button class="btnw" onclick="hideModal()">池にのこす</button><button class="btnw" onclick="goHome(' + i + ')">🏠 おうちに入れる</button>');
+    (rb ? '<button class="btn" onclick="toRabi(' + i + ')">🐸 → ' + fmtR(calcRabi([f]).v) + 'にする</button>' + (rainPct() ? '<p style="font-size:12px;color:#1C6FC4;font-weight:800">☔ 雨の日だから＋50%！</p>' : '') + '<p style="font-size:12px">ラビにすると、このカエルは旅に出るよ👋<br>（図鑑には 残るよ）</p>'
+        : f.k === 11 ? '<button class="btn tk" onclick="toTicket(' + i + ')">🎫 5ゲーム無料券にする</button><p style="font-size:12px">券にすると、ママカエルは お店にカエるよ💕<br>（図鑑には 残るよ）</p>'
+        : '<p style="color:' + rk.c + ';font-weight:800">✨ とっても珍しいカエル！<br>池で大切に飼っておいてね💕</p>') +
+    '<button class="btnw" onclick="hideModal()">池に残す</button><button class="btnw" onclick="goHome(' + i + ')">🏠 おうちに入れる</button>');
 }
 // ---- 🐟 変身した金魚：ポイを買ってすくう ----
 var POI_T = null;
 function openPoi(t, form){ POI_T = t; var p = POI[form], f = fishById(t.fid);
-  showModal('<h2>🐟 ' + FISH_FORM[form].name + '！</h2><p style="font-size:12.5px">エサを ' + f.eat + '回 横取りして、<br><b>' + FISH_FORM[form].name + '</b>に 変身しちゃった！<br>ふつうのポイだと、やぶれちゃうよ💦</p>' + (form === 3 ? '<p style="font-size:12px;color:#2E9B48;font-weight:800">🎏 すくうと、横取りしたエサを<br>半分はき出してくれるよ</p>' : '') +
+  showModal('<h2>🐟 ' + FISH_FORM[form].name + '！</h2><p style="font-size:12.5px">エサを ' + f.eat + '回 横取りして、<br><b>' + FISH_FORM[form].name + '</b>に 変身しちゃった！<br>普通のポイだと、破れちゃうよ💦</p>' + (form === 3 ? '<p style="font-size:12px;color:#2E9B48;font-weight:800">🎏 すくうと、横取りしたエサを<br>半分はき出してくれるよ</p>' : '') +
     '<button class="btn" ' + (p.cost > D.gama ? "disabled" : "") + ' onclick="buyPoi(' + form + ')">' + p.icon + ' ' + p.name + 'を買ってすくう（' + p.cost + 'ラビ）</button>' +
     '<p style="font-size:11px;color:var(--soft)">1回すくうと なくなるよ</p><button class="btnw" onclick="hideModal()">やめておく</button>'); }
 function buyPoi(form){ var p = POI[form], t = POI_T, f = fishById(t && t.fid); if (!t || p.cost > D.gama) return; D.gama = Math.round((D.gama - p.cost) * 10) / 10; hideModal(); t.poiCol = p.col;
@@ -1504,7 +1503,7 @@ function buyPoi(form){ var p = POI[form], t = POI_T, f = fishById(t && t.fid); i
   }
   scoopFish(t);
   if (back.length){ var by = {}; back.forEach(function(k){ by[k] = (by[k] || 0) + 1; });
-    setTimeout(function(){ showModal('<h2>🎏 ぺっ！</h2><p>錦鯉が、横取りしていたエサを<br><b>' + back.length + 'こ</b> はき出したよ！</p><p style="font-size:20px">' + Object.keys(by).map(function(k){ return allFood(k).icon + "×" + by[k]; }).join("　") + '</p><p style="font-size:12px">🧺 エサばこに入れたよ。<br>おたまをタップすると、ラビを使わずにあげられるよ</p><button class="btnw" onclick="hideModal()">やったー！</button>'); }, 1200); }
+    setTimeout(function(){ showModal('<h2>🎏 ぺっ！</h2><p>錦鯉が、横取りしていたエサを<br><b>' + back.length + '個</b> はき出したよ！</p><p style="font-size:20px">' + Object.keys(by).map(function(k){ return allFood(k).icon + "×" + by[k]; }).join("　") + '</p><p style="font-size:12px">🧺 エサ箱に入れたよ。<br>おたまをタップすると、ラビを使わずにあげられるよ</p><button class="btnw" onclick="hideModal()">やったー！</button>'); }, 1200); }
   else toast(p.icon + " " + p.name + "で すくったよ！"); }
 // ---- 🌿 池のおたまをタップ ----
 function otamaPic(o){   // ★1205g 池の中と同じ描き方で絵にする（池のおたまを直せば、ここも同じに変わる）
@@ -1516,16 +1515,16 @@ function otamaPic(o){   // ★1205g 池の中と同じ描き方で絵にする�
 function openOtama(id){
   var o = otamaOf(id); if (!o) return; var left = GROW_DAYS - o.age, fd = o.food ? food(o.food) : null;
   var h = '<h2>🌿 おたま No.' + o.id + '</h2>' + otamaPic(o) +
-    '<p>池に来て <b>' + (o.age + 1) + '日目</b><br>' + (D.fish ? '<b style="color:#B23A0A">🐟 金魚にごはんを食べられて、育てないよ…</b>' : '🐸 カエルまで あと<b>' + left + '日</b>') + '</p>' +
+    '<p>池に来て <b>' + (o.age + 1) + '日目</b><br>' + (D.fish ? '<b style="color:#B23A0A">🐟 金魚にご飯を食べられて、育てないよ…</b>' : '🐸 カエルまで あと<b>' + left + '日</b>') + '</p>' +
     '<p style="font-size:12.5px">' + (o.hint === 11 ? 'ママかも…！？💕' : BOYS_NM[o.hint] + 'かも…？🤔') + '<br><small>（なってみないと 分からないよ）</small></p>';
-  if (D.fishes.length) h += '<div class="fishmsg">⚠️ 金魚がエサをねらってるよ！<br><small>先に金魚を池から出すと、横取りされないよ</small></div>';
-  if (stockTxt()) h += '<div class="feedmsg" style="background:#FFF8DC;border-color:#E8B92E;color:#7A5200">🧺 エサばこ：' + stockTxt() + '<br><small>錦鯉がはき出したエサ。ラビを使わずに あげられるよ</small></div>';
+  if (D.fishes.length) h += '<div class="fishmsg">⚠️ 金魚がエサを狙ってるよ！<br><small>先に金魚を池から出すと、横取りされないよ</small></div>';
+  if (stockTxt()) h += '<div class="feedmsg" style="background:#FFF8DC;border-color:#E8B92E;color:#7A5200">🧺 エサ箱：' + stockTxt() + '<br><small>錦鯉がはき出したエサ。ラビを使わずに あげられるよ</small></div>';
   if (o.fed) h += '<div class="feedmsg">もらったエサ：' + Object.keys(o.fed).map(function(k){ return food(k).icon + "×" + o.fed[k]; }).join("　") + '</div>';
-  h += '<b style="font-size:13px">🍽 めずらしいカエルになりやすくなるエサ</b><br><small style="font-size:11px;color:var(--soft)">何回でもあげられるよ</small><div class="flist">' + FOODS.filter(function(f){ return f.rate && f.cost; }).map(function(f){
+  h += '<b style="font-size:13px">🍽 珍しいカエルになりやすくなるエサ</b><br><small style="font-size:11px;color:var(--soft)">何回でもあげられるよ</small><div class="flist">' + FOODS.filter(function(f){ return f.rate && f.cost; }).map(function(f){
       var box = D.stock[f.k] > 0; return '<button type="button" ' + (!box && f.cost > D.gama ? "disabled" : "") + ' onclick="feedGo(' + o.id + ',\'' + f.k + '\')"><span class="ic">' + f.icon + '</span><span class="t"><b>' + f.name + '</b><small>' + f.note + '</small></span><span class="c">' + (box ? "🧺×" + D.stock[f.k] + "<br><small>無料</small>" : f.cost + "ラビ") + '</span></button>'; }).join("") + '</div>';
-  h += '<b style="font-size:13px">🌱 早く育つエサ</b><br><small style="font-size:11px;color:var(--soft)">なるカエルは かわらないよ</small><div class="flist">' + GROWF.map(function(g){ var box = D.stock[g.k] > 0, off = !box && g.cost > D.gama;
+  h += '<b style="font-size:13px">🌱 早く育つエサ</b><br><small style="font-size:11px;color:var(--soft)">なるカエルは 変わらないよ</small><div class="flist">' + GROWF.map(function(g){ var box = D.stock[g.k] > 0, off = !box && g.cost > D.gama;
       return '<button type="button" ' + (off ? "disabled" : "") + ' onclick="growGo(' + o.id + ',\'' + g.k + '\')"><span class="ic">' + g.icon + '</span><span class="t"><b>' + g.name + '</b><small>' + g.note + '</small></span><span class="c">' + (box ? "🧺×" + D.stock[g.k] + "<br><small>無料</small>" : g.cost + "ラビ") + '</span></button>'; }).join("") + '</div>';
-  showModal(h + '<button class="btnw" onclick="hideModal()">とじる</button>');
+  showModal(h + '<button class="btnw" onclick="hideModal()">閉じる</button>');
 }
 function growGo(id, gk){
   var o = otamaOf(id), g = GROWF.filter(function(x){ return x.k === gk; })[0], fromBox = g && D.stock[gk] > 0; if (!o || !g || (!fromBox && g.cost > D.gama)) return;
@@ -1540,47 +1539,47 @@ function feedGo(id, fk){
   if (fromBox){ useStock(fk); D.gama += f.cost; }   // エサばこから（ラビはつかわない）
   var changed = feedOtama(id, fk); save(); drawAll(); openOtama(id);
   var t = TADS.filter(function(x){ return x.oid === id; })[0]; if (t) for (var k = 0; k < 5; k++) pop(t.x + (Math.random() - .5) * 30, t.y - 10 - Math.random() * 16, f.icon);
-  toast(f.icon + " " + f.name + "をあげたよ！" + (changed ? " おや…？ 色がかわったみたい✨" : " もぐもぐ😋"));
+  toast(f.icon + " " + f.name + "をあげたよ！" + (changed ? " おや…？ 色が変わったみたい✨" : " もぐもぐ😋"));
 }
 // ---- 🍽 エサ ----
 function rateTable(cur){
-  var cols = [["m", "めずらしい"], ["r", "レア"], ["k", "キング"], ["l", "ママ"]];
+  var cols = [["m", "珍しい"], ["r", "レア"], ["k", "キング"], ["l", "ママ"]];
   return '<table class="ftab"><tr><th style="background:#8A98A8">エサ</th>' + cols.map(function(c){ return '<th style="background:' + RK[c[0]].c + '">' + c[1] + '</th>'; }).join("") + '</tr>' +
     FOODS.filter(function(f){ return f.rate && f.k !== "cherry"; }).map(function(f){ return '<tr class="' + (f.k === (cur || "none") ? "on" : "") + '"><td>' + (f.icon ? f.icon + " " : "") + f.name + (f.cost ? "<br><small>" + f.cost + "ラビ</small>" : "") + '</td>' +
       cols.map(function(c){ return '<td>' + (c[0] === "l" && !f.rate.l ? "—" : f.rate[c[0]] + "%") + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' +
-    '<div style="font-size:11px;color:var(--soft);text-align:left">🍙 ドラパンごはん＝おいしいエサと同じ。💕ママは、ママおたまをすくったときにも ときどき育つよ</div>';
+    '<div style="font-size:11px;color:var(--soft);text-align:left">🍙 ドラパンごはん＝美味しいエサと同じ。💕ママは、ママおたまをすくったときにも 時々育つよ</div>';
 }
 // ★1209d 🍽 エサ：エサのことは ここで ぜんぶ（🧺エサばこ・ラビであげるエサ・ふつうのエサ・🍒）。エサをえらぶ → あげる子をえらぶ
 function fdBtn(f, grow){ var box = D.stock[f.k] > 0, off = !box && f.cost > D.gama;
   return '<button type="button" ' + (off ? "disabled" : "") + ' onclick="feedPick(\'' + f.k + '\')"><span class="ic">' + f.icon + '</span><span class="t"><b>' + f.name + '</b><small>' + f.note + '</small></span><span class="c">' + (box ? "🧺×" + D.stock[f.k] + "<br><small>無料</small>" : f.cost + "ラビ") + '</span></button>'; }
 function openFeed(){
   var sn = stockN(), ks = Object.keys(D.stock || {}).filter(function(k){ return D.stock[k] > 0; });
-  var h = '<h2>🍽 エサ</h2><p style="font-size:12px;margin:2px 0 6px">エサを えらんで、あげる子を えらんでね🐸<br><small style="color:var(--soft)">（池のおたまを タップしても あげられるよ）</small></p><div class="mid">' +
-    '<div class="fbox"><b>🧺 エサばこ</b> <small>' + (sn ? "無料で あげられるよ" : "") + '</small><div class="fbk">' +
-    (sn ? ks.map(function(k){ var f = allFood(k); return '<button type="button" onclick="feedPick(\'' + k + '\')">' + f.icon + '<small>×' + D.stock[k] + '</small></button>'; }).join("") : '<small>からっぽ。🎣つりや、錦鯉が はき出したエサが 入るよ</small>') + '</div></div>';
-  if (D.fishes.length) h += '<div class="fishmsg">⚠️ 金魚がエサをねらってるよ！<br><small>先に金魚を池から出すと、横取りされないよ</small></div>';
-  h += '<div class="fhd">🍽 めずらしいカエルに なりやすくなるエサ</div><div class="flist">' + FOODS.filter(function(f){ return f.rate && f.cost; }).map(function(f){ return fdBtn(f); }).join("") + '</div>' +
-    '<div class="fhd">🌱 早く育つエサ <small>なるカエルは かわらないよ</small></div><div class="flist">' + GROWF.map(function(g){ return fdBtn(g, 1); }).join("") + '</div>' +
-    '<div class="fhd">🌿 ふつうのエサ</div><div class="flist"><button type="button" onclick="giveFood(\'plain\')"><span class="ic">🌿</span><span class="t"><b>ふつうのエサ</b><small>池にまくと、おたまが あつまってくるよ<br>（ききめはないよ）</small></span><span class="c">無料</span></button></div>';
+  var h = '<h2>🍽 エサ</h2><p style="font-size:12px;margin:2px 0 6px">エサを 選んで、あげる子を 選んでね🐸<br><small style="color:var(--soft)">（池のおたまを タップしても あげられるよ）</small></p><div class="mid">' +
+    '<div class="fbox"><b>🧺 エサ箱</b> <small>' + (sn ? "無料で あげられるよ" : "") + '</small><div class="fbk">' +
+    (sn ? ks.map(function(k){ var f = allFood(k); return '<button type="button" onclick="feedPick(\'' + k + '\')">' + f.icon + '<small>×' + D.stock[k] + '</small></button>'; }).join("") : '<small>空っぽ。🎣釣りや、錦鯉が はき出したエサが 入るよ</small>') + '</div></div>';
+  if (D.fishes.length) h += '<div class="fishmsg">⚠️ 金魚がエサを狙ってるよ！<br><small>先に金魚を池から出すと、横取りされないよ</small></div>';
+  h += '<div class="fhd">🍽 珍しいカエルに なりやすくなるエサ</div><div class="flist">' + FOODS.filter(function(f){ return f.rate && f.cost; }).map(function(f){ return fdBtn(f); }).join("") + '</div>' +
+    '<div class="fhd">🌱 早く育つエサ <small>なるカエルは 変わらないよ</small></div><div class="flist">' + GROWF.map(function(g){ return fdBtn(g, 1); }).join("") + '</div>' +
+    '<div class="fhd">🌿 普通のエサ</div><div class="flist"><button type="button" onclick="giveFood(\'plain\')"><span class="ic">🌿</span><span class="t"><b>普通のエサ</b><small>池にまくと、おたまが 集まってくるよ<br>（効き目はないよ）</small></span><span class="c">無料</span></button></div>';
   if (D.mamas.some(function(m){ return !m.away; })) h += '<div class="fhd">💕 ママおたま</div><div class="flist"><button type="button" class="ch" onclick="openMama()"><span class="ic">🍒</span><span class="t"><b>さくらんぼ</b><small>お店に来た日に 1つ。ママおたまだけ</small></span><span class="c">' + (!D.visit ? "来店日だけ" : D.cherryDay ? "今日はあげたよ" : "今日は無料") + '</span></button></div>';
-  h += '</div><div class="bot"><button class="btnw" onclick="hideModal()">とじる</button></div>';
+  h += '</div><div class="bot"><button class="btnw" onclick="hideModal()">閉じる</button></div>';
   ijModal(h);
 }
 function feedPick(k){
   var g = GROWF.filter(function(x){ return x.k === k; })[0], f = allFood(k), box = D.stock[k] > 0;
-  if (!box && f.cost > D.gama){ toast("👛 ラビが たりないよ"); return; }
+  if (!box && f.cost > D.gama){ toast("👛 ラビが 足りないよ"); return; }
   var list = D.otama.slice().sort(function(a, b){ return b.age - a.age || a.id - b.id; });
-  var h = '<h2>' + f.icon + ' ' + f.name + '</h2><p style="font-size:12px;margin:2px 0 6px">' + (box ? "🧺 エサばこから（無料）" : "👛 " + f.cost + "ラビ") + '<br><b>どの子に あげる？</b></p><div class="mid">';
+  var h = '<h2>' + f.icon + ' ' + f.name + '</h2><p style="font-size:12px;margin:2px 0 6px">' + (box ? "🧺 エサ箱から（無料）" : "👛 " + f.cost + "ラビ") + '<br><b>どの子に あげる？</b></p><div class="mid">';
   if (!list.length) h += '<p style="margin:18px 0">池に おたまが いないよ🐸<br><small>ポイ活おたまで すくうと 来てくれるよ</small></p>';
   else h += '<div class="opick">' + list.map(function(o){ var left = GROW_DAYS - o.age;
     return '<button type="button" onclick="feedTo(' + o.id + ',\'' + k + '\')">' + otamaPic(o).replace("width:46%", "width:100%") + '<b>No.' + o.id + '</b><small>' + (D.fish ? "🐟 育てないよ" : "🐸 あと" + left + "日") + '</small>' + (o.fed ? '<small>' + Object.keys(o.fed).map(function(x){ return food(x).icon; }).join("") + '</small>' : '') + '</button>'; }).join("") + '</div>';
-  h += '</div><div class="bot"><button class="btnw" onclick="openFeed()">← エサを えらびなおす</button></div>';
+  h += '</div><div class="bot"><button class="btnw" onclick="openFeed()">← エサを 選び直す</button></div>';
   ijModal(h);
 }
 function feedTo(id, k){ hideModal(); if (GROWF.some(function(x){ return x.k === k; })) growGo(id, k); else feedGo(id, k); }
 function giveFood(k){
   var f = food(k); if (f.cost > D.gama) return;
-  act("feed", { k: k }).then(function(){ hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をあげたよ！" + (f.rate ? "次に生まれるカエルにきくよ✨" : "おたまがあつまってきたよ")); });
+  act("feed", { k: k }).then(function(){ hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をあげたよ！" + (f.rate ? "次に生まれるカエルに効くよ✨" : "おたまが集まってきたよ")); });
 }
 // エサをまくと、おたまが あつまってくる
 function sprinkle(icon){
@@ -1597,20 +1596,20 @@ function cherRow(g){ var h = ""; for (var i = 0; i < MAMA_NEED; i++) h += i < g 
 function openMama(fi){   // ★1209d fi＝タップした子（その子を光らせる）・いまの姿の絵　★1209a 何びきでも・🍒は来店した日に1つ（どの子にあげるか えらぶ）・🍒5こでママカエル・🍖お肉1つで みんな もどる
   var can = D.visit && !D.cherryDay, aw = D.mamas.filter(function(m){ return m.away; }).length;
   if (typeof fi !== "number") fi = -1;
-  var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">お店に来た日に 🍒さくらんぼを <b>1つ</b> あげられるよ。<br>どの子に あげるか えらんでね。<br>🍒' + MAMA_NEED + 'こで 💕ママカエルに！</p>';
+  var h = '<h2>💕 ママおたま</h2><p style="font-size:12px">お店に来た日に 🍒さくらんぼを <b>1つ</b> あげられるよ。<br>どの子に あげるか 選んでね。<br>🍒' + MAMA_NEED + '個で 💕ママカエルに！</p>';
   if (!D.mamas.length) h += '<p style="margin:20px 0">池にママおたまがいないよ。<br>ポイ活おたまで、<br>ピンクのママおたまをすくってね💕</p>';
   h += '<div class="mid">';
   D.mamas.forEach(function(m, i){
     var lk = mamaLook(m.grow);
-    h += '<div class="mrow' + (m.away ? " away" : "") + (i === fi ? " on" : "") + '" id="mrow' + i + '"><div class="mhd"><canvas class="mmcv" data-g="' + lk + '" width="384" height="256"></canvas><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b><small>' + (lk ? 'いまのおしゃれ：<br>' + MAMA_STAGE[lk] : 'まだ おしゃれ前…🍒で かわいくなるよ') + '</small>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div></div>' +
-      '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + 'こにもどるよ）</div>') +
-      '<div class="mg">🍒 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + 'こ</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
+    h += '<div class="mrow' + (m.away ? " away" : "") + (i === fi ? " on" : "") + '" id="mrow' + i + '"><div class="mhd"><canvas class="mmcv" data-g="' + lk + '" width="384" height="256"></canvas><div class="mt"><b>💕 ママおたま ' + (i + 1) + '</b><small>' + (lk ? '今のおしゃれ：<br>' + MAMA_STAGE[lk] : 'まだ おしゃれ前…🍒で かわいくなるよ') + '</small>' + (m.away ? '<span>🐸 ごっちゃんのところにカエッタ…</span>' : '') + '</div></div>' +
+      '<div class="h">' + hearts(m) + '</div>' + (m.away ? '' : '<div class="note">💗あと' + m.hp + '日（🍒をあげると' + MAMA_HP + '個に戻るよ）</div>') +
+      '<div class="mg">🍒 ママカエルまで あと<b>' + (MAMA_NEED - m.grow) + '個</b></div><div class="cher">' + cherRow(m.grow) + '</div><div class="gb"><i style="width:' + (m.grow / MAMA_NEED * 100) + '%"></i></div>' +
       (m.away ? '' : '<div class="bt"><button ' + (can ? "" : "disabled") + ' onclick="cherry(' + i + ')">🍒 この子に あげる</button></div>') + '</div>';
   });
-  if (aw) h += '<div class="mrow away"><div class="bt"><button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat()">🍖 お肉で 呼びもどす（' + MEAT + 'ラビ' + (aw > 1 ? '・' + aw + 'ひき みんな' : '') + '）</button></div></div>';
+  if (aw) h += '<div class="mrow away"><div class="bt"><button class="meat" ' + (D.gama < MEAT ? "disabled" : "") + ' onclick="meat()">🍖 お肉で 呼び戻す（' + MEAT + 'ラビ' + (aw > 1 ? '・' + aw + '匹 みんな' : '') + '）</button></div></div>';
   h += '</div><div class="bot">';
   if (D.mamas.length) h += '<p class="note2">' + (!D.visit ? '<span class="nw">🍒は お店に来た日だけ</span> <span class="nw">あげられるよ</span>' : D.cherryDay ? '<span class="nw">🍒は 今日は もう あげたよ</span><br><span class="nw">また お店に来た日にね</span>' : "🍒 今日は 1つ あげられるよ") + '</p>';
-  h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸</p><button class="btnw" onclick="hideModal()">とじる</button></div>';
+  h += '<p style="font-size:11.5px;color:var(--soft)">💗がなくなると、<br>ごっちゃんのところにカエッちゃう🐸</p><button class="btnw" onclick="hideModal()">閉じる</button></div>';
   ijModal(h); mamaAnim();
   if (fi >= 0){ var r = document.getElementById("mrow" + fi); if (r) setTimeout(function(){ r.scrollIntoView({ block: "nearest" }); }, 30); }
 }
@@ -1626,28 +1625,28 @@ function mamaAnim(){ if (mamaAnim.on) return; mamaAnim.on = 1;
     cvs.forEach(function(cv){ mamaPicDraw(cv, +cv.dataset.g, now); }); requestAnimationFrame(f); })(performance.now()); }
 function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
   act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
-    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "こで大きくなって…"); return; }
+    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "個で大きくなって…"); return; }
     openMama(i); var k = D.mamas.filter(function(x){ return !x.away; }).findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
-    toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "こ"); }); }
-function meat(){ if (!D.mamas.some(function(m){ return m.away; }) || D.gama < MEAT) return; act("meat").then(function(j){ openMama(); toast("🍖 お肉で、ママおたまが " + ((j.did && j.did.meat) || "") + "ひき 池にもどってきたよ💕"); }); }
+    toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - j.did.grow) + "個"); }); }
+function meat(){ if (!D.mamas.some(function(m){ return m.away; }) || D.gama < MEAT) return; act("meat").then(function(j){ openMama(); toast("🍖 お肉で、ママおたまが " + ((j.did && j.did.meat) || "") + "匹 池に戻ってきたよ💕"); }); }
 function mamaHeart(i){ var mt = MTADS[i]; if (!mt) return; for (var k = 0; k < 6; k++) pop(mt.x + (Math.random() - .5) * 30, mt.y - 10 - Math.random() * 20, "💗"); }
 // ★1209e ⚡ 🍒と🍖は 画面を先に変える（係には うしろで送る。だめだったら もとにもどる）。🍒5こめで ママカエルになるときだけ 係を待つ
 function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
   if (m.grow + 1 >= MAMA_NEED){ act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
-    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "こで大きくなって…"); return; } openMama(i); }); return; }
+    if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "個で大きくなって…"); return; } openMama(i); }); return; }
   m.grow++; m.hp = MAMA_HP; D.cherryDay = 1; drawAll(); openMama(i);
   var k = D.mamas.filter(function(x){ return !x.away; }).findIndex(function(x){ return x.id === m.id; }); if (k >= 0) mamaHeart(k);
-  toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - m.grow) + "こ");
+  toast("🌱 大きくなったよ！ 💗満タン・ママカエルまで あと" + (MAMA_NEED - m.grow) + "個");
   bg("cherry", { id: m.id }, function(){ if (!document.getElementById("modal").hidden && document.querySelector("#mIn canvas.mmcv")) openMama(i); });
 }
 function meat(){ var aw = D.mamas.filter(function(m){ return m.away; }); if (!aw.length || D.gama < MEAT) return;
   D.gama -= MEAT; aw.forEach(function(m){ m.away = 0; m.hp = MAMA_HP; }); drawAll(); openMama();
-  toast("🍖 お肉で、ママおたまが " + aw.length + "ひき 池にもどってきたよ💕");
+  toast("🍖 お肉で、ママおたまが " + aw.length + "匹 池に戻ってきたよ💕");
   bg("meat", null, function(){ if (!document.getElementById("modal").hidden && document.querySelector("#mIn canvas.mmcv")) openMama(); });
 }
-function nextDay(){ act("tday").then(function(){ toast("⏩ 1日すすめたよ"); }); }
-function bornShowL(list){ if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま No." + o.id + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサのききめ！" : "") + (o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$/, "") + "色だったのに…！）" : "")); return; }
-  showModal('<p>🌿 おたまが ' + list.length + 'ひき カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>'); }
+function nextDay(){ act("tday").then(function(){ toast("⏩ 1日進めたよ"); }); }
+function bornShowL(list){ if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま No." + o.id + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサの効き目！" : "") + (o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$/, "") + "色だったのに…！）" : "")); return; }
+  showModal('<p>🌿 おたまが ' + list.length + '匹 カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>'); }
 document.getElementById("mamaBar").addEventListener("click", function(){ openMama(); });
 document.getElementById("tkBar").addEventListener("click", openTickets);
 // ---- 🎫 ママカエル → 5ゲーム無料券（期限1か月）。使うのは1日だけ：使った日に5ゲームまで無料。その日がおわったら券はおしまい ----
@@ -1658,7 +1657,7 @@ function tkHtml(t){ var st = tkState(t), j = "'" + t.no + "'";
   return '<div class="ticket' + (st === "done" || st === "dead" ? " dead" : st === "today" ? " today" : "") + '"><div class="tt1">🎫 5ゲーム無料券</div><div class="tno">' + t.no + '</div>' +
     (st === "today" ? '<div class="tl">今日 5ゲームまで無料！</div><div class="tu">' + t.usedAt + ' に使ったよ</div><button class="btn" onclick="showUsed(' + j + ')">ママに見せる画面</button>'
      : st === "done" ? '<div class="tl">使ったよ</div><div class="tu">' + t.usedAt + '</div>'
-     : st === "dead" ? '<div class="tl">期限がすぎちゃった</div><div class="tu">' + dstr(t.until) + ' まで</div>'
+     : st === "dead" ? '<div class="tl">期限が過ぎちゃった</div><div class="tu">' + dstr(t.until) + ' まで</div>'
      : '<div class="tl">1日 5ゲームまで無料</div><div class="tu">' + dstr(t.until) + ' までの好きな日に使えるよ</div><button class="btn" ' + (!D.visit ? "disabled" : "") + ' onclick="useAsk(' + j + ')">🀄 今日この券を使う</button><div class="tn">' + (D.visit ? "ママに声をかけてから押してね" : "お店に来た日だけ使えるよ") + '</div>') + '</div>'; }
 function toTicket(i){
   var f = D.frogs[i]; if (!f || f.k !== 11) return;
@@ -1669,14 +1668,14 @@ function openTickets(){
   var h = '<h2>🎫 わたしの券</h2>';
   if (!D.tickets.length) h += '<p style="margin:20px 0">まだ券がないよ。<br>💕ママカエルを育てると もらえるよ</p>';
   D.tickets.slice().reverse().forEach(function(t){ h += tkHtml(t); });
-  h += '<button class="btnw" onclick="hideModal()">とじる</button>'; showModal(h);
+  h += '<button class="btnw" onclick="hideModal()">閉じる</button>'; showModal(h);
 }
 function tkBy(no){ return D.tickets.filter(function(x){ return x.no === no; })[0]; }
 function useAsk(no){ var t = tkBy(no);
   showModal('<h2>🀄 今日この券を使う？</h2><div class="ticket"><div class="tt1">🎫 5ゲーム無料券</div><div class="tno">' + t.no + '</div><div class="tl">今日 5ゲームまで無料</div></div><p style="font-size:12px">使うのは今日だけ。<br>5ゲームより少なくても、今日でおしまいだよ。<br>ママに声をかけてから押してね</p><button class="btn" onclick="useTk(\'' + t.no + '\')">今日使う！</button><br><button class="btnw" onclick="openTickets()">やめる</button>'); }
 function useTk(no){ act("usetk", { no: no }).then(function(){ showUsed(no); }); }
 function showUsed(no){ var t = tkBy(no);
-  showModal('<div class="usedok"><div class="stamp">今日 5ゲーム無料！</div><div class="tno">' + t.no + '</div><div class="ut">' + t.usedAt + '</div><div class="tl">今日だけ有効</div></div><p style="font-size:12px">この画面をママに見せてね💕</p><button class="btnw" onclick="openTickets()">とじる</button>'); }
+  showModal('<div class="usedok"><div class="stamp">今日 5ゲーム無料！</div><div class="tno">' + t.no + '</div><div class="ut">' + t.usedAt + '</div><div class="tl">今日だけ有効</div></div><p style="font-size:12px">この画面をママに見せてね💕</p><button class="btnw" onclick="openTickets()">閉じる</button>'); }
 function goHome(i){ var f = D.frogs[i]; act("home", { ids: [f.id] }).then(function(){ hideModal(); toast("🏠 " + FROGS[f.k].name + "は おうちで休んでいるよ"); }); }
 // ---- 🏠 おうち：池（25ひき）に出ていない子が待っているところ。えらんで池に出す・ラビにする ----
 var H = { tab: "house", sel: [] };
@@ -1684,51 +1683,51 @@ function openHouse(t){ H.tab = t || H.tab; H.sel = []; drawHouse(); document.get
 function drawHouse(){
   if (H.tab === "set") return drawSet();
   var list = H.tab === "house" ? D.house : D.frogs, free = PLAY_MAX - D.frogs.length;
-  var h = '<h2>🏠 カエルのおうち</h2><div class="htabs"><button class="' + (H.tab === "house" ? "on" : "") + '" onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + 'ひき</button><button class="' + (H.tab === "pond" ? "on" : "") + '" onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="' + (H.tab === "set" ? "on" : "") + '" onclick="H.tab=\'set\';H.sel=[];drawHouse()">🪙 まとめてラビ</button></div>';
-  h += '<p style="font-size:12px">' + (H.tab === "house" ? "池に出したい子をえらんでね<br>（池には あと" + free + "ひき入れるよ）<br><small>同じ子をまとめてラビにするなら、<br>「🪙 まとめてラビ」がお得だよ</small>" : "おうちに入れたい子・<br>ラビにしたい子をえらんでね") + '</p>';
-  if (!list.length) h += '<p style="margin:24px 0">' + (H.tab === "house" ? "おうちには、だれもいないよ🐸" : "池には、だれもいないよ🐸") + '</p>';
+  var h = '<h2>🏠 カエルのおうち</h2><div class="htabs"><button class="' + (H.tab === "house" ? "on" : "") + '" onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + '匹</button><button class="' + (H.tab === "pond" ? "on" : "") + '" onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="' + (H.tab === "set" ? "on" : "") + '" onclick="H.tab=\'set\';H.sel=[];drawHouse()">🪙 まとめてラビ</button></div>';
+  h += '<p style="font-size:12px">' + (H.tab === "house" ? "池に出したい子を選んでね<br>（池には あと" + free + "匹入れるよ）<br><small>同じ子をまとめてラビにするなら、<br>「🪙 まとめてラビ」がお得だよ</small>" : "おうちに入れたい子・<br>ラビにしたい子を選んでね") + '</p>';
+  if (!list.length) h += '<p style="margin:24px 0">' + (H.tab === "house" ? "おうちには、誰もいないよ🐸" : "池には、誰もいないよ🐸") + '</p>';
   else h += '<div class="hg">' + list.map(function(f, i){ return '<button type="button" class="' + (H.sel.indexOf(i) >= 0 ? "sel" : "") + '" onclick="hSel(' + i + ')">' + FS(f.k) + '<small>' + FROGS[f.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div>';
   var n = H.sel.length, ng = 0; H.sel.forEach(function(i){ if (!RABI[FROGS[list[i].k].r]) ng++; });
   var cr = calcRabi(H.sel.map(function(i){ return list[i]; })), rb = cr.v;
-  h += '<div class="hact">' + (H.tab === "house" ? '<button ' + (!n ? "disabled" : "") + ' onclick="hOut()">🌿 池に出す（' + n + 'ひき）</button>' : '<button ' + (!n ? "disabled" : "") + ' onclick="hIn()">🏠 おうちに入れる（' + n + 'ひき）</button>') +
+  h += '<div class="hact">' + (H.tab === "house" ? '<button ' + (!n ? "disabled" : "") + ' onclick="hOut()">🌿 池に出す（' + n + '匹）</button>' : '<button ' + (!n ? "disabled" : "") + ' onclick="hIn()">🏠 おうちに入れる（' + n + '匹）</button>') +
     '<button class="r" ' + (!rb ? "disabled" : "") + ' onclick="hRabi()">🪙 ラビにする（' + fmtR(rb) + '）</button></div>' +
     (cr.lines.length ? '<div class="blines">' + cr.lines.join("<br>") + '</div>' : '') +
-    (ng ? '<p style="font-size:11.5px">✨ 👑ごっちゃんガエルとママカエルは<br>ラビにならないよ（池で大切に飼ってね）</p>' : '') + '<button class="btnw" onclick="hideModal()">とじる</button>';
+    (ng ? '<p style="font-size:11.5px">✨ 👑ごっちゃんガエルとママカエルは<br>ラビにならないよ（池で大切に飼ってね）</p>' : '') + '<button class="btnw" onclick="hideModal()">閉じる</button>';
   document.getElementById("mIn").innerHTML = h;
 }
 // 🪙 まとめてラビ：おうちの子を、種類ごとにまとめてラビにする（5ひき＋20%・10ぴき＋50%・☔雨の日＋50%。いちばん多くて2倍）
-function htabs(){ return '<h2>🏠 カエルのおうち</h2><div class="htabs"><button onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + 'ひき</button><button onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="on">🪙 まとめてラビ</button></div>'; }
+function htabs(){ return '<h2>🏠 カエルのおうち</h2><div class="htabs"><button onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + '匹</button><button onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="on">🪙 まとめてラビ</button></div>'; }
 function drawSet(){
   var by = {}; D.house.forEach(function(f){ if (RABI[FROGS[f.k].r] && !RFIX[FROGS[f.k].r]) by[f.k] = (by[f.k] || 0) + 1; });
-  var h = htabs() + '<div class="setinfo">おうちにいる同じカエルを<br>まとめてラビにするとお得！<br><b>5ひき ＋20%</b>・<b>10ぴき ＋50%</b>' + (rainPct() ? '・<b style="color:#1C6FC4">☔ 今日は雨で ＋50%</b>' : '・☔雨の日は さらに＋50%') + '<br><small>（いちばん多くて2倍）</small></div>';
+  var h = htabs() + '<div class="setinfo">おうちにいる同じカエルを<br>まとめてラビにするとお得！<br><b>5匹 ＋20%</b>・<b>10匹 ＋50%</b>' + (rainPct() ? '・<b style="color:#1C6FC4">☔ 今日は雨で ＋50%</b>' : '・☔雨の日は さらに＋50%') + '<br><small>（一番多くて2倍）</small></div>';
   var ks = Object.keys(by);
-  if (!ks.length) h += '<p style="margin:20px 0">おうちに、ラビにできるカエルがいないよ🐸<br><small>池の子は「🌿 池」でえらんで、おうちに入れてね</small></p>';
+  if (!ks.length) h += '<p style="margin:20px 0">おうちに、ラビにできるカエルがいないよ🐸<br><small>池の子は「🌿 池」で選んで、おうちに入れてね</small></p>';
   else h += '<div class="setlist">' + ks.map(function(k){ var n = by[k], opts = [];
       if (n >= 10) opts.push(10); if (n >= 5 && n !== 10) opts.push(5); if (opts.indexOf(n) < 0) opts.push(n);
-      return '<div class="setrow"><div class="ic">' + FS(+k) + '</div><div class="t"><b>' + FROGS[k].name + '</b><small>おうちに ' + n + 'ひき' + (n < 5 ? "<br>あと" + (5 - n) + "ひきで＋20%" : n < 10 ? "<br>あと" + (10 - n) + "ひきで＋50%" : "") + '</small></div><div class="bs">' +
-        opts.sort(function(a, b){ return b - a; }).map(function(m){ var c = calcRabi(fill(+k, m)); return '<button type="button" onclick="setGo(' + k + ',' + m + ')">' + m + 'ひきで<br><b>' + fmtR(c.v) + '</b>' + (setPct(m) + rainPct() ? '<i>＋' + Math.min(100, setPct(m) + rainPct()) + '%</i>' : '') + '</button>'; }).join("") + '</div></div>'; }).join("") + '</div>';
-  h += '<button class="btnw" onclick="hideModal()">とじる</button>';
+      return '<div class="setrow"><div class="ic">' + FS(+k) + '</div><div class="t"><b>' + FROGS[k].name + '</b><small>おうちに ' + n + '匹' + (n < 5 ? "<br>あと" + (5 - n) + "匹で＋20%" : n < 10 ? "<br>あと" + (10 - n) + "匹で＋50%" : "") + '</small></div><div class="bs">' +
+        opts.sort(function(a, b){ return b - a; }).map(function(m){ var c = calcRabi(fill(+k, m)); return '<button type="button" onclick="setGo(' + k + ',' + m + ')">' + m + '匹で<br><b>' + fmtR(c.v) + '</b>' + (setPct(m) + rainPct() ? '<i>＋' + Math.min(100, setPct(m) + rainPct()) + '%</i>' : '') + '</button>'; }).join("") + '</div></div>'; }).join("") + '</div>';
+  h += '<button class="btnw" onclick="hideModal()">閉じる</button>';
   document.getElementById("mIn").innerHTML = h;
 }
 function fill(k, m){ var a = []; for (var i = 0; i < m; i++) a.push({ k: k }); return a; }
 function setGo(k, m){
   var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
-  act("rabi", { ids: ids }).then(function(j){ drawSet(); toast("🪙 " + FROGS[k].name + " " + j.did.n + "ひきで " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
+  act("rabi", { ids: ids }).then(function(j){ drawSet(); toast("🪙 " + FROGS[k].name + " " + j.did.n + "匹で " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
 }
 function hSel(i){ var j = H.sel.indexOf(i); if (j >= 0) H.sel.splice(j, 1); else H.sel.push(i); drawHouse(); }
 function hTake(list){ var out = []; H.sel.slice().sort(function(a, b){ return b - a; }).forEach(function(i){ out.unshift(list.splice(i, 1)[0]); }); H.sel = []; return out; }
 function hOut(){
   var n = H.sel.length, over = Math.max(0, D.frogs.length + n - PLAY_MAX), ids = H.sel.map(function(i){ return D.house[i].id; });
-  H.sel = []; act("out", { ids: ids }).then(function(){ drawHouse(); toast("🌿 " + n + "ひき 池に出たよ！" + (over ? "（池がいっぱいだから " + over + "ひき おうちで休むよ）" : "")); });
+  H.sel = []; act("out", { ids: ids }).then(function(){ drawHouse(); toast("🌿 " + n + "匹 池に出たよ！" + (over ? "（池がいっぱいだから " + over + "匹 おうちで休むよ）" : "")); });
 }
-function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; act("home", { ids: ids }).then(function(){ drawHouse(); toast("🏠 " + ids.length + "ひき おうちに入ったよ"); }); }
+function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; act("home", { ids: ids }).then(function(){ drawHouse(); toast("🏠 " + ids.length + "匹 おうちに入ったよ"); }); }
 function hRabi(){
   var list = H.tab === "house" ? D.house : D.frogs, ids = H.sel.filter(function(i){ return RABI[FROGS[list[i].k].r]; }).map(function(i){ return list[i].id; });
-  H.sel = []; act("rabi", { ids: ids }).then(function(j){ drawHouse(); toast("🪙 " + j.did.n + "ひきで " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
+  H.sel = []; act("rabi", { ids: ids }).then(function(j){ drawHouse(); toast("🪙 " + j.did.n + "匹で " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
 }
 document.getElementById("hbtn").addEventListener("click", function(){ openHouse("house"); });
 // ★ ラビにするときのボーナス（足し算）：☔雨の日＋50%／同じ種類を5ひき＋20%・10ぴき＋50%。いちばん多くて2倍
-var WX = { sun: { icon: "☀️", name: "晴れ" }, cloud: { icon: "☁️", name: "くもり" }, rain: { icon: "☔", name: "雨" }, snow: { icon: "⛄", name: "雪" } };
+var WX = { sun: { icon: "☀️", name: "晴れ" }, cloud: { icon: "☁️", name: "曇り" }, rain: { icon: "☔", name: "雨" }, snow: { icon: "⛄", name: "雪" } };
 function rainPct(){ return D.wx === "rain" ? 50 : 0; }
 function setPct(n){ return n >= 10 ? 50 : n >= 5 ? 20 : 0; }
 function calcRabi(frogs){   // frogs：ラビにする子たち → { v: ラビ（小数あり）, lines: [説明] }
@@ -1771,14 +1770,14 @@ function drawZukan(){
   var n = kinds();
   document.getElementById("zg").innerHTML = ZORD.map(function(k){ return zCard(k); }).join("");
   document.getElementById("zN").textContent = n; document.getElementById("nkN").textContent = nkHave(); document.getElementById("zBar").style.width = n / FROGS.length * 100 + "%";
-  document.getElementById("medal").innerHTML = n === FROGS.length ? "🏅 コンプリート！ 図鑑ぜんぶ見つけたよ" : "";
+  document.getElementById("medal").innerHTML = n === FROGS.length ? "🏅 コンプリート！ 図鑑 全部見つけたよ" : "";
 }
 document.getElementById("zg").addEventListener("click", function(e){
   var b = e.target.closest(".c"); if (!b) return; var k = +b.dataset.k, f = FROGS[k], c = cnt(k), rk = RK[f.r];
-  if (!c){ toast("まだ見つけていないカエルだよ🐸 ポイ活おたまで さがしてね"); return; }
+  if (!c){ toast("まだ見つけていないカエルだよ🐸 ポイ活おたまで 探してね"); return; }
   var first = D.frogs.filter(function(x){ return x.k === k; })[0];
   showModal('<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big">' + FS(k) + '</div><h2>No.' + zNo(k) + ' ' + f.name + '</h2>' +
-    '<p>これまでに <b>' + c + 'ひき</b> カエルになったよ<br>（いま池に ' + inPondN(k) + 'ひき・おうちに ' + D.house.filter(function(f){ return f.k === k; }).length + 'ひき）</p><p>はじめてカエルになった日：' + md(first.at) + '</p><button class="btnw" onclick="hideModal()">とじる</button>');
+    '<p>これまでに <b>' + c + '匹</b> カエルになったよ<br>（今 池に ' + inPondN(k) + '匹・おうちに ' + D.house.filter(function(f){ return f.k === k; }).length + '匹）</p><p>初めてカエルになった日：' + md(first.at) + '</p><button class="btnw" onclick="hideModal()">閉じる</button>');
   if (!SEEN[k]){ SEEN[k] = 1; save(); drawZukan(); }
 });
 
@@ -1795,22 +1794,22 @@ function fakePond(have, seed){ var r = prand(seed), out = [], n = Math.min(25, 6
   return out; }
 function cardHtml(nm, have, all, frogs){
   var best = rarest(have), comp = have.length === FROGS.length;
-  return '<div class="card">' + (comp ? '<div class="md">🏅</div>' : '') + '<div class="nm">' + nm + ' の池</div><div class="sub">図鑑 ' + have.length + ' / ' + FROGS.length + ' ・ カエルになった ' + all + 'ひき</div>' +
-    (best >= 0 ? '<div class="star">' + FS(best) + '</div><div class="sub">いちばんのじまん：<b style="color:' + RK[FROGS[best].r].c + '">' + FROGS[best].name + '</b></div>' : '<div class="sub" style="margin:20px 0">まだカエルがいないよ🐸</div>') +
-    (frogs && frogs.length ? '<div class="sub" style="margin-top:8px">🌿 池のようす</div>' + miniPond(frogs) : '') +
+  return '<div class="card">' + (comp ? '<div class="md">🏅</div>' : '') + '<div class="nm">' + nm + ' の池</div><div class="sub">図鑑 ' + have.length + ' / ' + FROGS.length + ' ・ カエルになった ' + all + '匹</div>' +
+    (best >= 0 ? '<div class="star">' + FS(best) + '</div><div class="sub">一番の自慢：<b style="color:' + RK[FROGS[best].r].c + '">' + FROGS[best].name + '</b></div>' : '<div class="sub" style="margin:20px 0">まだカエルがいないよ🐸</div>') +
+    (frogs && frogs.length ? '<div class="sub" style="margin-top:8px">🌿 池の様子</div>' + miniPond(frogs) : '') +
     '<div class="mini">' + FROGS.map(function(f, k){ return have.indexOf(k) >= 0 ? FS(k) : SIL; }).join("") + '</div></div>';
 }
 function drawMise(){ return;   // ★1205d みんなの池は たまたまさんぽへ
   var my = myHave();
   document.getElementById("myCard").innerHTML = cardHtml(V && V.nickname || "わたし", my, total(), D.frogs.filter(function(f){ return f.x !== undefined; }));
   var pl = document.getElementById("plist");
-  if (!OTHERS){ pl.innerHTML = '<div class="more">よみこみ中…</div>'; return; }
+  if (!OTHERS){ pl.innerHTML = '<div class="more">読み込み中…</div>'; return; }
   var L = OTHERS;
-  if (!L.length){ pl.innerHTML = '<div class="more">まだ だれもカエルがいないよ🐸</div>'; return; }
+  if (!L.length){ pl.innerHTML = '<div class="more">まだ 誰もカエルがいないよ🐸</div>'; return; }
   pl.innerHTML = L.map(function(p, i){ var b = rarest(p.have);
-    return '<button type="button" class="' + (p.me ? "me" : "") + '" data-i="' + i + '"><div class="ic">' + (b >= 0 ? FS(b) : SIL) + '</div><div class="t"><b>' + esc(p.nm) + (p.have.length === FROGS.length ? " 🏅" : "") + '</b><small>カエルになった ' + p.all + 'ひき</small></div><div class="v">' + p.have.length + ' / ' + FROGS.length + '</div></button>'; }).join("");
+    return '<button type="button" class="' + (p.me ? "me" : "") + '" data-i="' + i + '"><div class="ic">' + (b >= 0 ? FS(b) : SIL) + '</div><div class="t"><b>' + esc(p.nm) + (p.have.length === FROGS.length ? " 🏅" : "") + '</b><small>カエルになった ' + p.all + '匹</small></div><div class="v">' + p.have.length + ' / ' + FROGS.length + '</div></button>'; }).join("");
   pl.onclick = function(e){ var b = e.target.closest("button"); if (!b) return; var p = L[+b.dataset.i];
-    showModal(cardHtml(esc(p.nm), p.have, p.all, p.pond) + '<button class="btnw" onclick="hideModal()">とじる</button>'); };
+    showModal(cardHtml(esc(p.nm), p.have, p.all, p.pond) + '<button class="btnw" onclick="hideModal()">閉じる</button>'); };
 }
 function loadOthers(){ api("others").then(function(j){ apply(j); OTHERS = (j.did && j.did.others) || []; drawMise(); }).catch(function(e){ OTHERS = []; drawMise(); }); }
 // ---- カエルが来る ----
@@ -1819,21 +1818,21 @@ function arrive(k, why){
   for (var i = D.frogs.length - 1; i >= 0; i--) if (D.frogs[i].k === k){ lastCome = i; break; }
   drawPond();
   showModal((why ? '<p>' + why + '</p>' : '') + '<div class="tag" style="background:' + rk.c + '">' + rk.n + '</div><div class="big">' + FS(k) + '</div><h2>' + (k === 11 ? "ママおたまが" : "おたまが") + '<br>' + f.name + 'に なったよ！</h2>' +
-    (isNew ? '<p style="color:#FF5FA0;font-weight:800">🆕 図鑑にのったよ！</p>' : '<p>' + cnt(k) + 'ひきめ</p>') + (RABI[f.r] ? '<p style="font-size:12px">池で遊んでいるよ。<br>タップすると「ラビにする」もできるよ</p>' : '<p style="font-size:12px;color:' + rk.c + ';font-weight:800">✨ とってもめずらしいカエル！<br>池で大切に飼っておいてね💕</p>') + '<button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
+    (isNew ? '<p style="color:#FF5FA0;font-weight:800">🆕 図鑑に載ったよ！</p>' : '<p>' + cnt(k) + '匹目</p>') + (RABI[f.r] ? '<p style="font-size:12px">池で遊んでいるよ。<br>タップすると「ラビにする」もできるよ</p>' : '<p style="font-size:12px;color:' + rk.c + ';font-weight:800">✨ とっても珍しいカエル！<br>池で大切に飼っておいてね💕</p>') + '<button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
 }
 // 係から「カエルが生まれたよ」が来たら見せる
 function bornShow(born, why){ if (born && born.length) DPBGM.sfx("kero");   // ★1202 ケロッ
   if (!born || !born.length) return;
-  if (born.length === 1){ var b = born[0], fd = b.food ? food(b.food) : null; arrive(b.k, why || ("🐸 おたまが" + NEED.toLocaleString() + "ぴきになったよ" + (fd ? "<br><b>" + fd.icon + " " + fd.name + "</b>のききめ！" : ""))); return; }
-  showModal('<p>🐸 おたまが ' + born.length + 'ひき カエルになったよ！</p><div class="hg">' + born.map(function(b){ return '<button type="button">' + FS(b.k) + '<small>' + FROGS[b.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
+  if (born.length === 1){ var b = born[0], fd = b.food ? food(b.food) : null; arrive(b.k, why || ("🐸 おたまが" + NEED.toLocaleString() + "匹になったよ" + (fd ? "<br><b>" + fd.icon + " " + fd.name + "</b>の効き目！" : ""))); return; }
+  showModal('<p>🐸 おたまが ' + born.length + '匹 カエルになったよ！</p><div class="hg">' + born.map(function(b){ return '<button type="button">' + FS(b.k) + '<small>' + FROGS[b.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
 }
 document.querySelector(".test").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return; var x = b.dataset.x, ex = null;
   if (x === "tfrog") ex = { k: pick() }; if (x === "tking"){ x = "tfrog"; ex = { k: 10 }; } if (x === "tmk"){ x = "tfrog"; ex = { k: 11 }; }
   if (x === "tfish") ex = { f: 0 }; if (/^f[123]$/.test(x)){ ex = { f: +x[1] }; x = "tfish"; }
-  if (x === "ttut"){ try { localStorage.removeItem("ike-fish-tut"); } catch (er) {} toast("🎣 つり方の説明を もう一回 出すよ"); return; }   // ★1209a
+  if (x === "ttut"){ try { localStorage.removeItem("ike-fish-tut"); } catch (er) {} toast("🎣 釣り方の説明を もう一回 出すよ"); return; }   // ★1209a
   if (x === "tijin" || x === "tijif"){ ex = { k: x === "tijif" ? "f" : "n" }; x = "tiji"; }
-  act(x, ex).then(function(j){ if (j.did && j.did.born && j.did.born.length) bornShowL(j.did.born); if (j.did && j.did.arrive) toast("🌿 おたまが " + j.did.arrive + "ひき わたしの池に来たよ！"); if (x === "tvisit") toast(D.visit ? "🏪 今日はお店に来た日にしたよ" : "🏪 ふつうの日にもどしたよ"); });
+  act(x, ex).then(function(j){ if (j.did && j.did.born && j.did.born.length) bornShowL(j.did.born); if (j.did && j.did.arrive) toast("🌿 おたまが " + j.did.arrive + "匹 わたしの池に来たよ！"); if (x === "tvisit") toast(D.visit ? "🏪 今日はお店に来た日にしたよ" : "🏪 普通の日に戻したよ"); });
 });
 
 
@@ -1846,37 +1845,37 @@ document.getElementById("qbtn").addEventListener("click", function(){ openHowto(
 
 // ★1202 ❓ あそびかた（％・ヒントの当たる数・横取りされた数・ラビの使い道は書かない）
 function openHowto(){
-  showModal('<h2>🐸 わたしの池の あそびかた</h2><div class="howto">' +
-    '<h3>🌿 おたまが池に来る</h3>ポイ活おたまの<b>本番</b>ですくった数が<b>1,000ぴき</b>になるたびに、おたまが1ぴき 池に来るよ（30ぴきまで）。<br><b>5日</b>でカエルになるよ（3日目に後ろ足、5日目に前足🐾）。<br>おたまの色はヒント。どのカエルになるかは、なってみないと分からないよ🤔<br>おたまは<b>タップ</b>で、ようすを見たりエサをあげたりできるよ。水をタップすると、びっくりして逃げるよ💦' +
-    '<h3>🍽 エサ</h3>🌿 ふつうのエサ（無料）：おたまが あつまってくるよ<br>🍓 おいしいエサ（2ラビ）・🍰 ごちそう（5ラビ）・👑 ごうかディナー（10ラビ）：めずらしいカエルに なりやすくなるよ<br>🍼 ママミルク（3ラビ・1日ぶん）・🍮 ぐんぐんプリン（5ラビ・2日ぶん）：早く育つよ<br>🧺 エサばこ：錦鯉がはき出したエサ。ラビを使わずに あげられるよ' +
-    '<h3>🐟 金魚に気をつけて</h3>ポイ活で金魚をすくうと、わたしの池に入っちゃう。金魚がいると、おたまが育たないよ。<br>エサを横取りすると変身（金魚 → 出目金 → 琉金 → 錦鯉）！<br>金魚は<b>タップでポイっ</b>。変身した子は、とくべつなポイですくってね（🔵がんじょうポイ1.5・🟡ぶあつポイ3.5・🟢たもあみ10ラビ）。🎏錦鯉は、横取りしたエサを半分はき出してくれるよ' +
-    '<h3>🐸 カエル</h3><b>タップ</b>でようすを見る・ラビにする（ふつう1・めずらしい3・レア5ラビ）。👑キングと💕ママは ラビにしないで池で飼っておけるよ。<br><b>ドラッグ</b>で すきな場所へ。池で遊べるのは25ひき。ふえたら🏠おうちへ（池とおうちで99ひきまで）' +
-    '<h3>🏠 おうち・☔ 雨の日</h3>おうちにいる同じカエルを まとめてラビにすると お得！（5ひき＋20%・10ぴき＋50%）<br>松山が雨の日は、ラビにするとき<b>＋50%</b>☔' +
-    '<h3>💕 ママおたまの 育てかた</h3><div class="hk">' +
-    '① <b>すくう</b>：ポイ活で、ピンクでメガネのママおたまをすくうと、池に来てくれるよ（何びきでも）<br>' +
-    '② <b>💗に気をつける</b>：💗は' + MAMA_HP + 'こ。<b>1日に1つずつへる</b>よ<br>' +
-    '③ <b>🍒さくらんぼ</b>：<b>お店に来た日</b>に、🍒を<b>1つ</b>もらえるよ。どの子にあげるか えらんでね。💗が<b>全部もどる</b>よ。🍒は金魚に取られないから安心してね<br>' +
-    '④ <b>育つ</b>：🍒をあげるたびに 1つ大きくなるよ。<b>🍒' + MAMA_NEED + 'こ</b>で 💕ママカエルに！ 育つたびに、リボンやティアラがついて かわいくなるよ🎀👑<br>' +
-    '🐸 💗がなくなると、ごっちゃんのところにカエッちゃう。🍖お肉（' + MEAT + 'ラビ）1つで、カエッた子が みんな もどるよ（育ったぶんは そのまま）<br>' +
+  showModal('<h2>🐸 わたしの池の 遊び方</h2><div class="howto">' +
+    '<h3>🌿 おたまが池に来る</h3>ポイ活おたまの<b>本番</b>ですくった数が<b>1,500匹</b>になるたびに、おたまが1匹 池に来るよ（30匹まで）。<br><b>5日</b>でカエルになるよ（3日目に後ろ足、5日目に前足🐾）。<br>おたまの色はヒント。どのカエルになるかは、なってみないと分からないよ🤔<br>おたまは<b>タップ</b>で、様子を見たりエサをあげたりできるよ。水をタップすると、びっくりして逃げるよ💦' +
+    '<h3>🍽 エサ</h3>🌿 普通のエサ（無料）：おたまが 集まってくるよ<br>🍓 美味しいエサ（2ラビ）・🍰 ごちそう（5ラビ）・👑 豪華ディナー（10ラビ）：珍しいカエルに なりやすくなるよ<br>🍼 ママミルク（3ラビ・1日分）・🍮 ぐんぐんプリン（5ラビ・2日分）：早く育つよ<br>🧺 エサ箱：錦鯉がはき出したエサ。ラビを使わずに あげられるよ' +
+    '<h3>🐟 金魚に気をつけて</h3>ポイ活で金魚をすくうと、わたしの池に入っちゃう。金魚がいると、おたまが育たないよ。<br>エサを横取りすると変身（金魚 → 出目金 → 琉金 → 錦鯉）！<br>金魚は<b>タップでポイっ</b>。変身した子は、特別なポイですくってね（🔵頑丈ポイ1.5・🟡分厚ポイ3.5・🟢たも網10ラビ）。🎏錦鯉は、横取りしたエサを半分はき出してくれるよ' +
+    '<h3>🐸 カエル</h3><b>タップ</b>で様子を見る・ラビにする（普通1・珍しい3・レア5ラビ）。👑キングと💕ママは ラビにしないで池で飼っておけるよ。<br><b>ドラッグ</b>で 好きな場所へ。池で遊べるのは25匹。増えたら🏠おうちへ（池とおうちで99匹まで）' +
+    '<h3>🏠 おうち・☔ 雨の日</h3>おうちにいる同じカエルを まとめてラビにすると お得！（5匹＋20%・10匹＋50%）<br>松山が雨の日は、ラビにするとき<b>＋50%</b>☔' +
+    '<h3>💕 ママおたまの 育て方</h3><div class="hk">' +
+    '① <b>すくう</b>：ポイ活で、ピンクの体に、左右で色ちがいのメガネのママおたまをすくうと、池に来てくれるよ（何匹でも）<br>' +
+    '② <b>💗に気をつける</b>：💗は' + MAMA_HP + '個。<b>1日に1つずつ減る</b>よ<br>' +
+    '③ <b>🍒さくらんぼ</b>：<b>お店に来た日</b>に、🍒を<b>1つ</b>もらえるよ。どの子にあげるか 選んでね。💗が<b>全部戻る</b>よ。🍒は金魚に取られないから安心してね<br>' +
+    '④ <b>育つ</b>：🍒をあげるたびに 1つ大きくなるよ。<b>🍒' + MAMA_NEED + '個</b>で 💕ママカエルに！ 育つたびに、リボンやティアラがついて かわいくなるよ🎀👑<br>' +
+    '🐸 💗がなくなると、ごっちゃんのところにカエッちゃう。🍖お肉（' + MEAT + 'ラビ）1つで、カエッた子が みんな 戻るよ（育った分は そのまま）<br>' +
     '💕 ママカエルは <b>50ラビ</b>、👑 ごっちゃんガエルは <b>10ラビ</b>に できるよ</div>' +
-    '<h3>😜 いじりぃ</h3>ふつうの金魚が<b>5ひき</b>いると、合体させて <b>いじりぃなまず</b>か <b>いじりぃふぐ</b>に できるよ。できた子は 🫧いじりぃ鉢へ（3日たつと ごっちゃんちに お引越し）。<br>たまたまさんぽで 人の池をのぞいて［😜 おたまを いじる］で 入れられるよ（1つの池に10ぴきまで）。<br>なまず：あげたエサを ときどき横取り（おなか3こまで）。池が ときどき ぐらぐら🫨<br>ふぐ：いるあいだ おたまが育たないよ。<br>いじられたら、いじりぃが <b>水から顔を出したときに タップ</b>で ポーン！と追い出せるよ（たまに出てくる カエル・おたまを たたくと 1びょう ストップ）。池の下の［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す］でも 追い出せるよ。1つの池に10ぴきまで・3日たつと お土産をおいて ごっちゃんちに 遊びに行っちゃうよ🎵（何回でも無料）。なまずは横取りしたエサを ワンランク上にして、ふぐは取った育ちに ＋1日の福をつけて 返してくれるよ' +
-    '<h3>📖 図鑑・👀 みんなの池</h3>来たカエルは図鑑にのるよ。まだ会っていない子は「？」。みんなの池で、ほかの人の池も見られるよ' +
-    '<h3>🔍 池を大きく</h3>池を <b>2本指で ひろげる</b>と 大きくなるよ（2倍まで）。大きいときは、水のところを 指でなぞると 池の中を見て回れるよ。［🔍 1倍にもどす］で もとどおり' +
+    '<h3>😜 いじりぃ</h3>普通の金魚が<b>5匹</b>いると、合体させて <b>いじりぃなまず</b>か <b>いじりぃふぐ</b>に できるよ。できた子は 🫧いじりぃ鉢へ（3日たつと ごっちゃんちに お引越し）。<br>たまたまさんぽで 人の池をのぞいて［😜 おたまを いじる］で 入れられるよ（1つの池に10匹まで）。<br>なまず：あげたエサを 時々横取り（お腹3個まで）。池が 時々 ぐらぐら🫨<br>ふぐ：いる間 おたまが育たないよ。<br>いじられたら、いじりぃが <b>水から顔を出したときに タップ</b>で ポーン！と追い出せるよ（たまに出てくる カエル・おたまを 叩くと 1秒 ストップ）。池の下の［🔨 1匹追い出す］［📯 全部追い出す］でも 追い出せるよ。1つの池に10匹まで・3日たつと お土産を置いて ごっちゃんちに 遊びに行っちゃうよ🎵（何回でも無料）。なまずは横取りしたエサを ワンランク上にして、ふぐは取った育ちに ＋1日の福をつけて 返してくれるよ' +
+    '<h3>📖 図鑑・👀 みんなの池</h3>来たカエルは図鑑に載るよ。まだ会っていない子は「？」。みんなの池で、他の人の池も見られるよ' +
+    '<h3>🔍 池を大きく</h3>池を <b>2本指で 広げる</b>と 大きくなるよ（2倍まで）。大きいときは、水のところを 指でなぞると 池の中を見て回れるよ。［🔍 1倍に戻す］で 元どおり' +
     '<p class="hk" style="margin-top:12px;font-size:11.5px">⚠️ ラビは、ドラパンの中だけで使えるアミューズメントコインです。換金・転売はできません。</p>' +
-    '</div><button class="btn" onclick="hideModal()">池にもどる</button>');
+    '</div><button class="btn" onclick="hideModal()">池に戻る</button>');
 }
 
 // ★1202 はじめて池を開いたときだけ、かんたんな説明を3枚
 var SLIDES = [
-  ["🌿", "おたまが来たよ！", "ポイ活の本番で1,000ぴきすくうたびに<br>おたまが1ぴき、この池に来るよ。<br><b>5日</b>でカエルになるよ🐸"],
+  ["🌿", "おたまが来たよ！", "ポイ活の本番で1,500匹すくうたびに<br>おたまが1匹、この池に来るよ。<br><b>5日</b>でカエルになるよ🐸"],
   ["🍽", "エサをあげよう", "おたまを<b>タップ</b>すると、エサがあげられるよ。<br>🐟金魚がいると育たないから、<br>見つけたら<b>タップでポイっ！</b>"],
-  ["🐸", "カエルと遊ぼう", "カエルは<b>タップ</b>でようすを見たり、ラビにしたり。<br><b>ドラッグ</b>で すきな場所へ。<br>2本指で ひろげると 池が大きくなるよ🔍"]
+  ["🐸", "カエルと遊ぼう", "カエルは<b>タップ</b>で様子を見たり、ラビにしたり。<br><b>ドラッグ</b>で 好きな場所へ。<br>2本指で 広げると 池が大きくなるよ🔍"]
 ];
 function slide(i){
   var s = SLIDES[i], dots = SLIDES.map(function(x, j){ return j === i ? "<b>●</b>" : "●"; }).join("");
   showModal('<div class="slide"><div class="big1">' + s[0] + '</div><h2>' + s[1] + '</h2><p>' + s[2] + '</p><div class="dots">' + dots + '</div>' +
-    (i < SLIDES.length - 1 ? '<button class="btn" onclick="slide(' + (i + 1) + ')">つぎへ</button><br><button class="btnw" onclick="howtoDone()">とばす</button>'
-      : '<button class="btn" onclick="howtoDone()">はじめる！</button><br><button class="btnw" onclick="howtoDone();openHowto()">❓ くわしい あそびかた</button>') + '</div>');
+    (i < SLIDES.length - 1 ? '<button class="btn" onclick="slide(' + (i + 1) + ')">次へ</button><br><button class="btnw" onclick="howtoDone()">飛ばす</button>'
+      : '<button class="btn" onclick="howtoDone()">始める！</button><br><button class="btnw" onclick="howtoDone();openHowto()">❓ 詳しい 遊び方</button>') + '</div>');
 }
 function howtoDone(){ try { localStorage.setItem("ike-howto1", "1"); } catch (e) {} hideModal(); }
 var HT_TRY = 0;
@@ -1900,7 +1899,7 @@ function drawAll(){
 }
 // ---- ★1201e 見本その2のしくみ（係とつながる） ----
 function birth(){ return false; }
-function giveFood(k){ var f = food(k); hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をまいたよ！ おたまがあつまってきたよ"); }   // 🌿ふつうのエサ（無料・見るだけ）
+function giveFood(k){ var f = food(k); hideModal(); sprinkle(f.icon); toast(f.icon + " " + f.name + "をまいたよ！ おたまが集まってきたよ"); }   // 🌿ふつうのエサ（無料・見るだけ）
 function feedGo(id, fk){
   var f = food(fk); if (!(D.stock[fk] > 0) && f.cost > D.gama) return;
   var t = TADS.filter(function(x){ return x.oid === id; })[0]; if (t) for (var k = 0; k < 5; k++) pop(t.x + (Math.random() - .5) * 30, t.y - 10 - Math.random() * 16, f.icon);   // すぐに エサをまく
@@ -1908,7 +1907,7 @@ function feedGo(id, fk){
   act("ofeed", { id: id, k: fk }).then(function(j){ var d = j.did || {}; if (otamaOf(id)) openOtama(id);
     if (d.nsteal){ ijStealShow(d); return; }
     if (d.stolen){ toast(stealMsg(d)); return; }
-    toast(f.icon + " " + f.name + "をあげたよ！" + (d.changed ? " おや…？ 色がかわったみたい✨" : " もぐもぐ😋")); });
+    toast(f.icon + " " + f.name + "をあげたよ！" + (d.changed ? " おや…？ 色が変わったみたい✨" : " もぐもぐ😋")); });
 }
 function growGo(id, gk){
   var g = GROWF.filter(function(x){ return x.k === gk; })[0]; if (!g || (!(D.stock[gk] > 0) && g.cost > D.gama)) return;
@@ -1922,8 +1921,8 @@ function growGo(id, gk){
 }
 function bornShowL(list){
   if (!list || !list.length) return;
-  if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま" + (o.oid ? " No." + o.oid : "") + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサのききめ！" : "") + (o.hint !== undefined && o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$|カエル$/, "") + "色だったのに…！）" : "")); return; }
-  showModal('<p>🌿 おたまが ' + list.length + 'ひき カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
+  if (list.length === 1){ var o = list[0]; arrive(o.k, "🌿 おたま" + (o.oid ? " No." + o.oid : "") + " が…" + (o.fed ? "<br>" + Object.keys(o.fed).map(function(k){ return food(k).icon; }).join("") + " エサの効き目！" : "") + (o.hint !== undefined && o.hint !== o.k ? "<br>（" + FROGS[o.hint].name.replace(/ガエル$|カエル$/, "") + "色だったのに…！）" : "")); return; }
+  showModal('<p>🌿 おたまが ' + list.length + '匹 カエルになったよ！</p><div class="hg">' + list.map(function(o){ return '<button type="button">' + FS(o.k) + '<small>' + FROGS[o.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div><button class="btnw" onclick="hideModal();tab(\'ike\')">池を見る</button>');
 }
 // ★1202 金魚のポイは、まとめて1回の通信に（通信中は3秒以上かかったときだけ出す）
 var PEND = [], PEND_T = null;
@@ -1934,13 +1933,13 @@ function scoopAll(){
   var ids = plainFish().map(function(f){ return f.id; }); if (!ids.length) return;
   FISH.forEach(function(t){ if (!t.out && ids.indexOf(t.fid) >= 0){ t.form = 0; t.out = .001; } });
   D.fishes = D.fishes.filter(function(f){ return ids.indexOf(f.id) < 0; }); D.fish = D.fishes.length;
-  DPBGM.sfx("poi"); toast("🐟 ポイっ！ 金魚を " + ids.length + "ひき 池から出したよ✨");
+  DPBGM.sfx("poi"); toast("🐟 ポイっ！ 金魚を " + ids.length + "匹 池から出したよ✨");
   ids.forEach(function(id){ PEND.push(id); }); setTimeout(function(){ drawAll(); flushScoop(); }, 1150);
 }
 function scoopFish(f){   // ふつうの金魚（無料）
   f.form = 0; f.out = .001; D.fishes = D.fishes.filter(function(x){ return x.id !== f.fid; }); D.fish = D.fishes.length;
   DPBGM.sfx("poi");
-  pop(f.x, f.y - TH * .12, D.fish ? "ポイっ！ あと" + D.fish + "ひき" : "ポイっ！ 金魚がいなくなったよ✨");
+  pop(f.x, f.y - TH * .12, D.fish ? "ポイっ！ あと" + D.fish + "匹" : "ポイっ！ 金魚がいなくなったよ✨");
   queueScoop(f.fid);
 }
 function buyPoi(form){
@@ -1950,19 +1949,19 @@ function buyPoi(form){
     DPBGM.sfx("poi"); pop(t.x, t.y - TH * .12, "ポイっ！");
     setTimeout(function(){ drawAll();
       if (back.length){ var by = {}; back.forEach(function(k){ by[k] = (by[k] || 0) + 1; });
-        showModal('<h2>🎏 ぺっ！</h2><p>錦鯉が、横取りしていたエサを<br><b>' + back.length + 'こ</b> はき出したよ！</p><p style="font-size:20px">' + Object.keys(by).map(function(k){ return allFood(k).icon + "×" + by[k]; }).join("　") + '</p><p style="font-size:12px">🧺 エサばこに入れたよ。<br>おたまをタップすると、ラビを使わずにあげられるよ</p><button class="btnw" onclick="hideModal()">やったー！</button>'); }
+        showModal('<h2>🎏 ぺっ！</h2><p>錦鯉が、横取りしていたエサを<br><b>' + back.length + '個</b> はき出したよ！</p><p style="font-size:20px">' + Object.keys(by).map(function(k){ return allFood(k).icon + "×" + by[k]; }).join("　") + '</p><p style="font-size:12px">🧺 エサ箱に入れたよ。<br>おたまをタップすると、ラビを使わずにあげられるよ</p><button class="btnw" onclick="hideModal()">やったー！</button>'); }
       else toast(p.icon + " " + p.name + "で すくったよ！"); }, 1150);
   });
 }
-function nextDay(){ act("tday").then(function(j){ toast("⏩ 1日すすめたよ" + (D.fish ? "　🐟 金魚がいて、おたまが育たなかった…" : "")); if (j.did && j.did.born && j.did.born.length) bornShowL(j.did.born); }); }
+function nextDay(){ act("tday").then(function(j){ toast("⏩ 1日進めたよ" + (D.fish ? "　🐟 金魚がいて、おたまが育たなかった…" : "")); if (j.did && j.did.born && j.did.born.length) bornShowL(j.did.born); }); }
 
 // ★1211k 💮 コンビ（ラビにしたあとで おしらせ）。名前は「前の人の頭＋後ろの人の頭」
 var CB_SH = { 0: "ワタ", 1: "たく", 2: "陽", 3: "ヨン", 4: "かん", 5: "カニ", 7: "けん", 8: "ササ", 9: "古", 12: "みや" }, CB_ORD = [0, 2, 3, 4, 1, 12, 5, 7, 8, 9];
 function comboName(p){ var a = p[0], b = p[1]; if (CB_ORD.indexOf(a) > CB_ORD.indexOf(b)){ var t = a; a = b; b = t; } return (CB_SH[a] || "") + (CB_SH[b] || "") + "コンビ"; }
 function comboShow(d){
-  var names = d.combo.map(comboName), head = names.slice(0, 2).join("・") + (names.length > 2 ? " ほか" + (names.length - 2) + "組" : "");
+  var names = d.combo.map(comboName), head = names.slice(0, 2).join("・") + (names.length > 2 ? " 他" + (names.length - 2) + "組" : "");
   var nw = (d.nk || []).length;   // ★1211l なかよしコンビ！・手帳に のった（ヨンたくだけのときは ラビアップの文字を出さない）
-  setTimeout(function(){ toast("💮 なかよしコンビ！ " + head + (d.cx ? "で ＋20% ラビアップ（＋" + fmtR(d.cx) + "）" : "") + "✨" + (nw ? "　📖 なかよし手帳に のったよ！" : "")); try { DPBGM.sfx("kira"); } catch (e) {} }, 1800);
+  setTimeout(function(){ toast("💮 なかよしコンビ！ " + head + (d.cx ? "で ＋20% ラビアップ（＋" + fmtR(d.cx) + "）" : "") + "✨" + (nw ? "　📖 なかよし手帳に 載ったよ！" : "")); try { DPBGM.sfx("kira"); } catch (e) {} }, 1800);
 }
 function localRabi(ids){
   var go = []; ids.forEach(function(id){ [D.frogs, D.house].forEach(function(list){ var i = list.findIndex(function(f){ return f.id === id; }); if (i >= 0 && RABI[FROGS[list[i].k].r]) go.push(list.splice(i, 1)[0]); }); });
@@ -1990,16 +1989,16 @@ function goHome(i){ var f = D.frogs[i]; localMove([f.id], D.frogs, D.house); hid
 function hOut(){
   var ids = H.sel.map(function(i){ return D.house[i].id; }); H.sel = [];
   localMove(ids, D.house, D.frogs); var back = localTidy(); drawAll(); drawHouse();
-  toast("🌿 " + ids.length + "ひき 池に出たよ！" + (back ? "（池がいっぱいだから " + back + "ひき おうちで休むよ）" : "")); bg("out", { ids: ids });
+  toast("🌿 " + ids.length + "匹 池に出たよ！" + (back ? "（池がいっぱいだから " + back + "匹 おうちで休むよ）" : "")); bg("out", { ids: ids });
 }
-function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; localMove(ids, D.frogs, D.house); drawAll(); drawHouse(); toast("🏠 " + ids.length + "ひき おうちに入ったよ"); bg("home", { ids: ids }); }
+function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; localMove(ids, D.frogs, D.house); drawAll(); drawHouse(); toast("🏠 " + ids.length + "匹 おうちに入ったよ"); bg("home", { ids: ids }); }
 function hRabi(){
   var list = H.tab === "house" ? D.house : D.frogs, ids = H.sel.filter(function(i){ return RABI[FROGS[list[i].k].r]; }).map(function(i){ return list[i].id; });
-  H.sel = []; var r = localRabi(ids); drawAll(); drawHouse(); toast("🪙 " + r.n + "ひきで " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
+  H.sel = []; var r = localRabi(ids); drawAll(); drawHouse(); toast("🪙 " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
 }
 function setGo(k, m){
   var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
-  var r = localRabi(ids); drawAll(); drawSet(); toast("🪙 " + FROGS[k].name + " " + r.n + "ひきで " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
+  var r = localRabi(ids); drawAll(); drawSet(); toast("🪙 " + FROGS[k].name + " " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
 }
 // ===== ★【新1211l】🪙 ラビにする（🐸1ぴき・🧺まとめて・💮コンビ）・📖 なかよし手帳 =====
 var R = { tab: "one", sel: [] };
@@ -2018,27 +2017,27 @@ function rSel(k){
 }
 function drawR(){
   var by = rKinds(), ks = ZORD.filter(function(k){ return by[k]; });
-  var h = '<h2>🪙 カエルをラビにする</h2><div class="htabs rtabs">' + [["one", "🐸 1ぴき"], ["set", "🧺 まとめて"], ["cb", "💮 コンビ"]].map(function(t){ return '<button class="' + (R.tab === t[0] ? "on" : "") + '" onclick="R.tab=\'' + t[0] + '\';R.sel=[];drawR()">' + t[1] + '</button>'; }).join("") + '</div>';
-  if (!ks.length){ h += '<p style="margin:24px 0">ラビにできるカエルが いないよ🐸</p><button class="btnw" onclick="hideModal()">とじる</button>'; document.getElementById("mIn").innerHTML = h; return; }
+  var h = '<h2>🪙 カエルをラビにする</h2><div class="htabs rtabs">' + [["one", "🐸 1匹"], ["set", "🧺 まとめて"], ["cb", "💮 コンビ"]].map(function(t){ return '<button class="' + (R.tab === t[0] ? "on" : "") + '" onclick="R.tab=\'' + t[0] + '\';R.sel=[];drawR()">' + t[1] + '</button>'; }).join("") + '</div>';
+  if (!ks.length){ h += '<p style="margin:24px 0">ラビにできるカエルが いないよ🐸</p><button class="btnw" onclick="hideModal()">閉じる</button>'; document.getElementById("mIn").innerHTML = h; return; }
   var grid = function(){ return '<div class="hg">' + ks.map(function(k){ return '<button type="button" class="' + (R.sel.indexOf(k) >= 0 ? "sel" : "") + '" onclick="rSel(' + k + ')">' + FS(k) + '<small>' + rNm(k) + ' ×' + by[k] + '</small></button>'; }).join("") + '</div>'; };
   if (R.tab === "one"){
-    h += '<p style="font-size:12px">ラビにしたいカエルを 1ぴき えらんでね<br><small>（おうちの子から 先に 旅に出るよ）</small></p>' + grid();
+    h += '<p style="font-size:12px">ラビにしたいカエルを 1匹 選んでね<br><small>（おうちの子から 先に 旅に出るよ）</small></p>' + grid();
     var v1 = R.sel.length ? calcRabi([{ k: R.sel[0] }]).v : 0;
-    h += '<button class="btn rgo" ' + (R.sel.length ? "" : "disabled") + ' onclick="rGo()">🪙 ' + (R.sel.length ? rNm(R.sel[0]) + "を " + fmtR(v1) + "にする" : "カエルを えらんでね") + '</button>' + (rainPct() ? '<p style="font-size:12px;color:#1C6FC4;font-weight:800">☔ 雨の日だから＋50%！</p>' : '');
+    h += '<button class="btn rgo" ' + (R.sel.length ? "" : "disabled") + ' onclick="rGo()">🪙 ' + (R.sel.length ? rNm(R.sel[0]) + "を " + fmtR(v1) + "にする" : "カエルを 選んでね") + '</button>' + (rainPct() ? '<p style="font-size:12px;color:#1C6FC4;font-weight:800">☔ 雨の日だから＋50%！</p>' : '');
   } else if (R.tab === "set"){
-    h += '<div class="setinfo">同じカエルを まとめてラビにすると お得！<br><b>5ひき ＋20%</b>・<b>10ぴき ＋50%</b>' + (rainPct() ? '・<b style="color:#1C6FC4">☔ 今日は雨で ＋50%</b>' : '・☔雨の日は さらに＋50%') + '<br><small>（いちばん多くて2倍・おうちの子から 先に 旅に出るよ）</small></div>';
+    h += '<div class="setinfo">同じカエルを まとめてラビにすると お得！<br><b>5匹 ＋20%</b>・<b>10匹 ＋50%</b>' + (rainPct() ? '・<b style="color:#1C6FC4">☔ 今日は雨で ＋50%</b>' : '・☔雨の日は さらに＋50%') + '<br><small>（一番多くて2倍・おうちの子から 先に 旅に出るよ）</small></div>';
     h += '<div class="setlist">' + ks.map(function(k){ var n = by[k], opts = [];
       if (n >= 10) opts.push(10); if (n >= 5 && n !== 10) opts.push(5); if (opts.indexOf(n) < 0) opts.push(n);
-      return '<div class="setrow"><div class="ic">' + FS(k) + '</div><div class="t"><b>' + FROGS[k].name + '</b><small>ぜんぶで ' + n + 'ひき' + (n < 5 ? "<br>あと" + (5 - n) + "ひきで＋20%" : n < 10 ? "<br>あと" + (10 - n) + "ひきで＋50%" : "") + '</small></div><div class="bs">' +
-        opts.sort(function(a, b){ return b - a; }).map(function(m){ var c = calcRabi(fill(k, m)); return '<button type="button" onclick="rSetGo(' + k + ',' + m + ')">' + m + 'ひきで<br><b>' + fmtR(c.v) + '</b>' + (setPct(m) + rainPct() ? '<i>＋' + Math.min(100, setPct(m) + rainPct()) + '%</i>' : '') + '</button>'; }).join("") + '</div></div>'; }).join("") + '</div>';
+      return '<div class="setrow"><div class="ic">' + FS(k) + '</div><div class="t"><b>' + FROGS[k].name + '</b><small>全部で ' + n + '匹' + (n < 5 ? "<br>あと" + (5 - n) + "匹で＋20%" : n < 10 ? "<br>あと" + (10 - n) + "匹で＋50%" : "") + '</small></div><div class="bs">' +
+        opts.sort(function(a, b){ return b - a; }).map(function(m){ var c = calcRabi(fill(k, m)); return '<button type="button" onclick="rSetGo(' + k + ',' + m + ')">' + m + '匹で<br><b>' + fmtR(c.v) + '</b>' + (setPct(m) + rainPct() ? '<i>＋' + Math.min(100, setPct(m) + rainPct()) + '%</i>' : '') + '</button>'; }).join("") + '</div></div>'; }).join("") + '</div>';
   } else {
-    h += '<div class="rhint">💮 なかよしカエルコンビを 見つけてね<br>いいことが あるかも…？</div><p style="font-size:12px;margin:2px 0">ちがう種類のカエルを 2ひき えらんでね</p>' + grid();
+    h += '<div class="rhint">💮 なかよしカエルコンビを 見つけてね<br>いいことが あるかも…？</div><p style="font-size:12px;margin:2px 0">違う種類のカエルを 2匹 選んでね</p>' + grid();
     var v2 = R.sel.length === 2 ? calcRabi([{ k: R.sel[0] }, { k: R.sel[1] }]).v : 0;
     h += '<div class="rpair">' + (R.sel.length ? R.sel.map(rNm).join(" ＋ ") + (R.sel.length < 2 ? " ＋ ？" : "") : "") + '</div>' +
-      '<button class="btn rgo" ' + (R.sel.length === 2 ? "" : "disabled") + ' onclick="rGo()">💮 ' + (R.sel.length === 2 ? "この2ひきで " + fmtR(v2) + "にする" : "2ひき えらんでね") + '</button>' +
+      '<button class="btn rgo" ' + (R.sel.length === 2 ? "" : "disabled") + ' onclick="rGo()">💮 ' + (R.sel.length === 2 ? "この2匹で " + fmtR(v2) + "にする" : "2匹 選んでね") + '</button>' +
       '<button type="button" class="nkbtn" onclick="nkOpen(1)">📖 なかよし手帳を見る（' + nkHave() + ' / 25）</button>';
   }
-  h += '<button class="btnw" onclick="hideModal()">とじる</button>';
+  h += '<button class="btnw" onclick="hideModal()">閉じる</button>';
   document.getElementById("mIn").innerHTML = h;
 }
 function rGo(){
@@ -2047,9 +2046,9 @@ function rGo(){
   else { if (!R.sel.length) return; ids = rPick(R.sel[0], 1); }
   var nm = R.sel.map(rNm).join("と"); R.sel = [];
   var r = localRabi(ids); drawAll(); drawR(); toast("🪙 " + fmtR(r.v) + "もらったよ！" + (rainPct() ? "（☔雨の日＋50%）" : "") + " " + nm + "は 旅に出たよ👋");
-  bg("rabi", { ids: ids }, cb ? function(j){ if (!(j.did && j.did.combo && j.did.combo.length)) setTimeout(function(){ toast("🥲 ざんねん… この2ひきは なかよしコンビじゃなかったみたい"); }, 1800); } : null);
+  bg("rabi", { ids: ids }, cb ? function(j){ if (!(j.did && j.did.combo && j.did.combo.length)) setTimeout(function(){ toast("🥲 残念… この2匹は なかよしコンビじゃなかったみたい"); }, 1800); } : null);
 }
-function rSetGo(k, m){ var ids = rPick(+k, m), r = localRabi(ids); drawAll(); drawR(); toast("🪙 " + FROGS[k].name + " " + r.n + "ひきで " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids }); }
+function rSetGo(k, m){ var ids = rPick(+k, m), r = localRabi(ids); drawAll(); drawR(); toast("🪙 " + FROGS[k].name + " " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids }); }
 document.getElementById("rbtn").addEventListener("click", function(){ rOpen(); });
 // 📖 なかよし手帳（25組）：3回生どうし → 2回生どうし → ワタビィ＋だれか
 var NK_ALL = (function(){ var g3 = [2, 3, 4, 1, 12], g2 = [5, 7, 8, 9], a = [], i, j;
@@ -2061,10 +2060,10 @@ function nkHave(){ var nk = (D && D.nk) || {}; return NK_ALL.filter(function(p){
 function nkOpen(back){
   var nk = D.nk || {}, n = nkHave();
   showModal('<h2>💮 なかよし手帳</h2><p style="font-size:13px;font-weight:800">なかよしコンビ <b style="color:#E8436F;font-size:17px">' + n + '</b> / ' + NK_ALL.length + ' 見つけた</p>' +
-    (n === NK_ALL.length ? '<p class="medal">🏅 なかよしコンビ ぜんぶ見つけたよ！</p>' : '<p style="font-size:11.5px">「🪙 ラビにする」の「💮 コンビ」で<br>2ひきいっしょに ラビにすると 見つかるかも…？</p>') +
+    (n === NK_ALL.length ? '<p class="medal">🏅 なかよしコンビ 全部見つけたよ！</p>' : '<p style="font-size:11.5px">「🪙 ラビにする」の「💮 コンビ」で<br>2匹一緒に ラビにすると 見つかるかも…？</p>') +
     '<div class="nkg">' + NK_ALL.map(function(p){ var on = !!nk[nkKey(p)];
       return '<div class="nk ' + (on ? "on" : "no") + '"><div class="two">' + (on ? '<div>' + FS(p[0]) + '</div><div>' + FS(p[1]) + '</div>' : '<div>' + SIL + '</div><div>' + SIL + '</div>') + '</div><small>' + (on ? comboName(p) : "？ ＋ ？") + '</small></div>'; }).join("") + '</div>' +
-    (back ? '<button class="btn" onclick="rOpen(\'cb\')">💮 コンビにもどる</button>' : '') + '<button class="btnw" onclick="hideModal()">とじる</button>');
+    (back ? '<button class="btn" onclick="rOpen(\'cb\')">💮 コンビに戻る</button>' : '') + '<button class="btnw" onclick="hideModal()">閉じる</button>');
 }
 // 📣 お知らせカード（1回だけ）
 var RH_T = 0, RH_N = 0;
@@ -2073,12 +2072,12 @@ function rHint(){
   if (!D) return;
   if (!document.getElementById("modal").hidden){ if (RH_N++ < 20){ clearTimeout(RH_T); RH_T = setTimeout(rHint, 1600); } return; }
   try { localStorage.setItem("ike-rabi1", "1"); } catch (e) {}
-  showModal('<div style="font-size:13px;font-weight:800;color:#E0407A">📣 おしらせ</div><h2>🪙「ラビにする」ボタンが<br>できたよ！</h2>' +
-    '<p style="font-size:12.5px;text-align:left;line-height:1.7">池の下の <b>🪙 ラビにする</b> から<br>🐸 <b>1ぴき</b>・🧺 <b>まとめて</b>・💮 <b>コンビ</b> で ラビにできるよ</p>' +
+  showModal('<div style="font-size:13px;font-weight:800;color:#E0407A">📣 お知らせ</div><h2>🪙「ラビにする」ボタンが<br>できたよ！</h2>' +
+    '<p style="font-size:12.5px;text-align:left;line-height:1.7">池の下の <b>🪙 ラビにする</b> から<br>🐸 <b>1匹</b>・🧺 <b>まとめて</b>・💮 <b>コンビ</b> で ラビにできるよ</p>' +
     '<div class="rhint">💮 なかよしカエルコンビを 見つけてね<br>いいことが あるかも…？</div>' +
-    '<p style="font-size:12px">見つけたコンビは 📖図鑑の「💮 なかよし手帳」に のるよ</p>' +
-    '<p style="font-size:11.5px;color:#7A5A3A">🏠 おうちも ひろくなったよ（池25ひき＋おうち100ぴき）</p>' +
-    '<button class="btn" onclick="hideModal()">わかった！</button>');
+    '<p style="font-size:12px">見つけたコンビは 📖図鑑の「💮 なかよし手帳」に 載るよ</p>' +
+    '<p style="font-size:11.5px;color:#7A5A3A">🏠 おうちも 広くなったよ（池25匹＋おうち100匹）</p>' +
+    '<button class="btn" onclick="hideModal()">分かった！</button>');
 }
 // ===== ★【新1209a】😜 いじりぃ（なまず・ふぐ）・🎣 つりざお・🫧 いじりぃ鉢・🔍 2本指で大きく =====
 // ★ 😜 いじりぃなまず（前から見た形）。v：1 まんまる目／2 小さい目。w：しっぽのゆれ・fw：ひれ・pk：ちょんちょん（0〜1）・sd：ちょんちょんする ひげ（-1 左／1 右）
@@ -2149,7 +2148,7 @@ function fugu(c, v, w, fw, t, pk){
   c.restore();
 }
 var IJ_NM = { n: "いじりぃなまず", f: "いじりぃふぐ" }, IJ_IC = { n: "", f: "🐡" };
-var IJ_FOOD = { tasty: ["🍓", "おいしいエサ"], feast: ["🍰", "ごちそう"], dinner: ["👑", "ごうかディナー"], milk: ["🍼", "ママミルク"], pudding: ["🍮", "ぐんぐんプリン"] };
+var IJ_FOOD = { tasty: ["🍓", "美味しいエサ"], feast: ["🍰", "ごちそう"], dinner: ["👑", "豪華ディナー"], milk: ["🍼", "ママミルク"], pudding: ["🍮", "ぐんぐんプリン"] };
 var IJIS = [], IJ_QK = 9, IJ_FX = [], FISHING = null, IJ_TUT = null, IJ_PICS = [], IJ_BUSY = false;
 function ijEl(id){ return document.getElementById(id); }
 function ijKind(c, kind, w, fw, t, pk, sd){ if (kind === "n") namazu(c, "1", w * .6, fw, t, pk, sd || 1); else fugu(c, "2", w * .6, fw, t, pk); }
@@ -2267,7 +2266,7 @@ function ijMiss(f, px, py){
   if (f.nodeType){ var ff = IJW.fakes.filter(function(x){ return x.el === f; })[0]; f.remove(); if (ff) IJW.fakes.splice(IJW.fakes.indexOf(ff), 1); }
   else { IJW.fakes.splice(IJW.fakes.indexOf(f), 1); }
   IJW.pause = 1; IJIS.forEach(function(t){ if (t.up){ t.up = 0; t.popT = 1.2 + Math.random() * 3; } });
-  pop(px, py - TW * .06, (f.tad ? "おたまだよ〜" : "ケロッ！カエルだよ") + "💦 1びょう ストップ"); DPBGM.sfx("kero");
+  pop(px, py - TW * .06, (f.tad ? "おたまだよ〜" : "ケロッ！カエルだよ") + "💦 1秒 ストップ"); DPBGM.sfx("kero");
 }
 function ijUpHit(e){   // 顔を出している いじりぃは、カエルやデコより 先に たたける
   if (typeof IJW === "undefined" || !tcx || !IJIS.length || (e.target.closest && e.target.closest("button,.fakepop"))) return false;
@@ -2281,8 +2280,8 @@ function ijWhack(t){
   var lift = ijLift(t); t.y -= lift; t.up = 0; t.out = .001; t.how = "pon"; t.vx = (t.x < TW / 2 ? -1 : 1) * TW * .55;
   pop(t.x, t.y - TW * .06, "ポーン！"); DPBGM.sfx("poi");
   api("catch", { id: t.iid, _q: 1 }).then(function(j){ apply(j); var d = j.did || {}, msg;
-    if (d.caught === "n") msg = (d.st && d.st.length ? "なまずが エサを はき出した！ " + (d.back || []).map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + " ワンランク上で エサばこへ🧺" : "なまずを 追い出した！ おなかは からっぽだったよ");
-    else msg = "🐡 ふく（福）が来た！ おたまが " + (d.days || 1) + "日ぶん 育ったよ🌱";
+    if (d.caught === "n") msg = (d.st && d.st.length ? "なまずが エサを はき出した！ " + (d.back || []).map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + " ワンランク上で エサ箱へ🧺" : "なまずを 追い出した！ お腹は 空っぽだったよ");
+    else msg = "🐡 福が来た！ おたまが " + (d.days || 1) + "日分 育ったよ🌱";
     toast("😜 ポーン！ " + msg);
     clearTimeout(IJW.draw); IJW.draw = setTimeout(function(){ drawAll(); if (d.born && d.born.length) bornShowL(d.born); }, 1400);
   }, function(e){ toast(e.message); api("ike").then(function(j){ apply(j); drawAll(); }); });
@@ -2293,21 +2292,21 @@ function ijWhackHint(){   // ★1211b お知らせカード（1回だけ）：�
   if (!(D.ijis || []).length) return;
   if (!document.getElementById("modal").hidden){ if (IJW_TRY++ < 20) setTimeout(ijWhackHint, 1500); return; }   // ほかのお知らせが出ているときは、とじてから
   try { localStorage.setItem("ike-whack3", "1"); localStorage.setItem("ike-whack2", "1"); } catch (e) {}
-  ijModal('<div class="mid"><div style="font-size:13px;font-weight:800;color:#E0407A">📣 おしらせ</div><h2>😜 いじりぃの 追い出し方が<br>もっと かんたんに なったよ！</h2>' +
+  ijModal('<div class="mid"><div style="font-size:13px;font-weight:800;color:#E0407A">📣 お知らせ</div><h2>😜 いじりぃの 追い出し方が<br>もっと 簡単に なったよ！</h2>' +
     '<div class="pick" style="justify-content:center"><canvas data-pic="f" style="width:84px;height:66px;display:block;margin:0 auto"></canvas><canvas data-pic="n" style="width:84px;height:66px;display:block;margin:0 auto"></canvas></div>' +
     '<div class="got" style="font-size:12.5px;text-align:left">' +
     '① 池を見ていると、いじりぃが <b>水から顔を出す</b>よ（頭に <b style="color:#E8A400">！</b> が出るよ）<br>' +
-    '② 顔を出しているあいだに <b>タップ</b>すると、<b>ポーン！</b>と池の外へ🔨<br>' +
-    '③ ときどき <b>カエルや おたま</b>も ひょこっ。たたいちゃうと <b>1びょう ストップ</b>💦<br>' +
-    '🔨 池の下の <b>［1ぴき追い出す］</b>で、古い子から 1ぴきずつ ポーン！<br>' +
-    '📯 <b>［ぜんぶ追い出す］</b>で、笛を ピーッ♪ みんな 1列で 出ていくよ<br>' +
-    '🎁 どの追い出し方でも ごほうびは同じ（なまずは エサを ワンランク上で はき出す・ふぐは 育ちが もどる）<br>' +
-    '🎵 3日たつと、お土産をおいて ごっちゃんちに 遊びに行っちゃうよ</div></div>' +
-    '<div class="bot"><button class="btn" onclick="hideModal()">わかった！</button></div>');
+    '② 顔を出している間に <b>タップ</b>すると、<b>ポーン！</b>と池の外へ🔨<br>' +
+    '③ 時々 <b>カエルや おたま</b>も ひょこっ。叩いちゃうと <b>1秒 ストップ</b>💦<br>' +
+    '🔨 池の下の <b>［1匹追い出す］</b>で、古い子から 1匹ずつ ポーン！<br>' +
+    '📯 <b>［全部追い出す］</b>で、笛を ピーッ♪ みんな 1列で 出ていくよ<br>' +
+    '🎁 どの追い出し方でも ご褒美は同じ（なまずは エサを ワンランク上で はき出す・ふぐは 育ちが 戻る）<br>' +
+    '🎵 3日たつと、お土産を置いて ごっちゃんちに 遊びに行っちゃうよ</div></div>' +
+    '<div class="bot"><button class="btn" onclick="hideModal()">分かった！</button></div>');
 }
 // ★1217c「くわしく」の窓（ijList）と 🎣つりざおの入口は なくした（池の下の［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す］へ）
 // ★1217c 🔨 1ぴき追い出す：いちばん古くからいる子を ポーン！（窓は出さない）
-function ijGotText(d){ if (d.caught === "n") return (d.st && d.st.length ? "なまずが " + (d.back || []).map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + " を はき出したよ🧺" : "なまず：おなかは からっぽだったよ"); return "🐡 ふく（福）が来た！ おたまが " + (d.days || 1) + "日ぶん 育ったよ🌱"; }
+function ijGotText(d){ if (d.caught === "n") return (d.st && d.st.length ? "なまずが " + (d.back || []).map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + " を はき出したよ🧺" : "なまず：お腹は 空っぽだったよ"); return "🐡 福が来た！ おたまが " + (d.days || 1) + "日分 育ったよ🌱"; }
 function ijKickNext(){
   if (IJ_BUSY || IJ_PAR) return; var x = (D.ijis || [])[0]; if (!x) return;
   IJ_BUSY = true; tab("ike");
@@ -2351,9 +2350,9 @@ function ijParadeEnd(){
   var P = IJ_PAR; if (!P || !P.walked || (!P.res && !P.err)) return;   // 3秒の行進と 係の答えが そろったら
   IJ_PAR = null; IJ_BUSY = false;
   if (P.err){ toast(P.err.message); api("ike").then(function(j){ apply(j); drawAll(); }); return; }
-  apply(P.res); var d = P.res.did || {}, h = '<div style="font-size:46px">📯</div><h2>ぜんぶ 追い出したよ！<br>' + d.all + 'ひき</h2><div class="got">';
-  if (d.nn) h += 'なまず ' + d.nn + 'ひき：' + ((d.back || []).length ? 'エサを ワンランク上で はき出したよ<br>' + d.back.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + ' 🧺エサばこへ' : 'おなかは からっぽだったよ') + '<br>';
-  if (d.nf) h += '🐡 ふぐ ' + d.nf + 'ひき：おたまが <b>' + d.days + '日ぶん</b> 育ったよ🌱';
+  apply(P.res); var d = P.res.did || {}, h = '<div style="font-size:46px">📯</div><h2>全部 追い出したよ！<br>' + d.all + '匹</h2><div class="got">';
+  if (d.nn) h += 'なまず ' + d.nn + '匹：' + ((d.back || []).length ? 'エサを ワンランク上で はき出したよ<br>' + d.back.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + ' 🧺エサ箱へ' : 'お腹は 空っぽだったよ') + '<br>';
+  if (d.nf) h += '🐡 ふぐ ' + d.nf + '匹：おたまが <b>' + d.days + '日分</b> 育ったよ🌱';
   h += '</div>' + ((d.from || []).length ? '<p style="font-size:12px">' + d.from.map(esc).join("さん・") + 'さんから 来ていた子だよ</p>' : '');
   drawAll(); ijModal('<div class="mid">' + h + '</div><div class="bot"><button class="btn" id="ijok">やったー！</button></div>');
   ijEl("ijok").onclick = function(){ hideModal(); if (d.born && d.born.length) bornShowL(d.born); };
@@ -2386,10 +2385,10 @@ drawPond = function(){
   if (ij.length){   // ★1211b 1行にまとめる（くわしくは タップで）
     var nf = ij.filter(function(x){ return x.k === "f"; }).length, nn = ij.length - nf;
     var bz = !!IJ_PAR || IJ_BUSY;   // ★1217c ボタン2つ（くわしく・つりざおは なくした）
-    h = '<div class="ijline"><span>😜 <b>いじりぃ ' + ij.length + 'ひき</b>（' + [nf ? '🐡ふぐ ' + nf : '', nn ? 'なまず ' + nn : ''].filter(Boolean).join('・') + '）</span><small><span class="nw">顔を出したら タップでも</span> <span class="nw">ポーン！と追い出せるよ🔨</span><br><span class="nw">3日たつと お土産をおいて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></small>' +
-      '<div class="ijbtns"><button type="button" class="one" onclick="ijKickNext()"' + (bz ? ' disabled' : '') + '>🔨 <span class="nw">1ぴき追い出す</span></button>' + (ij.length >= 2 ? '<button type="button" class="all" onclick="ijParade()"' + (bz ? ' disabled' : '') + '><span class="nw">📯 ぜんぶ追い出す</span><span class="nw">（' + ij.length + 'ひき）</span></button>' : '') + '</div></div>';
+    h = '<div class="ijline"><span>😜 <b>いじりぃ ' + ij.length + '匹</b>（' + [nf ? '🐡ふぐ ' + nf : '', nn ? 'なまず ' + nn : ''].filter(Boolean).join('・') + '）</span><small><span class="nw">顔を出したら タップでも</span> <span class="nw">ポーン！と追い出せるよ🔨</span><br><span class="nw">3日たつと お土産を置いて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></small>' +
+      '<div class="ijbtns"><button type="button" class="one" onclick="ijKickNext()"' + (bz ? ' disabled' : '') + '>🔨 <span class="nw">1匹追い出す</span></button>' + (ij.length >= 2 ? '<button type="button" class="all" onclick="ijParade()"' + (bz ? ' disabled' : '') + '><span class="nw">📯 全部追い出す</span><span class="nw">（' + ij.length + '匹）</span></button>' : '') + '</div></div>';
   }
-  var mk = pl >= 5 ? '<button type="button" class="mkiji" onclick="ijAskFuse()">😜 ふつうの金魚5ひきで いじりぃにする</button>' : pl ? '<div class="mkhint">😜 ふつうの金魚が あと' + (5 - pl) + 'ひきで、いじりぃが作れるよ</div>' : "";
+  var mk = pl >= 5 ? '<button type="button" class="mkiji" onclick="ijAskFuse()">😜 普通の金魚5匹で いじりぃにする</button>' : pl ? '<div class="mkhint">😜 普通の金魚が あと' + (5 - pl) + '匹で、いじりぃが作れるよ</div>' : "";
   fm.classList.toggle("ijonly", !orig && !!h && !mk);
   if (h || mk){ fm.innerHTML = h + orig + (mk ? '<div class="fbtns">' + mk + '</div>' : ''); fm.hidden = false; ijPicsIn(fm); }
   if (ij.length) setTimeout(ijWhackHint, 900);
@@ -2397,10 +2396,10 @@ drawPond = function(){
 };
 // ---- 😜 合体 ----
 function ijAskFuse(){
-  ijModal('<div class="mid"><h2>😜 どっちに 合体する？</h2><p>ふつうの金魚5ひきが 合体して、<br>いじりぃ1ぴきになるよ</p>' +
-    '<div class="pick"><button type="button" onclick="ijFuse(\'n\')"><canvas data-pic="n"></canvas>なまず<small>エサどろぼう<br>ときどき地震も🫨</small></button>' +
-    '<button type="button" class="fg" onclick="ijFuse(\'f\')"><canvas data-pic="f"></canvas>🐡 ふぐ<small>育ちどろぼう<br>ぷくーっ</small></button></div>' +
-    '<div class="say">🫧 できた子は「いじりぃ鉢」に入るよ<br>👀 たまたまさんぽで だれかの池に入れて、いじれるよ<br>🏠 鉢に <b>3日</b>いると、ごっちゃんちに お引越し</div></div>' +
+  ijModal('<div class="mid"><h2>😜 どっちに 合体する？</h2><p>普通の金魚5匹が 合体して、<br>いじりぃ1匹になるよ</p>' +
+    '<div class="pick"><button type="button" onclick="ijFuse(\'n\')"><canvas data-pic="n"></canvas>なまず<small>エサ泥棒<br>時々地震も🫨</small></button>' +
+    '<button type="button" class="fg" onclick="ijFuse(\'f\')"><canvas data-pic="f"></canvas>🐡 ふぐ<small>育ち泥棒<br>ぷくーっ</small></button></div>' +
+    '<div class="say">🫧 できた子は「いじりぃ鉢」に入るよ<br>👀 たまたまさんぽで 誰かの池に入れて、いじれるよ<br>🏠 鉢に <b>3日</b>いると、ごっちゃんちに お引越し</div></div>' +
     '<div class="bot"><button class="btnw" onclick="hideModal()">やめる</button></div>');
 }
 function ijFuse(k){
@@ -2416,20 +2415,20 @@ function ijFuse(k){
     res.then(function(j){ apply(j);
       setTimeout(function(){ n.out = .001; n.how = "fly";
         setTimeout(function(){ IJ_BUSY = false; drawAll(); var b = document.querySelector(".chip.bowl"); if (b){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
-          ijModal('<div class="mid"><canvas class="pic" data-pic="' + k + '"></canvas><h2>' + IJ_NM[k] + 'が できたよ！</h2><p>🫧 いじりぃ鉢に入れたよ（いま <b>' + D.bowl.length + 'ひき</b>）<br>3日のうちに、だれかの池に入れてね😜</p></div>' +
-            '<div class="bot"><a class="btn" href="sanpo.html">👀 たまたまさんぽへ</a><br><button class="btnw" onclick="hideModal()">あとで</button></div>');
+          ijModal('<div class="mid"><canvas class="pic" data-pic="' + k + '"></canvas><h2>' + IJ_NM[k] + 'が できたよ！</h2><p>🫧 いじりぃ鉢に入れたよ（今 <b>' + D.bowl.length + '匹</b>）<br>3日のうちに、誰かの池に入れてね😜</p></div>' +
+            '<div class="bot"><a class="btn" href="sanpo.html">👀 たまたまさんぽへ</a><br><button class="btnw" onclick="hideModal()">後で</button></div>');
         }, 1000);
       }, 1200);
     }, function(e){ IJ_BUSY = false; IJIS = IJIS.filter(function(t){ return t !== n; }); toast(e.message); api("ike").then(function(j){ apply(j); drawAll(); }); });
   }, 1300);
 }
 // ---- 🫧 いじりぃ鉢 ----
-function ijBowlRows(){ return (D.bowl || []).map(function(b){ return '<div class="bowlrow' + (b.k === "f" ? " fg" : "") + '"><canvas data-pic="' + b.k + '"></canvas><div class="t">' + IJ_IC[b.k] + ' ' + IJ_NM[b.k] + '<small>' + (b.k === "n" ? "エサどろぼう・地震" : "育ちどろぼう・ぷくーっ") + '</small></div><div class="d">あと' + b.left + '日</div></div>'; }).join(""); }
+function ijBowlRows(){ return (D.bowl || []).map(function(b){ return '<div class="bowlrow' + (b.k === "f" ? " fg" : "") + '"><canvas data-pic="' + b.k + '"></canvas><div class="t">' + IJ_IC[b.k] + ' ' + IJ_NM[b.k] + '<small>' + (b.k === "n" ? "エサ泥棒・地震" : "育ち泥棒・ぷくーっ") + '</small></div><div class="d">あと' + b.left + '日</div></div>'; }).join(""); }
 function ijBowl(){
   var h = '<div class="mid"><h2>🫧 いじりぃ鉢</h2>';
-  if (!(D.bowl || []).length) h += '<p>いまは からっぽだよ。<br>ふつうの金魚5ひきで、いじりぃが作れるよ😜</p>';
-  else h += ijBowlRows() + '<p style="font-size:12px">たまたまさんぽで 人の池をのぞいて<br>［😜 おたまを いじる］で入れられるよ。<br>1つの池には <b>10ぴきまで</b>。<br>3日たつと お土産をおいて ごっちゃんちに 遊びに行っちゃうよ🎵<br>3日だれにも入れないと、ごっちゃんちに お引越し🏠</p>';
-  ijModal(h + '</div><div class="bot">' + ((D.bowl || []).length ? '<a class="btn" href="sanpo.html">👀 たまたまさんぽへ</a><br>' : '') + '<button class="btnw" onclick="hideModal()">とじる</button></div>');
+  if (!(D.bowl || []).length) h += '<p>今は 空っぽだよ。<br>普通の金魚5匹で、いじりぃが作れるよ😜</p>';
+  else h += ijBowlRows() + '<p style="font-size:12px">たまたまさんぽで 人の池をのぞいて<br>［😜 おたまを いじる］で入れられるよ。<br>1つの池には <b>10匹まで</b>。<br>3日たつと お土産を置いて ごっちゃんちに 遊びに行っちゃうよ🎵<br>3日誰にも入れないと、ごっちゃんちに お引越し🏠</p>';
+  ijModal(h + '</div><div class="bot">' + ((D.bowl || []).length ? '<a class="btn" href="sanpo.html">👀 たまたまさんぽへ</a><br>' : '') + '<button class="btnw" onclick="hideModal()">閉じる</button></div>');
 }
 // ---- 開いたときの お知らせ（いじられた・お引越し） ----
 function ijNotice(n){
@@ -2440,20 +2439,20 @@ function ijNotice(n){
   if (nw.length){
     var who = []; nw.forEach(function(x){ if (who.indexOf(x.from) < 0) who.push(x.from); });
     ijModal('<div class="mid"><canvas class="pic" data-pic="' + nw[nw.length - 1].k + '"></canvas><h2>' + who.map(esc).join("さん・") + 'さんに<br>おたまを いじられたよ！</h2>' +
-      nw.map(function(x){ return x.k === "n" ? '<div class="say">いじりぃなまず：あげたエサを ときどき横取りするよ。池も ときどき ぐらぐら🫨</div>' : '<div class="say fg">🐡 いじりぃふぐ：いるあいだ、おたまが育たないよ</div>'; }).join("") +
-      '<p>池の下の <b>［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す］</b>で 追い出せるよ（無料）。<br>追い出したら、エサや育ちが <b>おまけつきで</b> 返ってくるよ！<br><span class="nw">3日たつと、お土産をおいて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></p></div>' +
-      '<div class="bot"><button class="btn" onclick="hideModal()">わかった</button></div>');
+      nw.map(function(x){ return x.k === "n" ? '<div class="say">いじりぃなまず：あげたエサを 時々横取りするよ。池も 時々 ぐらぐら🫨</div>' : '<div class="say fg">🐡 いじりぃふぐ：いる間、おたまが育たないよ</div>'; }).join("") +
+      '<p>池の下の <b>［🔨 1匹追い出す］［📯 全部追い出す］</b>で 追い出せるよ（無料）。<br>追い出したら、エサや育ちが <b>おまけつきで</b> 返ってくるよ！<br><span class="nw">3日たつと、お土産を置いて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></p></div>' +
+      '<div class="bot"><button class="btn" onclick="hideModal()">分かった</button></div>');
     return;
   }
   if ((D.ijback || []).length){ var bk = D.ijback; D.ijback = []; bg("ijseen");   // ★1217c お土産をおいて帰った いじりぃ
     var bn = bk.filter(function(x){ return x.k === "n"; }), bf = bk.filter(function(x){ return x.k !== "n"; }), food = [], days = 0, who = [];
     bk.forEach(function(x){ food = food.concat(x.back || []); days += x.days || 0; if (who.indexOf(x.from) < 0) who.push(x.from); });
-    ijModal('<div class="mid"><div style="font-size:46px">🎵</div><h2>いじりぃが <b>' + bk.length + 'ひき</b><br>お土産をおいて<br>ごっちゃんちに 遊びに行ったよ</h2><div class="got">' +
-      (bn.length ? 'なまず ' + bn.length + 'ひき：' + (food.length ? food.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + ' 🧺エサばこへ' : 'おなかは からっぽだったよ') + '<br>' : '') +
-      (bf.length ? '🐡 ふぐ ' + bf.length + 'ひき：おたまが <b>' + days + '日ぶん</b> 育ったよ🌱' : '') + '</div><p style="font-size:12px">' + who.map(esc).join("さん・") + 'さんから 来ていた子だよ。<br><span class="nw">3日たつと、お土産をおいて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></p></div>' +
-      '<div class="bot"><button class="btn" onclick="hideModal()">わかった</button></div>'); return; }
+    ijModal('<div class="mid"><div style="font-size:46px">🎵</div><h2>いじりぃが <b>' + bk.length + '匹</b><br>お土産を置いて<br>ごっちゃんちに 遊びに行ったよ</h2><div class="got">' +
+      (bn.length ? 'なまず ' + bn.length + '匹：' + (food.length ? food.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join("") + ' 🧺エサ箱へ' : 'お腹は 空っぽだったよ') + '<br>' : '') +
+      (bf.length ? '🐡 ふぐ ' + bf.length + '匹：おたまが <b>' + days + '日分</b> 育ったよ🌱' : '') + '</div><p style="font-size:12px">' + who.map(esc).join("さん・") + 'さんから 来ていた子だよ。<br><span class="nw">3日たつと、お土産を置いて</span> <span class="nw">ごっちゃんちに 遊びに行っちゃうよ🎵</span></p></div>' +
+      '<div class="bot"><button class="btn" onclick="hideModal()">分かった</button></div>'); return; }
   if (D.gone){ var g = D.gone; D.gone = 0; bg("gone");
-    ijModal('<div class="mid"><div style="font-size:46px">🏠</div><h2>ごっちゃんちに<br>お引越ししたよ</h2><p>いじりぃ <b>' + g + 'ひき</b>が、<br>だれにも入れてもらえなくて<br>ごっちゃんちに お引越ししたよ。<br>また 金魚5ひきで 作れるよ😜</p></div><div class="bot"><button class="btn" onclick="hideModal()">わかった</button></div>'); return; }
+    ijModal('<div class="mid"><div style="font-size:46px">🏠</div><h2>ごっちゃんちに<br>お引越ししたよ</h2><p>いじりぃ <b>' + g + '匹</b>が、<br>誰にも入れてもらえなくて<br>ごっちゃんちに お引越ししたよ。<br>また 金魚5匹で 作れるよ😜</p></div><div class="bot"><button class="btn" onclick="hideModal()">分かった</button></div>'); return; }
   ijPinchHint();
 }
 // ---- 🎣 つりざお（「いまだ！」の字なし・フェイントあり・何回でも無料） ----
@@ -2474,20 +2473,20 @@ function ijPlan(){ var f = [], t = 1.2 + Math.random() * 1.2, n = Math.floor(Mat
 function ijTutDone(){ try { return localStorage.getItem("ike-fish-tut") === "1"; } catch (e) { return true; } }
 function ijFish(t){
   if (!ijTutDone()){ ijTut(t); return; }
-  ijModal('<div class="mid"><h2>🎣 ' + IJ_NM[t.kind] + 'を つる！</h2><div class="fishz" id="fz">' + BOB + '<div class="hint" id="fh">うきを よーく見てね…</div></div></div>' +
-    '<div class="bot"><button class="btnw" onclick="hideModal()">やめる</button> <button class="btnw" id="fhelp">？ つり方</button></div>');
+  ijModal('<div class="mid"><h2>🎣 ' + IJ_NM[t.kind] + 'を 釣る！</h2><div class="fishz" id="fz">' + BOB + '<div class="hint" id="fh">浮きを よーく見てね…</div></div></div>' +
+    '<div class="bot"><button class="btnw" onclick="hideModal()">やめる</button> <button class="btnw" id="fhelp">？ 釣り方</button></div>');
   var p = ijPlan(), F = FISHING = { t: t, st: "wait", tm: 0, feints: p.feints, bite: p.bite, win: .8, box: ijEl("fz"), feint: 0 };
   ijEl("fhelp").onclick = function(){ ijTut(t); };
   ijEl("fz").addEventListener("click", function(){
-    if (F.st === "wait"){ if (F.feint > 0){ F.st = "miss"; ijEl("fh").textContent = "それは フェイント！ にげられた〜💦 タップで もう一回（無料）"; return; }
-      ijEl("fh").textContent = "まだだよ〜 うきが ぐっと しずむまで まってね"; return; }
+    if (F.st === "wait"){ if (F.feint > 0){ F.st = "miss"; ijEl("fh").textContent = "それは フェイント！ 逃げられた〜💦 タップで もう一回（無料）"; return; }
+      ijEl("fh").textContent = "まだだよ〜 浮きが ぐっと 沈むまで 待ってね"; return; }
     if (F.st === "bite"){ F.st = "done"; ijCaught(t); return; }
-    if (F.st === "miss"){ var q = ijPlan(); F.st = "wait"; F.tm = 0; F.feints = q.feints; F.bite = q.bite; F.feint = 0; ijEl("fh").textContent = "うきを よーく見てね…"; }
+    if (F.st === "miss"){ var q = ijPlan(); F.st = "wait"; F.tm = 0; F.feints = q.feints; F.bite = q.bite; F.feint = 0; ijEl("fh").textContent = "浮きを よーく見てね…"; }
   });
 }
 function ijTut(t){   // はじめての1回だけ（［？ つり方］で いつでも）
-  ijModal('<div class="mid"><h2>🎣 つり方</h2><div class="fishz" id="tz" style="height:150px;cursor:default">' + BOB + '<div class="hint" id="th"></div></div>' +
-    '<div class="got" style="font-size:12.5px">🎈 うきが <b>ぷかぷか</b>… まだだよ<br>😗 <b>ぴくっ</b>と少し動くのは フェイント。まだだよ！<br>🎣 <b>ぐっと しずんだら</b>、すぐ タップ！<br>💦 にげられても、何回でも 無料で やりなおせるよ</div></div>' +
+  ijModal('<div class="mid"><h2>🎣 釣り方</h2><div class="fishz" id="tz" style="height:150px;cursor:default">' + BOB + '<div class="hint" id="th"></div></div>' +
+    '<div class="got" style="font-size:12.5px">🎈 浮きが <b>ぷかぷか</b>… まだだよ<br>😗 <b>ぴくっ</b>と少し動くのは フェイント。まだだよ！<br>🎣 <b>ぐっと 沈んだら</b>、すぐ タップ！<br>💦 逃げられても、何回でも 無料で やり直せるよ</div></div>' +
     '<div class="bot"><button class="btn or" id="tgo">🎣 やってみる！</button></div>');
   IJ_TUT = { tm: 0 }; ijEl("tgo").onclick = function(){ try { localStorage.setItem("ike-fish-tut", "1"); } catch (e) {} ijFish(t); };
 }
@@ -2498,23 +2497,23 @@ function ijFishStep(dt, T){
   var base = Math.sin(T * 3) * 2.5;
   if (IJ_TUT && ijEl("tz")){ IJ_TUT.tm = (IJ_TUT.tm + dt) % 5; var u = IJ_TUT.tm, dy = base, ring = 0, txt = "ぷかぷか… まだだよ";
     if (u > 1.6 && u < 2){ dy = base + 4 * Math.sin((u - 1.6) / .4 * Math.PI); txt = "ぴくっ … フェイント！まだだよ"; }
-    else if (u > 3.4 && u < 4.4){ dy = 16 + Math.sin(T * 30) * 2; ring = u - 3.4; txt = "ぐっと しずんだ！ いま タップ！"; }
+    else if (u > 3.4 && u < 4.4){ dy = 16 + Math.sin(T * 30) * 2; ring = u - 3.4; txt = "ぐっと 沈んだ！ 今 タップ！"; }
     ijBob(ijEl("tz"), dy, ring); ijEl("th").textContent = txt; return; }
   var F = FISHING; if (!F || !document.body.contains(F.box)) return; F.tm += dt;
   var dy2 = base, ring2 = 0;
   if (F.st === "wait"){ F.feint = 0; F.feints.forEach(function(ft){ var k = F.tm - ft; if (k > 0 && k < .4){ F.feint = 1; dy2 = base + 4 * Math.sin(k / .4 * Math.PI); } }); if (F.tm > F.bite){ F.st = "bite"; F.tm = 0; } }
-  if (F.st === "bite"){ dy2 = 16 + Math.sin(T * 30) * 2; ring2 = Math.min(1, F.tm / F.win); if (F.tm > F.win){ F.st = "miss"; ijEl("fh").textContent = "おそかった〜 にげられた💦 タップで もう一回（無料）"; } }
+  if (F.st === "bite"){ dy2 = 16 + Math.sin(T * 30) * 2; ring2 = Math.min(1, F.tm / F.win); if (F.tm > F.win){ F.st = "miss"; ijEl("fh").textContent = "遅かった〜 逃げられた💦 タップで もう一回（無料）"; } }
   ijBob(F.box, dy2, ring2);
 }
 function ijCaught(t){
-  ijEl("fh").textContent = "つれた〜！🎣"; var res = api("catch", { id: t.iid });
+  ijEl("fh").textContent = "釣れた〜！🎣"; var res = api("catch", { id: t.iid });
   setTimeout(function(){
     FISHING = null; hideModal(); t.out = .001; t.how = "rod"; DPBGM.sfx("poi");
     res.then(function(j){ apply(j); var d = j.did || {}, h;
       if (d.caught === "n"){
-        h = '<canvas class="pic" data-pic="n"></canvas><h2>つれた！<br>なまずが はき出したよ</h2>' + (d.st.length ? '<div class="got">横取りされたエサ：' + d.st.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join(" ") + '<br>⬇ ワンランク上に なって もどってきた！<br>' + d.back.map(function(k){ return IJ_FOOD[k][0] + IJ_FOOD[k][1]; }).join("・") + '</div><p>🧺 エサばこに 入れたよ</p>'
-          : '<p>おなかは からっぽだったよ。<br>エサを とられる前に つれたね！</p>');
-      } else h = '<canvas class="pic" data-pic="f"></canvas><h2>つれた！<br>🐡 ふく（福）が来た！</h2><div class="got">取られていた育ち：' + (d.days - 1) + '日ぶん<br>⬇ 福の おまけ ＋1日<br>おたまが <b>' + d.days + '日ぶん</b> 育ったよ🌱</div>';
+        h = '<canvas class="pic" data-pic="n"></canvas><h2>釣れた！<br>なまずが はき出したよ</h2>' + (d.st.length ? '<div class="got">横取りされたエサ：' + d.st.map(function(k){ return (IJ_FOOD[k] || ["?"])[0]; }).join(" ") + '<br>⬇ ワンランク上に なって 戻ってきた！<br>' + d.back.map(function(k){ return IJ_FOOD[k][0] + IJ_FOOD[k][1]; }).join("・") + '</div><p>🧺 エサ箱に 入れたよ</p>'
+          : '<p>お腹は 空っぽだったよ。<br>エサを 取られる前に 釣れたね！</p>');
+      } else h = '<canvas class="pic" data-pic="f"></canvas><h2>釣れた！<br>🐡 福が来た！</h2><div class="got">取られていた育ち：' + (d.days - 1) + '日分<br>⬇ 福の おまけ ＋1日<br>おたまが <b>' + d.days + '日分</b> 育ったよ🌱</div>';
       setTimeout(function(){ drawAll(); ijModal('<div class="mid">' + h + '</div><div class="bot"><button class="btn" id="ijok">やったー！</button></div>');
         ijEl("ijok").onclick = function(){ hideModal(); if (d.born && d.born.length) bornShowL(d.born); }; }, 900);
     }, function(e){ toast(e.message); api("ike").then(function(j){ apply(j); drawAll(); }); });
@@ -2554,7 +2553,7 @@ ijEl("zbtn").addEventListener("click", function(){ setZK(1); });
   function end(){ if (PAN && PAN.moved) PANNED = Date.now(); PAN = null; sc.classList.remove("pan"); }
   sc.addEventListener("pointerup", end); sc.addEventListener("pointercancel", end);
 })();
-function ijPinchHint(){ var d = false; try { d = localStorage.getItem("ike-pinch1") === "1"; localStorage.setItem("ike-pinch1", "1"); } catch (e) { d = true; } if (!d) setTimeout(function(){ toast("🔍 池は 2本指で ひろげると 大きくできるよ"); }, 800); }
+function ijPinchHint(){ var d = false; try { d = localStorage.getItem("ike-pinch1") === "1"; localStorage.setItem("ike-pinch1", "1"); } catch (e) { d = true; } if (!d) setTimeout(function(){ toast("🔍 池は 2本指で 広げると 大きくできるよ"); }, 800); }
 
 // ---- はじまり ----
 function boot(){
@@ -2566,7 +2565,7 @@ function boot(){
     token = liff.getIDToken();
     return api("ike").then(function(j){
       if (!j.member){ gate("<b>わたしの池</b>は、ドラパンの公式LINEに登録している人が遊べるよ🐰<br>公式LINEで「<b>登録</b>」と送ってね。"); return; }
-      if (j.closed){ gate("🐸<br><b>わたしの池</b>は、もうすぐはじまるよ！<br>じゅんび中なので、もう少し待っててね🐰"); return; }
+      if (j.closed){ gate("🐸<br><b>わたしの池</b>は、もうすぐ始まるよ！<br>準備中なので、もう少し待っててね🐰"); return; }
       apply(j);
       document.getElementById("gate").hidden = true; document.getElementById("app").hidden = false;
       drawAll(); tadInit(); wxInit();
@@ -2579,7 +2578,7 @@ function boot(){
       var lo = 0; try { lo = +localStorage.getItem("ike-lastoid") || 0; } catch (e) {}
       var no = D.otama.filter(function(o){ return o.id > lo; }).length, mo = Math.max.apply(null, [lo].concat(D.otama.map(function(o){ return o.id; })));
       try { localStorage.setItem("ike-lastoid", mo); } catch (e) {}
-      if (lo && no && !(last && nw.length)) toast("🌿 おたまが " + no + "ひき わたしの池に来たよ！ タップしてみてね");
+      if (lo && no && !(last && nw.length)) toast("🌿 おたまが " + no + "匹 わたしの池に来たよ！ タップしてみてね");
     });
   }).catch(function(e){ gate("うまく開けなかったよ…もう一度開いてみてね🐰<br><small>" + esc(e.message) + "</small>"); });
 }
@@ -2587,20 +2586,20 @@ DPBGM.mount(document.querySelector("header"));   // ★1202 🎵音楽・🔔効
 DPBGM.want("ike");   // ★1202 わたしの池の曲（🎵のとき。iPhoneは画面をさわったら鳴りはじめる）
 boot();
 </script>
-<script src="sanpo_gift.js?v=1209a"></script>
-<script src="sanpo_parts.js?v=1212e"></script>
+<script src="sanpo_gift.js?v=1271a"></script>
+<script src="sanpo_parts.js?v=1271b"></script>
 <script>
 // ★1205f 🎁 プレゼントを開けたあと（エサ＝わたしの池で すぐ使う・エサばこ／デコ＝たまたまさんぽへ）
 var SP_GF = "";
 function spGfMark(){ document.querySelectorAll('#mIn button[onclick*="\'' + SP_GF + '\'"]').forEach(function(b){ b.style.outline = "3px solid #FF5FA0"; b.style.boxShadow = "0 0 0 6px rgba(255,95,160,.25)"; b.insertAdjacentHTML("afterbegin", '<span style="position:absolute;margin:-18px 0 0 -6px;font-size:16px">🎁</span>'); b.addEventListener("click", function(){ SP_GF = ""; }); }); }
 function spFeedHint(k, n){
   var has = D && ((D.otama || []).length || (D.mamas || []).some(function(m){ return !m.away; }));
-  if (!has){ toast("🧺 " + n + " を エサばこに入れたよ（おたまが来たら使えるよ）"); return; }
+  if (!has){ toast("🧺 " + n + " を エサ箱に入れたよ（おたまが来たら使えるよ）"); return; }
   SP_GF = k; toast("🎁 " + n + " を あげたい おたまを タップしてね");
 }
 SPGIFT.init({ bottom: 18, token: function(){ return token; }, toast: function(m){ toast(m); }, done: function(r){
   if (!r.food){ location.href = "sanpo.html#mine" + (r.w === "pond" ? "" : "&box"); return; }
-  api("ike", { _q: 1 }).then(function(j){ apply(j); drawAll(); if (r.how === "use") spFeedHint(r.k, r.n); else toast("🧺 " + r.n + " を エサばこに入れたよ（おたまをタップすると使えるよ）"); }, function(e){ toast(e.message); });
+  api("ike", { _q: 1 }).then(function(j){ apply(j); drawAll(); if (r.how === "use") spFeedHint(r.k, r.n); else toast("🧺 " + r.n + " を エサ箱に入れたよ（おたまをタップすると使えるよ）"); }, function(e){ toast(e.message); });
 } });
 if (window.SP_LAST) SPGIFT.set(SP_LAST.pend);
 (function(){ var m = location.hash.match(/feed=(\w+)/); if (!m) return; try { history.replaceState(null, "", location.pathname); } catch (e) {}

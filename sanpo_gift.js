@@ -4,6 +4,9 @@
 var SPGIFT = (function(){
   var URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec";
   var FE = { tasty: "🍓", feast: "🍰", dinner: "👑", milk: "🍼", pudding: "🍮" };
+  // ★1271a 係から来る名前（ひらがな）を 画面では漢字に（sanpo_parts.js と同じ名前）
+  var KN = { tasty: "美味しいエサ", dinner: "豪華ディナー", tenbou: "点棒の柵", slide: "滑り台", fountain: "おたまの噴水", kadan: "花壇", sakuraki: "桜の木", tanabata: "七夕の笹", takoyaki: "おたまのたこ焼き屋台",
+    wataame: "綿あめ屋台", ringoame: "りんご飴屋台", wanage: "輪投げ屋台", fuusen: "風船売り", fesfood: "食べ物屋台セット", fesplay: "遊び屋台セット", yuenchi: "遊園地セット" };
   var O = null, P = [], btn = null, busy = false;
   function rid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -29,26 +32,26 @@ var SPGIFT = (function(){
     '.spg .n2{font-size:11.5px;color:#7A6A8E;margin:8px 0 0}' +
     '.spg-inl{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin:4px 0 2px;padding:0 8px;border-radius:14px;border:0;background:linear-gradient(160deg,#B79BFF,#7E57C2);color:#fff;font:inherit;font-weight:800;font-size:13.5px;overflow:hidden;white-space:nowrap;box-shadow:0 3px 0 #5E3EA0;cursor:pointer}.spg-inl[hidden],.spg-btn[hidden]{display:none}.spg-inl b{font-size:16px;margin:0 1px}.spg-inl .go{background:#fff;color:#7E57C2;border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}';
     document.head.appendChild(s); }
-  function init(o){ O = o; css(); btn = document.createElement("button"); btn.type = "button"; btn.hidden = true; btn.setAttribute("aria-label", "とどいたプレゼントを開ける");
-    if (O.host){ btn.className = "spg-inl"; btn.innerHTML = '<span class="t">🎁 プレゼントが<b>0</b>こ届いたよ</span><span class="go">あける</span>'; O.host.parentNode.insertBefore(btn, O.host); }
+  function init(o){ O = o; css(); btn = document.createElement("button"); btn.type = "button"; btn.hidden = true; btn.setAttribute("aria-label", "届いたプレゼントを開ける");
+    if (O.host){ btn.className = "spg-inl"; btn.innerHTML = '<span class="t">🎁 プレゼントが<b>0</b>個届いたよ</span><span class="go">開ける</span>'; O.host.parentNode.insertBefore(btn, O.host); }
     else { btn.className = "spg-btn"; btn.innerHTML = '🎁<b>0</b>'; document.body.appendChild(btn); }
     btn.onclick = function(){ if (P[0]) open(P[0].id); }; if (P.length) set(P); }
-  function set(p){ P = (p || []).slice(); if (!btn) return; btn.hidden = !P.length; btn.querySelector("b").textContent = P.length; }
+  function set(p){ P = (p || []).slice(); P.forEach(function(g){ if (KN[g.k]) g.n = KN[g.k]; }); if (!btn) return; btn.hidden = !P.length; btn.querySelector("b").textContent = P.length; }
   function art(k){ try { if (window.artOf && ((window.DEC && DEC[k]) || (window.FOOD && FOOD[k]))) return artOf(k); } catch (e) {} return FE[k] || "🎁"; }
   function open(id){
     var g = null; P.forEach(function(x){ if (x.id === id) g = x; }); if (!g || busy) return;
     var food = !!FE[g.k], ty = false, bg = document.createElement("div"); bg.className = "spg-bg";
     bg.innerHTML = '<div class="spg" role="dialog" aria-modal="true"><h3>🎁 プレゼントが届いたよ！</h3><div class="art">' + art(g.k) + '</div>' +
       '<div class="who"><b>' + esc(g.from) + '</b> さんから</div><div class="nm">' + esc(g.n || g.k) + '</div>' +
-      '<div class="ch">' + (food ? '<button type="button" data-h="use">🍽 すぐ使う<small>わたしの池で あげる</small></button><button type="button" class="box" data-h="box">🧺 エサばこに入れる<small>あとで使える</small></button>'
-        : '<button type="button" data-h="put">🐸 すぐ飾る<small>わたしの池に置く</small></button><button type="button" class="box" data-h="box">🧺 デコばこに入れる<small>あとで飾れる</small></button>') + '</div>' +
-      '<button type="button" class="ty">💕 ありがとうも送る</button><div class="n2">ありがとうは押さなくても大丈夫だよ</div><button type="button" class="later">あとで あける</button></div>';
+      '<div class="ch">' + (food ? '<button type="button" data-h="use">🍽 すぐ使う<small>わたしの池で あげる</small></button><button type="button" class="box" data-h="box">🧺 エサ箱に入れる<small>後で使える</small></button>'
+        : '<button type="button" data-h="put">🐸 すぐ飾る<small>わたしの池に置く</small></button><button type="button" class="box" data-h="box">🧺 デコ箱に入れる<small>後で飾れる</small></button>') + '</div>' +
+      '<button type="button" class="ty">💕 ありがとうも送る</button><div class="n2">ありがとうは押さなくても大丈夫だよ</div><button type="button" class="later">後で 開ける</button></div>';
     document.body.appendChild(bg);
     bg.querySelector(".ty").onclick = function(){ ty = !ty; this.classList.toggle("on", ty); this.textContent = ty ? "💕 ありがとうも送る ✓" : "💕 ありがとうも送る"; };
     bg.querySelector(".later").onclick = function(){ bg.remove(); };
     bg.addEventListener("click", function(e){ if (e.target === bg) bg.remove(); });
     bg.querySelectorAll(".ch button").forEach(function(b){ b.onclick = function(){
-      if (busy) return; busy = true; bg.querySelectorAll("button").forEach(function(x){ x.disabled = true; }); b.textContent = "あけているよ…";
+      if (busy) return; busy = true; bg.querySelectorAll("button").forEach(function(x){ x.disabled = true; }); b.textContent = "開けているよ…";
       call("open", { id: g.id, how: b.dataset.h }).then(function(j){
         busy = false; bg.remove();
         if (ty) call("thanks", { id: g.id }).catch(function(){});
