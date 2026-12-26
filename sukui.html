@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1271c】12/26 📣 サービスタイム終了のお知らせの窓（1回だけ・1/31まで）＝xmasEnd。ほかは 1271b のまま */
 /* ★【1271a】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
 /* ★【新1209h】12/10 ステージの作り直し：🌙夜の池の3倍は1日5回まで・夜の池は ほしい牌が光らない・😳おたまのけいかい（技A ぽちゃん／B あわてすくい／C ぴょん）・⭐今日のおすすめ池1.5倍・練習をなくした・たまたまさんぽの赤い●はなし（係【新1209h】といっしょに） */
 /* VOICE: 縁日の金魚すくいみたいに、にぎやかでやさしい
@@ -169,6 +170,10 @@ body{touch-action:manipulation}
 .tk{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:2px dashed #E8901A;border-radius:14px;padding:6px 10px;margin-bottom:6px;font-size:13px}
 .tk b{font-size:15px;color:#B05A00}.tk.used{opacity:.55;border-style:solid}
 .tk button{flex:none;white-space:nowrap;line-height:1.3;border:2px solid #E8901A;background:#fff;color:#B05A00;border-radius:999px;font:inherit;font-weight:800;font-size:12px;padding:5px 10px;min-height:36px;cursor:pointer}
+.osr{position:fixed;inset:0;z-index:950;background:rgba(20,50,60,.55);display:flex;align-items:center;justify-content:center;padding:16px}   /* ★1271c 📣 お知らせの窓 */
+.osr>div{width:100%;max-width:360px;max-height:92vh;overflow:auto;background:#fff;border-radius:24px;padding:20px 16px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.osr small{display:block;font-size:13px;font-weight:800;color:#E0407A}.osr h2{margin:4px 0 6px;font-size:19px;line-height:1.5}.osr p{margin:0 0 10px;font-size:14.5px;line-height:1.8}
+.osr .now{background:#FFF3C4;border:2px solid #E8B92E;border-radius:16px;padding:10px 8px;font-weight:800}.osr .now b{font-size:21px;color:#D6336C}
 .gate{text-align:center;padding:26px 16px;font-size:14px;line-height:1.8;background:#fff;border:2px solid #9FD8D0;border-radius:16px}
 .stgs button.lock{opacity:.45;cursor:default}
 .stgs button.off{opacity:.5;background:#F2F2F2;border-color:#CCC;color:#888}
@@ -2199,6 +2204,15 @@ document.getElementById("testbox").addEventListener("click", function(e){
     apply(j); lvButtons(); reset(); toast(b.dataset.t === "tgama" ? "🪙 お試しラビを100足したよ" + (j && j.gama != null ? "（今 " + j.gama + "）" : "") : "できたよ🌿");
   }).catch(function(er){ toast(er.message); });
 });
+// ★1271c 📣 クリスマスのサービスタイム（700匹）終了のお知らせ：「分かった！」を押すまで出る・押したら もう出ない・2027/1/31まで
+function xmasEnd(){
+  try { if (Date.now() > Date.UTC(2027, 0, 31, 15) || localStorage.getItem("sukui-osr1226")) return; } catch (e) { return; }
+  var d = document.createElement("div"); d.className = "osr"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+  d.innerHTML = '<div><small>📣 お知らせ</small><h2>🎄 クリスマスの サービスタイムは 終わりました！</h2><p>たくさん 遊んでくれて ありがとう💕</p>' +
+    '<p class="now">これからは、<b>1,500匹</b> すくうごとに、<br>おたまが 1匹 わたしの池に 来るよ。</p><p>今まで ためた分は、そのまま 使えるから 安心してね🐸</p><button type="button" class="btn">分かった！</button></div>';
+  d.querySelector("button").onclick = function(){ try { localStorage.setItem("sukui-osr1226", "1"); } catch (e) {} d.remove(); };
+  document.body.appendChild(d);
+}
 function boot(){
   if (!window.liff){ gate("LINEのアプリから開いてね🐰"); return; }
   liff.init({ liffId: LIFF_ID }).then(function(){
@@ -2209,7 +2223,7 @@ function boot(){
       if (j.closed){ gate(document.querySelector("header .tadsvg").outerHTML.replace("tadsvg", "tadsvg g") + "<br><b>ポイ活おたま</b>は、もうすぐ始まるよ！<br>準備中なので、もう少し待っててね🐰"); return; }
       apply(j);
       document.getElementById("gate").hidden = true; document.getElementById("app").hidden = false;
-      recall(); lvButtons(); fitPond(); size(); reset();
+      recall(); lvButtons(); fitPond(); size(); reset(); xmasEnd();
     });
   }).catch(function(e){ gate("うまく開けなかったよ…もう一度開いてみてね🐰<br><small>" + esc(e.message) + "</small>"); });
 }
