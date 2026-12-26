@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1272a】12/26 🔋 電池の直し：池の絵は1秒30回（さわっている間は60回）・窓が開いている時や1分さわらない時は もっと少なく・池が画面の外なら止める・こまかさは2倍まで */
 /* ★【1271b】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
 /* ★【新1217c】12/17 😜 いじりぃ：［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す（笛が鳴って1列で行進・3秒）］・🎣つりざおと「くわしく」はなくした・3日たつと お土産をおいて ごっちゃんちに遊びに行く・1つの池に10ぴきまで（係【新1217c】といっしょに入れてね） */
 /* ★【新1212h】12/12 版の番号だけ上げた（ver.txt と そろえる） */
@@ -128,7 +129,8 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 .lotus{font-size:16px}
 .ripple{position:absolute;border:2px solid rgba(255,255,255,.7);border-radius:50%;width:10px;height:6px;transform:translate(-50%,-50%);animation:rip 1.6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{width:90px;height:40px;opacity:0}}
-.amb{animation:rip 3.2s ease-out infinite}
+body.still .frog .in,body.still .amb,body.still .dk *,body.still .dk,body.still .thx *,body.still .stars *,body.still .snowf *,body.still .bulb{animation-play-state:paused!important}   /* ★1272a 1分さわらない時は 飾りも休む */
+.amb{width:90px;height:40px;animation:amb 3.2s ease-out infinite}@keyframes amb{from{transform:translate(-50%,-50%) scale(.11,.15)}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .frog{position:absolute;transform:translate(-50%,-92%);cursor:grab;transition:left .8s ease-in-out,top .8s ease-in-out;touch-action:none}
 .frog.drag{transition:none;z-index:500!important;cursor:grabbing}.frog.drag .in{animation:none;transform:scale(1.35) translateY(-12%);filter:drop-shadow(0 8px 6px rgba(0,40,80,.35))}
 .frog .in{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -273,8 +275,8 @@ h3{margin:4px 0 6px;font-size:15px;color:#1C5D8C}
 .hide{display:none!important}
 .visbar{position:relative;overflow:hidden;margin:0 0 8px;padding:8px 12px;border-radius:14px;background:#FF5FA0;color:#fff;font-weight:800;font-size:13.5px;line-height:1.55;box-shadow:0 3px 0 #D94784}
 .visbar b{font-size:17px;color:#FFF59A}
-.visbar::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:visShine 3.2s ease-in-out infinite}
-@keyframes visShine{0%,55%{left:-60%}100%{left:130%}}
+.visbar::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;transform:translateX(-150%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:visShine 3.2s ease-in-out 3 both}
+@keyframes visShine{0%,55%{transform:translateX(-150%)}100%{transform:translateX(330%)}}
 .visbar .vsub{display:block;font-size:12px;font-weight:700;margin-top:2px}
 .visbar a,.visbar button{display:inline-block;margin-top:5px;margin-right:4px;padding:3px 10px;border:0;border-radius:999px;background:#fff;color:#D94784;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;position:relative;z-index:1}
 /* ★1204a シンプル画面 */
@@ -845,9 +847,9 @@ function startSong(id){
   function sched(){
     if (MUSIC !== my) return;
     if (next < AC.currentTime) next = AC.currentTime + .05;   // スマホが一度ねむったときは、いまから続ける
-    while (next < AC.currentTime + .3){ S.custom(next, k); next += step; k++; }
+    while (next < AC.currentTime + .5){ S.custom(next, k); next += step; k++; }
   }
-  sched(); TIMER = setInterval(sched, 60);
+  sched(); TIMER = setInterval(sched, 150);
 }
 // とめる：音の通り道をそっと小さくして消す（先に予約した音も、ずっと鳴る音も止まる）
 function stopSong(fade){
@@ -892,6 +894,9 @@ function mount(el, split){
   });
   el.appendChild(d); draw();
 }
+// ★1272a 🔋 音を鳴らしていない時は、音の機械を休ませる（さわれば また鳴る）
+var TOUCH = Date.now(); document.addEventListener("pointerdown", function(){ TOUCH = Date.now(); }, true);
+setInterval(function(){ if (AC && AC.state === "running" && !CUR && Date.now() - TOUCH > 8000 && !(document.body.classList.contains("inplay") && (document.getElementById("result") || {}).hidden)){ try { AC.suspend(); } catch (e) {} } }, 5000);
 // スマホが画面をはなれたら止める・もどったら続ける
 document.addEventListener("visibilitychange", function(){
   if (!AC) return;
@@ -955,7 +960,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1271b";
+var APPV = "1272a";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
@@ -1202,8 +1207,18 @@ function drawPond(){
 // ---- おじゃま金魚：ポイ活でまちがえてすくうと、池に入る（池では正体がばれてオレンジ色） ----
 var TADS = [], FISH = [], MTADS = [], tcv = null, tcx = null, TW = 0, TH = 0, WPATH = null;
 function swimmer(fish){ var x, y; do { x = 12 + Math.random() * 78; y = 32 + Math.random() * 56; } while (!inPond(x, y)); return { x: x / 100 * TW, y: y / 100 * TH, a: Math.random() * 6.28, ph: Math.random() * 6, sp: fish ? 34 + Math.random() * 12 : 10 + Math.random() * 10, flee: 0, turn: 0, fish: fish }; }
+// ★1272a 🔋 電池：こまかさは2倍まで・大きな紙は ほどほどに
+function pdr(w){ return Math.min(2, window.devicePixelRatio || 1, 1100 / Math.max(1, w || 1)); }
+// 1秒に何回かくか：さわっている間は60回・ふだんは30回・窓が開いている時は12回・1分さわらない時は10回（池が画面の外なら かかない）
+var TOUCHED = performance.now(), DOWN = 0;
+["pointerdown", "pointermove", "pointerup", "touchstart", "touchmove", "wheel", "scroll"].forEach(function(k){ window.addEventListener(k, function(){ TOUCHED = performance.now(); if (STILL) still(false); }, { capture: true, passive: true }); });
+var STILL = false;
+function still(on){ STILL = on; document.body.classList.toggle("still", on); }
+function gapOf(now, win){ var idle = now - TOUCHED; if (idle > 60000){ if (!STILL) still(true); return 95; } return win ? 80 : idle < 400 ? 13 : 28; }
+var SEEN_P = true, SEEN_IO = null, SEEN_EL = null;
+function pondSeen(el){ if (el && el !== SEEN_EL && window.IntersectionObserver){ if (SEEN_IO) SEEN_IO.disconnect(); SEEN_EL = el; SEEN_P = true; SEEN_IO = new IntersectionObserver(function(es){ SEEN_P = es[es.length - 1].isIntersecting; }); SEEN_IO.observe(el); } return SEEN_P; }
 function tadInit(){
-  tcv = document.getElementById("tcv"); if (!tcv) return; var r = pondEl.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  tcv = document.getElementById("tcv"); if (!tcv) return; var r = pondEl.getBoundingClientRect(), dpr = pdr(r.width);
   if (!r.width){ tcx = null; return; }   // 池が見えていないときは、あとで
   TW = r.width; TH = r.height; tcv.width = TW * dpr; tcv.height = TH * dpr; tcx = tcv.getContext("2d"); tcx.setTransform(dpr, 0, 0, dpr, 0, 0);
   WPATH = new Path2D(); WPATH.addPath(new Path2D(WATER), new DOMMatrix().scale(TW / 400, TH / 300));
@@ -1418,7 +1433,7 @@ function drawScoop(f){
 // ---- 天気（☔雨・⛄雪・☀️キラキラ）：池の上に描く ----
 var WP = [], wcx = null, WWW = 0, WHH = 0, wRip = [];
 function wxInit(){ var c = document.getElementById("wcv"); if (!c) return; var r = pondEl.getBoundingClientRect(); if (!r.width){ wcx = null; return; }
-  var dpr = window.devicePixelRatio || 1; WWW = r.width; WHH = r.height; c.width = WWW * dpr; c.height = WHH * dpr; wcx = c.getContext("2d"); wcx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var dpr = pdr(r.width); WWW = r.width; WHH = r.height; c.width = WWW * dpr; c.height = WHH * dpr; wcx = c.getContext("2d"); wcx.setTransform(dpr, 0, 0, dpr, 0, 0);
   var want = D.wx === "rain" ? 70 : D.wx === "snow" ? 45 : D.wx === "sun" ? 14 : 0; WP = []; for (var i = 0; i < want; i++) WP.push(newP(true)); }
 function newP(any){ return { x: Math.random() * WWW, y: any ? Math.random() * WHH : -10, v: D.wx === "rain" ? 260 + Math.random() * 120 : 20 + Math.random() * 20, ph: Math.random() * 6, life: Math.random() * 3 }; }
 function wxStep(dt){
@@ -1437,8 +1452,11 @@ function wxStep(dt){
       wcx.fillRect(-.8, -6, 1.6, 12); wcx.fillRect(-6, -.8, 12, 1.6); wcx.restore(); });
   }
 }
-function WPATH_HIT(x, y){ return WPATH && tcx ? tcx.isPointInPath(WPATH, x * (window.devicePixelRatio || 1), y * (window.devicePixelRatio || 1)) : true; }
-var lastT = 0; (function loop(now){ var dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now; if (!document.getElementById("ike").classList.contains("hide")){ tadStep(dt, now); wxStep(dt); } requestAnimationFrame(loop); })(0);
+function WPATH_HIT(x, y){ return WPATH && tcx ? tcx.isPointInPath(WPATH, x * pdr(TW), y * pdr(TW)) : true; }
+var lastT = 0; (function loop(now){ requestAnimationFrame(loop);
+  var pic = IJ_PICS && IJ_PICS.length || FISHING;   // 窓の中の いじりぃの絵も ここで動く
+  if (now - lastT < gapOf(now, !pic && !document.getElementById("modal").hidden) || document.getElementById("ike").classList.contains("hide") || !(pondSeen(pondEl) || pic)) return;
+  var dt = Math.min(.1, (now - lastT) / 1000 || 0); lastT = now; tadStep(dt, now); wxStep(dt); })(0);
 window.addEventListener("resize", function(){ var o = TADS.concat(FISH).map(function(t){ return [t.x / TW, t.y / TH]; }); var ot = TADS.length; tadInit(); TADS.concat(FISH).forEach(function(t, i){ if (o[i]){ t.x = o[i][0] * TW; t.y = o[i][1] * TH; } }); });
 function scoopFish(f){
   f.out = .001;
@@ -1622,7 +1640,7 @@ function mamaPicDraw(cv, g, now){
 }
 function mamaAnim(){ if (mamaAnim.on) return; mamaAnim.on = 1;
   (function f(now){ var cvs = document.querySelectorAll("#mIn canvas.mmcv"); if (!cvs.length || document.getElementById("modal").hidden){ mamaAnim.on = 0; return; }
-    cvs.forEach(function(cv){ mamaPicDraw(cv, +cv.dataset.g, now); }); requestAnimationFrame(f); })(performance.now()); }
+    if (!(now - mamaAnim.t < 28)){ mamaAnim.t = now; cvs.forEach(function(cv){ mamaPicDraw(cv, +cv.dataset.g, now); }); } requestAnimationFrame(f); })(performance.now()); }
 function cherry(i){ var m = D.mamas[i]; if (!m || m.away || !D.visit || D.cherryDay) return;
   act("cherry", { id: m.id }).then(function(j){ var c = j.did && j.did.cherry;
     if (c === "mama"){ hideModal(); bornShow(j.did.born, "💕 ママおたまが、🍒さくらんぼ" + MAMA_NEED + "個で大きくなって…"); return; }
@@ -2363,7 +2381,7 @@ function ijFishId(id){ var t = IJIS.filter(function(x){ return x.iid === id && !
 var _ijTadStep = tadStep;
 tadStep = function(dt, now){ _ijTadStep(dt, now); ijStep(dt, now); };
 // 窓の中の 小さい絵（canvas data-pic="n" / "f"）
-function ijPic(cv){ var d = window.devicePixelRatio || 1, w = cv.clientWidth || 100, h = cv.clientHeight || 80; cv.width = w * d; cv.height = h * d; IJ_PICS.push({ cv: cv, w: w, h: h, d: d, ph: Math.random() * 6, kind: cv.dataset.pic, pk: 0, nx: 1 + Math.random() * 2 }); }
+function ijPic(cv){ var d = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth || 100, h = cv.clientHeight || 80; cv.width = w * d; cv.height = h * d; IJ_PICS.push({ cv: cv, w: w, h: h, d: d, ph: Math.random() * 6, kind: cv.dataset.pic, pk: 0, nx: 1 + Math.random() * 2 }); }
 function ijPicsIn(el){ (el || document).querySelectorAll("canvas[data-pic]").forEach(function(cv){ if (!cv._p){ cv._p = 1; ijPic(cv); } }); }
 function ijPics(dt, T){
   IJ_PICS = IJ_PICS.filter(function(p){ return document.body.contains(p.cv); });
