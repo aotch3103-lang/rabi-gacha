@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1273b】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1273c】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -502,7 +502,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1273b", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1273c", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -511,7 +511,7 @@ let toastT = 0; function toast(m) { const e = $("toast"); e.textContent = m; e.c
 function gate(h) { $("app").hidden = true; const g = $("gate"); g.hidden = false; g.innerHTML = h; }
 function relogin() { try { liff.logout(); } catch (e) {} liff.login({ redirectUri: location.href }); }
 // お願いは 1つずつ 順番に。答えが 来なかった時は 同じ番号で もう1回だけ（ラビは 2回 へらない）
-function api(op, x) {
+function api(op, x) {   // ★a・t・op・r は お願いの 番号などに 使う 名前。中身の 名前には 使わない（1273c：かんけいの r が ぶつかっていた）
   const body = JSON.stringify(Object.assign({}, x, { a: "suisou", t: token, op, r: rid() })), once = () => fetch(GAS_URL, { method: "POST", body }).then(r => r.json());
   const p = QUE.then(() => once().catch(() => new Promise(r => setTimeout(r, 1500)).then(once)).catch(() => { throw new Error("電波が 届かなかったみたい。もう一度 押してね🐰"); })).then(j => { if (j && j.login) { relogin(); throw new Error("LINEの ログインを やり直すね🐰"); } if (!j || !j.ok) throw new Error((j && j.error) || "うまく つながらなかったよ🐰"); return j; });
   QUE = p.catch(() => {}); return p;
@@ -899,7 +899,7 @@ HOME.awa = {
   // かわった物だけ 係へ（なかよし・ミサンガ・写真・ラビは done・rep・snack・buy で）
   put(q) { if (!away) return; const c = v => v == null ? null : JSON.parse(JSON.stringify(v)), ne = (a, b) => JSON.stringify(a == null ? null : a) !== JSON.stringify(b == null ? null : b);
     if (q.me && ne(q.me, away.me1 || S.me)) { S.me = away.me1 = c(q.me); act("me", { m: S.me }); } if (MAMA && ne(q.mm, S.mm)) { S.mm = q.mm; act("mm", { v: q.mm }); }
-    Object.keys(q.rl || {}).forEach(k => { if (q.rl[k] !== (S.rl || {})[k] && TYPES[k]) { S.rl = Object.assign({}, S.rl, { [k]: q.rl[k] }); act("rel", { k, r: q.rl[k] }); } }); if (ne(q.aw, S.aw)) { S.aw = q.aw; away.aw = 1; } },
+    Object.keys(q.rl || {}).forEach(k => { if (q.rl[k] !== (S.rl || {})[k] && TYPES[k]) { S.rl = Object.assign({}, S.rl, { [k]: q.rl[k] }); act("rel", { k, rl: q.rl[k] }); } }); if (ne(q.aw, S.aw)) { S.aw = q.aw; away.aw = 1; } },
   snack() { S.rabi -= 5; act("awsn"); }, buy(v) { S.rabi -= v === 2 ? 50 : 100; S[v === 2 ? "cg" : "cl"] = 1; act("mebuy", { v }); }, rep(id, p) { S.al = Object.assign({}, S.al, { [id]: p }); act("rep"); },
   done(q) { if (!away) return; const bk = q.duo.find(k => k !== "me"); q.duo.forEach(k => { if (q.nk[k]) S.nk[k] = q.nk[k]; });
     if (q.bonus) { away.bo = [bk, q.bonus, q.nw]; away.last = { bo: 1, k: bk }; S.bd = dayKey(now()); act("bonus", { k: bk, b: q.bonus, full: q.full ? 1 : 0 }); return; }
@@ -926,7 +926,7 @@ document.addEventListener("click", e => {
   if (playing() && (b.id === "bPat" || b.id === "bFood" || d.snack || d.tr || d.skip || d.tk || d.tb || d.hj || d.hw)) return;   // あそんでいる あいだは まってね
   if (d.tk) { const i = +d.tk; if (own(i)) { if (S.tank !== i) act("tank", { i }); S.tank = i; TP = null; } else TP = i; return draw(); }
   if (d.ro) { relK = relK === d.ro ? null : d.ro; return draw(); }
-  if (d.rl) { const [k, q] = d.rl.split(":"); S.rl = Object.assign({}, S.rl, { [k]: q }); act("rel", { k, r: q }); const i = S.slots.indexOf(k); if (i >= 0 && !OO(i).sulk && !OO(i).sleep) { P[i].happyT = performance.now() + 2600; P[i].st = ""; fx(i, ME.REL[q][0], 2); say(i, ser(k, 3), 2600); } return draw(); }
+  if (d.rl) { const [k, q] = d.rl.split(":"); S.rl = Object.assign({}, S.rl, { [k]: q }); act("rel", { k, rl: q }); const i = S.slots.indexOf(k); if (i >= 0 && !OO(i).sulk && !OO(i).sleep) { P[i].happyT = performance.now() + 2600; P[i].st = ""; fx(i, ME.REL[q][0], 2); say(i, ser(k, 3), 2600); } return draw(); }
   if (d.tb) { const q = TANK.L[TP]; if (d.tb === "buy" && q && !own(TP) && S.rabi >= q.p) { act("tank", { i: TP, buy: 1 }); S.rabi -= q.p; S.tk = (S.tk || []).concat(TP); S.tank = TP; const e = document.createElement("div"); e.className = "pop"; e.innerHTML = "🎉 " + q.n + "<small>新しい 水槽だよ！</small>"; $("pond").appendChild(e); setTimeout(() => e.remove(), 2600); [0, 1].forEach(i => { if (!OO(i).sulk && !OO(i).sleep) { P[i].happyT = performance.now() + 2500; P[i].st = ""; fx(i, "💕", 2); } }); M.happyT = performance.now() + 2500; } TP = null; return draw(); }
   if (d.mm) { S.mm = d.mm === "x" ? null : +d.mm; if (S.mm != null && !S.me) { S.me = Object.assign({}, ME.ME0); act("me", { m: S.me }); } act("mm", { v: S.mm }); scrollTo(0, 0); M.happyT = performance.now() + 2500; return draw(); }
   if (b.id === "bAwa") return goAwa("play"); if (b.id === "bMe") return goAwa("maker"); if (b.id === "bAl") return goAwa("album");
