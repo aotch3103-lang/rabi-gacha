@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1273f】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1273g】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -130,7 +130,7 @@ h2{font-size:15px;margin:0 0 8px}
 .kz{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;border:0;border-radius:20px;background:#E0397F;color:#fff;padding:10px 14px;min-height:72px;text-align:left;box-shadow:0 4px 0 #A8215A;font-weight:800;line-height:1.4}
 .kz>span{font-size:32px;line-height:1}.kz div{flex:1;font-size:17px}.kz small{display:block;font-size:13px;font-weight:700}
 #kzNext{margin:9px 4px 0;font-size:13px}
-#kz{position:fixed;inset:0;z-index:50;background:#E3C296}
+html.lk,html.lk body{overflow:hidden;height:100%;overscroll-behavior:none}html.lk body{position:fixed;inset:0;width:100%}.gc{overscroll-behavior:contain}#kz{overscroll-behavior:none;position:fixed;inset:0;z-index:50;background:#E3C296}
 #kz iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #kz p{position:absolute;left:0;right:0;top:42%;text-align:center;font-weight:800;font-size:17px;color:#5A3A22;margin:0}
 #kzX{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);border:0;border-radius:99px;background:#fff;font-weight:800;padding:10px 20px;min-height:46px}
@@ -514,7 +514,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1273f", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1273g", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -918,7 +918,7 @@ HOME.awa = {
     if (q.bonus) { away.bo = [bk, q.bonus, q.nw]; away.last = { bo: 1, k: bk }; S.bd = dayKey(now()); act("bonus", { k: bk, b: q.bonus, full: q.full ? 1 : 0 }); return; }
     away.n++; if (q.win) away.w++; away.last = { win: q.win, k: bk, me: q.me }; if (q.kb) away.kb = bk; if (q.os) S.os = S.os.concat(q.os); away.aw = 0; const c = q.co || {};
     act("aw", { win: q.win ? 1 : 0, st: q.st, hard: q.hard ? 1 : 0, duo: q.duo, me: q.me ? 1 : 0, c: { help: c.help ? 1 : 0, bt: c.bt ? 1 : 0, cb: c.cb ? 1 : 0, kb: c.kb ? 1 : 0 }, aw: S.aw }); },
-  back() { const a = away; if (!a) return; away = null; HOME.awa.sync = null; $("kz").remove(); document.body.style.overflow = ""; last = performance.now(); LASTS = Date.now(); wake(); P.forEach(p => { p.st = ""; p.sayT = 1; }); const made = !a.me && S.me, lu = S.slots.filter(k => nlv(k) > a.lv[k]), z = a.last, b = $("back");
+  back() { const a = away; if (!a) return; away = null; HOME.awa.sync = null; $("kz").remove(); document.documentElement.classList.remove("lk"); last = performance.now(); LASTS = Date.now(); wake(); P.forEach(p => { p.st = ""; p.sayT = 1; }); const made = !a.me && S.me, lu = S.slots.filter(k => nlv(k) > a.lv[k]), z = a.last, b = $("back");
     const bo = a.bo ? "📸 " + esc(TYPES[a.bo[0]].n) + "と " + BNT[a.bo[1]][1] + "で 写真を 撮ったよ" + (a.bo[2] ? " <span style='white-space:nowrap'>（アルバム " + Object.keys(S.al).length + "／33）</span>" : "") + "<br>" : "";
     if (a.n || a.bo) { b.hidden = false; b.innerHTML = '<b class="t">🫧 あわつなぎ お疲れさま！</b>' + (a.n ? a.n + "回 遊んで、" + (a.w ? a.w + "回 クリア！" : "惜しかったね！") + "<br>" : "") + bo + (a.kb ? "🛡️ " + esc(TYPES[a.kb].n) + "が かばってくれたよ<br>" : "") + S.slots.filter(k => (S.nk[k] || 0) > a.nk[k]).map(k => "💕 " + esc(TYPES[k].n) + "と なかよし Lv" + (nlv(k) > a.lv[k] ? a.lv[k] + " → <b>Lv" + nlv(k) + "</b>🎉" : nlv(k) + "（＋" + (S.nk[k] - a.nk[k]) + "）") + "<br>").join("") + '<button class="btn" id="bBack">水槽を 見る</button>'; }
     else if (made) { b.hidden = false; b.innerHTML = '<b class="t">🎉 ' + esc(meNow().n) + 'が 水槽に やってきた！</b>お世話は いらないよ。BOYSと 仲良くなってね💕<br><button class="btn" id="bBack">水槽を 見る</button>'; }
@@ -926,7 +926,7 @@ HOME.awa = {
     setTimeout(() => { const t = performance.now(); if (S.me) { M.happyT = t + 3500; M.bounce = 10; M.x = M.tx = 150; M.y = M.ty = 150; M.dir = 1; M.wander = 6; M.cool = 9; if (made) sayM("はじめまして！", 1700); } const i = z ? S.slots.indexOf(z.k) : made ? 0 : -1; if (i < 0) return; const p = P[i], s = stateOf(i); if (s === "sulk" || s === "sleep") return; p.x = p.tx = 246; p.y = p.ty = 150; p.dir = -1; p.wander = 6; p.happyT = t + 5000; p.st = ""; const q = P[1 - i]; q.tx = 330; q.ty = 70; q.wander = 5; setTimeout(() => { if (away) return; fx(i, "💕", 3); say(i, z ? z.bo ? ser(z.k, 3) : z.win ? pick(TY(i).play) : LOSE[z.k] : ser(S.slots[i], 3), 3200); }, made ? 1900 : 200); }, 400); }
 };
 function goAwa(mode) { if (away || playing() || !READY) return; flushPat(); TP = null; S.slots.forEach(k => { S.o[k].sleep = false; }); HOME.awa.mode = mode; HOME.awa.moved = 0; away = { awa: 1, n: 0, w: 0, me: !!S.me, lv: Object.fromEntries(S.slots.map(k => [k, nlv(k)])), nk: Object.fromEntries(S.slots.map(k => [k, S.nk[k] || 0])) }; const me = away;
-  const e = document.createElement("div"); e.id = "kz"; e.className = "aw"; e.innerHTML = '<p>' + (mode === "maker" ? "🎨 おたまメーカーの" : mode === "album" ? "📖 アルバムの" : "🫧 あわつなぎの") + ' 準備中…</p><iframe title="' + (mode === "maker" ? "おたまメーカー" : mode === "album" ? "思い出の アルバム" : "おたまの あわつなぎ") + '" src="awatsunagi.html?v=' + APPV + '"></iframe>'; document.body.append(e); document.body.style.overflow = "hidden";
+  const e = document.createElement("div"); e.id = "kz"; e.className = "aw"; e.innerHTML = '<p>' + (mode === "maker" ? "🎨 おたまメーカーの" : mode === "album" ? "📖 アルバムの" : "🫧 あわつなぎの") + ' 準備中…</p><iframe title="' + (mode === "maker" ? "おたまメーカー" : mode === "album" ? "思い出の アルバム" : "おたまの あわつなぎ") + '" src="awatsunagi.html?v=' + APPV + '"></iframe>'; document.body.append(e); document.documentElement.classList.add("lk");
   setTimeout(() => { if (away === me && !me.ok) { const b = document.createElement("button"); b.id = "kzX"; b.textContent = "🐸 水槽に 戻る"; e.append(b); } }, 12000); }
 // ===== ボタン =====
 document.addEventListener("click", e => {

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1273f】12/26 🫧 あわつなぎ（本番）。suisou.html の 上に かさねて ひらく（ひとりで ひらいたら 水槽へ もどる）
+  ★【新1273g】12/26 🫧 あわつなぎ（本番）。suisou.html の 上に かさねて ひらく（ひとりで ひらいたら 水槽へ もどる）
    ・AH＝水槽（parent.OTAMA_HOME.awa）。すすみ・なかよし・写真・ラビは AH を とおして 係が おぼえる。もらえる ラビは なし
    ・🔋 遊んでいる時 1秒30回・なぞっている間だけ 60回・1分 さわらない時 10回・メニューが 出ている時は 止める（frame）
    ・わざ＝BOYS・WZ／コンビわざ＝COMBO・CZ／敵＝FOE・foesOf／形＝SHAPES／強さ＝hpK・atK・cdOf／れんしゅう＝TUT
@@ -15,7 +15,7 @@
 <style>
 :root{color-scheme:light;--ink:#173A35;--sub:#4E6B66;--line:#CFE6E0;--acc:#E0397F;--deep:#1E8C78}
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}#sh{overscroll-behavior:contain}#box,#bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bar{touch-action:none}
 body{margin:0;background:#CFEFF5;color:var(--ink);font:15px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible{outline:3px solid #1B6FD8;outline-offset:2px}
@@ -966,6 +966,16 @@ cv.addEventListener("pointermove", e => { if (e.pointerId !== pid) return; (e.ge
 cv.addEventListener("pointerup", e => { if (e.pointerId === pid) { pid = null; up(); } });
 cv.addEventListener("pointercancel", e => { if (e.pointerId === pid) { pid = null; G.path = []; if (G.kn) knUp(); } });
 document.addEventListener("gesturestart", e => e.preventDefault());
+// 📌 iPhone：なぞった時に ページごと 引っぱられないように（1273g）。ポイ活おたまの stopTouch と 同じ やり方
+//   盤の上は ぜんぶ 止める。メニューや アルバムは、その中だけ スクロールできて、はしまで 来たら 止まる
+let tY = 0, tX = 0;
+document.addEventListener("touchstart", e => { const q = e.touches[0]; tY = q.clientY; tX = q.clientX; if (e.target === cv && e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener("touchmove", e => {
+  if (!e.cancelable) return; const t = e.target; if (t.tagName === "INPUT") return;   // 色の つまみ・名前は そのまま
+  const s = t.closest && t.closest("#sh"), q = e.touches[0], dy = q.clientY - tY, dx = q.clientX - tX;
+  if (s && e.touches.length === 1 && s.scrollHeight > s.clientHeight + 1 && Math.abs(dy) >= Math.abs(dx) && !(dy > 0 && s.scrollTop <= 0) && !(dy < 0 && s.scrollTop + s.clientHeight >= s.scrollHeight - 1)) return;
+  e.preventDefault();
+}, { passive: false });
 let last = performance.now(), touched = last, dirty = 1, mkL = 0;
 ["pointerdown", "pointermove", "touchmove", "input"].forEach(k => addEventListener(k, () => { touched = performance.now(); }, { capture: true, passive: true }));
 // 🔋 電池：遊ぶ時 1秒30回・なぞっている間だけ 60回・1分 さわらない時 10回。メニューが 出ている時は 後ろの池を 止める
