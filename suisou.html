@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1273c】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1273d】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -502,7 +502,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1273c", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1273d", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -597,7 +597,7 @@ function fx(i, ch, n) { const pd = $("pond"), r = pd.getBoundingClientRect(); fo
 // ===== 画面 =====
 function drawWho() {
   $("who").innerHTML = [0, 1].map(i => { const o = OO(i); return '<button data-sel="' + i + '" class="' + (S.sel === i ? "on" : "") + '"><b>' + (S.sel === i ? "👆 " : "") + nameOf(i) + '</b>　' + moodText(i) + '<br><span style="color:var(--sub);font-size:11px">' + (o.age + 1) + '日目' + (o.age >= 4 ? "・足全部" : o.age >= 2 ? "・後ろ足" : "") + '</span>' +
-    '<div class="mini"><span>💕Lv' + nlv(S.slots[i]) + '<span class="bar" style="display:block"><i style="width:' + Math.round(nlp(S.slots[i]) * 100) + '%;background:#FF5FA0"></i></span></span><span>😊<span class="bar" style="display:block"><i style="width:' + o.mood + '%;background:#F6B93B"></i></span></span><span>🍽<span class="bar" style="display:block"><i style="width:' + o.full + '%;background:#8CC63F"></i></span></span></div></button>'; }).join("");
+    '<div class="mini"><span>💕Lv' + nlv(S.slots[i]) + '<span class="bar" style="display:block"><i style="width:' + Math.round(nlp(S.slots[i]) * 100) + '%;background:#FF5FA0"></i></span></span><span>😊<span class="bar" style="display:block"><i style="width:' + o.mood + '%;background:#F6B93B"></i></span></span><span>🍚<span class="bar" style="display:block"><i style="width:' + o.full + '%;background:#8CC63F"></i></span></span></div></button>'; }).join("");
 }
 function draw() {
   const i = S.sel, o = OO(i), ty = TY(i), dk = dayKey(now()), busy = playing();
@@ -861,7 +861,7 @@ const GP = (a, ex) => { const q = TANK.go(0, "g"); return '<div class="gp"><svg 
 const GUIDE = [
   ["🐠 おたまの 水槽へ ようこそ！", () => GP([["watabi", 30, 58, "happy", 1], ["megu", 68, 46, "happy"]], [["💕", 50, 30]]), "BOYSの おたま <b>2匹</b>と 暮らす 水槽だよ。<br><b>放っておいても 少しずつ 育つ</b>から、1日 1〜2分 のぞくだけで 大丈夫。"],
   ["👆 かまって あげよう", () => GP([["takumi", 50, 58, "happy", 0, 2]], [["👆", 60, 76], ["💕", 36, 30]]), "おたまを <b>タップ</b>して 選んで、もう1回 タップで <b>なでなで</b>。<br>🥣 ごはん（1日1回・無料）や 🏃 一緒に 遊ぶ（1日3回）も 喜ぶよ。<br>放っておくと すねることも。でも <b>力は 減らないよ</b>。"],
-  ["🔍 好物は ひみつ", () => GP([["ken", 62, 62, "call"]], [["🍽️❓", 38, 32, 1]]), "おたまの <b>もやもや妄想</b>が 好物の ヒント。<br>🍬 おやつ（5ラビ）で 当てると 大喜び！<br><small>ラビは ポイ活おたまと 同じ がま口から 使うよ</small>"],
+  ["🔍 好物は ひみつ", () => GP([["ken", 62, 62, "call"]], [["🍚❓", 38, 32, 1]]), "おたまの <b>もやもや妄想</b>が 好物の ヒント。<br>🍬 おやつ（5ラビ）で 当てると 大喜び！<br><small>ラビは ポイ活おたまと 同じ がま口から 使うよ</small>"],
   ["🎨 わたしのおたま", () => { const c = document.createElement("canvas"); c.width = 420; c.height = 260; const g = c.getContext("2d"); g.scale(3, 3); ME.otaMe(g, ME.meObj(ME.ME0), 82, 44, 24, 0, "happy", 0, true); return GP([["haruto", 72, 60, "happy"]], [['<img alt="" src="' + c.toDataURL() + '">', 34, 50], ["💞", 54, 26]]); }, "<b>自分だけの おたま</b>を 作って、BOYSと 一緒に 泳げるよ（お世話は いらないよ）。<br>💞 ときめき・相棒・家族など、<b>BOYSとの 関係</b>も 選べるよ。"],
   ["🫧 あわつなぎ", () => GP([["kani", 26, 66, "happy", 1], ["miya", 74, 66, "happy"]], [["🫧", 40, 40], ["🫧", 60, 34], ["💥", 50, 62]]), "2匹で 挑む パズルバトル。負けても <b>なかよしレベル</b>が 上がるよ。<br>🎁 キングの池を わたしのおたまと クリアすると、<b>ご褒美の池</b>で 📸 思い出の 写真が 撮れるよ。"],
   ["🐸 お引っ越し", () => GP([["furuyama", 34, 54, "happy", 1], ["sasatchi", 72, 64, "sleep"]], [["🔁", 53, 28]]), "<b>わたしの池の おたま</b>を 水槽に 連れて 来られるよ。<br>交代した子は「お休み中」で 待っていて、<b>育ちも そのまま</b>。<br><small>水槽にいる子は カエルや ラビには ならないよ</small>"]
