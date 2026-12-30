@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1272b】12/30 👓 ママおたまの メガネの 縦を 少し 絞った（sukui・ike・sanpo・ver.txt を いっしょに 上げる。係は そのまま） */
 /* ★【1272a】12/26 🔋 電池の直し：池の絵は1秒30回（さわっている間は60回）・窓が開いている時や1分さわらない時は もっと少なく・池が画面の外なら止める・こまかさは2倍まで */
 /* ★【1271b】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
 /* ★【新1217c】12/17 😜 いじりぃ：［🔨 1ぴき追い出す］［📯 ぜんぶ追い出す（笛が鳴って1列で行進・3秒）］・🎣つりざおと「くわしく」はなくした・3日たつと お土産をおいて ごっちゃんちに遊びに行く・1つの池に10ぴきまで（係【新1217c】といっしょに入れてね） */
@@ -960,7 +961,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1272a";
+var APPV = "1272b";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
@@ -1326,7 +1327,7 @@ function mmTiara(c, gem, now){
 function mmRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
 function mmGlasses(c, g, now){   // ★1270 ママの 特注メガネ（写真から）：ボストン・左＝ショッキングピンク・右＝グレー・まん中は 金具の色
   c.save(); c.rotate(Math.PI / 2); c.lineCap = c.lineJoin = "round";
-  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.6); c.bezierCurveTo(u - 4.4, 2.6, u + 4.4, 2.6, u + 4.3, 6.6); c.bezierCurveTo(u + 4.6, 10.6, u + 2.6, 13.2, u, 13.2); c.bezierCurveTo(u - 2.6, 13.2, u - 4.6, 10.6, u - 4.3, 6.6); c.closePath(); };
+  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.98); c.bezierCurveTo(u - 4.4, 3.98, u + 4.4, 3.98, u + 4.3, 6.98); c.bezierCurveTo(u + 4.6, 9.98, u + 2.6, 11.93, u, 11.93); c.bezierCurveTo(u - 2.6, 11.93, u - 4.6, 9.98, u - 4.3, 6.98); c.closePath(); };   // ★1279a 縦を 25％ 絞った（ママが 選んだ B）
   var br = function(w, k){ c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(-1.4, 7); c.quadraticCurveTo(0, 4.7, 1.4, 7); c.stroke(); };
   br(2.1, "rgba(255,255,255,.9)"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.fillStyle = "rgba(255,255,255,.16)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); });
   br(1.05, "#8F7E4E"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.strokeStyle = q[1]; c.lineWidth = 1.15; c.stroke(); }); c.restore();

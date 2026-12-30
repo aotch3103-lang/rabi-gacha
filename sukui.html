@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1272b】12/30 👓 ママおたまの メガネの 縦を 少し 絞った（sukui・ike・sanpo・ver.txt を いっしょに 上げる。係は そのまま） */
 /* ★【1272a】12/26 🔋 電池の直し：遊んでいない時は 池の絵を止める・遊ぶ時は1秒30回（ポイを動かす間は60回）・夜の池と ぼかした光を軽く・音がない時は 音の機械を休ませる */
 /* ★【1271c】12/26 📣 サービスタイム終了のお知らせの窓（1回だけ・1/31まで）＝xmasEnd。ほかは 1271b のまま */
 /* ★【1271a】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
@@ -1754,7 +1755,7 @@ function gimUnder(now){
 function mamaLamp(){ var m = G.mama; if (!m || !G.night) return null; return { x: m.x, y: m.y }; }
 function mmGlasses(c, g, now){   // ★1270 ママの 特注メガネ（写真から）：ボストン・左＝ショッキングピンク・右＝グレー・まん中は 金具の色
   c.save(); c.rotate(Math.PI / 2); c.lineCap = c.lineJoin = "round";
-  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.6); c.bezierCurveTo(u - 4.4, 2.6, u + 4.4, 2.6, u + 4.3, 6.6); c.bezierCurveTo(u + 4.6, 10.6, u + 2.6, 13.2, u, 13.2); c.bezierCurveTo(u - 2.6, 13.2, u - 4.6, 10.6, u - 4.3, 6.6); c.closePath(); };
+  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.98); c.bezierCurveTo(u - 4.4, 3.98, u + 4.4, 3.98, u + 4.3, 6.98); c.bezierCurveTo(u + 4.6, 9.98, u + 2.6, 11.93, u, 11.93); c.bezierCurveTo(u - 2.6, 11.93, u - 4.6, 9.98, u - 4.3, 6.98); c.closePath(); };   // ★1279a 縦を 25％ 絞った（ママが 選んだ B）
   var br = function(w, k){ c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(-1.4, 7); c.quadraticCurveTo(0, 4.7, 1.4, 7); c.stroke(); };
   br(2.1, "rgba(255,255,255,.9)"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.fillStyle = "rgba(255,255,255,.16)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); });
   br(1.05, "#8F7E4E"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.strokeStyle = q[1]; c.lineWidth = 1.15; c.stroke(); }); c.restore();

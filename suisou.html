@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1278a】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1279a】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -446,7 +446,7 @@ function mmTiara(c, gem, now){
 function mmRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
 function mmGlasses(c, g, now){   // ★1270 ママの 特注メガネ（写真から）：ボストン・左＝ショッキングピンク・右＝グレー・まん中は 金具の色
   c.save(); c.rotate(Math.PI / 2); c.lineCap = c.lineJoin = "round";
-  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.6); c.bezierCurveTo(u - 4.4, 2.6, u + 4.4, 2.6, u + 4.3, 6.6); c.bezierCurveTo(u + 4.6, 10.6, u + 2.6, 13.2, u, 13.2); c.bezierCurveTo(u - 2.6, 13.2, u - 4.6, 10.6, u - 4.3, 6.6); c.closePath(); };
+  var lens = function(u){ c.beginPath(); c.moveTo(u - 4.3, 6.98); c.bezierCurveTo(u - 4.4, 3.98, u + 4.4, 3.98, u + 4.3, 6.98); c.bezierCurveTo(u + 4.6, 9.98, u + 2.6, 11.93, u, 11.93); c.bezierCurveTo(u - 2.6, 11.93, u - 4.6, 9.98, u - 4.3, 6.98); c.closePath(); };   // ★1279a 縦を 25％ 絞った（ママが 選んだ B）
   var br = function(w, k){ c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(-1.4, 7); c.quadraticCurveTo(0, 4.7, 1.4, 7); c.stroke(); };
   br(2.1, "rgba(255,255,255,.9)"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.fillStyle = "rgba(255,255,255,.16)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); });
   br(1.05, "#8F7E4E"); [[-5.4, "#E3006D"], [5.4, "#4A5156"]].forEach(function(q){ lens(q[0]); c.strokeStyle = q[1]; c.lineWidth = 1.15; c.stroke(); }); c.restore();
@@ -518,7 +518,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1278a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1279a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
