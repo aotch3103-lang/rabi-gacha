@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1276a】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1278a】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -43,8 +43,14 @@ h2{font-size:15px;margin:0 0 8px}
 .head p{margin:0;font-size:12px;color:var(--sub)}
 .rabi{background:#FFF4D6;color:#7A4A00;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap;flex:none}
 </style>
-<div class="head"><div><h1>🐸 おたまの 水槽</h1><p>放っておいても 育つよ。時々 かまってあげてね</p></div><span class="rabi" id="rabi"></span></div>
-<button class="howb" id="bHow">❓ 遊び方</button>
+<style>
+.head h1{white-space:nowrap}.head #bHow i{font-style:normal}.head #bHow{white-space:nowrap;margin:0 auto 0 0;padding:5px 11px;font-size:13px}.nav{margin:0}.nav a{padding:5px 2px;min-height:32px}
+.care h2{margin-bottom:8px}.care4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.care4 button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:7px 1px;font-weight:800;font-size:13px;line-height:1.3;min-height:70px}.care4 .ic{display:block;font-size:23px;line-height:1.2}.care4 small{display:block;font-weight:500;font-size:10.5px;color:var(--sub);white-space:nowrap}.care4 button[aria-expanded=true]{border-color:var(--deep);background:#E3F5F0;color:#0F5C4E}.care4 button:disabled{opacity:.5}
+.care .mx{opacity:.5}#pnW{background:#FFF4D6;color:#6B4300;border-radius:12px;padding:8px 12px;margin:10px 0 8px;font-size:13.5px;font-weight:700;line-height:1.5}#pnW[hidden],.care4 small[hidden]{display:none}#trW{color:#A8215A;font-weight:800}.care4 button.hn{border-color:#E0397F;background:#FFF1F6}#bMk{background:linear-gradient(120deg,#E0397F,#B14FD0);box-shadow:0 4px 0 #8A2A78}#bMk canvas{width:104px;height:56px;display:block;margin:-2px auto -4px}.go2 .kz .mkw{font-size:42px;line-height:56px}.tls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tls button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:7px 1px 6px;font-weight:800;font-size:11.5px;line-height:1.3;min-height:62px;white-space:nowrap;position:relative}.tls span{display:block;font-size:21px;line-height:1.25}.tls button[aria-expanded=true]{border-color:var(--deep);background:#E3F5F0;color:#0F5C4E}.tls em{position:absolute;right:-3px;top:-7px;background:#E0397F;color:#fff;border-radius:99px;font-size:10.5px;font-style:normal;padding:1px 7px}.tls button[hidden]{display:none}
+.care .snacks{grid-template-columns:repeat(4,minmax(0,1fr))}.care .snacks button{font-size:10.5px;padding:6px 0;min-height:66px}.care .snacks small{font-size:10.5px}.fd,.pn[hidden]{display:none!important}.clz,.mec button.clz{display:block;width:100%;margin-top:10px;border:0;background:#EDF5F3;color:#145F51;border-radius:12px;font-weight:800;font-size:13.5px;min-height:44px}.mec{flex-wrap:wrap}
+@media(max-width:370px){.care .snacks{grid-template-columns:repeat(3,minmax(0,1fr))}.head h1{font-size:18px}.head #bHow{padding:5px 12px}.head #bHow i{display:none}.care4 small{font-size:9.5px}.tls button{font-size:10.5px}}
+</style>
+<div class="head"><h1>🐸 おたまの 水槽</h1><button class="howb" id="bHow" aria-label="遊び方">❓<i> 遊び方</i></button><span class="rabi" id="rabi"></span></div>
 
 <style>
 .gate{max-width:420px;margin:22vh auto 0;padding:22px;text-align:center;font-weight:700;font-size:16px;line-height:1.9}.gate .btn2{display:inline-block;margin-top:12px;border:0;background:#E0397F;color:#fff;border-radius:999px;padding:10px 24px;font-weight:800;min-height:46px;text-decoration:none}
@@ -144,8 +150,20 @@ html.lk,html.lk body{overflow:hidden;height:100%;overscroll-behavior:none}html.l
 .mec{display:flex;align-items:center;gap:10px}.mec canvas{width:112px;height:74px;flex:none;border-radius:16px;background:linear-gradient(#BDEBF3,#6FC5DA)}.mec div{flex:1;font-size:13.5px;line-height:1.55}.mec b.n{font-size:16px}
 .mec button{border:0;background:#E0397F;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;min-height:44px;margin-top:6px}.mec button.s{background:#fff;color:#A8215A;border:2px solid #F0A9C6}
 </style>
-<div class="go2 one"><button class="kz" id="bAwa"><span>🫧</span><div>あわつなぎ<small id="awNow"></small></div></button></div>
-<div class="card mec" id="meCard"></div>
+<div class="card care" id="careC">
+  <h2 id="actTitle">🫶 かまってあげる</h2>
+  <div class="care4">
+    <button id="bPat"><span class="ic">👆</span>なでなで<small>何回でも</small></button>
+    <button id="bFood"><span class="ic">🍚</span>ごはん<small id="foodNote">1日1回</small></button>
+    <button data-pn="pnS" aria-expanded="false"><span class="ic">🍬</span>おやつ<small>好物は 秘密</small></button>
+    <button data-pn="pnT" aria-expanded="false"><span class="ic">🏃</span>遊ぶ<small id="trS">残り <b id="trLeft"></b>回</small><small id="trW" hidden></small></button>
+  </div>
+  <div class="pn" id="pnS" hidden><p class="small" id="actDesc" style="margin:10px 0 8px"></p><div class="snacks" id="snacks"></div></div>
+  <div class="pn" id="pnT" hidden><p class="small" style="margin:10px 0 8px">1日3回。ご機嫌だと よく 伸びるよ</p><p id="pnW" aria-live="polite" hidden></p><div class="trains" id="trains"></div></div>
+</div>
+<div class="go2"><button class="kz" id="bMk"><canvas id="mkP" width="312" height="168"></canvas><div>おたまメーカー<small id="mkNow"></small></div></button><button class="kz" id="bAwa"><span class="mkw">🫧</span><div>あわつなぎ<small id="awNow"></small></div></button></div>
+<div class="tls" id="tls"><button data-tl="relCard" aria-expanded="false"><span>💞</span>関係</button><button data-tl="tkCard" aria-expanded="false"><span>🐠</span>水槽</button><button data-tl="stCard" aria-expanded="false"><span>💪</span>育ち具合</button><button data-tl="fmCard" aria-expanded="false"><span>🔍</span>好物メモ</button><button data-tl="dyCard" aria-expanded="false"><span>📔</span>日記</button><button data-tl="hkCard" aria-expanded="false"><span>🐸</span>お引っ越し</button><button data-tl="mmCard" aria-expanded="false"><span>💕</span>ママ用</button><button data-tl="tsCard" aria-expanded="false"><span>🧪</span>お試し</button></div>
+<div class="card mec fd" id="meCard"></div>
 <style>
 .rlr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #E3DAF3}.rlr:first-child{border-top:0}.rlr div{flex:1;font-size:14px;line-height:1.45}.rlr b{font-size:15px}.rlr button,#bAl{border:2px solid #C9B6EE;background:#fff;color:#4B2A9A;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px;min-height:44px}#bAl{display:block;width:100%;margin-top:8px}
 .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px 0 8px}.rg button{border:2px solid #DDD3F5;background:#fff;border-radius:12px;font-weight:800;font-size:11.5px;line-height:1.3;padding:5px 1px;min-height:52px}.rg button[aria-pressed=true]{border-color:#7A4FD0;background:#EDE4FF;color:#4B2A9A}
@@ -155,39 +173,25 @@ html.lk,html.lk body{overflow:hidden;height:100%;overscroll-behavior:none}html.l
 .tks{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scroll-snap-type:x proximity}.tks button{flex:none;width:150px;border:3px solid var(--line);background:#fff;border-radius:16px;padding:0 0 6px;overflow:hidden;scroll-snap-align:center;font-weight:800;font-size:13.5px;line-height:1.35}.tks img{display:block;width:100%;aspect-ratio:400/250}.tks button[aria-pressed=true]{border-color:#E0397F;background:#FFF1F6;color:#A8215A}#tkb:not(:empty){background:#FFF4D6;border-radius:14px;padding:10px 12px;margin-top:8px;font-weight:700;font-size:14px;line-height:1.5}#tkb div{display:flex;gap:8px;margin-top:8px}#tkb button{flex:1;border:2px solid #E3C77A;background:#fff;border-radius:999px;font-weight:800;min-height:44px}#tkb .buy{background:#E0397F;border-color:#E0397F;color:#fff}
 .tks .pr{display:inline-block;background:#FFE88A;color:#6B4300;border-radius:999px;padding:0 8px;font-size:12px}.tks .fr0{background:#D9F2DC;color:#1E6B34}.tks small{display:block;font-size:11.5px;font-weight:700;color:var(--sub);padding:0 6px}
 </style>
-<div class="card"><h2>🐠 水槽を 選ぶ</h2><div class="tks" id="tks"></div><div id="tkb" aria-live="polite"></div></div>
-<div class="card">
-  <h2 id="actTitle">🫶 かまってあげる</h2>
-  <p class="small" id="actDesc" style="margin:-4px 0 8px"></p>
-  <div class="acts">
-    <button id="bPat">👆 なでなで<small>何回でも</small></button>
-    <button id="bFood">🥣 おたまごはん<small id="foodNote">1日1回・無料</small></button>
-  </div>
-  <p class="sub2"><b>🍬 おやつ屋さん</b><span class="small" style="margin:0">ラビ・好物は 秘密。当てると 大喜び！ 苦手な 物も…？</span></p>
-  <div class="snacks" id="snacks"></div>
-  <p class="sub2"><b>🏃 一緒に 遊ぶ</b><span class="small" style="margin:0">1日3回・残り <b id="trLeft"></b>回</span></p>
-  <div class="trains" id="trains"></div>
-  <p class="small">ご機嫌だと よく 伸びるよ。すねてたり ご機嫌ナナメだと「やだ〜」って 遊んでくれないことも。</p>
-</div>
-
+<div class="card" id="tkCard"><h2>🐠 水槽を 選ぶ</h2><div class="tks" id="tks"></div><div id="tkb" aria-live="polite"></div></div>
 <style>
 .memo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .memo div{background:#FFF6FA;border-radius:12px;padding:6px 6px;font-size:12px;font-weight:700;line-height:1.4}
 .memo div span{font-size:13px}
 .memo div.no span{color:#B9A3AE}
 </style>
-<div class="card">
+<div class="card" id="fmCard">
   <h2>🔍 好物メモ <span class="small" style="font-weight:500" id="memoN"></span></h2>
   <div class="memo" id="memo"></div>
   <p class="small">好物は 秘密。おたまの もやもや妄想や「🔍」の つぶやきが ヒントだよ。あげて 大喜びしたら メモに 残るよ。みんなの好物を 全部当てたら「🎉 好物マスター」！</p>
 </div>
 
-<div class="card">
+<div class="card" id="stCard">
   <h2>💪 育ち具合 <span class="small" style="font-weight:500" id="statWho"></span></h2>
   <div id="stats"></div>
   <p class="small">放っておいても 6時間に1つ、少しずつ 育つよ。一緒に 遊ぶと もっと 伸びるよ。<br>…この力は、いつか…？👀</p>
 </div>
-<div class="card">
+<div class="card" id="dyCard">
   <h2>📔 おたま日記</h2>
   <div id="diary" style="font-size:13.5px;line-height:1.7"></div>
   <button id="bDiary" style="border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:13px;min-height:44px;margin-top:8px"></button>
@@ -514,7 +518,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1276a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1278a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -611,6 +615,19 @@ function drawWho() {
   $("who").innerHTML = [0, 1].map(i => { const o = OO(i); return '<button data-sel="' + i + '" class="' + (S.sel === i ? "on" : "") + '"><b>' + (S.sel === i ? "👆 " : "") + nameOf(i) + '</b>　' + moodText(i) + '<br><span style="color:var(--sub);font-size:11px">' + (o.age + 1) + '日目' + (o.age >= 4 ? "・足全部" : o.age >= 2 ? "・後ろ足" : "") + '</span>' +
     '<div class="mini"><span>💕Lv' + nlv(S.slots[i]) + '<span class="bar" style="display:block"><i style="width:' + Math.round(nlp(S.slots[i]) * 100) + '%;background:#FF5FA0"></i></span></span><span>😊<span class="bar" style="display:block"><i style="width:' + o.mood + '%;background:#F6B93B"></i></span></span><span>🍚<span class="bar" style="display:block"><i style="width:' + o.full + '%;background:#8CC63F"></i></span></span></div></button>'; }).join("");
 }
+// ===== 🧹 すっきり（1277a）：お世話は 4つの ボタン、くわしい 物は タイルを 押した時だけ 開く（ひらくのは 1つずつ） =====
+const TLS = [["relCard", "💞", "関係"], ["tkCard", "🐠", "水槽"], ["stCard", "💪", "育ち具合"], ["fmCard", "🔍", "好物メモ"], ["dyCard", "📔", "日記"], ["hkCard", "🐸", "お引っ越し"], ["mmCard", "💕", "ママ用"], ["tsCard", "🧪", "お試し"]];
+let tlO = "", pnO = "";
+const noPlay = i => { const o = OO(i), n = nameOf(i); return o.sleep ? ["💤 お昼寝中", "💤 " + n + "は 寝ているよ。なでなですると 起きるよ"] : o.sulk ? ["😢 すねてる", "😢 " + n + "は すねているよ。なでなでか おやつで 仲直りしよう💕"] : o.mood < 35 ? ["😑 疲れた", "😑 " + n + "は 疲れて ご機嫌ナナメ。なでなでか おやつで 元気に なるよ💕"] : null; };   // 遊べない 理由（1277c）
+const toEl = e => setTimeout(() => scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + scrollY - $("stage").offsetHeight - 10), behavior: "smooth" }), 40);
+function openT(id, go) { tlO = id; drawTl(); if (id && go !== 0) toEl($(id)); }
+function openP(id) { pnO = pnO === id ? "" : id; ["pnS", "pnT"].forEach(k => { $(k).hidden = pnO !== k; document.querySelector('[data-pn="' + k + '"]').setAttribute("aria-expanded", pnO === k); }); drawTl(); if (pnO) toEl($("careC")); }
+function drawTl() {
+  TLS.forEach(([id]) => { const e = $(id), b = document.querySelector('[data-tl="' + id + '"]'); b.hidden = e.hidden; b.setAttribute("aria-expanded", tlO === id); e.classList.toggle("fd", tlO !== id); if (!e.querySelector(".clz")) { const x = document.createElement("button"); x.className = "clz"; x.textContent = "▲ 閉じる"; x.dataset.tz = 1; e.appendChild(x); } });
+  const w = !playing() && noPlay(S.sel); $("trS").hidden = !!w; $("trW").hidden = !w; $("trW").textContent = w ? w[0] : ""; $("pnW").hidden = !w; $("pnW").textContent = w ? w[1] : ""; $("bPat").classList.toggle("hn", !!w && pnO === "pnT"); if (w) document.querySelectorAll("#trains button").forEach(e => e.classList.add("mx"));
+  $("bMk").disabled = !!playing();
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-tl],[data-pn],[data-tz]"); if (!b) return; if (b.dataset.pn) return openP(b.dataset.pn); if (b.dataset.tz) { openT(""); return toEl($("tls")); } openT(tlO === b.dataset.tl ? "" : b.dataset.tl); });
 function draw() {
   const i = S.sel, o = OO(i), ty = TY(i), dk = dayKey(now()), busy = playing();
   $("rabi").textContent = "🪙 " + S.rabi + "ラビ";
@@ -624,16 +641,16 @@ function draw() {
   $("memo").innerHTML = Object.keys(TYPES).map(k => { const t = TYPES[k], oo = S.o[k], f = SNACKS.find(x => x[0] === t.fav), b2 = SNACKS.find(x => x[0] === t.bad);
     return '<div class="' + (oo.kf ? "" : "no") + '"><b style="color:' + t.col + '">●</b>' + esc(t.n) + '<br><span>' + (!t.fav ? "まだ 秘密" : oo.kf ? icOf(f) + esc(f[2]) : "？？？") + '</span>' + (b2 && oo.kb ? '<br><small>💦' + icOf(b2) + esc(b2[2]) + '</small>' : '') + '</div>'; }).join("");
   $("rabi").textContent = (master() ? "🎉 " : "") + "🪙 " + S.rabi + "ラビ";
-  $("bFood").disabled = o.fed === dk || busy; $("bPat").disabled = busy; $("foodNote").textContent = o.fed === dk ? "今日は もう あげたよ" : "1日1回・無料";
+  $("bFood").disabled = o.fed === dk || busy; $("bPat").disabled = busy; $("foodNote").textContent = o.fed === dk ? "もう あげたよ" : "1日1回";
   $("snacks").innerHTML = SNACKS.map(s => '<button data-snack="' + s[0] + '"' + (S.rabi < s[3] || busy ? " disabled" : "") + '><span class="ic">' + icOf(s) + '</span>' + s[2] + '<small' + (s[0] === ty.fav && o.kf ? ' class="fav"' : '') + '>' + s[3] + 'ラビ' + (s[0] === ty.fav && o.kf ? '・💕好物' : s[0] === ty.bad && o.kb ? '・💦苦手' : '') + '</small></button>').join("");
   const n = o.trDay === dk ? o.trN : 0; $("trLeft").textContent = 3 - n;
-  $("trains").innerHTML = STATS.map(s => '<button data-tr="' + s[0] + '"' + (n >= 3 || o.tr[s[0]] >= 30 || busy ? " disabled" : "") + '><span class="ic">' + s[1].split("\u2060")[0] + '</span>' + s[2] + '<small' + (s[0] === ty.good ? ' class="fav"' : '') + '>' + s[1].split("\u2060")[1] + (s[0] === ty.good ? '・得意' : '') + '</small></button>').join("");
+  $("trains").innerHTML = STATS.map(s => '<button data-tr="' + s[0] + '"' + (busy ? " disabled" : n >= 3 || o.tr[s[0]] >= 30 ? ' class="mx"' : "") + '><span class="ic">' + s[1].split("\u2060")[0] + '</span>' + s[2] + '<small' + (s[0] === ty.good ? ' class="fav"' : '') + '>' + s[1].split("\u2060")[1] + (s[0] === ty.good ? '・得意' : '') + '</small></button>').join("");
   $("statWho").textContent = "（" + nameOf(i) + "・30まで）";
   $("stats").innerHTML = STATS.map(s => '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:7.5em;font-size:13px;font-weight:700">' + s[1] + '</span><span class="bar" style="flex:1"><i style="width:' + (o.tr[s[0]] / 30 * 100) + '%;background:' + ty.col + '"></i></span><b style="width:2em;text-align:right">' + o.tr[s[0]] + '</b></div>').join("");
   const dl = S.kd, di = dl.slice(0, dAll ? 20 : 3);
   $("bDiary").hidden = dl.length <= 3; $("bDiary").textContent = dAll ? "閉じる ▲" : "もっと見る ▼";
   $("diary").innerHTML = di.length ? di.map(d => '<div><span style="color:var(--sub);font-size:12px">' + hm(d.t) + '</span>　' + (TYPES[d.k] ? '<b style="color:' + TYPES[d.k].col + '">●</b> ' : "") + esc(d.x) + '</div>').join("") : '<span class="small">まだ 何も ないよ</span>';
-  drawHk(); $("mmCard").hidden = !MAMA; $("tsCard").hidden = !S.trial;
+  drawHk(); $("mmCard").hidden = !MAMA; $("tsCard").hidden = !S.trial; drawTl();
   drawOta(0); drawOta(1);
 }
 function welcome(rs) {
@@ -655,7 +672,7 @@ let patLog = [];
 function jealous(i) {
   const j = 1 - i, tj = TY(j), oj = OO(j);
   if (!tj.jealous || oj.sleep || P[j].play || oj.sulk) return;
-  if (Math.random() < .6) { oj.lonely = cl(oj.lonely + 12, 0, 100); say(j, pick(tj.jealous), 2000, "jealous"); fx(j, "💭"); P[j].tx = P[i].x + 40; P[j].ty = P[i].y; P[j].wander = 2; }
+  if (Math.random() < .6) { oj.lonely = cl(oj.lonely + 12, 0, 100); say(j, pick(tj.jealous), 2000, "jealous"); fx(j, "💭"); P[j].tx = P[i].x > 300 ? P[i].x - 40 : P[i].x + 40; P[j].ty = P[i].y; P[j].wander = 2; }
 }
 function pat(i) {
   const o = OO(i), ty = TY(i), t = performance.now(), p = P[i];
@@ -707,8 +724,8 @@ function snack(i, key) {
 }
 function train(i, key) {
   const o = OO(i), ty = TY(i), p = P[i], dk = dayKey(now()); if (o.trDay !== dk) { o.trDay = dk; o.trN = 0; }
-  if (playing() || o.trN >= 3 || o.tr[key] >= 30) return;
-  if (o.sleep) { say(i, ty.sleepy > .3 ? "…ぐぅ（起きない）" : "…zzz", 0, "sleep"); fx(i, "💤"); return; }
+  if (playing()) return; if (o.trN >= 3) return toast("今日は もう 3回 遊んだよ。また 明日ね🐸"); if (o.tr[key] >= 30) return toast("その力は もう 満タンだよ✨ 他の 遊びも してみてね");
+  { const w = noPlay(i); if (w) toast(w[1]); } if (o.sleep) { say(i, ty.sleepy > .3 ? "…ぐぅ（起きない）" : "…zzz", 0, "sleep"); fx(i, "💤"); return; }
   if (o.sulk || o.mood < 35) { say(i, ty.refuse, 0, "refuse"); fx(i, "💦"); return; }
   p.play = { k: key, t0: performance.now(), dur: key === "sm" ? 3400 : 2800, x0: p.x, y0: p.y }; const pl = p.play;
   act("play", { k: S.slots[i], s: key }).then(j => { const q = j.did || {}; if (q.no || !q.add) { stopPlay(i, pl); say(i, q.no === "sleep" ? "…zzz" : ty.refuse, 0, q.no === "sleep" ? "sleep" : "refuse"); draw(); } else Object.assign(pl, q); }, () => { stopPlay(i, pl); draw(); });   // のびる力・うっかり・とちゅうで ねる は 係が きめる
@@ -756,7 +773,7 @@ function moveOne(i, t, dt, r) {
     else if (st === "call") { if (p.wander <= 0) { p.tx = 200 + (Math.random() - .5) * 80; p.ty = 150 + (Math.random() - .5) * 30; p.wander = 1.2; } if (p.sayT < t && Math.random() < dt * .3) say(i, pick(ty.call), 0, "call"); }
     else if (st === "sulk") { if (p.wander <= 0) { p.tx = Math.random() < .5 ? 45 : 355; p.ty = 80 + Math.random() * 130; p.wander = 5; } if (p.sayT < t && Math.random() < dt * .12) say(i, pick(ty.sulk), 0, "sulk"); }
     else if (ty.care && stateOf(1 - i) === "sulk" && !q.play) {   // めぐ：すねてる子を なぐさめにいく
-      if (p.wander <= 0) { p.tx = q.x + 45; p.ty = q.y; p.wander = 2.5; if (Math.hypot(p.x - q.x, p.y - q.y) < 70) { say(i, pick(ty.careL), 2200, "care"); fx(i, "💗"); OO(1 - i).lonely = cl(OO(1 - i).lonely - 8, 0, 100); } }
+      if (p.wander <= 0) { p.tx = q.x > 300 ? q.x - 45 : q.x + 45; p.ty = q.y; p.wander = 2.5; if (Math.hypot(p.x - q.x, p.y - q.y) < 70) { say(i, pick(ty.careL), 2200, "care"); fx(i, "💗"); OO(1 - i).lonely = cl(OO(1 - i).lonely - 8, 0, 100); } }
     }
     else if (p.wander <= 0) {
       if (S.me && Math.random() < .12 + nlv(S.slots[i]) * .05) { p.tx = side(M.x, p.x); p.ty = cl(M.y + (Math.random() - .5) * 16, 50, 250); p.vis = 1; }   // なかよしな子ほど わたしに よってくる
@@ -819,7 +836,7 @@ function drawMe() {
   $("mmsel").innerHTML = [[0, "普通"], [2, "リボン"], [3, "お花"], [5, "ハート"], [7, "ティアラ"], ["x", "やめる"]].map(q => '<button data-mm="' + q[0] + '" class="' + ((q[0] === "x" ? S.mm == null : S.mm === q[0]) ? "on" : "") + '">' + q[1] + "</button>").join("");
   MB = meNow(); const e = $("meCard"), l = S.slots.map((k, i) => { const n = Object.keys(ME.LE).find(n => n > nlv(k)); return '<span style="display:inline-block;white-space:nowrap;margin-right:10px">💕' + esc(TYPES[k].n) + " <b>Lv" + nlv(k) + "</b>" + ((S.os || []).includes(k) ? " 🎗️" : "") + "</span>"; }).join("");
   const h = MB ? '<canvas id="meP" width="336" height="222"></canvas><div><b class="n">' + esc(MB.n) + '</b><br>' + l + '<br><button class="s" id="bMe">🎨\u2060着せ替え</button></div>' : '<canvas id="meP" width="336" height="222"></canvas><div><b class="n">🎨\u2060わたしのおたまを 作ろう！</b><br>BOYSと 一緒に 泳げるよ（お世話は いらないよ）<br><button id="bMe">作る</button></div>';
-  const sg = h + JSON.stringify(S.me) + S.mm + misOf(); if (e._s === sg) return; e._s = sg; e.innerHTML = h; const g = $("meP").getContext("2d"); g.scale(3, 3); g.globalAlpha = MB ? 1 : .55; ME.otaMe(g, MB || ME.meObj(ME.ME0), 70, 37, 20, 0, MB ? "happy" : "", 0, true); const mc = MB && misOf(); if (mc) ME.misan(g, 70, 37, 20, true, ...mc);
+  const sg = h + JSON.stringify(S.me) + S.mm + misOf(); if (e._s === sg) return; e._s = sg; { const m = $("mkP"); m.width = m.width; const q = m.getContext("2d"); q.scale(3, 3); ME.otaMe(q, MB || ME.meObj(ME.ME0), 66, 30, 17, 0, "happy", 0, true); $("mkNow").textContent = MB ? MB.n + "を 着せ替え" : "わたしの おたまを 作ろう！"; } e.innerHTML = h; const g = $("meP").getContext("2d"); g.scale(3, 3); g.globalAlpha = MB ? 1 : .55; ME.otaMe(g, MB || ME.meObj(ME.ME0), 70, 37, 20, 0, MB ? "happy" : "", 0, true); const mc = MB && misOf(); if (mc) ME.misan(g, 70, 37, 20, true, ...mc);
   $("awNow").textContent = MB ? MB.n + "と BOYSで パズルバトル" : "2匹で パズルバトル";
 }
 function stopPlay(i, pl) { if (P[i].play !== pl) return; P[i].play = null; P[i].sc = 1; document.querySelectorAll(".hoop").forEach(e => e.remove()); }
@@ -891,7 +908,7 @@ function pondGuide(n) {   // 池に おたまが いる人だけ：2匹を 選�
 function hello() { [0, 1].forEach(i => { P[i].happyT = performance.now() + 3500; P[i].st = ""; fx(i, "💕", 4); say(i, ser(S.slots[i], 3), 3400); }); }
 function gdClick(w) {
   if (w === "n" || w === "b") return guide(gN + (w === "n" ? 1 : -1)); const f = gEnd, was = gN; gClose(); if (was >= 0) { gEnd = null; if (f) f(); return; }
-  if (w === "pond") { const c = $("hkCard"); if (!pondL) c.querySelector('[data-hw="open"]').click(); setTimeout(() => scrollTo({ top: c.getBoundingClientRect().top + scrollY - $("stage").offsetHeight - 10, behavior: "smooth" }), 60); } else hello();
+  if (w === "pond") { openT("hkCard", 0); const c = $("hkCard"); if (!pondL) c.querySelector('[data-hw="open"]').click(); setTimeout(() => scrollTo({ top: c.getBoundingClientRect().top + scrollY - $("stage").offsetHeight - 10, behavior: "smooth" }), 60); } else hello();
 }
 
 // 🎁 さいしょの 2匹
@@ -900,7 +917,7 @@ function drawPick() {
   $("rabi").textContent = "🪙 " + GAMA + "ラビ"; const e = $("pick"), c = $("pkGo"); if (!c) e.innerHTML = '<h2>🎁 最初の 2匹を プレゼント！</h2><p>一緒に 暮らしたい BOYSを <b>2匹</b> 選んでね。<br>あとから わたしの池の おたまと 交代も できるよ。</p><div class="pk2">' + Object.keys(TYPES).map(k => '<button data-pk="' + k + '">' + svgOf(TYPES[k], 0) + esc(TYPES[k].n) + "</button>").join("") + '</div><button class="go1" id="pkGo"></button>';
   e.querySelectorAll("[data-pk]").forEach(b => b.setAttribute("aria-pressed", PK.includes(b.dataset.pk))); const g = $("pkGo"); g.disabled = PK.length < 2; g.textContent = PK.length < 2 ? "あと " + (2 - PK.length) + "匹 選んでね" : TYPES[PK[0]].n + "と " + TYPES[PK[1]].n + "に 来てもらう！";
 }
-function showTank(on) { document.querySelectorAll("#app>.stage,#app>.go2,#app>.card:not(#pick),#app>.howb").forEach(e => { e.classList.toggle("off", !on); }); RECT = null; if (on) { swayInit(); wake(); } }
+function showTank(on) { document.querySelectorAll("#app>.stage,#app>.go2,#app>.card:not(#pick),#app>.tls,#bHow").forEach(e => { e.classList.toggle("off", !on); }); RECT = null; if (on) { swayInit(); wake(); } }
 
 const CHN = { toki: "ハート", aibo: "お星さま", buka: "ネクタイ", kazo: "おうち", desi: "麻雀牌", oshi: "メガホン", riva: "炎", situ: "蝶ネクタイ" };   // ミサンガの チャームの 名前（関係で かわる）
 let away = null, dAll = false; const HOME = window.OTAMA_HOME = {};
@@ -942,7 +959,7 @@ document.addEventListener("click", e => {
   if (d.rl) { const [k, q] = d.rl.split(":"); S.rl = Object.assign({}, S.rl, { [k]: q }); act("rel", { k, rl: q }); const i = S.slots.indexOf(k); if (i >= 0 && !OO(i).sulk && !OO(i).sleep) { P[i].happyT = performance.now() + 2600; P[i].st = ""; fx(i, ME.REL[q][0], 2); say(i, ser(k, 3, 1), 2600); } return draw(); }
   if (d.tb) { const q = TANK.L[TP]; if (d.tb === "buy" && q && !own(TP) && S.rabi >= q.p) { act("tank", { i: TP, buy: 1 }); S.rabi -= q.p; S.tk = (S.tk || []).concat(TP); S.tank = TP; const e = document.createElement("div"); e.className = "pop"; e.innerHTML = "🎉 " + q.n + "<small>新しい 水槽だよ！</small>"; $("pond").appendChild(e); setTimeout(() => e.remove(), 2600); [0, 1].forEach(i => { if (!OO(i).sulk && !OO(i).sleep) { P[i].happyT = performance.now() + 2500; P[i].st = ""; fx(i, "💕", 2); } }); M.happyT = performance.now() + 2500; } TP = null; return draw(); }
   if (d.mm) { S.mm = d.mm === "x" ? null : +d.mm; if (S.mm != null && !S.me) { S.me = Object.assign({}, ME.ME0); act("me", { m: S.me }); } act("mm", { v: S.mm }); scrollTo(0, 0); M.happyT = performance.now() + 2500; return draw(); }
-  if (b.id === "bAwa") return goAwa("play"); if (b.id === "bMe") return goAwa("maker"); if (b.id === "bAl") return goAwa("album");
+  if (b.id === "bAwa") return goAwa("play"); if (b.id === "bMe" || b.id === "bMk") return goAwa("maker"); if (b.id === "bAl") return goAwa("album");
   if (b.id === "meHit") { if (!MB) return; M.happyT = performance.now() + 1800; M.bounce = 11; const pd = $("pond").getBoundingClientRect(), s = document.createElement("span"); s.className = "fx"; s.textContent = "💕"; s.style.left = M.x / 400 * pd.width + "px"; s.style.top = M.y / 300 * pd.height - 16 + "px"; $("pond").appendChild(s); setTimeout(() => s.remove(), 1500); if (Math.random() < .5) sayM(MB.t); [0, 1].forEach(i => { if (!["sleep", "sulk"].includes(stateOf(i)) && nlv(S.slots[i]) >= 3) { P[i].tx = side(M.x, i ? 400 : 0); P[i].ty = M.y; P[i].wander = 2; P[i].vis = 1; } }); return; }
   if (b.id === "kzX") return HOME.awa.back();
   if (b.id === "bDiary") { dAll = !dAll; return draw(); }
