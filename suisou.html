@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  ★【新1281a】12/26 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
+  ★【新1285a】1/1 🐠 育成水槽（本番）。URL：liff.line.me/2012536500-bI5c4W5M/suisou.html
    ・係は 水槽.gs（お願いは a:"suisou"）。ラビ・なかよし・育ち・写真は ぜんぶ 係が おぼえる。ねだんと のびる力も 係が きめる
    ・画面は 先に うごかして、係の 答えが 来たら 本物の 数字に そろえる（act → apply）。なでなでは まとめて 送る（patQ）
    ・あわつなぎは awatsunagi.html を 上に かさねて ひらく（HOME.awa で やりとり）
@@ -103,7 +103,7 @@ h2{font-size:15px;margin:0 0 8px}
   <div class="pond" id="pond">
     <svg class="bg" id="tankB" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="ring" id="ring"></div>
-    <canvas id="me" width="340" height="240" aria-hidden="true"></canvas><button id="meHit" aria-label="わたしのおたま" hidden></button><div class="ota" id="ota0"></div><div class="ota" id="ota1"></div>
+    <canvas id="meT" aria-hidden="true" hidden style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><canvas id="me" width="340" height="240" aria-hidden="true"></canvas><button id="meHit" aria-label="わたしのおたま" hidden></button><div class="ota" id="ota0"></div><div class="ota" id="ota1"></div>
 
     <svg class="bg fr" id="tankF" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="say" id="say0" style="opacity:0"></div><div class="say" id="say1" style="opacity:0"></div><div class="say" id="sayM" style="opacity:0"></div>
@@ -353,11 +353,12 @@ const MK = {
   h: { n: "ほっぺ", l: [["ピンク"], ["オレンジ"], ["ハート"], ["なし"]] },
   t: { n: "しっぽ", l: [["普通"], ["ふわふわ"], ["ハート"], ["リボン"], ["ひらひら"]] },
   s: { n: "しっぽ<br>の色", l: [["顔と 同じ"]] },
-  a: { n: "飾り", l: [["なし"], ["リボン"], ["猫耳"], ["うさ耳"], ["", "off"], ["", "off"], ["お花"], ["", "off"], ["雀牌"], ["ヘッドホン"], ["天使の 羽", [0, 10]], ["炎", [1, 5]], ["お星様", [0, 3]], ["", "off"], ["おだんご", [0, 7]], ["ひよこ", [0, 15]], ["竜の つの", [1, 10]], ["ベレー帽", [0, 5]], ["キャップ"]] },
+  a: { n: "飾り", l: [["なし"], ["リボン"], ["猫耳"], ["うさ耳"], ["", "off"], ["", "off"], ["お花"], ["", "off"], ["雀牌"], ["ヘッドホン"], ["天使の 羽", [0, 10]], ["炎", [1, 5]], ["お星様", [0, 3]], ["", "off"], ["おだんご", [0, 7]], ["ひよこ", [0, 15]], ["竜の つの", [1, 10]], ["ベレー帽", [0, 5]], ["キャップ"], ["王冠", , , 150, ""], ["ティアラ", , , 150, ""], ["魔法の<wbr>帽子", , , 100, ""], ["シルク<wbr>ハット", , , 100, ""], ["大きな<wbr>バラ", , , 100, ""], ["鏡餅", , , 150, "12,1"], ["桜の 冠", , , 150, "3,4"], ["ひまわり", , , 150, "7,8"], ["かぼちゃ", , , 150, "10"], ["トナカイ", , , 150, "12"]] },
   w: { n: "技", l: [["あわあわ 連発", "shots", "泡を 連発"], ["なでなで ヒール", "heal", "元気を 回復"], ["どっかん ボム", "bigs", "大泡を 3個"], ["キラキラ お掃除", "clean", "いたずらを 全部 消す"], ["ゆったり お昼寝", "slow", "相手を のんびり させる", [0, 4]], ["横1列 ビーム", "row", "1列 まとめて 弾ける", [0, 8]], ["ラッキー リール", "slot", "777が 出たら 大当たり", [0, 12]], ["虹色 シャワー", "rain", "虹色の 泡を 3個", [1, 3]]] },
   l: { n: "名前<br>セリフ", l: [["行くよ〜！"], ["任せて！"], ["えいっ♡"], ["ファイト〜！"], ["ロン！"], ["ふふっ♪"], ["行くぜ！"], ["おれに 任せろ！"], ["うおおお！"], ["くらえっ！"], ["もらった！"], ["リーチだ！"], ["やるじゃん！"], ["おっしゃー！"]] }
 };
 MK.s.l = MK.s.l.concat(MK.c.l);
+MK.tr = { n: "泳いだ<br>跡", l: [["なし"], ["ハート", , , 200, ""], ["星", , , 200, ""], ["桜", , , 200, ""], ["音符", , , 200, ""], ["虹の 泡", , , 300, ""]] }; MK.np = { n: "名札", l: [["普通"], ["お花", , , 80, ""], ["リボン", , , 80, ""], ["木の 札", , , 80, ""], ["金", , , 150, ""], ["虹", , , 200, ""]] };   // 🛍 [名前, , , ねだん, 売る 月]
 const FACES = [["", "普通"], ["happy", "嬉しい"], ["sleep", "ねんね"], ["sulk", "しょんぼり"], ["hurt", "いたい"]];
 const offQ = q => q[1] === "off";
 const lite = (h, v) => "#" + [1, 3, 5].map(i => { const n = parseInt(h.slice(i, i + 2), 16); return Math.round(n + ((v > 0 ? 255 : 0) - n) * Math.abs(v)).toString(16).padStart(2, "0"); }).join("");
@@ -366,7 +367,7 @@ const CX = 13, DX = { c: [330, 90, 72], t: [265, 75, 70], f: [185, 80, 72], g: [
 // 👓 眼鏡の 色：gcol(m, 0＝左・1＝右)。S.me.g2＝右の 色（−1＝左と 同じ）。左右 色ちがいは 50ラビ（S.cg）
 const gcol = (m, q) => { const o = q && m.g2 >= 0, i = o ? m.g2 : m.gc, k = o ? "r" : "g"; return i === CG ? hsx(m.cx && m.cx[k] || DX[k]) : MK.gc.l[i][1]; };
 const meObj = m => { const X = m.cx || DX, my = m.c === CX, c = my ? hsx(X.c) : MK.c.l[m.c][1], w = MK.w.l[m.w], T = m.s ? m.s - 1 : m.c, mt = T === CX, tc = !mt ? MK.c.l[T][1] : m.s ? hsx(X.t) : c, wh = m.c === 11 || my && lumi(c) > .87, tw = T === 11 || mt && lumi(tc) > .87, z = [1, 3, 5].map(i => parseInt(tc.slice(i, i + 2), 16)); return { tc, tf: mt && m.s ? hsx(X.f) : tw ? "#DDD0BC" : lite(tc, .5), tw, tr: T < 2 || mt && z[0] > 200 && z[1] < 175 && z[2] > 80 && z[2] < 215, n: m.n || "わたし", c, f: wh ? "#DDD0BC" : lite(c, .5), dk: lite(c, -.35), bl: lumi(c), white: wh, me: m, k: w[1], w: w[0], e: w[2], t: m.tx || MK.l.l[m.l][0] }; };
-const ME0 = { n: "", c: 0, p: 0, e: 1, h: 0, t: 0, a: 1, w: 1, l: 0, s: 0, b: 0, g: 0, gc: 1, g2: -1, tx: "" };
+const ME0 = { n: "", c: 0, p: 0, e: 1, h: 0, t: 0, a: 1, w: 1, l: 0, s: 0, b: 0, g: 0, gc: 1, g2: -1, tx: "", tr: 0, np: 0 };
 // かんけいの チャーム（白い ふちつき・大きさ z＝1で だいたい 11px）
 function charm(g, rel, x, y, z) {
   const P = { toki: ["#F0347A", () => { g.moveTo(0, 5); g.bezierCurveTo(-9, -1, -5, -7.5, 0, -3); g.bezierCurveTo(5, -7.5, 9, -1, 0, 5); }], aibo: ["#FFC21F", () => { for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, r = i % 2 ? 2.9 : 6.2; g[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } }], buka: ["#2F62C9", () => { g.moveTo(-2.4, -6); g.lineTo(2.4, -6); g.lineTo(1.5, -3.2); g.lineTo(3.3, 3.2); g.lineTo(0, 6.4); g.lineTo(-3.3, 3.2); g.lineTo(-1.5, -3.2); }], kazo: ["#F28A2E", () => { g.moveTo(0, -6); g.lineTo(6.4, -.4); g.lineTo(4.4, -.4); g.lineTo(4.4, 5); g.lineTo(-4.4, 5); g.lineTo(-4.4, -.4); g.lineTo(-6.4, -.4); }], desi: ["#FFFDF3", () => { rr(g, -4.3, -5.8, 8.6, 11.6, 1.6); }], oshi: ["#A24BE0", () => { g.moveTo(-5.6, -1.8); g.lineTo(-1.8, -1.8); g.lineTo(5, -5.6); g.lineTo(5, 4.8); g.lineTo(-1.8, 1.6); g.lineTo(-2.4, 5.4); g.lineTo(-4.8, 5.4); g.lineTo(-4.2, 1.6); g.lineTo(-5.6, 1.6); }], riva: ["#F2562B", () => { g.moveTo(0, 6.2); g.bezierCurveTo(-7.4, 5, -5.6, -1.4, -2.8, -3.4); g.quadraticCurveTo(-2.4, -1, -.8, -.8); g.quadraticCurveTo(-2, -4.6, 1.4, -7); g.quadraticCurveTo(1.6, -3.4, 4, -1.6); g.bezierCurveTo(6.6, 1.4, 5, 5.6, 0, 6.2); }], situ: ["#2B2B3E", () => { g.moveTo(0, -.9); g.lineTo(6.4, -4.4); g.lineTo(6.4, 4.4); g.lineTo(0, .9); g.lineTo(-6.4, 4.4); g.lineTo(-6.4, -4.4); }] }[rel] || null; if (!P) return;
@@ -374,6 +375,22 @@ function charm(g, rel, x, y, z) {
 }
 const hart = (g, x, y, k, f) => { g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.moveTo(0, 4); g.bezierCurveTo(-7, -1, -4, -6, 0, -2.4); g.bezierCurveTo(4, -6, 7, -1, 0, 4); g.closePath(); g.fillStyle = f; g.fill(); g.restore(); };
 const hosi = (g, x, y, R, f) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 10 + Math.PI, z = i % 2 ? R * .46 : R; g[i ? "lineTo" : "moveTo"](x + Math.cos(a) * z, y + Math.sin(a) * z); } g.closePath(); g.fillStyle = f; g.fill(); };
+// 🫧 泳いだ 跡（k＝種類・z＝大きさ 1で 約10px・a＝かたむき）と 🏷 名札（まん中 x,y・f＝字の 大きさ。はばを かえす）
+function tama(g, k, x, y, z, a) {
+  if (k === 1) hart(g, x, y, z * .95, "#FF5F92"); if (k === 2) { hosi(g, x, y, z * 6.6, "#fff"); hosi(g, x, y, z * 5.2, "#FFCF3A"); }
+  if (k === 3) { g.save(); g.translate(x, y); g.rotate(a || 0); g.scale(z, z); g.beginPath(); g.moveTo(0, 5); g.bezierCurveTo(-6, 1, -4, -5, -1.4, -5); g.lineTo(0, -3.2); g.lineTo(1.4, -5); g.bezierCurveTo(4, -5, 6, 1, 0, 5); g.closePath(); g.fillStyle = "#FFB7D0"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1; g.stroke(); g.restore(); }
+  if (k === 4) { g.save(); g.translate(x, y); g.scale(z, z); [["#fff", 3.6], ["#5B3FA0", 1.7]].forEach(q => { g.strokeStyle = g.fillStyle = q[0]; g.lineWidth = q[1]; g.lineJoin = g.lineCap = "round"; g.beginPath(); g.moveTo(1.6, 3.4); g.lineTo(1.6, -5); g.quadraticCurveTo(4, -4.4, 4.6, -1.6); g.stroke(); g.beginPath(); g.ellipse(-.4, 3.6, 2.2, 1.7, -.3, 0, TAU); g.fill(); if (q[1] > 3) g.stroke(); }); g.restore(); }
+  if (k === 5) { const c0 = ["#FF7A7A", "#FFB347", "#FFE14A", "#7AD97A", "#6BBDEB", "#B79BE8"][Math.abs(Math.round((a || 0) * 7)) % 6]; g.beginPath(); g.arc(x, y, z * 4.6, 0, TAU); g.save(); g.globalAlpha *= .55; g.fillStyle = c0; g.fill(); g.restore(); g.strokeStyle = "#fff"; g.lineWidth = z * 1.1; g.stroke(); g.beginPath(); g.arc(x - z * 1.5, y - z * 1.5, z * 1.1, 0, TAU); g.fillStyle = "#fff"; g.fill(); }
+}
+function fuda(g, k, t, x, y, f) {
+  g.save(); g.font = "800 " + f + "px 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; let s = String(t); while (s.length > 1 && g.measureText(s).width > f * 9) s = s.slice(0, -1); if (s !== String(t)) s += "…";
+  const w = g.measureText(s).width + f * (k ? 2.4 : 1.4), h = f * 1.75, X = x - w / 2, Y = y - h / 2, L = (...c) => { const q = g.createLinearGradient(X, Y, k === 5 ? X + w : X, k === 5 ? Y : Y + h); c.forEach((v, i) => q.addColorStop(i / (c.length - 1), v)); return q; }, box = (e, q) => { rr(g, X - e, Y - e, w + e * 2, h + e * 2, k === 3 ? f * .35 : h / 2 + e); g.fillStyle = q; g.fill(); };
+  if (k === 0) box(0, "rgba(255,255,255,.93)"); if (k === 1) { box(f * .16, "#F59BBB"); box(0, "#FFF8E8"); } if (k === 2) { box(f * .16, "#E0437A"); box(0, "#FFE3EE"); } if (k === 3) { box(f * .16, "#6B431F"); box(0, "#C08A52"); g.strokeStyle = "rgba(107,67,31,.45)"; g.lineWidth = f * .08; g.beginPath(); [.3, .72].forEach(v => { g.moveTo(X + f * .4, Y + h * v); g.lineTo(X + w - f * .4, Y + h * (v + .04)); }); g.stroke(); }
+  if (k === 4) { box(f * .2, "#9A6B0A"); box(f * .08, "#FFF3B8"); box(0, L("#FFE98C", "#F2B92E", "#FFE27A")); } if (k === 5) { box(f * .22, "#fff"); box(f * .14, L("#FF7A7A", "#FFB347", "#FFE14A", "#7AD97A", "#6BBDEB", "#B79BE8")); box(-f * .06, "#fff"); }
+  g.fillStyle = ["#A8215A", "#A8215A", "#A8215A", "#3A200A", "#5A3A00", "#5B3FA0"][k]; g.fillText(s, x, y + f * .06);
+  [X + f * .15, X + w - f * .15].forEach((q, i) => { if (k === 1) { for (let j = 0; j < 5; j++) { const a = j * TAU / 5; g.beginPath(); g.arc(q + Math.cos(a) * f * .3, y + Math.sin(a) * f * .3, f * .27, 0, TAU); g.fillStyle = i ? "#FFC21F" : "#FF7FAA"; g.fill(); } g.beginPath(); g.arc(q, y, f * .2, 0, TAU); g.fillStyle = "#fff"; g.fill(); } if (k === 4) { hosi(g, q, y, f * .62, "#9A6B0A"); hosi(g, q, y, f * .45, "#fff"); } if (k === 5) hosi(g, q, y, f * .55, "#FFCF3A"); if (k === 3) { g.beginPath(); g.arc(q + (i ? -1 : 1) * f * .35, y, f * .15, 0, TAU); g.fillStyle = "#F2D9A8"; g.fill(); } }); if (k === 2) bow1(g, x, Y - f * .05, f * .075, "#FF6F9F", "#CF3B73");
+  g.restore(); return w;
+}
 function otaMe(g, b, x, y, r, ang, st, wig, flip, head) {   // わたしのおたま：むき・大きさは ota と 同じ
   if (b.mm != null) return otaMama(g, b, x, y, r, ang, st, wig, flip, head);
   const m = b.me, ov = (x, y, a, z, q, f, k) => { g.beginPath(); g.ellipse(x, y, a, z, q || 0, 0, TAU); if (f) { g.fillStyle = f; g.fill(); } if (k) { g.strokeStyle = k; g.stroke(); } }, pt = "rgba(255,255,255," + (b.white ? 0 : .5) + ")", pc = b.white ? "#F2C6CF" : pt;
@@ -417,6 +434,17 @@ function otaMe(g, b, x, y, r, ang, st, wig, flip, head) {   // わたしのお�
   if (m.a === 15) { g.lineWidth = 1.1; ov(0, -7, 8, 7, 0, "#FFE066", "#D9A520"); ov(-6.6, -5.6, 2.4, 3.6, .4, "#FFD23F", "#D9A520"); ov(6.6, -5.6, 2.4, 3.6, -.4, "#FFD23F", "#D9A520"); ov(-2.6, -8, 1.1, 1.3, 0, "#3A2A1E"); ov(2.6, -8, 1.1, 1.3, 0, "#3A2A1E"); g.fillStyle = "#FF8A2B"; g.beginPath(); g.moveTo(-1.8, -6); g.lineTo(1.8, -6); g.lineTo(0, -3.6); g.fill(); g.strokeStyle = "#D9A520"; g.beginPath(); g.moveTo(0, -14); g.quadraticCurveTo(1, -17, 3, -16.6); g.stroke(); }
   if (m.a === 16) { [-1, 1].forEach(s => { g.fillStyle = "#F2C14A"; g.strokeStyle = "#A8761A"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(s * 4, 0); g.quadraticCurveTo(s * 4, -10, s * 8, -19); g.quadraticCurveTo(s * 9.4, -13, s * 9, -10); g.lineTo(s * 15, -14); g.quadraticCurveTo(s * 13, -7, s * 9.6, -4); g.lineTo(s * 9.4, 0); g.closePath(); g.fill(); g.stroke(); }); ov(0, -1.5, 3.2, 3.2, 0, "#E0303C", "#fff"); }
   if (m.a === 17) { g.save(); g.rotate(-.14); g.lineWidth = 1.2; ov(1, -5, 14.5, 9, 0, "#B5404E", "#7E2531"); ov(-3, -7.5, 5.5, 2.6, -.3, "rgba(255,255,255,.22)"); g.strokeStyle = "#7E2531"; g.lineWidth = 2; g.beginPath(); g.moveTo(1, -6); g.lineTo(3, -9.4); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(-10, 1.4); g.quadraticCurveTo(0, 5, 11, 1.4); g.stroke(); g.restore(); }
+  if (m.a > 18) { g.lineWidth = 1.2; const po = (f, k, ...q) => { g.beginPath(); q.forEach((p, i) => g[i ? "lineTo" : "moveTo"](p[0], p[1])); g.closePath(); g.fillStyle = f; g.fill(); if (k) { g.strokeStyle = k; g.stroke(); } }, fl5 = (x, y, r, f, z) => { for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - 1.57; ov(x + Math.cos(a) * r, y + Math.sin(a) * r, r * .82 + 1, r * .82 + 1, 0, "#fff"); } for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - 1.57; ov(x + Math.cos(a) * r, y + Math.sin(a) * r, r * .82, r * .82, 0, f); } ov(x, y, r * .5, r * .5, 0, z); };
+    if (m.a === 19) { po("#FFCF3A", "#B5810F", [-11, 2], [-14, -14], [-6.5, -7], [0, -18], [6.5, -7], [14, -14], [11, 2]); [[-14, -14.5], [0, -18.5], [14, -14.5]].forEach(p => ov(p[0], p[1], 2.3, 2.3, 0, "#fff", "#B5810F")); ov(0, -4, 2.8, 3.4, 0, "#E8326E", "#fff"); ov(-7, -2.6, 1.7, 2, 0, "#3E8BE0"); ov(7, -2.6, 1.7, 2, 0, "#3E8BE0"); }
+    if (m.a === 20) { g.strokeStyle = "#8C9BC4"; g.lineWidth = 4.6; g.beginPath(); g.moveTo(-14, 2); g.quadraticCurveTo(0, -9, 14, 2); g.stroke(); g.strokeStyle = "#F4F8FF"; g.lineWidth = 2.8; g.stroke(); g.lineWidth = 1.1; [[-8, -5, 3.4], [8, -5, 3.4], [0, -10.5, 5]].forEach(p => po("#F4F8FF", "#8C9BC4", [p[0] - p[2], p[1] + 2.4], [p[0], p[1] - p[2] * 1.3], [p[0] + p[2], p[1] + 2.4])); hart(g, 0, -9.4, .62, "#F0347A"); ov(-8, -4.6, 1.3, 1.3, 0, "#7FD0F0"); ov(8, -4.6, 1.3, 1.3, 0, "#7FD0F0"); }
+    if (m.a === 21) { g.fillStyle = "#6A48B8"; g.strokeStyle = "#432B80"; g.beginPath(); g.moveTo(-11, -1); g.quadraticCurveTo(-3, -16, 1, -27); g.quadraticCurveTo(6, -29, 11, -23); g.quadraticCurveTo(6, -22, 6.5, -17); g.quadraticCurveTo(8, -8, 11, -1); g.closePath(); g.fill(); g.stroke(); ov(0, 0, 17, 4.4, 0, "#7C59CC", "#432B80"); hosi(g, -1.5, -8, 3.2, "#FFE14A"); hosi(g, 4, -14.5, 2.1, "#FFE14A"); }
+    if (m.a === 22) { po("#2F3242", "#14161F", [-9, 0], [-10.5, -20], [10.5, -20], [9, 0]); ov(0, -20, 10.5, 2.6, 0, "#454A60", "#14161F"); g.fillStyle = "#D93A5B"; g.fillRect(-9.4, -7, 18.8, 4.6); ov(0, 0, 16.5, 3.8, 0, "#2F3242", "#14161F"); }
+    if (m.a === 23) { [[-7.5, -1, .5], [8, -1, -.5]].forEach(p => ov(p[0], p[1], 6, 3, p[2], "#3E9B57", "#25693A")); ov(0, -6, 9, 8.4, 0, "#D81F4B", "#8E0F2D"); ov(-3.4, -5, 5, 6, .4, "#EA3F67"); ov(3.4, -5, 5, 6, -.4, "#E22F59"); g.strokeStyle = "#8E0F2D"; g.lineWidth = 1.3; g.beginPath(); g.arc(0, -7, 3.6, .4, 5.2); g.stroke(); g.beginPath(); g.arc(.4, -7, 1.5, 2, 7); g.stroke(); }
+    if (m.a === 24) { g.lineWidth = 1; po("#E8443F", "#A92622", [-13, 2.6], [-10, -1], [10, -1], [13, 2.6]); ov(0, -3.6, 12, 5.4, 0, "#fff", "#C9BFAE"); ov(0, -10.4, 8.6, 4.5, 0, "#fff", "#C9BFAE"); ov(0, -16.6, 4.4, 4, 0, "#FF9A2B", "#C86A0A"); ov(3.4, -20.4, 3.2, 1.5, -.5, "#3E9B57", "#25693A"); }
+    if (m.a === 25) [[-13, 1.5], [-7, -3.4], [0, -5.2], [7, -3.4], [13, 1.5]].forEach((p, i) => fl5(p[0], p[1], i % 2 ? 2.7 : 3.3, i % 2 ? "#FFB7D0" : "#FF86B0", "#C22A62"));
+    if (m.a === 26) { for (let i = 0; i < 12; i++) { const a = i * TAU / 12; ov(Math.cos(a) * 7.4, -5 + Math.sin(a) * 7.4, 4.4, 2.3, a, i % 2 ? "#FFC21F" : "#FFD84D", "#D9940F"); } ov(0, -5, 5.6, 5.6, 0, "#7A4A22", "#52300F"); [[-2, -6.6], [2, -6.6], [0, -3.4]].forEach(p => ov(p[0], p[1], .9, .9, 0, "#C98A4A")); }
+    if (m.a === 27) { g.strokeStyle = "#4C7A2E"; g.lineWidth = 3.4; g.beginPath(); g.moveTo(0, -14); g.quadraticCurveTo(0, -19, 4, -20); g.stroke(); g.lineWidth = 1.1; [-7, 7, 0].forEach(x => ov(x, -6, x ? 7 : 6.4, 8.4, 0, "#F58A1F", "#B4560A")); [-4.4, 4.4].forEach(x => po("#3A2210", 0, [x - 2.4, -5.4], [x, -9.4], [x + 2.4, -5.4])); g.strokeStyle = "#3A2210"; g.lineWidth = 1.7; g.beginPath(); g.moveTo(-5.4, -2.4); g.quadraticCurveTo(0, 1.6, 5.4, -2.4); g.stroke(); }
+    if (m.a === 28) { [["#5E3A1C", 4.6], ["#9A6536", 2.6]].forEach(k => { g.strokeStyle = k[0]; g.lineWidth = k[1]; [-1, 1].forEach(s => { g.beginPath(); g.moveTo(s * 5, 0); g.quadraticCurveTo(s * 7, -9, s * 14, -19); g.moveTo(s * 7.6, -8); g.lineTo(s * 15, -9.6); g.moveTo(s * 10.6, -13.6); g.lineTo(s * 5.6, -20); g.stroke(); }); }); ov(0, -1.6, 3.4, 3.4, 0, "#FFCF3A", "#B5810F"); g.fillStyle = "#7A5208"; g.fillRect(-2, -1.5, 4, 1.1); } }
   if (m.a === 18) { g.lineWidth = 1.2; g.fillStyle = "#23479A"; g.strokeStyle = "#142D66"; g.beginPath(); g.moveTo(-13, .5); g.quadraticCurveTo(-9, 8.4, 0, 8.4); g.quadraticCurveTo(9, 8.4, 13, .5); g.quadraticCurveTo(0, -3, -13, .5); g.closePath(); g.fill(); g.stroke(); ov(0, -6, 12.6, 9, 0, "#3E74DB", "#1F4796"); g.beginPath(); g.moveTo(0, -14.4); g.lineTo(0, 2.6); g.moveTo(-1, -14); g.quadraticCurveTo(-10, -5, -7, 1); g.moveTo(1, -14); g.quadraticCurveTo(10, -5, 7, 1); g.strokeStyle = "rgba(255,255,255,.35)"; g.stroke(); ov(0, -5.6, 1.9, 1.9, 0, "#fff"); }
   if (m.a === 10) { g.lineWidth = 2.6; ov(0, -7, 7.5, 3.4, 0, null, "#FFD23F"); }
   if (m.b) { g.strokeStyle = g.fillStyle = m.c === 12 || m.c === CX && b.bl < .32 ? "#C9CBD6" : m.c === 10 || m.c === 9 || m.c === 7 || m.c === CX && b.bl < .48 ? "#2A1B2E" : lite(b.c, -.62); [-1, 1].forEach(s => { const u = .5 + s * 6.9, y = 3.6; g.lineWidth = m.b === 4 ? 3.6 : 2; g.beginPath(); if (m.b === 5) { g.ellipse(u - s * .6, y - .6, 2.5, 1.8, 0, 0, TAU); g.fill(); return; } if (m.b === 1) { g.moveTo(u - s * 3.2, y + .5); g.quadraticCurveTo(u, y - 1.8, u + s * 3.2, y + .7); } if (m.b === 2) { g.moveTo(u - s * 3, y - 1.6); g.quadraticCurveTo(u + s * .6, y - 1.2, u + s * 3.2, y + 1.7); } if (m.b === 3) { g.moveTo(u - s * 3.2, y + 1.6); g.lineTo(u + s * 3.2, y - 1.6); } if (m.b === 4) { g.moveTo(u - s * 2.6, y); g.lineTo(u + s * 2.6, y - .2); } g.stroke(); }); }
@@ -498,7 +526,7 @@ const SRF = {
   megu: { toki: ["ぐふふ、花火より わたしを 見て〜", "ぐふふ、虹色の 二人ね", "ねぇ、もうちょっと くっついて いい？", "ぐふふ、待ってたよ〜", "ぐふふ、任せなさーい！"], aibo: ["ぐふふ、ワイら 最強コンビね！", "笑いすぎて お腹 痛いわ〜", "ぐふふ、朝まで おしゃべりね〜", "相棒〜！ 行くわよ〜", "相棒に 何すんのよ〜！"], buka: ["ボス〜、花火 上がったわよ〜！", "ボス、たまには 休まなきゃ ダメよ", "ボス、肩 揉んであげるわ。ぐふふ", "ボス〜、おはよう！ ぐふふ", "ボスは わたしが 守るわ〜！"], kazo: ["ぐふふ、おんぶして〜！ …うそうそ", "ぐふふ、写真 撮って 撮って〜！", "ぐふふ、夜ふかし しても いい？", "ただいま〜！ ねぇねぇ、聞いて〜！", "ワイの 家族に 何すんの〜！"], desi: ["師匠〜！ 今の 役満でしょ？", "師匠、ワイ 天才かしら？ ぐふふ", "師匠、点数計算 まだ 苦手なのよ〜", "師匠〜、今日も 教えて〜", "師匠〜、危なーい！"], oshi: ["ぐふふ、今日の おしゃれ、どう？", "ウインク しちゃう。ぐふふ", "ぐふふ、ファンレター 読んだわよ〜", "来てくれたの〜！ ぐふふ", "わたしの ファンに 何すんの〜！"], riva: ["ぐふふ、おしゃれは わたしの 勝ちね", "虹色なら 負けないわよ〜", "ぐふふ、いいライバルね、わたしたち", "ぐふふ、手加減 しないわよ〜", "次に 勝つのは わたしなんだから！"], situ: ["ご主人さま〜、あったかいお茶 どうぞ", "ご主人さま、お写真 撮るわよ〜。ぐふふ", "ご主人さま、お肌の ゴールデンタイムよ〜", "おかえりなさいませ〜。ぐふふ", "ご主人さまは 下がってて〜！"] }
 };
 
-return { MK, ME0, meObj, offQ, otaMe, misan, NL, LE, REL, SRF };
+return { MK, ME0, tama, fuda, meObj, offQ, otaMe, misan, NL, LE, REL, SRF };
 })();
 // 💞 かんけい（BOYSごと・S.rl）。ser(だれ, 0花火 1にじ 2夜 3ごあいさつ 4かばう)
 const relOf = k => (S.rl || {})[k] || "aibo", ser = (k, j, nm) => nm || Math.random() < 1 / 3 ? nmLine(ME.SRF[k][relOf(k)][j], k, relOf(k), S.me ? yobi(S.me.n, S.mm) : "") : ME.SRF[k][relOf(k)][j];
@@ -518,7 +546,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1281a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1285a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -535,10 +563,10 @@ function api(op, x) {   // ★a・t・op・r は お願いの 番号などに �
 // 係の 答えを 画面に 入れる。まだ 送っている お願いが ある時は、さいごの 答えで まとめて
 function apply(j) {
   if (j.gama !== undefined) GAMA = j.gama; if (j.s && j.s.al) S.al = j.s.al; if (j.s && j.s.aw !== undefined) S.aw = j.s.aw;
-  if (WAIT || Object.keys(PATS).length || !j.s) return; LASTS = Date.now(); const q = j.s; ["slots", "have", "nk", "up", "kd", "me", "mm", "os", "rl", "bd", "nd", "cl", "cg", "tank", "tk"].forEach(k => { S[k] = q[k]; });
+  if (WAIT || Object.keys(PATS).length || !j.s) return; LASTS = Date.now(); const q = j.s; ["slots", "have", "nk", "up", "kd", "me", "mm", "os", "rl", "bd", "nd", "cl", "cg", "tank", "tk", "ms", "mc", "mn", "md", "fd", "bi"].forEach(k => { S[k] = q[k]; });
   Object.keys(TYPES).forEach(k => { S.o[k] = Object.assign(freshO(), q.o[k]); }); S.rabi = GAMA; S.dt = j.now - Date.now(); S.trial = j.trial; S.back = j.back; MAMA = !!j.mama; S.t = Date.now();
   try { const c = Object.assign({}, S); delete c.aw; localStorage.setItem(CKEY, JSON.stringify({ v: APPV, s: c, mama: MAMA })); } catch (e) {}
-  if (HOME.awa.sync) HOME.awa.sync({ rabi: S.rabi, cl: S.cl, cg: S.cg });
+  if (HOME.awa.sync) HOME.awa.sync({ rabi: S.rabi, cl: S.cl, cg: S.cg, bi: S.bi });
 }
 function act(op, x) {   // 係に お願い（画面は もう うごいている）。だめだった時は 係の 記録に そろえなおす
   if (op !== "pat") flushPat(); WAIT++; $("rabi").classList.add("wait");
@@ -805,6 +833,9 @@ const meNow = () => S.me ? Object.assign(ME.meObj(Object.assign({}, ME.ME0, S.me
 const misOf = () => { const l = S.slots.filter(k => (S.os || []).includes(k)).sort((a, b) => nlv(b) - nlv(a)); return l.length ? [TYPES[l[0]].col, relOf(l[0])] : null; };
 function sayM(s, ms) { const e = $("sayM"); e.textContent = s; e.style.opacity = 1; M.sayT = performance.now() + (ms || 2000); }
 const meSt = t => M.happyT > t ? "happy" : [0, 1].every(i => stateOf(i) === "sleep") ? "sleep" : [0, 1].some(i => stateOf(i) === "sulk") ? "sulk" : "";   // うれしい・みんな ねたら いっしょに ねる・だれか すねていると しょんぼり
+let TR = [], trN = 0; function trail(t, dt, r, x, y, go) {   // 🫧 泳いだ 跡（持っている 時だけ 紙を 使う）
+  const e = $("meT"), k = S.mm == null && S.me && S.me.tr || 0; if (!k && !TR.length) { if (!e.hidden) e.hidden = true; return; } const d = Math.min(1.5, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); e.hidden = false; if (e.width !== w || e.height !== h) { e.width = w; e.height = h; }
+  trN -= dt; if (k && go && trN <= 0) { trN = .2; TR.push({ x, y: y + Math.random() * 14 - 7, t: 0, a: Math.random() * 6, z: .8 + Math.random() * .5 }); } const g = e.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, r.width, r.height); TR = TR.filter(p => (p.t += dt) < 1.9); TR.forEach(p => { g.globalAlpha = Math.min(1, (1.9 - p.t) * 1.1); ME.tama(g, k || 1, p.x, p.y - p.t * 7, p.z * (1 + p.t * .2), p.a + p.t); }); g.globalAlpha = 1; }
 function moveMe(t, dt, r) {
   const cv = $("me"), hit = $("meHit"); cv.hidden = hit.hidden = !MB; if (!MB) return; const st = meSt(t); M.wander -= dt; M.cool -= dt;
   if (playing()) { M.tx = 70; M.ty = 55; } else if (st === "sleep") { M.tx = 200; M.ty = 235; }
@@ -813,6 +844,7 @@ function moveMe(t, dt, r) {
   [0, 1].forEach(i => { const p = P[i], s = stateOf(i), k = S.slots[i]; if (!p.vis || p.play || Math.hypot(p.x - M.x, p.y - M.y) > 106) return; p.vis = 0; if (s === "sulk" || s === "sleep") return; p.dir = p.x < M.x ? 1 : -1; M.dir = -p.dir; p.wander = M.wander = 2.4; p.tx = p.x; p.ty = p.y; M.tx = M.x; M.ty = M.y; if (M.cool > 0) return; M.cool = 7; M.happyT = t + 2300; p.happyT = t + 2300; p.st = ""; M.bounce = 7; fx(i, "💕", nlv(k) > 4 ? 3 : 1); if (nlv(k) >= 2 && Math.random() < .5) say(i, ser(k, 3), 2400); });
   M.wig += dt * (st === "sleep" ? 2 : D > 2 ? 12 : 5); M.bounce = Math.max(0, M.bounce - dt * 26); const px = M.x / 400 * r.width, py = cl(M.y, 70, 238) / 300 * r.height + Math.sin(M.wig * .5) * (st === "sleep" ? 1 : 3) - Math.abs(Math.sin(M.bounce)) * M.bounce;
   const g = cv.getContext("2d"), fl = M.dir > 0, X = 85 + (fl ? 17 : -17); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 170, 120); ME.otaMe(g, MB, X, 60, 21.25, 0, st, M.wig, fl); const mc = misOf(); if (mc) ME.misan(g, X, 60, 21.25, fl, ...mc);
+  trail(t, dt, r, px + (fl ? -34 : 34), py, D > 2);
   cv.style.transform = "translate(" + (px - 85) + "px," + (py - 60) + "px)"; hit.style.transform = "translate(" + (px + (fl ? 17 : -17) - 29) + "px," + (py - 29) + "px)";
   const e = $("sayM"); if (M.sayT >= t - 400) e.style.left = cl(px, e.offsetWidth / 2 + 6, r.width - e.offsetWidth / 2 - 6) + "px"; if (M.sayT >= t - 400) e.style.top = Math.max(e.offsetHeight + 4, py - 32) + "px"; if (M.sayT < t) e.style.opacity = 0;
 }
@@ -925,10 +957,11 @@ let away = null, dAll = false; const HOME = window.OTAMA_HOME = {};
 const BNT = { hana: ["🎆", "花火の池"], niji: ["🌈", "虹色の池"], yoru: ["🌙", "夜の池"] };
 HOME.awa = {
   mode: "play", moved: 0, sync: null,
-  get() { if (away) away.ok = 1; return { me: S.me, mm: S.mm, nk: S.nk, nd: S.nd, os: S.os, rl: S.rl, al: S.al, bd: S.bd, cl: S.cl, cg: S.cg, slots: S.slots, rabi: S.rabi, aw: S.aw }; },
+  get() { if (away) away.ok = 1; return { me: S.me, mm: S.mm, nk: S.nk, nd: S.nd, os: S.os, rl: S.rl, al: S.al, bd: S.bd, cl: S.cl, cg: S.cg, slots: S.slots, rabi: S.rabi, aw: S.aw, ms: S.ms, mc: S.mc, mn: S.mn, md: S.md, fd: S.fd, bi: S.bi }; },
+  me(q) { const z = JSON.parse(JSON.stringify(q)); S.rabi -= z.P; S.me = z.m; ["ms", "mc", "mn", "md"].forEach(k => { S[k] = z[k]; }); act("me", { m: z.m, how: z.how, j: z.mc, ok: z.P }); }, sel(j) { S.mc = j; S.me = JSON.parse(JSON.stringify(S.ms[j])); act("mesel", { j }); }, item(k, i, P, d) { S.rabi -= P; S.bi = (S.bi || []).concat(k + i); S.fd = d; act("item", { k, i }); },
   // かわった物だけ 係へ（なかよし・ミサンガ・写真・ラビは done・rep・snack・buy で）
   put(q) { if (!away) return; const c = v => v == null ? null : JSON.parse(JSON.stringify(v)), ne = (a, b) => JSON.stringify(a == null ? null : a) !== JSON.stringify(b == null ? null : b);
-    if (q.me && ne(q.me, away.me1 || S.me)) { S.me = away.me1 = c(q.me); act("me", { m: S.me }); } if (MAMA && ne(q.mm, S.mm)) { S.mm = q.mm; act("mm", { v: q.mm }); }
+    if (q.me && !S.me) { S.me = away.me1 = c(q.me); act("me", { m: S.me }); } if (MAMA && ne(q.mm, S.mm)) { S.mm = q.mm; act("mm", { v: q.mm }); }
     Object.keys(q.rl || {}).forEach(k => { if (q.rl[k] !== (S.rl || {})[k] && TYPES[k]) { S.rl = Object.assign({}, S.rl, { [k]: q.rl[k] }); act("rel", { k, rl: q.rl[k] }); } }); if (ne(q.aw, S.aw)) { S.aw = q.aw; away.aw = 1; } },
   snack() { S.rabi -= 5; act("awsn"); }, buy(v) { S.rabi -= v === 2 ? 50 : 100; S[v === 2 ? "cg" : "cl"] = 1; act("mebuy", { v }); }, rep(id, p) { S.al = Object.assign({}, S.al, { [id]: p }); act("rep"); },
   done(q) { if (!away) return; const bk = q.duo.find(k => k !== "me"); q.duo.forEach(k => { if (q.nk[k]) S.nk[k] = q.nk[k]; });
@@ -978,7 +1011,7 @@ setInterval(() => { if (away || document.hidden || !READY || S.slots.length < 2 
 function show() { $("gate").hidden = true; $("app").hidden = false; const two = S.slots.length === 2; $("pick").hidden = two; showTank(two); if (two) { draw(); swayInit(); wake(); } else { drawPick(); guide(0, () => scrollTo(0, 0)); } }
 (() => {   // 新しい版が 出ていたら 自分で 読みなおす（ver_suisou.txt）
   const s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;
-  fetch("ver_suisou.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => { v = v.trim(); if (!/^[0-9a-z]{3,12}$/.test(v) || v === APPV) return; const k = "appv_su_" + v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); location.replace(location.pathname + "?v=" + v); }).catch(() => {});
+  fetch("ver_suisou.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => { v = v.trim(); if (!/^[0-9a-z]{3,12}$/.test(v) || v === APPV) return; const k = "appv_su_" + v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); location.replace(location.pathname + "?v=" + v + location.hash); }).catch(() => {});
 })();
 function boot() {
   try { const c = JSON.parse(localStorage.getItem(CKEY) || "null"); if (c && c.v === APPV && c.s.slots.length === 2) { S = Object.assign(S, c.s); MAMA = c.mama; GAMA = S.rabi; $("rabi").classList.add("wait"); show(); } } catch (e) {}   // 前に 開いた時の 水槽を すぐ 出す
@@ -988,7 +1021,7 @@ function boot() {
     return api("state").then(j => {
       if (!j.member) return gate("<b>おたまの 水槽</b>は、ドラパンの 公式LINEに 登録している人が 遊べるよ🐰<br>公式LINEで「<b>登録</b>」と 送ってね。");
       if (j.closed) return gate("🐠<br><b>おたまの 水槽</b>は 準備中だよ。<br>楽しみに 待っててね🐰<br><a class=\"btn2\" href=\"sukui.html\">ポイ活おたまへ</a>");
-      READY = true; apply(j); $("rabi").classList.remove("wait"); show(); if (j.report && j.report.length) welcome(j.report.map(r => ({ i: S.slots.indexOf(r.k), r })).filter(x => x.i >= 0));
+      READY = true; apply(j); $("rabi").classList.remove("wait"); show(); if (location.hash === "#maker") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} if (S.slots.length === 2) goAwa("maker"); } if (j.report && j.report.length) welcome(j.report.map(r => ({ i: S.slots.indexOf(r.k), r })).filter(x => x.i >= 0));
     });
   }).catch(e => gate("うまく 開けなかったよ…もう一度 開いてみてね🐰<br><small>" + esc(e.message) + "</small>"));
 }
