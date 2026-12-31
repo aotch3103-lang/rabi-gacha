@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1282a】12/31 🏠 おうちの窓：「みんな おうちに入れる」（自分で置いた子を 池に残すか 選べる）・「全部 選ぶ」（ike・sanpo・ver.txt を いっしょに 上げる。sanpo は 番号だけ。係は そのまま） */
 /* ★【1272b】12/30 👓 ママおたまの メガネの 縦を 少し 絞った（sukui・ike・sanpo・ver.txt を いっしょに 上げる。係は そのまま） */
 /* ★【1272a】12/26 🔋 電池の直し：池の絵は1秒30回（さわっている間は60回）・窓が開いている時や1分さわらない時は もっと少なく・池が画面の外なら止める・こまかさは2倍まで */
 /* ★【1271b】12/26 おたまが来るのは 1,500匹ごと・画面の言葉を漢字に・ママおたまのメガネを育成水槽と同じ特注メガネに（sukui・ike・sanpo・sanpo_parts.js・sanpo_gift.js・ver.txt をいっしょに上げる。係はそのまま） */
@@ -102,6 +103,8 @@ header .s{font-size:12px;opacity:.95;text-align:left}header .back{color:#fff;fon
 .setlist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:6px 0}.setrow{display:flex;align-items:center;gap:6px;border:2px solid #E3D2BC;background:#FFF9F0;border-radius:14px;padding:4px 6px;text-align:left}.setrow .ic{width:44px;flex:none}.setrow .ic svg{width:100%;height:auto;display:block}.setrow .t{flex:1}.setrow .t b{display:block;font-size:13.5px}.setrow .t small{font-size:10.5px;color:#6E4A26}.setrow .bs{display:flex;gap:4px}.setrow .bs button{border:0;border-radius:12px;background:linear-gradient(135deg,#E0A21A,#F2C14E);color:#fff;font:inherit;font-size:10.5px;font-weight:800;padding:4px 7px;cursor:pointer;line-height:1.3;position:relative}.setrow .bs button b{font-size:13px}.setrow .bs button i{display:block;font-style:normal;font-size:9.5px;background:#fff;color:#C07800;border-radius:999px;padding:0 4px;margin-top:1px}
 .kchips{margin:4px 0;text-align:center}.kchips small{display:block;font-size:11px;color:#6E4A26;margin-bottom:2px}.kchips button{border:1.5px solid #C8935A;background:#fff;color:#6E4A26;border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;margin:2px;cursor:pointer}.kchips button.b1{background:#FFF3C4;border-color:#E8B92E}.kchips button.b2{background:#FFD84A;border-color:#E0A21A}
 .blines{font-size:11.5px;color:#7A5200;background:#FFF8DC;border-radius:10px;padding:4px 8px;margin:6px 0;text-align:left;line-height:1.6}
+.hall{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}.hall button{border:2px solid #C8935A;background:#fff;color:#9A6532;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;padding:7px 16px;cursor:pointer}.hall button.hgo{border:0;color:#fff;font-size:14.5px;padding:11px 18px;background:linear-gradient(160deg,#C8935A,#9A6532);box-shadow:0 3px 0 #6E4A26}
+.hask{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}.hask button{border:2px solid #C8935A;background:#FFF9F0;color:#6E4A26;border-radius:16px;font:inherit;font-weight:800;font-size:14.5px;line-height:1.5;padding:9px 10px;cursor:pointer}.hask button small{display:block;font-size:12px;font-weight:500}.hask button.on{background:#9A6532;border-color:#9A6532;color:#fff}
 .hact{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.hact button{border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;padding:8px 12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1A8BA3,#3FBFA6)}.hact button.r{background:linear-gradient(135deg,#E0A21A,#F2C14E)}.hact button:disabled{opacity:.4}
 .pond{position:relative;width:100%;aspect-ratio:4/3;overflow:visible}
 .pond .wcv{position:absolute;inset:0;width:100%;height:100%;z-index:350;pointer-events:none}
@@ -961,7 +964,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1272b";
+var APPV = "1282a";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
@@ -1704,6 +1707,8 @@ function drawHouse(){
   var list = H.tab === "house" ? D.house : D.frogs, free = PLAY_MAX - D.frogs.length;
   var h = '<h2>🏠 カエルのおうち</h2><div class="htabs"><button class="' + (H.tab === "house" ? "on" : "") + '" onclick="H.tab=\'house\';H.sel=[];drawHouse()">🏠 おうち ' + D.house.length + '匹</button><button class="' + (H.tab === "pond" ? "on" : "") + '" onclick="H.tab=\'pond\';H.sel=[];drawHouse()">🌿 池 ' + D.frogs.length + ' / ' + PLAY_MAX + '</button><button class="' + (H.tab === "set" ? "on" : "") + '" onclick="H.tab=\'set\';H.sel=[];drawHouse()">🪙 まとめてラビ</button></div>';
   h += '<p style="font-size:12px">' + (H.tab === "house" ? "池に出したい子を選んでね<br>（池には あと" + free + "匹入れるよ）<br><small>同じ子をまとめてラビにするなら、<br>「🪙 まとめてラビ」がお得だよ</small>" : "おうちに入れたい子・<br>ラビにしたい子を選んでね") + '</p>';
+  if (!H.sel.length) H.all = 0;
+  if (list.length) h += '<div class="hall">' + (H.tab === "pond" ? '<button type="button" class="hgo" onclick="hAllAsk()">🏠 みんな おうちに入れる（' + list.length + '匹）</button>' : '') + '<button type="button" onclick="hAll()">' + (H.sel.length === list.length ? '選ぶのを やめる' : '✅ 全部 選ぶ') + '</button></div>';
   if (!list.length) h += '<p style="margin:24px 0">' + (H.tab === "house" ? "おうちには、誰もいないよ🐸" : "池には、誰もいないよ🐸") + '</p>';
   else h += '<div class="hg">' + list.map(function(f, i){ return '<button type="button" class="' + (H.sel.indexOf(i) >= 0 ? "sel" : "") + '" onclick="hSel(' + i + ')">' + FS(f.k) + '<small>' + FROGS[f.k].name.replace(/ガエル$|カエル$/, "") + '</small></button>'; }).join("") + '</div>';
   var n = H.sel.length, ng = 0; H.sel.forEach(function(i){ if (!RABI[FROGS[list[i].k].r]) ng++; });
@@ -1733,7 +1738,20 @@ function setGo(k, m){
   var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
   act("rabi", { ids: ids }).then(function(j){ drawSet(); toast("🪙 " + FROGS[k].name + " " + j.did.n + "匹で " + fmtR(j.did.rabi) + "もらったよ！ みんな旅に出たよ👋"); bornShow(j.did.born); });
 }
-function hSel(i){ var j = H.sel.indexOf(i); if (j >= 0) H.sel.splice(j, 1); else H.sel.push(i); drawHouse(); }
+function hSel(i){ var j = H.sel.indexOf(i), g = document.querySelector("#mIn .hg"), t = g ? g.scrollTop : 0; if (j >= 0) H.sel.splice(j, 1); else H.sel.push(i); drawHouse(); g = document.querySelector("#mIn .hg"); if (g) g.scrollTop = t; }
+// ★1282a 🏠 まとめて おうちへ。mv＝自分で 場所を 決めた子（お庭の子も）
+function hAll(){ var list = H.tab === "house" ? D.house : D.frogs, on = H.sel.length < list.length; H.sel = on ? list.map(function(f, i){ return i; }) : []; H.all = on ? 1 : 0; drawHouse(); }
+function hAllAsk(){
+  var n = D.frogs.length, mv = D.frogs.filter(function(f){ return f.mv; }).length, some = mv && mv < n; if (!n) return drawHouse();
+  showModal('<h2>🏠 みんな おうちに<br>入れる？</h2><p style="font-size:13px">' + (some ? '自分で場所を決めた子が <b>' + mv + '匹</b> いるよ' : mv ? 'みんな、自分で場所を決めた子だよ。<br>入れると、置いた場所は 忘れちゃうよ' : '池のカエルが、みんな おうちで休むよ') + '</p><div class="hask">' +
+    (some ? '<button type="button" class="on" onclick="hAllGo(1)">🌿 自分で置いた子は 池に残す<small>他の ' + (n - mv) + '匹が おうちに入るよ</small></button><button type="button" onclick="hAllGo(0)">🏠 全部 おうちに入れる<small>' + n + '匹 みんな。置いた場所は 忘れちゃうよ</small></button>'
+          : '<button type="button" class="on" onclick="hAllGo(0)">🏠 ' + n + '匹 おうちに入れる</button>') +
+    '</div><p style="font-size:12px">いつでも 池に出せるよ🐸</p><button class="btnw" onclick="drawHouse()">やめる</button>');
+}
+function hAllGo(keep){
+  var ids = D.frogs.filter(function(f){ return !(keep && f.mv); }).map(function(f){ return f.id; }); H.sel = []; if (!ids.length) return drawHouse();
+  localMove(ids, D.frogs, D.house); drawAll(); drawHouse(); toast("🏠 " + ids.length + "匹 おうちに入ったよ" + (keep ? "（置いた子は 池に残っているよ）" : "")); bg("home", { ids: ids });
+}
 function hTake(list){ var out = []; H.sel.slice().sort(function(a, b){ return b - a; }).forEach(function(i){ out.unshift(list.splice(i, 1)[0]); }); H.sel = []; return out; }
 function hOut(){
   var n = H.sel.length, over = Math.max(0, D.frogs.length + n - PLAY_MAX), ids = H.sel.map(function(i){ return D.house[i].id; });
@@ -1869,7 +1887,7 @@ function openHowto(){
     '<h3>🍽 エサ</h3>🌿 普通のエサ（無料）：おたまが 集まってくるよ<br>🍓 美味しいエサ（2ラビ）・🍰 ごちそう（5ラビ）・👑 豪華ディナー（10ラビ）：珍しいカエルに なりやすくなるよ<br>🍼 ママミルク（3ラビ・1日分）・🍮 ぐんぐんプリン（5ラビ・2日分）：早く育つよ<br>🧺 エサ箱：錦鯉がはき出したエサ。ラビを使わずに あげられるよ' +
     '<h3>🐟 金魚に気をつけて</h3>ポイ活で金魚をすくうと、わたしの池に入っちゃう。金魚がいると、おたまが育たないよ。<br>エサを横取りすると変身（金魚 → 出目金 → 琉金 → 錦鯉）！<br>金魚は<b>タップでポイっ</b>。変身した子は、特別なポイですくってね（🔵頑丈ポイ1.5・🟡分厚ポイ3.5・🟢たも網10ラビ）。🎏錦鯉は、横取りしたエサを半分はき出してくれるよ' +
     '<h3>🐸 カエル</h3><b>タップ</b>で様子を見る・ラビにする（普通1・珍しい3・レア5ラビ）。👑キングと💕ママは ラビにしないで池で飼っておけるよ。<br><b>ドラッグ</b>で 好きな場所へ。池で遊べるのは25匹。増えたら🏠おうちへ（池とおうちで99匹まで）' +
-    '<h3>🏠 おうち・☔ 雨の日</h3>おうちにいる同じカエルを まとめてラビにすると お得！（5匹＋20%・10匹＋50%）<br>松山が雨の日は、ラビにするとき<b>＋50%</b>☔' +
+    '<h3>🏠 おうち・☔ 雨の日</h3>「🏠 おうち」→「🌿 池」で、池の子を みんな一度に おうちに入れられるよ。自分で置いた子だけ 池に残すこともできるよ<br>おうちにいる同じカエルを まとめてラビにすると お得！（5匹＋20%・10匹＋50%）<br>松山が雨の日は、ラビにするとき<b>＋50%</b>☔' +
     '<h3>💕 ママおたまの 育て方</h3><div class="hk">' +
     '① <b>すくう</b>：ポイ活で、ピンクの体に、左右で色ちがいのメガネのママおたまをすくうと、池に来てくれるよ（何匹でも）<br>' +
     '② <b>💗に気をつける</b>：💗は' + MAMA_HP + '個。<b>1日に1つずつ減る</b>よ<br>' +
@@ -2012,9 +2030,12 @@ function hOut(){
 }
 function hIn(){ var ids = H.sel.map(function(i){ return D.frogs[i].id; }); H.sel = []; localMove(ids, D.frogs, D.house); drawAll(); drawHouse(); toast("🏠 " + ids.length + "匹 おうちに入ったよ"); bg("home", { ids: ids }); }
 function hRabi(){
-  var list = H.tab === "house" ? D.house : D.frogs, ids = H.sel.filter(function(i){ return RABI[FROGS[list[i].k].r]; }).map(function(i){ return list[i].id; });
-  H.sel = []; var r = localRabi(ids); drawAll(); drawHouse(); toast("🪙 " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
+  var list = H.tab === "house" ? D.house : D.frogs, fr = H.sel.map(function(i){ return list[i]; }).filter(function(f){ return RABI[FROGS[f.k].r]; });
+  H.ids = fr.map(function(f){ return f.id; }); if (!H.all) return hRabiGo();
+  var sp = fr.filter(function(f){ return RFIX[FROGS[f.k].r]; }).length;   // ★1282a「全部 選ぶ」の時は、うっかりしないように 1回 聞く
+  showModal('<h2>🪙 ' + fr.length + '匹を<br>ラビにする？</h2><p><b>' + fmtR(calcRabi(fr).v) + '</b> もらえるよ</p><p style="font-size:13px">みんな旅に出て、もう戻らないよ👋' + (sp ? '<br><b>✨ とても珍しい子も ' + sp + '匹 入っているよ</b>' : '') + '</p><div class="hask"><button type="button" class="on" onclick="hRabiGo()">🪙 ラビにする</button></div><button class="btnw" onclick="drawHouse()">やめる</button>');
 }
+function hRabiGo(){ var ids = H.ids || []; H.ids = []; H.sel = []; if (!ids.length) return drawHouse(); var r = localRabi(ids); drawAll(); drawHouse(); toast("🪙 " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids }); }
 function setGo(k, m){
   var ids = D.house.filter(function(f){ return f.k === +k; }).slice(-m).map(function(f){ return f.id; });
   var r = localRabi(ids); drawAll(); drawSet(); toast("🪙 " + FROGS[k].name + " " + r.n + "匹で " + fmtR(r.v) + "もらったよ！ みんな旅に出たよ👋"); bg("rabi", { ids: ids });
