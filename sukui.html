@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
+/* ★【1272c】12/31 📱 池の 下の方の おたまも すくえるように：指が 池の 下に 近づくと ポイが 指に 寄る（前は 指を 池の 外まで 下げないと 届かず、iPhoneで 画面が 引っぱられた）。sukui だけ 上げる */
 /* ★【1272b】12/30 👓 ママおたまの メガネの 縦を 少し 絞った（sukui・ike・sanpo・ver.txt を いっしょに 上げる。係は そのまま） */
 /* ★【1272a】12/26 🔋 電池の直し：遊んでいない時は 池の絵を止める・遊ぶ時は1秒30回（ポイを動かす間は60回）・夜の池と ぼかした光を軽く・音がない時は 音の機械を休ませる */
 /* ★【1271c】12/26 📣 サービスタイム終了のお知らせの窓（1回だけ・1/31まで）＝xmasEnd。ほかは 1271b のまま */
@@ -121,7 +122,7 @@ body:not(.inplay) .hud, body:not(.inplay) .bowl{display:none!important}
 .rules .rcard{background:#fff;border:2px solid #9FD8D0;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.85}
 .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;font-size:40px;font-weight:800;color:#fff;text-shadow:0 3px 0 #11697C,0 0 12px rgba(0,60,80,.5);pointer-events:none;background:rgba(10,60,80,.18)}
 .cd[hidden]{display:none}
-html,body{overscroll-behavior:none}
+html,body{overscroll-behavior:none}html.lock{overflow:hidden;height:100%}
 body.lock{overflow:hidden;touch-action:none}
 body{touch-action:manipulation}
 .pond,.pond canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -1147,7 +1148,9 @@ function yakuList(){
 // ----- 指の動き -----
 var pond = document.getElementById("pond");
 function pos(e){ var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-function place(p){ poi.fx = p.x; poi.fy = p.y; var tx = p.x + (poi.dx || 0), ty = Math.max(-poiR() * .5, p.y - poi.off) + (poi.dy || 0);
+// ★1272c 指と ポイの 間：ふだんは ポイの 半径＋46。池の 下に 近づくほど 短くして、指が 池の 中の ままでも 一番下の おたまに 届く
+function offAt(y){ var o = poi.off; if (!o) return 0; var z = o * 2, k = Math.max(0, Math.min(1, (y - (H - z)) / (z - 10))); return o - (o - 8 - poiR() * .5) * k; }
+function place(p){ poi.fx = p.x; poi.fy = p.y; var tx = p.x + (poi.dx || 0), ty = Math.max(-poiR() * .5, p.y - offAt(p.y)) + (poi.dy || 0);
   if (G.slide && poi.down){ poi.tx = tx; poi.ty = ty; return; }   // ★すべる池：ポイは指を追いかけてすべる
   poi.x = tx; poi.y = ty; poi.tx = tx; poi.ty = ty; poi.vx = 0; poi.vy = 0; }
 pond.addEventListener("pointerdown", function(e){
@@ -1602,7 +1605,7 @@ function drawPoi(now){
   }
   cx.beginPath(); cx.arc(x, y, R, 0, 6.29); cx.lineWidth = 4; cx.strokeStyle = hp > .3 ? "#EE1E7B" : "#FF8A00"; cx.stroke();
   cx.lineCap = "round";
-  if (poi.off){ cx.beginPath(); cx.moveTo(x, y + R + 2); cx.lineTo(poi.fx, poi.fy - 6); cx.lineWidth = 6; cx.stroke(); }
+  if (poi.off && poi.fy - 6 > y + R + 2){ cx.beginPath(); cx.moveTo(x, y + R + 2); cx.lineTo(poi.fx, poi.fy - 6); cx.lineWidth = 6; cx.stroke(); }
   else { cx.beginPath(); cx.moveTo(x + R * .7, y + R * .7); cx.lineTo(x + R * 1.5, y + R * 1.5); cx.lineWidth = 7; cx.stroke(); }
   cx.beginPath(); cx.arc(x, y, 2.5, 0, 6.29); cx.fillStyle = "rgba(238,30,123,.6)"; cx.fill();
   cx.restore();
@@ -1649,7 +1652,7 @@ function rbPickCol(){   // まだ持っていない色が出やすい（同じ�
   return Math.floor(Math.random() * 7);
 }
 function newRainbow(burst){ var t = newTad(true); t.sc = undefined; t.rain = true; t.tile = -1; t.big = false; t.small = false; t.dive = false; t.bub = false; t.sp *= burst ? 1.35 : 1.7; t.life = 6; t.col = rbPickCol(); return t; }
-function poiShift(ax, ay){ poi.dx = (poi.dx || 0) + ax; poi.dy = (poi.dy || 0) + ay; poi.x = poi.fx + poi.dx; poi.y = Math.max(-poiR() * .5, poi.fy - poi.off) + poi.dy; }
+function poiShift(ax, ay){ poi.dx = (poi.dx || 0) + ax; poi.dy = (poi.dy || 0) + ay; poi.x = poi.fx + poi.dx; poi.y = Math.max(-poiR() * .5, poi.fy - offAt(poi.fy)) + poi.dy; }
 function gimStep(dt){
   var R = poiR();
   if (G.lure){ G.lure.t -= dt; if (G.lure.t <= 0) G.lure = null; }
@@ -1980,10 +1983,10 @@ function lockScroll(on){
   if (on && !locked){
     var hd = document.querySelector(".hud");
     lockY = Math.max(0, window.pageYOffset + (hd ? hd.getBoundingClientRect().top - 4 : 0));
-    b.classList.add("lock"); b.style.position = "fixed"; b.style.top = -lockY + "px"; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%";
+    document.documentElement.classList.add("lock"); b.classList.add("lock"); b.style.position = "fixed"; b.style.top = -lockY + "px"; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%";
     locked = true; setTimeout(fitPond, 60);
   } else if (!on && locked){
-    b.classList.remove("lock"); b.style.position = ""; b.style.top = ""; b.style.left = ""; b.style.right = ""; b.style.width = "";
+    document.documentElement.classList.remove("lock"); b.classList.remove("lock"); b.style.position = ""; b.style.top = ""; b.style.left = ""; b.style.right = ""; b.style.width = "";
     window.scrollTo(0, lockY); locked = false;
   }
 }
@@ -2062,6 +2065,7 @@ document.getElementById("snack").addEventListener("pointerdown", function(e){
 });
 function stopTouch(e){ if (playing || counting) e.preventDefault(); }
 document.addEventListener("touchmove", stopTouch, { passive: false });
+document.addEventListener("touchstart", function(e){ if (e.cancelable && !(e.target.closest && e.target.closest("button,a,input,summary"))) stopTouch(e); }, { passive: false });   // ★1272c 池の 外（下の すき間）を さわっても 画面が 動かない
 document.getElementById("pond").addEventListener("touchstart", stopTouch, { passive: false });   // iPhone：池をさわってもページが動かない・虫めがねが出ない
 document.getElementById("pond").addEventListener("touchmove", stopTouch, { passive: false });
 document.addEventListener("gesturestart", stopTouch, { passive: false });   // iPhone：2本指で大きくしない
