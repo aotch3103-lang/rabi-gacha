@@ -2168,8 +2168,8 @@ function api(op, extra){
   var body = { a: "sukui", t: token, op: op, r: rid() };
   if (extra) for (var k in extra) body[k] = extra[k];
   var payload = JSON.stringify(body);
-  function once(){   // ★1289a 30秒 返事が なければ いったん やめて 送り直す
-    var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function(){ ac.abort(); }, 30000), end = function(){ if (tm) clearTimeout(tm); };
+  function once(){   // ★1290a 8秒 返事が なければ いったん やめて 送り直す
+    var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function(){ ac.abort(); }, 8000), end = function(){ if (tm) clearTimeout(tm); };
     return fetch(GAS_URL, { method: "POST", body: payload, signal: ac ? ac.signal : undefined }).then(function(r){ return r.json(); }).then(function(j){ end(); return j; }, function(e){ end(); throw e; }); }
   var p = Q.then(function(){
     document.body.classList.add("busy");
