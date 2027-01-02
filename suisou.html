@@ -546,7 +546,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1287a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1288a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -563,7 +563,7 @@ function api(op, x) {   // ★a・t・op・r は お願いの 番号などに �
 // 係の 答えを 画面に 入れる。まだ 送っている お願いが ある時は、さいごの 答えで まとめて
 function apply(j) {
   if (j.gama !== undefined) GAMA = j.gama; if (j.s && j.s.al) S.al = j.s.al; if (j.s && j.s.aw !== undefined) S.aw = j.s.aw;
-  if (WAIT || Object.keys(PATS).length || !j.s) return; LASTS = Date.now(); const q = j.s; ["slots", "have", "nk", "up", "kd", "me", "mm", "os", "rl", "bd", "nd", "cl", "cg", "tank", "tk", "ms", "mc", "mn", "md", "fd", "bi"].forEach(k => { S[k] = q[k]; });
+  if (WAIT || Object.keys(PATS).length || !j.s) return; LASTS = Date.now(); const q = j.s; ["slots", "have", "nk", "up", "kd", "me", "mm", "os", "rl", "bd", "nd", "cl", "cg", "tank", "tk", "ms", "mc", "mn", "md", "fd", "bi", "nmA", "opd"].forEach(k => { S[k] = q[k]; });
   Object.keys(TYPES).forEach(k => { S.o[k] = Object.assign(freshO(), q.o[k]); }); S.rabi = GAMA; S.dt = j.now - Date.now(); S.trial = j.trial; S.back = j.back; MAMA = !!j.mama; S.t = Date.now();
   try { const c = Object.assign({}, S); delete c.aw; localStorage.setItem(CKEY, JSON.stringify({ v: APPV, s: c, mama: MAMA })); } catch (e) {}
   if (HOME.awa.sync) HOME.awa.sync({ rabi: S.rabi, cl: S.cl, cg: S.cg, bi: S.bi });
@@ -938,6 +938,12 @@ function pondGuide(n) {   // 池に おたまが いる人だけ：2匹を 選�
   gBox('<h2 id="gdT">🐸 わたしの池に おたまが ' + n + "匹 いるよ！</h2>" + GP([["watabi", 28, 60, "normal", 1], ["yonson", 52, 44, "happy", 1], ["megu", 74, 64, "call"]]) + '<p class="gt">水槽の 2匹と <b>交代</b>して、連れて 来られるよ。<br>プレゼントの子は「お休み中」で 待っていて、いつでも 戻せるよ。</p><button class="go1" data-gd="pond">池の おたまを 見る</button><button class="hkb s w" data-gd="later">今は このままで</button><p class="gs">あとからでも、下の「🐸 おたまの お引っ越し」で できるよ</p>');
 }
 function hello() { [0, 1].forEach(i => { P[i].happyT = performance.now() + 3500; P[i].st = ""; fx(i, "💕", 4); say(i, ser(S.slots[i], 3), 3400); }); }
+function askName() {   // 📛 名前が ない子に 1回だけ
+  const j = S.mc; if (S.slots.length !== 2 || $("gd") || !S.me || S.me.n || S.mm != null || !(S.ms || [])[j] || (S.nmA || {})[j]) return;
+  gBox('<h2 id="gdT">📛 この子の 名前は？</h2><p class="gt">8文字まで。あとから おたまメーカーでも 変えられるよ</p><input id="nmIn" maxlength="8" autocomplete="off" aria-label="おたまの 名前" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid #F7B3C7;margin-bottom:8px"><button class="go1" id="nmOk">この名前に する</button><button class="hkb s w" id="nmNo">あとで</button>');
+  const done = n => { gClose(); S.nmA = Object.assign({}, S.nmA, { [j]: 1 }); if (n) { S.me.n = n; if (S.ms[j]) S.ms[j].n = n; } act("moname", { j, n }); };
+  $("nmOk").onclick = () => { const n = $("nmIn").value.trim(); if (n) done(n); else $("nmIn").focus(); }; $("nmNo").onclick = () => done("");
+}
 function gdClick(w) {
   if (w === "n" || w === "b") return guide(gN + (w === "n" ? 1 : -1)); const f = gEnd, was = gN; gClose(); if (was >= 0) { gEnd = null; if (f) f(); return; }
   if (w === "pond") { openT("hkCard", 0); const c = $("hkCard"); if (!pondL) c.querySelector('[data-hw="open"]').click(); setTimeout(() => scrollTo({ top: c.getBoundingClientRect().top + scrollY - $("stage").offsetHeight - 10, behavior: "smooth" }), 60); } else hello();
@@ -958,6 +964,7 @@ const BNT = { hana: ["🎆", "花火の池"], niji: ["🌈", "虹色の池"], yo
 HOME.awa = {
   mode: "play", moved: 0, sync: null,
   get() { if (away) away.ok = 1; return { me: S.me, mm: S.mm, nk: S.nk, nd: S.nd, os: S.os, rl: S.rl, al: S.al, bd: S.bd, cl: S.cl, cg: S.cg, slots: S.slots, rabi: S.rabi, aw: S.aw, ms: S.ms, mc: S.mc, mn: S.mn, md: S.md, fd: S.fd, bi: S.bi }; },
+  ask() { return !S.opd; }, mop(x) { if (x.v !== undefined) S.opd = 1; act("mop", x); },
   me(q) { const z = JSON.parse(JSON.stringify(q)); S.rabi -= z.P; S.me = z.m; ["ms", "mc", "mn", "md"].forEach(k => { S[k] = z[k]; }); act("me", { m: z.m, how: z.how, j: z.mc, ok: z.P }); }, sel(j) { S.mc = j; S.me = JSON.parse(JSON.stringify(S.ms[j])); act("mesel", { j }); }, item(k, i, P, d) { S.rabi -= P; S.bi = (S.bi || []).concat(k + i); S.fd = d; act("item", { k, i }); },
   // かわった物だけ 係へ（なかよし・ミサンガ・写真・ラビは done・rep・snack・buy で）
   put(q) { if (!away) return; const c = v => v == null ? null : JSON.parse(JSON.stringify(v)), ne = (a, b) => JSON.stringify(a == null ? null : a) !== JSON.stringify(b == null ? null : b);
@@ -1021,7 +1028,7 @@ function boot() {
     return api("state").then(j => {
       if (!j.member) return gate("<b>おたまの 水槽</b>は、ドラパンの 公式LINEに 登録している人が 遊べるよ🐰<br>公式LINEで「<b>登録</b>」と 送ってね。");
       if (j.closed) return gate("🐠<br><b>おたまの 水槽</b>は 準備中だよ。<br>楽しみに 待っててね🐰<br><a class=\"btn2\" href=\"sukui.html\">ポイ活おたまへ</a>");
-      READY = true; apply(j); $("rabi").classList.remove("wait"); show(); if (location.hash === "#maker") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} if (S.slots.length === 2) goAwa("maker"); } if (j.report && j.report.length) welcome(j.report.map(r => ({ i: S.slots.indexOf(r.k), r })).filter(x => x.i >= 0));
+      READY = true; apply(j); $("rabi").classList.remove("wait"); show(); if (location.hash === "#maker") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} if (S.slots.length === 2) goAwa("maker"); } else askName(); if (j.report && j.report.length) welcome(j.report.map(r => ({ i: S.slots.indexOf(r.k), r })).filter(x => x.i >= 0));
     });
   }).catch(e => gate("うまく 開けなかったよ…もう一度 開いてみてね🐰<br><small>" + esc(e.message) + "</small>"));
 }
