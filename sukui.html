@@ -2037,20 +2037,23 @@ function openRank(on){
 }
 document.getElementById("openRank").addEventListener("click", function(){ openRank(true); });
 document.getElementById("closeRank").addEventListener("click", function(){ openRank(false); });
+var stAll = false;   // ★1289a 📊記録：今月／累計
 function openStat(on){
   var el = document.getElementById("statp"); el.hidden = !on; if (!on) return; el.scrollTop = 0;
-  var st = (V && V.stat) || { n: 0, got: 0, st: {} }, top = -1, topAv = 0;
+  var st = (V && (stAll ? V.stat : V.statM || V.stat)) || { n: 0, got: 0, st: {} }, top = -1, topAv = 0;
   STG.forEach(function(g, i){ var x = st.st[i]; if (x && x.n >= 3 && x.got / x.n > topAv){ topAv = x.got / x.n; top = i; } });
   var rows = STG.map(function(g, i){ var x = st.st[i] || { n: 0, got: 0, best: 0 };
     return '<tr class="' + (i === top ? "top" : "") + (x.n ? "" : " none") + '"><td>' + g.icon + ' ' + (i + 1) + ' ' + g.name + (i === top ? ' 🏅' : '') + '</td><td>' + x.n + '</td><td>' + x.got.toLocaleString() + '</td><td>' + (x.n ? (x.got / x.n).toFixed(1) : '−') + '</td><td>' + (x.best || '−') + '</td></tr>'; }).join("");
   document.getElementById("statIn").innerHTML =
-    '<div class="stbig"><small>これまでに すくったおたま</small><b>' + Number(st.got).toLocaleString() + '</b><span>匹（' + st.n + '回）</span></div>' +
+    (V && V.statM ? '<div class="rtabs"><button type="button" class="' + (stAll ? '' : 'on') + '" data-st="0">' + (+String(V.statM.m).slice(5)) + '月（今月）</button><button type="button" class="' + (stAll ? 'on' : '') + '" data-st="1">累計</button></div>' : '') +
+    '<div class="stbig"><small>' + (stAll || !(V && V.statM) ? 'これまでに' : '今月') + ' すくったおたま</small><b>' + Number(st.got).toLocaleString() + '</b><span>匹（' + st.n + '回）</span></div>' +
     '<div class="stmama strabi">👛 ポイ活で貯めたラビ <b>' + Math.floor((V && V.rabiTotal) || 0).toLocaleString() + '</b>ラビ<small>（🐸カエル ' + ((V && V.frogs) || 0).toLocaleString() + '匹）</small></div>' +   // ★1128
     '<div class="stmama">💕 ママをすくった回数 <b>' + (st.mama || 0) + '</b>回</div>' +
     (top >= 0 ? '<div class="sttop">🏅 一番得意なのは「' + STG[top].icon + ' ' + STG[top].name + '」！ 1回 平均 ' + topAv.toFixed(1) + '匹</div>' : '<div class="sttop">同じステージを3回遊ぶと、得意なステージに🏅がつくよ</div>') +
     '<table class="sttb"><thead><tr><th>ステージ</th><th>回</th><th>合計</th><th>平均</th><th>ベスト</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div style="font-size:12px;color:#4B6B6F;margin-top:8px">※ 本番でだけ数えるよ。数えるのは「すくった数」（ボーナスや倍の分は入らない）。金魚で 減った数も入るよ</div>' +
     '<button class="btn" id="closeStat2" type="button" style="display:block;margin:14px auto 0">ゲームに戻る</button>';
+  Array.prototype.forEach.call(document.querySelectorAll("#statIn [data-st]"), function(b){ b.addEventListener("click", function(){ stAll = b.dataset.st === "1"; openStat(true); }); });
   document.getElementById("closeStat2").addEventListener("click", function(){ openStat(false); });
 }
 document.getElementById("openStat").addEventListener("click", function(){ openStat(true); });
@@ -2081,14 +2084,15 @@ function finish(){
   lockScroll(false);
   box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; box.hidden = false;
   var bw = P.tiles ? { hand: hand.slice(), melds: melds.map(function(m){ return { k: m.k, t: m.t.slice() }; }) } : null, g0 = got, b0 = bonus, m0 = G.mamaGot ? 1 : 0, f0 = G.fishGot || 0;
+  var endR = rid();   // ★1289a 送り直しても 同じ番号（2回 入らない）
   var send = function(){ return (startP || Promise.resolve(false)).then(function(ok){
     if (!ok || !roundId) throw new Error("最初の通信がうまくいかなかったので、この回は池に入らなかったよ💦");
-    return api("end", { id: roundId, got: g0, bonus: b0, bowl: bw, mama: m0, fish: f0 }); }); };
+    return api("end", { r: endR, id: roundId, got: g0, bonus: b0, bowl: bw, mama: m0, fish: f0 }); }); };
   send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); })
     .catch(function(e){ box.innerHTML = '<div class="big">おしまい！</div><p>' + esc(e.message) + '</p><button class="btn" id="retryEnd">もう一度送る</button><button class="btn" id="tolv" style="background:#fff;color:#1A8BA3;box-shadow:0 0 0 2px #1A8BA3;font-size:14px;padding:8px 18px">🏠 最初の画面へ</button>';
       document.getElementById("retryEnd").addEventListener("click", finishSend);
       document.getElementById("tolv").addEventListener("click", function(){ toIntro(); } /* ★1204d */); });
-  finishSend = function(){ box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); }).catch(function(e){ toast(e.message); }); };
+  finishSend = function(){ var old = box.innerHTML; box.innerHTML = '<div class="big">おしまい！</div><p>🌿 池に入れているよ…</p>'; send().then(function(j){ apply(j); lastRes.srv = j.did || {}; showResult(); }).catch(function(e){ toast(e.message); box.innerHTML = old; document.getElementById("retryEnd").addEventListener("click", finishSend); document.getElementById("tolv").addEventListener("click", function(){ toIntro(); }); }); };
 }
 var finishSend = function(){};
 // ★1127b 練習の結果（池には入らない）
@@ -2164,10 +2168,12 @@ function api(op, extra){
   var body = { a: "sukui", t: token, op: op, r: rid() };
   if (extra) for (var k in extra) body[k] = extra[k];
   var payload = JSON.stringify(body);
-  function once(){ return fetch(GAS_URL, { method: "POST", body: payload }).then(function(r){ return r.json(); }); }
+  function once(){   // ★1289a 30秒 返事が なければ いったん やめて 送り直す
+    var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function(){ ac.abort(); }, 30000), end = function(){ if (tm) clearTimeout(tm); };
+    return fetch(GAS_URL, { method: "POST", body: payload, signal: ac ? ac.signal : undefined }).then(function(r){ return r.json(); }).then(function(j){ end(); return j; }, function(e){ end(); throw e; }); }
   var p = Q.then(function(){
     document.body.classList.add("busy");
-    return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); });
+    return once().catch(function(){ return new Promise(function(res){ setTimeout(res, 1500); }).then(once); }).catch(function(){ throw new Error("返事が 来なかったよ💦 電波の いい所で もう一度 押してね🐰"); });
   }).then(function(j){
     document.body.classList.remove("busy");
     if (j && j.login){ relogin(); throw new Error("LINEのログインをやり直すね🐰"); }
