@@ -970,7 +970,7 @@ var RABI = { f: 1, m: 3, r: 5, k: 10, l: 50 }, RFIX = { k: 1, l: 1 }, POND_MAX =
 
 // ---- 係（GAS）とつながる ----
 // ★1212g 新しい版が出ていたら 自分で読みなおす（アイフォンのLINEは 古いページを おぼえたままに なりやすいため）。ver.txt に いまの版の番号
-var APPV = "1285a";
+var APPV = "1286a";
 (function(){ try {
   var s = location.search; if (/[?&](code|state|liff\.state|liffClientId)=/.test(s)) return;   // LINEのログインの とちゅうは しない
   fetch("ver.txt?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){

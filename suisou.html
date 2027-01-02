@@ -546,7 +546,7 @@ const MSI = {}, msImg = k => { const c = meNow().c, q = c + relOf(k); if (!MSI[q
 // あわつなぎから 帰ってきた時の ひとこと（負けた時・仮）
 const LOSE = { watabi: "惜しかったですね。次は 勝てますよ", haruto: "まぁまぁまぁ、次が ありますよ（にこっ）", kan: "…もう1回、行きますか？", takumi: "くそーっ！ 次は おれが 決める！", yonson: "いやいや、次が 本番なんです", miya: "ふふふ、楽しかったですね", sasatchi: "確かにっ！ 悔しいです…次は 勝ちます！", ken: "いやーぁ、惜しかったですね〜", kani: "きびしいわ・・・ …でも、次は 守ります", furuyama: "あっちゃーーー💦 もう1セット 行きましょう！", megu: "ぐふふ、ドンマイよ〜！ また行こ" };
 // ===== 係（GAS）と つながる =====
-const APPV = "1285a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
+const APPV = "1286a", LIFF_ID = "2012536500-bI5c4W5M", GAS_URL = "https://script.google.com/macros/s/AKfycbwfvI23G-Dzk0Y0nCzRotjiNzbCngmww7LGvR9TtQOerbmE-ZX4qOY1nwmA83n8SBef/exec", CKEY = "suisou-cache-v1";
 const freshO = () => ({ mood: 70, full: 70, lonely: 10, tr: { st: 0, sp: 0, sm: 0, tc: 0, lk: 0 }, sulk: false, sp: 0, sleep: false, fed: "", trDay: "", trN: 0, kf: 0, kb: 0, age: 0 });
 let S = { rabi: 0, dt: 0, slots: ["watabi", "megu"], sel: 0, have: {}, o: {}, nk: {}, kd: [], me: null, mm: null, os: [], rl: {}, al: {}, bd: "", nd: null, cl: 0, cg: 0, tank: 0, tk: [], aw: null }; Object.keys(TYPES).forEach(k => { S.o[k] = freshO(); });
 let READY = false, MAMA = false, token = "", QUE = Promise.resolve(), WAIT = 0, GAMA = 0, PATS = {}, patT = 0, LASTS = 0, resync = false, RAW = null;
@@ -899,7 +899,7 @@ function drawHk() {
   h += rest.map(k => '<div class="hkr">' + svgOf(TYPES[k], S.o[k].age) + "<div><b>" + esc(TYPES[k].n) + "</b> 💕Lv" + nlv(k) + "<br>🛏 お休み中" + (S.have[k].p ? "" : "・🎁プレゼント") + '</div><button class="hkb" data-hw="put:' + k + '">水槽へ</button>' + (S.have[k].p && S.back ? '<button class="hkb s" data-hw="home:' + k + '">池へ</button>' : "") + "</div>" + (hkSel && hkSel.put === k ? ask(esc(TYPES[k].n) + "が 水槽に 戻るよ。") : "") + (hkSel && hkSel.home === k ? '<div class="hkq">' + esc(TYPES[k].n) + 'を わたしの池に 戻す？<br>池では また カエルに 育つよ。なかよしレベルや 写真は 残るよ<div><button class="hkb" data-hw="homeok">池に 戻す</button><button class="hkb s" data-hw="no">やめる</button></div></div>' : "")).join("");
   if (!pondL) h += '<p class="small" style="margin:6px 0">わたしの池の おたまを、水槽の 2匹と 交代できるよ</p><button class="hkb w" data-hw="open">🐸 池の おたまを 見る</button>';
   else if (pondL === "wait") h += '<p class="small">🐸 池を のぞいているよ…</p>';
-  else { h += '<p class="small" style="margin:6px 0">' + (pondL.length ? "色は「なりそうな BOYS」の ヒント。連れて来ると 正体が 分かるよ。水槽の子は カエルや ラビには ならないよ" : "池に おたまが いないよ。ポイ活おたまで たくさん すくうと、池に 来てくれるよ") + "</p>" + pondL.map(o => { const y = pType(o); return '<div class="hkr">' + svgOf(y, Math.min(4, o.age)) + "<div><b>" + esc(y.n) + (o.rev ? "" : '<wbr><span class="nb">かも？</span>') + "</b><br>" + (o.age + 1) + '日目</div><button class="hkb" data-hw="pond:' + o.id + '">連れて来る</button></div>' + (hkSel && hkSel.pond === o.id ? ask("この子が 水槽に 来るよ。") : ""); }).join("") + '<button class="hkb s w" data-hw="close">閉じる</button>'; }
+  else { h += '<p class="small" style="margin:6px 0">' + (pondL.length ? "色は なりそうな BOYS の ヒント。水槽では この色の子として 暮らすよ。本当の正体は レースの後の お楽しみ🤫" : "池に おたまが いないよ。ポイ活おたまで たくさん すくうと、池に 来てくれるよ") + "</p>" + pondL.map(o => { const y = pType(o); return '<div class="hkr">' + svgOf(y, Math.min(4, o.age)) + "<div><b>" + esc(y.n) + (o.rev ? "" : '<wbr><span class="nb">かも？</span>') + "</b><br>" + (o.age + 1) + '日目</div><button class="hkb" data-hw="pond:' + o.id + '">連れて来る</button></div>' + (hkSel && hkSel.pond === o.id ? ask("この子が 水槽に 来るよ。") : ""); }).join("") + '<button class="hkb s w" data-hw="close">閉じる</button>'; }
   const e = $("hkL"); if (e._h !== h) { e._h = h; e.innerHTML = h; }
 }
 function came(j) { const q = j.did || {}, i = S.slots.indexOf(q.came); if (i < 0) return; S.sel = i; const p = P[i]; p.st = ""; p.x = p.tx = 200; p.y = p.ty = 90; p.happyT = performance.now() + 3500; draw(); scrollTo({ top: 0, behavior: "smooth" }); say(i, pick(TY(i).back), 3000); fx(i, "💕", 4); }
@@ -914,7 +914,7 @@ function hkClick(b, d) {
   if (w === "close") { pondL = null; hkSel = null; } else if (w === "no") hkSel = null; else if (w === "put" || w === "home") hkSel = { [w]: v }; else if (w === "pond") hkSel = { pond: +v };
   else if (w === "homeok") { const k = hkSel.home; hkSel = null; hkBusy = true; act("home", { k }).then(() => { end(); pondL = null; hkMsg = "🐸 " + esc(TYPES[k].n) + "が わたしの池に 戻ったよ"; draw(); }, end); }
   else if (d.hj !== undefined && hkSel) { const q = hkSel; hkSel = null; hkBusy = true; act(q.put ? "put" : "move", q.put ? { k: q.put, j: +d.hj } : { oid: q.pond, j: +d.hj }).then(j => { end(); const z = j.did || {}; pondL = q.put ? pondL : null;
-    if (z.dup) hkMsg = "👀 この子の 正体は <b>" + esc(TYPES[z.dup].n) + "</b>！ もう 水槽の 仲間に いるから、池で 待っているね"; else if (z.nope) hkMsg = "👀 この子の 正体は <b>" + esc(z.nope) + "</b>！ 水槽には まだ 入れないから、池で 待っているね"; else return came(j); draw(); }, end); }
+    if (z.dup) hkMsg = "<b>" + esc(TYPES[z.dup].n) + "色</b>の子は もう 水槽に いるから、池で 待っているね"; else if (z.nope) hkMsg = "ママ色・ごっちゃん色の子は まだ 水槽に 入れないよ。池で 待っているね"; else return came(j); draw(); }, end); }
   draw(); return true;
 }
 // 📖 説明カード：はじめての人は 2匹を 選ぶ前に 出る。あとからは「❓ 遊び方」で 何回でも
